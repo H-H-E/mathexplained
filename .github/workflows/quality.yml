@@ -1,0 +1,56 @@
+name: Quality gates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-11-28
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, verified 2026-11-28
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          CAPTURE_SCREENSHOTS: '1'
+      - name: Measure cold mobile delivery and interaction
+        run: node --import tsx scripts/measure-performance.ts
+      - name: Record evidence for the exact tested lesson contents
+        run: node --import tsx scripts/browser-evidence.ts
+      - run: npm run sync:curriculum
+      - name: Keep browser evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, verified 2026-11-28
+        with:
+          name: browser-evidence
+          path: |
+            test-results/
+            playwright-report/
+            reports/screenshots/
+            content/verification.json
+            content/manifest.json
+            content/reports/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,45 @@
+{
+  "name": "math-explained",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node --import tsx scripts/validate-lessons.ts && node --import tsx scripts/export-html.ts && next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/math/*.test.ts tests/platform/*.test.ts tests/curriculum/*.test.ts tests/scenes/*.test.ts",
+    "test:browser": "playwright test",
+    "sync:curriculum": "node --import tsx scripts/sync-curriculum.ts",
+    "validate:lessons": "node --import tsx scripts/validate-lessons.ts",
+    "export:html": "node --import tsx scripts/export-html.ts",
+    "coverage": "node --import tsx scripts/coverage-report.ts",
+    "generate": "node --import tsx scripts/generate-lessons.ts"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/lora": "^5.3.0",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/oidc": "3.8.10",
+    "ai": "^7.0.184",
+    "jose": "^6.2.18",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,59 @@
+name: Publish approved lessons
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'content/lessons/**'
+      - '.github/workflows/publish-approved-lessons.yml'
+      - 'scripts/publish-approved-lessons.ts'
+
+permissions: {}
+
+concurrency:
+  group: approved-lesson-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'H-H-E/mathexplained' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Check out reviewed main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-11-28
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6, verified 2026-11-28
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Resume jobs, verify prior publications, and propose one approved lesson
+        run: node --import tsx scripts/publish-approved-lessons.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATH_SITE_URL: ${{ vars.MATH_SITE_URL || 'https://mathexplained.vercel.app' }}
+      - name: Keep browser evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, verified 2026-11-28
+        with:
+          name: publisher-browser-evidence
+          path: |
+            test-results/
+            playwright-report/
+            reports/screenshots/
+            content/verification.json
+            content/manifest.json
+            content/reports/
+          if-no-files-found: ignore
+          retention-days: 14

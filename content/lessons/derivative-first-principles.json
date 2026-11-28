@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "derivative-first-principles",
+  "title": "Derivatives from first principles",
+  "subtitle": "A secant slope settles into an instantaneous rate.",
+  "route": "/lessons/grade-12/calculus/derivative-first-principles/",
+  "sourceConceptIds": [
+    "cal12-derivatives",
+    "cal12-rate"
+  ],
+  "grades": [
+    12
+  ],
+  "domain": "calculus",
+  "estimatedMinutes": 15,
+  "learningObjectives": [
+    "Compute the derivative of x² from its difference quotient.",
+    "Distinguish finite secant slopes from a limiting tangent slope."
+  ],
+  "hook": "A curve keeps changing direction. What could its slope at one exact point mean?",
+  "intuition": "Two points give an ordinary secant slope. Keep the first point fixed and bring the second toward it. When the slopes approach a unique finite limit, that limit defines the derivative at the first point. For y = x², expanding the difference quotient reveals 2x+h. Letting h approach zero leaves 2x; finite h still gives a secant rather than an exact tangent.",
+  "formalDefinition": {
+    "text": "The derivative is f′(x)=lim[h→0](f(x+h)−f(x))/h when the two-sided finite limit exists. For f(x)=x², f′(x)=2x.",
+    "notation": "((x+h)² − x²)/h = 2x + h for h ≠ 0."
+  },
+  "scene": {
+    "kind": "derivative",
+    "title": "Derivatives from first principles lab",
+    "description": "Move x to compare tangent slopes at negative, zero and positive inputs. At each input shrink the positive separation h. The tangent is calculated from the proved formula; the moving secant is a finite approximation.",
+    "parameters": {
+      "x": 1,
+      "h": 1
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "Derive the slope function for f(x) = x².",
+      "steps": [
+        "Expand (x+h)² to x² + 2xh + h².",
+        "Subtract x² and divide by nonzero h to obtain 2x+h.",
+        "As h approaches zero, the expression approaches 2x. At x = 3 this gives 6."
+      ],
+      "answer": "f′(x) = 2x; f′(3) = 6",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*3",
+          "expected": 6,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "identity",
+          "left": "((x+h)^2-x^2)/h",
+          "right": "2*x+h",
+          "samples": [
+            {
+              "x": -2,
+              "h": 0.5
+            },
+            {
+              "x": 0,
+              "h": -0.5
+            },
+            {
+              "x": 3,
+              "h": 0.02
+            }
+          ],
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "prompt": "At x = 2 with h = 0.5, compare secant and tangent slopes.",
+      "steps": [
+        "The finite secant slope is 2x+h = 4.5.",
+        "The limiting tangent slope is 2x = 4.",
+        "The secant slope exceeds the tangent slope by h = 0.5."
+      ],
+      "answer": "Secant 4.5; tangent 4",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "((2+0.5)^2-2^2)/0.5",
+          "expected": 4.5,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "numeric",
+          "expression": "2*2",
+          "expected": 4,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "numeric",
+          "expression": "4.5-4",
+          "expected": 0.5,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "For f(x) = x², find f′(4).",
+      "answer": 8,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "Use the derivative 2x.",
+      "explanation": "The instantaneous slope is 2 × 4 = 8.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*4",
+          "expected": 8,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "For f(x) = x², find the tangent slope at x = −3.",
+      "answer": -6,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "The sign of x determines the sign of 2x.",
+      "explanation": "2 × (−3) = −6, so the curve is decreasing there.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*(-3)",
+          "expected": -6,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "For f(x) = x² at x = 2, what is the secant slope when h = 0.02?",
+      "answer": 4.02,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "Use 2x+h for the finite separation.",
+      "explanation": "The secant slope is 4 + 0.02 = 4.02, close to but distinct from the tangent slope 4.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*2+0.02",
+          "expected": 4.02,
+          "tolerance": 1e-8
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "A very small h is exactly the same as h = 0.",
+      "correction": "The quotient is still a finite secant calculation for nonzero h. The derivative is the limit, which requires a mathematical argument."
+    }
+  ],
+  "connections": [
+    "limits-of-secants",
+    "slope-of-a-line",
+    "fundamental-theorem"
+  ],
+  "challenge": {
+    "prompt": "Why can y = |x| have no derivative at zero even though its graph is continuous there?",
+    "hint": "Its one-sided slopes approach different values: −1 and +1."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/12/calculus"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 14,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}
