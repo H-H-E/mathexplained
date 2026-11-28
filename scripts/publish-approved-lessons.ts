@@ -37,7 +37,10 @@ async function identity(): Promise<string> {
 }
 
 async function siteApi(endpoint: string, body?: unknown, method = body === undefined ? 'GET' : 'POST') {
-  const response = await fetch(new URL(endpoint, site), { method,
+  const url = new URL(endpoint, site);
+  // Next.js canonicalizes APIs too; reach the endpoint without forwarding a credential through a redirect.
+  if (!url.pathname.endsWith('/')) url.pathname += '/';
+  const response = await fetch(url, { method,
     headers: { Authorization: `Bearer ${await identity()}`, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(40_000), redirect: 'error',
   });
