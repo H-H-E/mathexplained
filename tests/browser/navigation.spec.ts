@@ -8,7 +8,7 @@ test('homepage grade filters include lessons outside the featured set', async ({
   for (const grade of [0, 1]) {
     const matching = lessons.filter(lesson => lesson.grades.includes(grade));
     expect(matching.length).toBeGreaterThan(0);
-    await page.getByLabel('Grade', { exact: true }).selectOption(String(grade));
+    await page.getByRole('combobox', { name: 'Grade', exact: true }).selectOption(String(grade));
     await expect(page.locator('.lesson-preview')).toHaveCount(Math.min(6, matching.length));
     await expect(page.getByRole('heading', { name: 'This question needs another explanation.', exact: true })).toHaveCount(0);
     for (const lesson of matching.slice(0,6)) await expect(page.locator(`.lesson-preview[href="${lesson.route}"]`)).toBeVisible();
@@ -26,7 +26,7 @@ test('library search, grade selection, empty results and direct lesson navigatio
   await expect(page.getByRole('heading', { name: 'This question needs another explanation.' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all explanations', exact: true }).click();
   await expect(page.locator('.lesson-preview')).toHaveCount(lessons.length);
-  await page.getByLabel('Grade', { exact: true }).selectOption(String(target.grades[0]));
+  await page.getByRole('combobox', { name: 'Grade', exact: true }).selectOption(String(target.grades[0]));
   await expect(page.locator('.lesson-preview')).toHaveCount(lessons.filter((l) => l.grades.includes(target.grades[0]!)).length);
   await page.locator(`a[href="${target.route}"]`).first().click();
   await expect(page).toHaveURL(new RegExp(target.route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));

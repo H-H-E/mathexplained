@@ -17,7 +17,8 @@ test.describe('Every independently addressable explanation', () => {
         await expect(page.locator('#scene-summary')).not.toBeEmpty();
         await expect(page.locator('.worked-example')).toHaveCount(lesson.workedExamples.length);
         await expect(page.locator('.practice-item')).toHaveCount(lesson.practice.length);
-        await expect(page.locator('noscript')).toContainText('readable without JavaScript');
+        await expect(page.locator('noscript .noscript-note')).toBeVisible();
+        await expect(page.locator('noscript .noscript-note')).toContainText('readable without JavaScript');
         const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
         expect(canonical).toMatch(/^https:\/\//);
         expect(canonical?.endsWith(lesson.route)).toBe(true);

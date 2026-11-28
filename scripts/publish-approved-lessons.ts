@@ -3,6 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LessonSchema } from '../lib/content/schema';
 import { validateLesson } from '../lib/mathematics/checks';
+import { getLessons } from '../lib/content/catalog';
+import { hashValue } from '../lib/curriculum/ingest';
+import { browserBuildFingerprint, qualifyBrowserEvidence } from '../lib/curriculum/browser-fingerprint';
+import type { UnitEvidence } from '../lib/curriculum/types';
+import { applyProductionEvidence, publicationCandidates, type ProductionEvidence } from '../lib/publishing/evidence';
 
 const repository = 'H-H-E/mathexplained';
 const site = new URL(process.env.MATH_SITE_URL ?? 'https://mathexplained.vercel.app');
@@ -94,9 +99,11 @@ function writeApprovedFiles(job: ApprovedJob) {
 }
 
 const generatedMetadataPaths = ['content/verification.json', 'content/manifest.json', 'content/curriculum-index.json', 'content/reports/math-validation.json', 'content/reports/html-export.json'] as const;
+const publicationMetadataPaths = ['content/verification.json', 'content/manifest.json', 'content/curriculum-index.json'] as const;
+type PullRequestProposal = { branch: string; title: string; body: string; files: { path: string; content: string }[]; exactFiles: { path: string; content: string }[] };
 
-async function createOrReusePullRequest(job: ApprovedJob, baseSha: string): Promise<PullRequest> {
-  const filesToCommit = [...job.files, ...generatedMetadataPaths.map(filePath => ({ path: filePath, content: fs.readFileSync(filePath, 'utf8') }))];
+async function createOrReusePullRequest(job: PullRequestProposal, baseSha: string): Promise<PullRequest> {
+  const filesToCommit = job.files;
   const existing = await github<PullRequest[]>(`/repos/${repository}/pulls?state=all&head=${encodeURIComponent(`H-H-E:${job.branch}`)}&base=main&per_page=10`);
   if (existing.length) {
     const pr = existing[0];
@@ -108,7 +115,7 @@ async function createOrReusePullRequest(job: ApprovedJob, baseSha: string): Prom
       if (page === 10) throw new Error('An existing publication PR exceeds its allowed change size.');
     }
     // Verify that reuse does not silently accept branch changes after review.
-    for (const file of job.files) {
+    for (const file of job.exactFiles) {
       const content = await github<{ content?: string; encoding?: string }>(`/repos/${repository}/contents/${file.path}?ref=${encodeURIComponent(pr.head.sha)}`);
       if (content.encoding !== 'base64' || Buffer.from(content.content ?? '', 'base64').toString('utf8') !== file.content) throw new Error('An existing publication branch has changed since approval.');
     }
@@ -125,15 +132,50 @@ async function createOrReusePullRequest(job: ApprovedJob, baseSha: string): Prom
     const branch = await github<{ object: { sha: string } }>(`/repos/${repository}/git/ref/heads/${job.branch}`);
     const comparison = await github<{ files?: { filename: string }[] }>(`/repos/${repository}/compare/${baseSha}...${branch.object.sha}`);
     if (comparison.files?.some(file => !filesToCommit.some(allowed => allowed.path === file.filename))) throw new Error('Existing publication branch contains unrelated changes.');
-    for (const file of job.files) {
+    for (const file of job.exactFiles) {
       const content = await github<{ content?: string; encoding?: string }>(`/repos/${repository}/contents/${file.path}?ref=${encodeURIComponent(branch.object.sha)}`);
       if (content.encoding !== 'base64' || Buffer.from(content.content ?? '', 'base64').toString('utf8') !== file.content) throw new Error('Existing publication branch does not match the approved draft.');
     }
   }
   return github<PullRequest>(`/repos/${repository}/pulls`, {
     title: job.title.slice(0, 180), head: job.branch, base: 'main', draft: false,
-    body: `This adds an administrator-reviewed explanation mapped to the existing curriculum graph.\n\nThe lesson is structured data for the shared visual runtime. Its exact approved draft hash is \`${job.draftHash}\`. The accompanying generation record preserves source provenance, model receipts and independent mathematical evidence.\n\nValidation completed by this publishing run: schema and mathematics, TypeScript, unit tests, production build, and browser tests. The workflow ran these checks itself because GitHub job-token writes do not automatically start ordinary pull-request workflows.\n\nReview the teaching, visual model and reasoning before merging. Merging triggers the Vercel Git deployment. No automatic merge is configured.\n\nPermanent URL after deployment: ${job.permanentUrl}\n\nJob: \`${job.id}\``,
+    body: job.body,
   });
+}
+
+async function proposePublicationEvidence(baseSha: string) {
+  const original = publicationMetadataPaths.map(filePath => ({ path: filePath, content: fs.readFileSync(filePath, 'utf8') }));
+  const evidence = JSON.parse(original[0].content) as { schemaVersion: number; units: UnitEvidence[] };
+  const source = JSON.parse(fs.readFileSync('content/source/snapshot.json', 'utf8')) as { commit: string };
+  const lessons = getLessons();
+  if (evidence.schemaVersion !== 1 || !Array.isArray(evidence.units)) throw new Error('Unsupported publication evidence schema.');
+  if (!publicationCandidates(evidence.units, lessons, source.commit, site.origin).length) return;
+  // One reviewable metadata proposal at a time; a schedule must never flood the repository.
+  const open = await github<PullRequest[]>(`/repos/${repository}/pulls?state=open&base=main&per_page=100`);
+  if (open.length >= 100 || open.some(pr => /^evidence\/[a-f0-9]{24}$/.test(pr.head.ref))) return;
+  try {
+    run('node', ['--import', 'tsx', 'scripts/export-html.ts']);
+    const fingerprint = await browserBuildFingerprint(process.cwd());
+    const qualified = qualifyBrowserEvidence(evidence.units, fingerprint);
+    const candidates = publicationCandidates(qualified, lessons, source.commit, site.origin);
+    if (!candidates.length) return;
+    const branch = `evidence/${hashValue({ source: source.commit, fingerprint, lessons: candidates.map(unit => [unit.lessonId, unit.contentHash]).sort() }).slice(0, 24)}`;
+    const previous = await github<PullRequest[]>(`/repos/${repository}/pulls?state=all&head=${encodeURIComponent(`H-H-E:${branch}`)}&base=main&per_page=1`);
+    if (previous.length) return; // A closed proposal remains a human decision until the evidence changes.
+    try { run('node', ['--import', 'tsx', 'scripts/verify-production.ts', '--base-url', site.origin]); }
+    catch { console.log('Production evidence is not ready; the next scheduled run will recheck it.'); return; }
+    const report = JSON.parse(fs.readFileSync('test-results/production-smoke.json', 'utf8')) as ProductionEvidence;
+    const units = applyProductionEvidence(qualified, candidates, lessons, report, site.origin, baseSha);
+    fs.writeFileSync(publicationMetadataPaths[0], JSON.stringify({ schemaVersion: 1, units }, null, 2) + '\n');
+    run('npm', ['run', 'sync:curriculum']);
+    const files = publicationMetadataPaths.map(filePath => ({ path: filePath, content: fs.readFileSync(filePath, 'utf8') }));
+    const pr = await createOrReusePullRequest({ branch, title: `Record verified production publication for ${candidates.length} lessons`, files, exactFiles: files,
+      body: `Production smoke checks verified the exact canonical lesson hashes at ${site.origin}. Existing mathematical and browser evidence matches the current content, source snapshot and renderer fingerprint.\n\nThis updates only verification, coverage manifest and curriculum index metadata for ${candidates.length} lessons. It adds no lesson content or executable code.\n\nVerified checkout: \`${baseSha}\`. Browser fingerprint: \`${fingerprint}\`. Smoke report time: ${report.verifiedAt}.\n\nReview and merge this evidence update to refresh the public coverage report. No automatic merge is configured.` }, baseSha);
+    console.log(`Publication evidence awaits review: ${pr.html_url}`);
+  } finally {
+    // Keep a subsequent lesson PR independent of this separately reviewed metadata proposal.
+    for (const file of original) fs.writeFileSync(file.path, file.content);
+  }
 }
 
 async function reconcile() {
@@ -146,14 +188,16 @@ async function reconcile() {
 }
 
 await reconcile();
+const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', env: cleanBuildEnvironment() }).trim();
+if (!/^[a-f0-9]{40}$/.test(baseSha)) throw new Error('Cannot resolve the reviewed checkout revision.');
+try { await proposePublicationEvidence(baseSha); }
+catch { console.error('Publication evidence could not be proposed. Existing lesson processing continues; inspect the evidence step before merging any coverage update.'); }
 const { job } = await siteApi('/api/publisher/next', {}, 'POST') as { job: ApprovedJob | null };
 if (!job) {
   console.log('No approved draft is waiting for a publication pull request.');
 } else {
   try {
     const lesson = validatePayload(job);
-    const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', env: cleanBuildEnvironment() }).trim();
-    if (!/^[a-f0-9]{40}$/.test(baseSha)) throw new Error('Cannot resolve the reviewed checkout revision.');
     writeApprovedFiles(job);
     run('npm', ['run', 'typecheck']);
     run('npm', ['test']);
@@ -162,7 +206,9 @@ if (!job) {
     run('npm', ['run', 'test:browser']);
     run('node', ['--import', 'tsx', 'scripts/browser-evidence.ts']);
     run('npm', ['run', 'sync:curriculum']);
-    const pr = await createOrReusePullRequest(job, baseSha);
+    const files = [...job.files, ...generatedMetadataPaths.map(filePath => ({ path: filePath, content: fs.readFileSync(filePath, 'utf8') }))];
+    const pr = await createOrReusePullRequest({ branch: job.branch, title: job.title, files, exactFiles: job.files,
+      body: `This adds an administrator-reviewed explanation mapped to the existing curriculum graph.\n\nThe lesson is structured data for the shared visual runtime. Its exact approved draft hash is \`${job.draftHash}\`. The accompanying generation record preserves source provenance, model receipts and independent mathematical evidence.\n\nValidation completed by this publishing run: schema and mathematics, TypeScript, unit tests, production build, and browser tests. The workflow ran these checks itself because GitHub job-token writes do not automatically start ordinary pull-request workflows.\n\nReview the teaching, visual model and reasoning before merging. Merging triggers the Vercel Git deployment. No automatic merge is configured.\n\nPermanent URL after deployment: ${job.permanentUrl}\n\nJob: \`${job.id}\`` }, baseSha);
     await siteApi('/api/publisher/report', { jobId: job.id, claimId: job.claimId, draftHash: job.draftHash,
       publication: { branch: job.branch, pullRequestUrl: pr.html_url, pullRequestNumber: pr.number, commitSha: pr.head.sha, permanentUrl: job.permanentUrl } });
     console.log(`Created or verified PR ${pr.html_url} for ${lesson.title}. Human review and merge are required.`);
