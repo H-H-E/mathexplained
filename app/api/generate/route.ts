@@ -5,7 +5,7 @@ import { generationConfig, requireGenerationConfiguration } from '../../../lib/g
 import { errorResponse, ServiceError } from '../../../lib/generation/errors';
 import { enqueue, jobForClient } from '../../../lib/generation/jobs';
 import { conceptCandidates, existingLessons, getConcept, manifest } from '../../../lib/generation/lesson-adapter';
-import { runJob } from '../../../lib/generation/pipeline';
+import { runJobInBackground } from '../../../lib/generation/pipeline';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     const concept = getConcept(input.data.conceptId);
     const result = await enqueue({ prompt: input.data.prompt, conceptId: concept.id, revision: input.data.revision,
       sourceCommit: manifest.source.commit, pipelineVersion: generationConfig().pipelineVersion });
-    if (result.created || result.job.state === 'queued') after(async () => { await runJob(result.job.id).catch(() => undefined); });
+    if (result.created || result.job.state === 'queued') after(() => runJobInBackground(result.job.id));
     return Response.json({ kind: 'job', created: result.created, job: jobForClient(result.job),
       statusUrl: `/api/jobs/${result.job.id}`, previewUrl: `/api/jobs/${result.job.id}/preview` }, { status: result.created ? 202 : 200, headers: { 'Cache-Control': 'no-store' } });
   } catch (error) { return errorResponse(error); }

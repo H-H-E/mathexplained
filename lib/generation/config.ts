@@ -12,9 +12,9 @@ function positiveNumber(name: string, fallback: number, upperBound: number): num
 export function generationConfig() {
   return {
     enabled: process.env.GENERATION_ENABLED === 'true',
-    draftModel: process.env.AI_GATEWAY_DRAFT_MODEL ?? 'google/gemini-3.6-flash',
-    planModel: process.env.AI_GATEWAY_PLAN_MODEL ?? 'google/gemini-3.5-flash-lite',
-    reviewModel: process.env.AI_GATEWAY_REVIEW_MODEL ?? 'google/gemini-3.6-flash',
+    draftModel: process.env.AI_GATEWAY_DRAFT_MODEL ?? 'openai/gpt-5-mini',
+    planModel: process.env.AI_GATEWAY_PLAN_MODEL ?? 'google/gemini-2.5-flash-lite',
+    reviewModel: process.env.AI_GATEWAY_REVIEW_MODEL ?? 'openai/gpt-5-mini',
     fallbackModels: (process.env.AI_GATEWAY_FALLBACK_MODELS ?? '').split(',').map(value => value.trim()).filter(Boolean),
     dailyBudgetUsd: positiveNumber('GENERATION_DAILY_BUDGET_USD', 2, 1000),
     jobBudgetUsd: positiveNumber('GENERATION_JOB_BUDGET_USD', 0.25, 10),

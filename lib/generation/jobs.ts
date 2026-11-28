@@ -29,6 +29,7 @@ export type GenerationJob = {
   reservedUsd: number;
   chargedUsd: number;
   calls?: ModelReceipt[];
+  lastFailure?: { at: string; code: string; requiresManualResume: boolean };
   approval?: { at: string; draftHash: string; reviewNote: string; claim?: { id: string; worker: string; expiresAt: string }; lastError?: string };
   publication?: { branch: string; pullRequestUrl: string; pullRequestNumber: number; commitSha: string; permanentUrl: string; mergedAt?: string };
 };
@@ -43,6 +44,31 @@ export type Ledger = {
 export const LEDGER_PATH = 'math-explained/v1/ledger.json';
 export const freshLedger = (): Ledger => ({ schemaVersion: 1, jobs: {}, dailySpend: {}, requests: [], reservations: {} });
 const timestamp = () => new Date().toISOString();
+const manualResumeCodes = new Set([
+  'gateway_authentication', 'gateway_account_verification', 'gateway_access_denied', 'gateway_budget',
+  'model_not_supported', 'model_unavailable', 'generation_disabled', 'storage_not_configured',
+  'gateway_not_configured', 'admin_not_configured', 'configuration_error',
+]);
+
+export function requiresManualResume(job: GenerationJob): boolean {
+  if (job.state !== 'failed') return false;
+  if (job.lastFailure) return job.lastFailure.requiresManualResume || manualResumeCodes.has(job.lastFailure.code);
+  // Preserve jobs written before explicit failure metadata existed. Only recognize
+  // the application's own bounded log format and static configuration-error codes.
+  const previousCode = /^Generation paused \(([a-z_]{1,64})\)\./.exec(job.logs.at(-1)?.message ?? '')?.[1];
+  return previousCode !== undefined && manualResumeCodes.has(previousCode);
+}
+
+export function canResumeJob(job: GenerationJob, now = Date.now()): boolean {
+  return ['queued', 'researching', 'drafting', 'validating', 'rendering', 'testing', 'failed'].includes(job.state)
+    && job.attempts < generationConfig().maxAttempts
+    && (!job.lease || Date.parse(job.lease.expiresAt) < now)
+    && (!job.nextRetryAt || Date.parse(job.nextRetryAt) <= now);
+}
+
+export function canAutomaticallyResumeJob(job: GenerationJob, now = Date.now()): boolean {
+  return canResumeJob(job, now) && !requiresManualResume(job);
+}
 
 export function stableJobId(input: GenerationInput): string {
   const normalized = { pipelineVersion: input.pipelineVersion, sourceCommit: input.sourceCommit, conceptId: input.conceptId,
@@ -136,7 +162,9 @@ export async function failJob(id: string, token: string, code: string, store: Js
     const job = ownedJob(ledger, id, token);
     appendLog(job, 'failed', `Generation paused (${code}). Saved checkpoints and budget reservations are retained.`);
     job.lease = null;
-    job.nextRetryAt = new Date(Date.now() + 1000 * 2 ** Math.min(job.attempts, 8)).toISOString();
+    const manual = manualResumeCodes.has(code);
+    job.lastFailure = { at: job.updatedAt, code, requiresManualResume: manual };
+    job.nextRetryAt = manual ? null : new Date(Date.now() + 1000 * 2 ** Math.min(job.attempts, 8)).toISOString();
     return { value: ledger, result: undefined };
   });
 }
@@ -228,8 +256,8 @@ export async function confirmPublication(id: string, mergedAt: string, store: Js
   });
 }
 
-export function jobForClient(job: GenerationJob): Omit<GenerationJob, 'lease'> {
+export function jobForClient(job: GenerationJob): Omit<GenerationJob, 'lease'> & { canResume: boolean; requiresManualResume: boolean } {
   const { lease: _lease, ...result } = job;
   if (result.approval) result.approval = { ...result.approval, claim: undefined };
-  return result;
+  return { ...result, canResume: canResumeJob(job), requiresManualResume: requiresManualResume(job) };
 }

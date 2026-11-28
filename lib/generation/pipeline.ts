@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { structuredCall } from '../gateway/client';
 import { generationConfig, requireGenerationConfiguration } from './config';
-import { ServiceError } from './errors';
+import { ServiceError, logGenerationFailure } from './errors';
 import { acquireJob, checkpoint, failJob, loadArtifact, readJob, saveArtifact, type GenerationJob } from './jobs';
 import { LessonSchema, sceneKinds, parameterSpecs, getConcept, normalizeGeneratedLesson, renderLessonHtml, sceneGuide, checkGuide, validateLesson, lessonCoordinates, manifest, type Lesson } from './lesson-adapter';
 
@@ -41,7 +41,11 @@ export async function runJob(id: string): Promise<GenerationJob | null> {
   requireGenerationConfiguration();
   let ownership: Awaited<ReturnType<typeof acquireJob>>;
   try { ownership = await acquireJob(id); }
-  catch (error) { if (error instanceof ServiceError && error.status === 409) return readJob(id); throw error; }
+  catch (error) {
+    if (error instanceof ServiceError && error.status === 409
+      && ['job_running', 'worker_busy', 'job_terminal', 'review_required'].includes(error.code)) return readJob(id);
+    throw error;
+  }
   let { job } = ownership;
   const { token } = ownership;
   const config = generationConfig();
@@ -92,8 +96,15 @@ export async function runJob(id: string): Promise<GenerationJob | null> {
       ? 'Computational checks passed. Review the rendered lesson, reasoning and curriculum scope before approving a publication pull request.'
       : `Draft needs attention: computational status ${validation.status}; ${issues} major or critical editorial issues. Publication remains blocked until these are resolved.`);
   } catch (error) {
+    logGenerationFailure(id, error, 'execution');
     const code = error instanceof ServiceError ? error.code : 'pipeline_error';
-    try { await failJob(id, token, code); } catch { /* An expired worker cannot overwrite the new worker's checkpoint. */ }
+    try { await failJob(id, token, code); }
+    catch (checkpointError) { logGenerationFailure(id, checkpointError, 'failure-checkpoint'); }
     return readJob(id);
   }
+}
+
+export async function runJobInBackground(id: string): Promise<void> {
+  try { await runJob(id); }
+  catch (error) { logGenerationFailure(id, error, 'background'); }
 }

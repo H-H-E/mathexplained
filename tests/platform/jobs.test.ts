@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { enqueue, acquireJob, reserveCall, settleCall, readJob, stableJobId, cancelJob, jobForClient, LEDGER_PATH, type GenerationInput, type Ledger } from '../../lib/generation/jobs';
+import { enqueue, acquireJob, reserveCall, settleCall, readJob, stableJobId, cancelJob, failJob, jobForClient, canResumeJob, canAutomaticallyResumeJob, requiresManualResume, LEDGER_PATH, type GenerationInput, type Ledger } from '../../lib/generation/jobs';
 import { VersionConflict, type JsonStore, type JsonSnapshot } from '../../lib/generation/storage';
 import { approvePublication, claimPublication, reportPublication } from '../../lib/publishing/queue';
 
@@ -66,6 +66,51 @@ test('unknown provider costs stay charged and settlements are idempotent', async
   assert.equal(saved.chargedUsd, 0.08);
   assert.equal(saved.reservedUsd, 0);
   assert.equal((await store.read<Ledger>(LEDGER_PATH))!.value.dailySpend[new Date().toISOString().slice(0, 10)], 0.08);
+});
+
+test('Gateway setup failures pause automatic retries while manual recovery preserves accounting', async () => {
+  const store = new MemoryStore();
+  const { job } = await enqueue(input, store);
+  const { token } = await acquireJob(job.id, store);
+  await reserveCall(job.id, token, 0.01, store);
+  await failJob(job.id, token, 'gateway_account_verification', store);
+  const failed = (await readJob(job.id, store))!;
+  assert.equal(failed.lastFailure?.code, 'gateway_account_verification');
+  assert.equal(failed.lastFailure?.requiresManualResume, true);
+  assert.equal(canResumeJob(failed), true);
+  assert.equal(canAutomaticallyResumeJob(failed), false);
+  assert.equal(jobForClient(failed).requiresManualResume, true);
+  const resumed = await acquireJob(job.id, store);
+  assert.equal(resumed.job.attempts, 2);
+  assert.equal(resumed.job.reservedUsd, 0.01);
+  assert.equal(resumed.job.chargedUsd, 0);
+  assert.equal(Object.keys((await store.read<Ledger>(LEDGER_PATH))!.value.reservations).length, 1);
+});
+
+test('legacy access failures remain paused and transient failures remain eligible after backoff', async () => {
+  const store = new MemoryStore();
+  const { job } = await enqueue(input, store);
+  for (const code of ['gateway_authentication', 'gateway_access_denied', 'gateway_budget', 'model_unavailable', 'model_not_supported']) {
+    const legacy = { ...job, state: 'failed' as const, attempts: 1, logs: [{ at: job.updatedAt, state: 'failed' as const, message: `Generation paused (${code}). Saved checkpoints and budget reservations are retained.` }] };
+    assert.equal(requiresManualResume(legacy), true, code);
+    assert.equal(canAutomaticallyResumeJob(legacy), false, code);
+    assert.equal(canResumeJob(legacy), true, code);
+  }
+  const transient = { ...job, state: 'failed' as const, lastFailure: { at: job.updatedAt, code: 'gateway_rate_limit', requiresManualResume: false }, nextRetryAt: new Date(Date.now() - 1000).toISOString() };
+  assert.equal(canAutomaticallyResumeJob(transient), true);
+  assert.equal(canAutomaticallyResumeJob({ ...transient, nextRetryAt: new Date(Date.now() + 60_000).toISOString() }), false);
+});
+
+test('resume eligibility reflects expired active leases and never resets exhausted attempts', async () => {
+  const store = new MemoryStore();
+  const { job } = await enqueue(input, store);
+  const acquired = await acquireJob(job.id, store);
+  assert.equal(jobForClient(acquired.job).canResume, false);
+  const expired = { ...acquired.job, lease: { token: acquired.token, expiresAt: new Date(Date.now() - 1000).toISOString() } };
+  assert.equal(jobForClient(expired).canResume, true);
+  assert.equal(canAutomaticallyResumeJob(expired), true);
+  assert.equal(jobForClient({ ...expired, attempts: 5 }).canResume, false);
+  assert.equal(canResumeJob({ ...expired, state: 'needs-review' }), false);
 });
 
 test('public job representation never exposes worker or publication claim tokens', async () => {

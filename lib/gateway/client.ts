@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { generationConfig } from '../generation/config';
 import { ServiceError } from '../generation/errors';
 import { reserveCall, settleCall, recordModelReceipt } from '../generation/jobs';
+import { classifyGatewayFailure } from './errors';
 
 type Model = { id: string; tags?: string[]; pricing: Record<string, unknown>; max_tokens?: number };
 type ModelPrice = { id: string; input: number; output: number; maxOutputTokens: number };
@@ -81,11 +82,6 @@ export async function structuredCall<T>(options: {
   } catch (error) {
     // A timed-out request can still have consumed tokens. Retain its entire reservation.
     await settleCall(reservationId, null);
-    if (error instanceof ServiceError) throw error;
-    const status = error && typeof error === 'object' && 'statusCode' in error ? Number(error.statusCode) : 0;
-    if (status === 401 || status === 403) throw new ServiceError('gateway_authentication', 'AI Gateway rejected this deployment’s authentication or account verification.', 503);
-    if (status === 402) throw new ServiceError('gateway_budget', 'AI Gateway credits or a platform spend limit prevented generation.', 503);
-    if (status === 429) throw new ServiceError('gateway_rate_limit', 'AI Gateway is rate limited. The job can resume after backoff.', 429);
-    throw new ServiceError('gateway_generation_failed', 'The model request did not produce a complete valid result. Its saved job can be retried.', 503);
+    throw classifyGatewayFailure(error);
   }
 }
