@@ -6,7 +6,7 @@ The application targets **https://mathexplained.vercel.app**. A production URL i
 
 ## What is included
 
-- 38 original lessons,76 worked examples,114 graded practice questions, and an entry point in every grade from K through 12.
+- 38 original lessons, 76 worked examples, 114 graded practice questions, and an entry point in every grade from K through 12.
 - 16 mathematically constrained SVG instruments in 5 separately loaded families: arithmetic, algebra, geometry, statistics and calculus.
 - Actual nested HTML documents under `public/lessons/`, including semantic text and static figures without JavaScript.
 - Library search, grade/topic navigation, 24 separate BC course pathways, prerequisite/helpful-preparation browsing, print styles and an honest coverage dashboard.
@@ -52,6 +52,7 @@ python scripts/verify-symbolic.py
 npm run build
 npx playwright install --with-deps chromium
 CAPTURE_SCREENSHOTS=1 npm run test:browser
+node --import tsx scripts/measure-performance.ts
 node --import tsx scripts/browser-evidence.ts
 npm run sync:curriculum
 node --import tsx scripts/verify-production.ts --base-url https://mathexplained.vercel.app
