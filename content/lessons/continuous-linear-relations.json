@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "continuous-linear-relations",
+  "title": "Continuous linear relations",
+  "subtitle": "Use the line between the measured points—and know when it stops applying.",
+  "route": "/lessons/grade-9/algebra/continuous-linear-relations/",
+  "sourceConceptIds": [
+    "9-linear"
+  ],
+  "grades": [
+    9
+  ],
+  "domain": "algebra",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Connect a constant-rate situation to a table, equation and graph.",
+    "Distinguish interpolation from extrapolation and respect a model’s domain."
+  ],
+  "hook": "A tank is measured at two times. Can the graph tell you what happened between them?",
+  "intuition": "When one quantity changes at a constant rate with another, a straight-line model connects their values. Time and volume can vary continuously, so inputs between the recorded times make sense. Interpolation estimates inside the observed interval. Extrapolation extends the rule outside that interval and depends on the rate continuing; a full tank or an empty candle can end the model.",
+  "formalDefinition": {
+    "text": "A continuous linear model has form y=mx+b on a stated interval, with constant rate m. Interpolation uses inputs between known data values; extrapolation uses inputs beyond them.",
+    "notation": "y = mx + b, for x in the interval where the model applies."
+  },
+  "scene": {
+    "kind": "coordinate-line",
+    "title": "Continuous linear relations lab",
+    "description": "Read x as time in minutes and y as litres. The line y=x+1 models a tank starting with one litre and gaining one litre per minute. Use non-negative times before the tank fills; the full mathematical line includes points outside that physical domain.",
+    "parameters": {
+      "slope": 1,
+      "intercept": 1
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "A tank has 1 L at time 0 and 5 L at time 4 minutes. At a constant filling rate, how much does it hold at 2.5 minutes?",
+      "steps": [
+        "The rate is (5 − 1)/(4 − 0) = 1 litre per minute.",
+        "The starting amount is one litre, so V = 1 + t.",
+        "Substitute t = 2.5 to interpolate inside the measured interval."
+      ],
+      "answer": "3.5 L",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "1+((5-1)/(4-0))*2.5",
+          "expected": 3.5,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "numeric",
+          "expression": "(5-1)/(4-0)",
+          "expected": 1,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "A candle is 5 cm tall at time 0 and 3 cm tall after 2 hours. If its steady burning rate continues, predict its height after 3.5 hours.",
+      "steps": [
+        "The rate is (3 − 5)/(2 − 0) = −1 cm per hour.",
+        "The height model is H = 5 − t while height stays non-negative.",
+        "At t = 3.5, the model predicts 1.5 cm. This extrapolates beyond the measured times."
+      ],
+      "answer": "1.5 cm",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "5+((3-5)/(2-0))*3.5",
+          "expected": 1.5,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "numeric",
+          "expression": "(3-5)/(2-0)",
+          "expected": -1,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "A continuous model is y = 2x + 1. Find y when x = 1.5.",
+      "answer": 4,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "A continuous input does not have to be a whole number.",
+      "explanation": "y = 2(1.5) + 1 = 4.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*1.5+1",
+          "expected": 4,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "A straight-line model passes through (1,2) and (3,6). Interpolate y when x = 2.5.",
+      "answer": 5,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "Find the constant rate, then move from a known point.",
+      "explanation": "The rate is two. Starting at (1,2), move 1.5 units in x: y = 2 + 2(1.5) = 5.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2+((6-2)/(3-1))*(2.5-1)",
+          "expected": 5,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "A tank holds 5 L at time 0 and 4 L after 2 minutes. If its constant draining rate continues, predict its volume after 6 minutes.",
+      "answer": 2,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "The volume drops by half a litre each minute.",
+      "explanation": "The model is V = 5 − 0.5t until the tank empties; at six minutes it predicts two litres.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "5+((4-5)/(2-0))*6",
+          "expected": 2,
+          "tolerance": 1e-8
+        }
+      ],
+      "unit": "L"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "A straight line through two measured points guarantees all later predictions.",
+      "correction": "Two points determine a mathematical line, but the situation may change. Extrapolation requires a justified assumption that the same rate continues."
+    }
+  ],
+  "connections": [
+    "slope-of-a-line",
+    "y-intercepts",
+    "unit-rates"
+  ],
+  "challenge": {
+    "prompt": "The candle model H = 5 − t predicts a negative height after six hours. What does that tell you about the domain of the physical model?",
+    "hint": "Find when the height first reaches zero. The mathematical formula can still be evaluated later, but its physical interpretation has ended."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/9/core"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 11,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}

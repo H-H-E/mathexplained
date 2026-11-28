@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "outliers",
+  "title": "What an outlier changes",
+  "subtitle": "One observation can pull an average a long way.",
+  "route": "/lessons/grade-10/statistics/outliers/",
+  "sourceConceptIds": [
+    "w10-average"
+  ],
+  "grades": [
+    10
+  ],
+  "domain": "statistics",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Measure how an extreme observation changes mean and median.",
+    "Choose a summary in light of context rather than a fixed rule."
+  ],
+  "hook": "Four values stay close together while one shoots upward. Which measure follows it?",
+  "intuition": "The mean uses every value’s magnitude. Changing one observation by d changes the mean by d/n. The median depends on order, so moving an already-largest observation farther upward may leave it unchanged. An unusual observation is not automatically an error: investigate its origin and explain whether it belongs in the analysis.",
+  "formalDefinition": {
+    "text": "For n observations, replacing one value x by x+d increases the mean by d/n. The median’s change depends on ordering.",
+    "notation": "New mean − old mean = d/n."
+  },
+  "scene": {
+    "kind": "statistics",
+    "title": "What an outlier changes lab",
+    "description": "Hold four values at 2, 3, 4 and 5. Move only the fifth from six to twenty. Compare the moving mean with the median, and explain the difference.",
+    "parameters": {
+      "value1": 2,
+      "value2": 3,
+      "value3": 4,
+      "value4": 5,
+      "value5": 20
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "Replace 6 with 20 in the data 2, 3, 4, 5, 6. Find the new mean.",
+      "steps": [
+        "The new total is 2 + 3 + 4 + 5 + 20 = 34.",
+        "There are still five observations.",
+        "34 ÷ 5 = 6.8; the median stays four."
+      ],
+      "answer": "Mean = 6.8",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "(2+3+4+5+20)/5",
+          "expected": 6.8,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "numeric",
+          "expression": "median5(2,3,4,5,20)",
+          "expected": 4,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "One observation in a set of five increases by 15. How much does the mean increase?",
+      "steps": [
+        "The total increases by fifteen.",
+        "The same total increase is shared among five observations.",
+        "The total fifteen is shared over five observations, giving three."
+      ],
+      "answer": "Mean increases by 3",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "15/5",
+          "expected": 3,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "Find the median of 2, 3, 4, 5, 20.",
+      "answer": 4,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "The ordered middle remains the third value.",
+      "explanation": "The extreme upper value does not move the middle position: the median is 4.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "median5(2,3,4,5,20)",
+          "expected": 4,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "One of five observations rises by 10. By how much does the mean rise?",
+      "answer": 2,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "Distribute the extra total across all five observations.",
+      "explanation": "The extra total ten is shared over five observations, giving two.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "10/5",
+          "expected": 2,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "For 1, 2, 3, 4, 20, how much larger is the mean than the median?",
+      "answer": 3,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "Compute both summaries before subtracting.",
+      "explanation": "The mean is 30/5 = 6 and the median is 3, so the gap is 3.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "(1+2+3+4+20)/5-median5(1,2,3,4,20)",
+          "expected": 3,
+          "tolerance": 1e-8
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "The median never changes when one value changes.",
+      "correction": "If the observation crosses the middle of the ordered data, the median can change. Its resistance is contextual, not absolute immunity."
+    }
+  ],
+  "connections": [
+    "mean-and-median",
+    "single-event-probability"
+  ],
+  "challenge": {
+    "prompt": "When might keeping an extreme value be essential to an honest summary?",
+    "hint": "A genuine unusually long wait or unusually high cost may be the phenomenon you need to understand."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/10/workplace-mathematics"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 10,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "independent-events",
+  "title": "Two independent events",
+  "subtitle": "Multiply along one path. Add separate paths.",
+  "route": "/lessons/grade-8/probability/independent-events/",
+  "sourceConceptIds": [
+    "8-chance"
+  ],
+  "grades": [
+    8
+  ],
+  "domain": "probability",
+  "estimatedMinutes": 11,
+  "learningObjectives": [
+    "Calculate probabilities of independent paired events.",
+    "List distinct ordered outcomes to avoid missing cases."
+  ],
+  "hook": "Two fair coin tosses can give one head in two different orders. Why does that matter?",
+  "intuition": "Independence means learning the first outcome does not change the second event’s probability. For a particular ordered path, multiply the probabilities along it. If several mutually exclusive paths satisfy the question, add their probabilities. Exactly one head includes heads-then-tails and tails-then-heads; these are different paths.",
+  "formalDefinition": {
+    "text": "For independent events A and B, P(A and B) = P(A)P(B). For mutually exclusive events, probabilities add.",
+    "notation": "P(exactly one head in two fair tosses) = 1/4 + 1/4 = 1/2."
+  },
+  "scene": {
+    "kind": "distribution",
+    "title": "Two independent events lab",
+    "description": "Use two trials and vary the success probability. The middle bar groups two ordered paths: success then failure, and failure then success. The outside bars each contain only one path.",
+    "parameters": {
+      "trials": 2,
+      "probability": 0.5
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "Find the probability of heads on both of two independent fair tosses.",
+      "steps": [
+        "Each head has probability one half.",
+        "Independence lets the second probability stay one half after the first outcome.",
+        "Multiply the two probabilities."
+      ],
+      "answer": "1/4",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "(1/2)*(1/2)",
+          "expected": 0.25,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "Find the probability of exactly one success in two independent trials with p = 0.3.",
+      "steps": [
+        "Success-failure has probability 0.3 × 0.7 = 0.21.",
+        "Failure-success has the same probability.",
+        "Add the two mutually exclusive paths."
+      ],
+      "answer": "0.42",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "0.3*0.7+0.7*0.3",
+          "expected": 0.42,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "Two independent fair tosses: what is P(two tails)?",
+      "answer": 0.25,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "Multiply one half by one half.",
+      "explanation": "The tails-tails path has probability 1/4.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "0.5*0.5",
+          "expected": 0.25,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "Two independent trials have success probability 0.8. Find P(both succeed).",
+      "answer": 0.64,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "The second success probability remains 0.8.",
+      "explanation": "0.8 × 0.8 = 0.64.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "0.8*0.8",
+          "expected": 0.64,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "Two independent trials have success probability 0.2. Find P(at least one success).",
+      "answer": 0.36,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "Use the complement of no successes.",
+      "explanation": "P(no successes) = 0.8² = 0.64, so the answer is 1 − 0.64 = 0.36.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "1-(1-0.2)^2",
+          "expected": 0.36,
+          "tolerance": 1e-8
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "Two draws without replacement are automatically independent.",
+      "correction": "The first draw can change what remains, which changes the next probability. Independence must be justified by the situation."
+    }
+  ],
+  "connections": [
+    "single-event-probability",
+    "binomial-distribution"
+  ],
+  "challenge": {
+    "prompt": "With p = 0.5, why is exactly one success more likely than exactly two successes?",
+    "hint": "Count the equally likely ordered paths."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/8/core"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 9,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}

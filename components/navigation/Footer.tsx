@@ -1,0 +1,2 @@
+export default function Footer(){return <footer className="site-footer"><div><a className="footer-brand" href="/">math, <i>explained</i></a><p>Small experiments. Lasting understanding.</p></div><nav aria-label="Footer"><a href="/curriculum/">Curriculum & sources</a><a href="/admin/">Coverage & publishing</a><a href="https://github.com/H-H-E/mathexplained">Source code</a></nav><p className="footer-note">Original explanations mapped to BC mathematics. Course associations are guides. Curriculum relationships are inferred, not official prerequisites.</p></footer>}
+

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "limits-of-secants",
+  "title": "A limit without dividing by zero",
+  "subtitle": "Approach a missing input through valid nearby values.",
+  "route": "/lessons/grade-12/calculus/limits-of-secants/",
+  "sourceConceptIds": [
+    "cal12-limits"
+  ],
+  "grades": [
+    12
+  ],
+  "domain": "calculus",
+  "estimatedMinutes": 13,
+  "learningObjectives": [
+    "Distinguish a function value from a limiting value.",
+    "Simplify a difference quotient only under its nonzero-domain condition."
+  ],
+  "hook": "An expression is undefined at zero. Can its nearby values still approach one precise number?",
+  "intuition": "A limit asks what outputs approach as inputs approach a target. It does not require the original expression to be defined at that target. For the slope between points on y = x² at x = 1 and x = 1+h, the quotient is undefined at h = 0. For every nonzero h it simplifies to 2+h, which approaches two from either side.",
+  "formalDefinition": {
+    "text": "For h ≠ 0, ((1+h)² − 1)/h = 2+h. Therefore the limit as h approaches zero is 2, even though the original quotient has no value at zero.",
+    "notation": "lim[h→0] ((1+h)² − 1)/h = 2."
+  },
+  "scene": {
+    "kind": "derivative",
+    "title": "A limit without dividing by zero lab",
+    "description": "Keep x at one and shrink h toward its smallest allowed positive value. This slider approaches from the right and never divides by zero. Use the negative-h worked calculation to compare the other side.",
+    "parameters": {
+      "x": 1,
+      "h": 1
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "Evaluate ((1+h)² − 1)/h at h = 0.1.",
+      "steps": [
+        "The second input is 1.1.",
+        "Its squared output is 1.21; the output change is 0.21.",
+        "Divide by the input change 0.1 to obtain 2.1."
+      ],
+      "answer": "2.1",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "((1+0.1)^2-1)/0.1",
+          "expected": 2.1,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "Evaluate the same quotient at h = −0.1.",
+      "steps": [
+        "The second input is 0.9, whose square is 0.81.",
+        "The output change is −0.19.",
+        "Divide by −0.1 to obtain 1.9, approaching two from below."
+      ],
+      "answer": "1.9",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "((1-0.1)^2-1)/(-0.1)",
+          "expected": 1.9,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "For nonzero h, the quotient equals 2+h. Evaluate it at h = 0.5.",
+      "answer": 2.5,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "Use the simplified expression.",
+      "explanation": "Substituting the nonzero input gives 2 + 0.5 = 2.5.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2+0.5",
+          "expected": 2.5,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "Evaluate the quotient at h = −0.02.",
+      "answer": 1.98,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "The algebraically equal form is 2+h for h ≠ 0.",
+      "explanation": "2 − 0.02 = 1.98.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2-0.02",
+          "expected": 1.98,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "For y = x² at x = 3, the secant quotient simplifies to 6+h. What limit does it approach as h approaches zero?",
+      "answer": 6,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "The nonzero nearby h values approach zero.",
+      "explanation": "6+h approaches 6, establishing the limiting slope for this polynomial.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*3",
+          "expected": 6,
+          "tolerance": 1e-8
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "An undefined value at the target means there cannot be a limit.",
+      "correction": "A limit describes nearby behaviour. A removable missing value can coexist with a well-defined limit."
+    }
+  ],
+  "connections": [
+    "quadratic-transformations",
+    "derivative-first-principles"
+  ],
+  "challenge": {
+    "prompt": "Why is cancellation of h valid for nearby nonzero inputs but not a way to define the original quotient at zero?",
+    "hint": "The algebraic equality has a domain condition: h must not be zero."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/12/calculus"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 9,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}

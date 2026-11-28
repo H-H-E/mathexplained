@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "compound-interest",
+  "title": "Compound interest",
+  "subtitle": "Each new percentage acts on a new balance.",
+  "route": "/lessons/grade-11/finance/compound-interest/",
+  "sourceConceptIds": [
+    "p11-money"
+  ],
+  "grades": [
+    11
+  ],
+  "domain": "finance",
+  "estimatedMinutes": 12,
+  "learningObjectives": [
+    "Distinguish annual compound growth from simple interest.",
+    "Convert a percentage rate to a decimal multiplier."
+  ],
+  "hook": "If an amount grows by five percent each year, why is the second year’s gain larger?",
+  "intuition": "With annual compounding, the balance becomes the next year’s starting amount. A five-percent increase means multiplying by 1.05. Repeating that growth multiplies repeatedly, so a power records the number of years. This is a fixed-rate mathematical model with no fees, taxes, deposits or withdrawals.",
+  "formalDefinition": {
+    "text": "For principal P and constant annual rate r expressed as a decimal, the balance after n whole annual compounding periods is A = P(1+r)ⁿ.",
+    "notation": "Aₙ = P(1 + r)ⁿ."
+  },
+  "scene": {
+    "kind": "compound-interest",
+    "title": "Compound interest lab",
+    "description": "Hold principal and rate fixed while increasing years. Compare the added amount in early and late years. The slider shows percent, while the formula uses rate divided by one hundred.",
+    "parameters": {
+      "principal": 1000,
+      "rate": 5,
+      "years": 10
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "Find the balance after two years on $1000 at 5% compounded annually.",
+      "steps": [
+        "Convert 5% to 0.05.",
+        "After one year: 1000 × 1.05 = 1050.",
+        "After two: 1050 × 1.05 = 1102.50."
+      ],
+      "answer": "$1102.50",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "1000*(1+0.05)^2",
+          "expected": 1102.5,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "Compare two years of 10% simple and annual compound growth on $100.",
+      "steps": [
+        "Simple interest adds $10 each year, reaching $120.",
+        "Annual compounding gives 100 × 1.1² = $121.",
+        "The extra dollar is interest on the first year’s interest."
+      ],
+      "answer": "Compound balance exceeds simple balance by $1",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "100*1.1^2-(100+2*10)",
+          "expected": 1,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "What is the one-year balance of $200 at 5% annual growth?",
+      "answer": 210,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "Multiply by 1.05.",
+      "explanation": "200 × 1.05 = 210 dollars.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "200*1.05",
+          "expected": 210,
+          "tolerance": 1e-8
+        }
+      ],
+      "unit": "$"
+    },
+    {
+      "id": "b",
+      "prompt": "Find the two-year balance of $500 at 10% compounded annually.",
+      "answer": 605,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "Multiply by 1.1 twice.",
+      "explanation": "500 × 1.1² = 605 dollars.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "500*1.1^2",
+          "expected": 605,
+          "tolerance": 1e-8
+        }
+      ],
+      "unit": "$"
+    },
+    {
+      "id": "c",
+      "prompt": "How much interest is earned on $1000 over two years at 6%, compounded annually?",
+      "answer": 123.6,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "Calculate the final balance, then subtract the principal.",
+      "explanation": "1000 × 1.06² − 1000 = 123.60 dollars of interest.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "1000*1.06^2-1000",
+          "expected": 123.6,
+          "tolerance": 1e-8
+        }
+      ],
+      "unit": "$"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "Five percent growth means adding five dollars each year.",
+      "correction": "The gain is five percent of the current balance. Its dollar amount depends on that balance."
+    }
+  ],
+  "connections": [
+    "geometric-sequences",
+    "proportions"
+  ],
+  "challenge": {
+    "prompt": "What happens to the graph at a zero-percent rate? Why does the formula still work?",
+    "hint": "The yearly multiplier becomes one."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/11/pre-calculus"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 9,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}

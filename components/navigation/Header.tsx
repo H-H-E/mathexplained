@@ -1,0 +1,3 @@
+export function Brand(){return <a className="brand" href="/" aria-label="Math Explained home"><svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><path d="M4 30 18 6l16 24H4Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><path d="M11 18h17M18 6v24" fill="none" stroke="currentColor" strokeWidth="1.2"/><circle cx="18" cy="18" r="3.5" fill="var(--blue)"/></svg><span>math, <i>explained</i></span></a>}
+export default function Header(){return <header className="site-header"><div className="header-inner"><Brand/><nav aria-label="Main navigation"><a href="/topics/">The library</a><a href="/curriculum/">Learning paths</a><a href="/generate/" className="nav-action">Make an explainer</a></nav></div></header>}
+

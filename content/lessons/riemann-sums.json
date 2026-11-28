@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "riemann-sums",
+  "title": "Riemann sums",
+  "subtitle": "Approximate a curved region with measurable rectangles.",
+  "route": "/lessons/grade-12/calculus/riemann-sums/",
+  "sourceConceptIds": [
+    "cal12-approximation"
+  ],
+  "grades": [
+    12
+  ],
+  "domain": "calculus",
+  "estimatedMinutes": 14,
+  "learningObjectives": [
+    "Build a right-endpoint rectangle sum for x².",
+    "Explain why finer partitions converge and why this sum overestimates."
+  ],
+  "hook": "A curved boundary does not fit a single rectangle. What if you use many narrow ones?",
+  "intuition": "Split the interval into equal widths. For a right-endpoint sum, use the curve’s height at each strip’s right edge. Add width times height for all strips. Since x² is increasing on the positive interval shown, every right-endpoint rectangle sits above the curve on its strip. Increasing the number of equal strips reduces this particular overestimate toward the exact area.",
+  "formalDefinition": {
+    "text": "For f(x)=x² on [0,b] with b>0, Δx=b/n and Rₙ=Σᵢ₌₁ⁿ(ib/n)²(b/n)=b³(n+1)(2n+1)/(6n²).",
+    "notation": "lim[n→∞] Rₙ = b³/3."
+  },
+  "scene": {
+    "kind": "riemann",
+    "title": "Riemann sums lab",
+    "description": "The right-endpoint rectangles (rust) give an upper bound; the left-endpoint rectangles (blue) give a lower bound. Increase the number of rectangles while holding the upper bound b fixed. Compare both totals with b³/3 and explain why the exact value stays between them.",
+    "parameters": {
+      "n": 6,
+      "b": 3
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "Use three right-endpoint rectangles for x² on [0, 3].",
+      "steps": [
+        "Each strip has width 3/3 = 1.",
+        "The right endpoints are 1, 2, 3 with heights 1, 4, 9.",
+        "The rectangle total is 1 × (1+4+9) = 14."
+      ],
+      "answer": "R₃ = 14",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "(3/3)*(1^2+2^2+3^2)",
+          "expected": 14,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "Use two right-endpoint rectangles on [0, 2].",
+      "steps": [
+        "Each strip has width one.",
+        "The right-endpoint heights are 1² and 2².",
+        "The sum is 5, compared with exact area 8/3."
+      ],
+      "answer": "R₂ = 5",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "1*(1^2+2^2)",
+          "expected": 5,
+          "tolerance": 1e-9
+        },
+        {
+          "kind": "numeric",
+          "expression": "2^3/3",
+          "expected": 2.6666666666666665,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "Use one right-endpoint rectangle for x² on [0, 2]. Find its area.",
+      "answer": 8,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "Width is two and right-endpoint height is four.",
+      "explanation": "The rectangle has width two and height four, giving area eight.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "2*2^2",
+          "expected": 8,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "Use two right-endpoint rectangles on [0, 1]. Find their total area.",
+      "answer": 0.625,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "The width is 1/2, and heights are (1/2)² and 1².",
+      "explanation": "(1/2)(1/4 + 1) = 5/8 = 0.625.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "0.5*(0.5^2+1^2)",
+          "expected": 0.625,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "For x² on [0, 3], what is the excess of the three-rectangle sum over the exact area?",
+      "answer": 5,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "Compare R₃ = 14 with the exact integral.",
+      "explanation": "The exact area is 3³/3 = 9, so the overestimate is 14 − 9 = 5.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "14-3^3/3",
+          "expected": 5,
+          "tolerance": 1e-8
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "Every right-endpoint sum is an overestimate.",
+      "correction": "That conclusion uses the fact that this function is increasing on this interval. A decreasing function gives a right-endpoint underestimate."
+    }
+  ],
+  "connections": [
+    "rectangle-area",
+    "fundamental-theorem"
+  ],
+  "challenge": {
+    "prompt": "How would left-endpoint rectangles compare on this same increasing curve?",
+    "hint": "Each left endpoint gives the lowest height on its strip."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/12/calculus"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 10,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}

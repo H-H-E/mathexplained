@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "binomial-distribution",
+  "title": "The binomial distribution",
+  "subtitle": "Count successes across repeated independent trials.",
+  "route": "/lessons/grade-12/probability/binomial-distribution/",
+  "sourceConceptIds": [
+    "s12-probability"
+  ],
+  "grades": [
+    12
+  ],
+  "domain": "probability",
+  "estimatedMinutes": 14,
+  "learningObjectives": [
+    "Identify the assumptions of a binomial model.",
+    "Compute a binomial probability and expected count."
+  ],
+  "hook": "Six identical fair trials produce many possible success counts. Why are middle counts more common?",
+  "intuition": "A binomial model counts successes across a fixed number of independent trials, each with the same success probability. One specified sequence with k successes has probability pᵏ(1−p)ⁿ⁻ᵏ. Several sequences can have that same count; the combination factor counts them. The bars describe probabilities of counts, not one guaranteed experimental result.",
+  "formalDefinition": {
+    "text": "If X is binomial with n independent trials and constant success probability p, P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ for k=0,…,n.",
+    "notation": "E[X] = np; Var(X) = np(1 − p)."
+  },
+  "scene": {
+    "kind": "distribution",
+    "title": "The binomial distribution lab",
+    "description": "Change n and p separately. Track the centre np and the probability of extreme counts. At p = 0 or p = 1 the model has only one possible count; the renderer treats those endpoints directly.",
+    "parameters": {
+      "trials": 6,
+      "probability": 0.5
+    }
+  },
+  "workedExamples": [
+    {
+      "prompt": "For four fair independent trials, find P(exactly two successes).",
+      "steps": [
+        "There are C(4,2) = 6 positions for the two successes.",
+        "Each ordered sequence has probability (1/2)⁴ = 1/16.",
+        "Multiply six sequences by one sixteenth."
+      ],
+      "answer": "3/8",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "choose(4,2)*0.5^2*0.5^2",
+          "expected": 0.375,
+          "tolerance": 1e-9
+        }
+      ]
+    },
+    {
+      "prompt": "For ten independent trials with p = 0.3, find the expected number of successes.",
+      "steps": [
+        "Each trial contributes an expected 0.3 success.",
+        "Expectations add across the ten trials.",
+        "10 × 0.3 = 3."
+      ],
+      "answer": "3 expected successes",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "10*0.3",
+          "expected": 3,
+          "tolerance": 1e-9
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "a",
+      "prompt": "For n = 5 and p = 0.4, find E[X].",
+      "answer": 2,
+      "tolerance": 1e-8,
+      "level": "warmup",
+      "hint": "Multiply n by p.",
+      "explanation": "The expected count is 5 × 0.4 = 2.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "5*0.4",
+          "expected": 2,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "prompt": "For n = 3 and p = 0.5, find P(X = 1).",
+      "answer": 0.375,
+      "tolerance": 1e-8,
+      "level": "apply",
+      "hint": "There are three positions for the single success.",
+      "explanation": "3 × (1/2) × (1/2)² = 3/8.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "choose(3,1)*0.5*0.5^2",
+          "expected": 0.375,
+          "tolerance": 1e-8
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "prompt": "For n = 4 and p = 0.25, find P(X ≥ 1).",
+      "answer": 0.68359375,
+      "tolerance": 1e-8,
+      "level": "challenge",
+      "hint": "Subtract the probability of zero successes from one.",
+      "explanation": "1 − (3/4)⁴ = 175/256.",
+      "checks": [
+        {
+          "kind": "numeric",
+          "expression": "1-(1-0.25)^4",
+          "expected": 0.68359375,
+          "tolerance": 1e-8
+        }
+      ]
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": "An expected count of 2.5 means an individual experiment can produce half a success.",
+      "correction": "An expectation is an average over the model. Each observed count is still a whole number."
+    }
+  ],
+  "connections": [
+    "independent-events",
+    "mean-and-median",
+    "outliers"
+  ],
+  "challenge": {
+    "prompt": "Would drawing four cards from one deck without replacement satisfy the binomial assumptions for counting aces?",
+    "hint": "Check whether the success probability stays constant after each draw."
+  },
+  "sourceReferences": [
+    {
+      "title": "BC curriculum source recorded by Curriculum Atlas",
+      "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/12/statistics"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "checksRun": 9,
+    "notes": [
+      "Structured numerical claims and scene parameter domains were checked deterministically.",
+      "Sampled identities are numerical evidence, not proofs. Prose, pedagogy and general proofs require editorial review.",
+      "Practice grading checks a numerical result; it does not assess the learner’s explanation or infer a knowledge gap."
+    ]
+  }
+}
