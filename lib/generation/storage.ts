@@ -10,16 +10,23 @@ export interface JsonStore {
 export class VersionConflict extends Error {}
 
 export class BlobJsonStore implements JsonStore {
+  constructor(private readonly sdk: { get: typeof get; put: typeof put } = { get, put }) {}
+
   async read<T>(path: string): Promise<JsonSnapshot<T> | null> {
-    const response = await get(path, { access: 'private', useCache: false });
+    // Compressed responses can expose weak ETags that are invalid for conditional writes.
+    const response = await this.sdk.get(path, { access: 'private', useCache: false, headers: { 'accept-encoding': 'identity' } });
     if (!response) return null;
     if (response.statusCode !== 200 || !response.stream) throw new ServiceError('storage_read_failed', 'The saved job could not be loaded.', 503);
+    if (!response.blob.etag || /^W\//i.test(response.blob.etag)) {
+      await response.stream.cancel();
+      throw new ServiceError('storage_version_invalid', 'Storage did not return a strong version identifier. No update was attempted.', 503);
+    }
     return { value: await new Response(response.stream).json() as T, etag: response.blob.etag };
   }
 
   async write<T>(path: string, value: T, expectedEtag: string | null): Promise<string> {
     try {
-      const blob = await put(path, JSON.stringify(value), {
+      const blob = await this.sdk.put(path, JSON.stringify(value), {
         access: 'private', addRandomSuffix: false, contentType: 'application/json',
         allowOverwrite: expectedEtag !== null,
         ...(expectedEtag ? { ifMatch: expectedEtag } : {}),
