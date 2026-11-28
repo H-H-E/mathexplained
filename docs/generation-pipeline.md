@@ -11,8 +11,8 @@ Existing lessons are static HTML documents. New explanations are generated as ty
 | `BLOB_READ_WRITE_TOKEN` | Private Vercel Blob store access. Alternatively use `BLOB_STORE_ID` with deployment OIDC. |
 | `VERCEL_OIDC_TOKEN` | Automatically managed on Vercel; authenticates Gateway and optionally Blob. |
 | `AI_GATEWAY_API_KEY` | Optional alternative for local/CI Gateway calls. Not needed for deployment OIDC. |
-| `AI_GATEWAY_PLAN_MODEL` | Default `google/gemini-3.5-flash-lite`, verified against the live model catalog on 2026-11-28. |
-| `AI_GATEWAY_DRAFT_MODEL`, `AI_GATEWAY_REVIEW_MODEL` | Default `google/gemini-3.6-flash`, verified against the live model catalog on 2026-11-28. |
+| `AI_GATEWAY_PLAN_MODEL` | Default `google/gemini-2.5-flash-lite`; structured output and free-credit eligibility checked on 2026-11-28. |
+| `AI_GATEWAY_DRAFT_MODEL`, `AI_GATEWAY_REVIEW_MODEL` | Default `openai/gpt-5-mini`; structured output and free-credit eligibility checked on 2026-11-28. Calls still go through Vercel AI Gateway. |
 | `AI_GATEWAY_FALLBACK_MODELS` | Optional comma-separated, live-verified model IDs. The highest fallback price is reserved. |
 | `GENERATION_DAILY_BUDGET_USD` | Default 2; conservative aggregate daily allowance in UTC. |
 | `GENERATION_JOB_BUDGET_USD` | Default 0.25; allowance for all calls and retries on one immutable request. |
@@ -24,6 +24,8 @@ Existing lessons are static HTML documents. New explanations are generated as ty
 | `NEXT_PUBLIC_SITE_URL` | The canonical HTTPS production origin, used for permanent lesson links. |
 
 Models, pricing, schema-output support and output limits are checked against the current complete Gateway catalog before a paid call. There are no provider-specific API integrations.
+
+Gateway credentials being present does not establish that the team's account can generate. Vercel currently requires a valid payment method to activate free credits, and free credits cover only eligible models. Complete that verification in the owner's Vercel dashboard; never enter payment details in this application. The [Gemini 2.5 Flash Lite](https://vercel.com/ai-gateway/models/google/gemini-2.5-flash-lite) and [GPT-5 mini](https://vercel.com/ai-gateway/models/openai/gpt-5-mini) provider tables marked their text providers as eligible when checked. Catalog availability alone does not prove free-credit eligibility, which is not returned by `/v1/models`. See [Gateway getting started](https://vercel.com/docs/ai-gateway/getting-started) and the [error reference](https://vercel.com/docs/ai-gateway/faq#why-did-my-ai-gateway-request-fail).
 
 ## Durable jobs
 
@@ -37,6 +39,8 @@ States are `queued`, `researching`, `drafting`, `validating`, `rendering`, `test
 
 Next.js `after()` starts work after the durable enqueue response. A five-minute lease bounds worker ownership. Each stage records a checkpoint before proceeding. Failed jobs retain their checkpoints and use exponential retry backoff. The scheduled GitHub publisher can call `/api/publisher/resume` to restart one eligible saved job, so the learner does not need to leave a browser open.
 
+Authentication, account verification, denied model access, exhausted Gateway credit, and invalid model/configuration failures pause automatic retries. The job records a bounded error code and requires an administrator to correct the setup and resume manually. Legacy jobs with the earlier `gateway_authentication` log also pause automatically. The same attempt and budget limits still apply; resumption never resets reservations or retry counts. A job that exhausted its attempts requires a new version after the cause is resolved. The API returns a nonsecret `canResume` flag, so the author interface can offer recovery for an expired active lease without exposing its token.
+
 An administrator can cancel a job or explicitly resume it. Cancellation revokes the worker lease; a provider request that had already started can still consume tokens. Costs from interrupted or unknown-result requests retain their full reservation.
 
 ## Cost controls
@@ -44,6 +48,8 @@ An administrator can cancel a job or explicitly resume it. Cancellation revokes 
 Before each model request, a ledger transaction reserves a conservative input/output allowance based on live prices, UTF-8 prompt bytes, schema size, framing overhead, the maximum output tokens, and a safety margin. Calls with no reliable pricing fail before generation. SDK retries are disabled; the durable job controls retries and charges each attempt against the same job allowance.
 
 If Gateway reports an actual cost, the ledger reconciles the reservation. If not, it retains the whole reservation, intentionally underusing the allowance. Vercel's project-level Gateway budget provides a second operational cap; configure it in Vercel. Gateway describes its own budget as a soft cap because the request crossing a limit may complete. Application estimates cannot guarantee provider billing is exact, particularly after upstream failures.
+
+Amounts retained after an authentication failure or interrupted request are conservative application accounting, not proof that the provider billed that amount. Actual receipts and Gateway usage remain the billing evidence.
 
 ## Source scope and mathematical limits
 

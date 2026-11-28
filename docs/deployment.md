@@ -20,6 +20,10 @@ Configure production values in the Vercel project, never source control:
 
 Gateway model variables and optional API-key authentication are documented in `generation-pipeline.md`. Vercel OIDC is preferred for deployed requests. The public site does not receive paid-generation credentials.
 
+Activate the team's AI Gateway account before making a live draft. Vercel's current free-credit activation requires the owner to add a valid payment method in the Vercel dashboard; the site never collects that information. The default planning model (`google/gemini-2.5-flash-lite`) and drafting/review model (`openai/gpt-5-mini`) were verified as free-credit eligible on 2026-11-28. Recheck the official model provider tables when changing them. A model appearing in the public catalog can still be excluded from free credits.
+
+The readiness indicator verifies application configuration and credential presence. It does not claim successful account verification, available credit or a completed model request. Failed account/authentication/model-access requests pause automatic retries. After correcting the account, manually resume an eligible saved job; if its attempt limit was exhausted, use Draft a new version. Existing reservations and audit history remain intact. See [Gateway activation](https://vercel.com/docs/ai-gateway/getting-started) and [Gateway error causes](https://vercel.com/docs/ai-gateway/faq#why-did-my-ai-gateway-request-fail).
+
 The browser author session does not persist the administrator key in localStorage. For another browser, use the owner credential through the sign-in form. If the credential is stored as an unrevealable Vercel Secret and is no longer available, replace ADMIN_TOKEN with a new secure value and redeploy; existing author sessions are invalidated.
 
 ## GitHub publication

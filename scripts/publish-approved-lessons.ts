@@ -182,7 +182,14 @@ async function proposePublicationEvidence(baseSha: string) {
 }
 
 async function reconcile() {
-  await siteApi('/api/publisher/resume', {}, 'POST');
+  const resume = await siteApi('/api/publisher/resume', {}, 'POST') as { resumed?: unknown; reason?: unknown };
+  if (typeof resume.resumed === 'string' && /^job_[a-f0-9]{28}$/.test(resume.resumed)) {
+    console.log(`Requested checkpoint resumption for ${resume.resumed}.`);
+  } else if (resume.reason === 'generation_not_configured') {
+    console.log('Generation is disabled or not configured; no checkpoint resumption was requested.');
+  } else {
+    console.log('No generation job is currently eligible for checkpoint resumption.');
+  }
   const pending = await siteApi('/api/publisher/pending') as { jobs: { id: string }[] };
   for (const job of pending.jobs.slice(0, 20)) {
     try { await siteApi('/api/publisher/confirm', { jobId: job.id }); console.log(`Verified production publication ${job.id}.`); }

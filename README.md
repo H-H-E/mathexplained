@@ -2,7 +2,15 @@
 
 A visual mathematics library built as a collection of small, interactive instruments. Change a number, watch the mathematics respond, follow why the method works, and check your understanding.
 
-The application targets **https://mathexplained.vercel.app**. A production URL is considered live only after the deployment and route checks pass. Source: [H-H-E/mathexplained](https://github.com/H-H-E/mathexplained).
+The application is live at **https://mathexplained.vercel.app**. All 38 lesson documents passed production route and exact-content checks. Source: [H-H-E/mathexplained](https://github.com/H-H-E/mathexplained).
+
+## Release status — 28 November 2026
+
+The initial library is published and verified. The durable job queue, administrator controls, private storage, GitHub OIDC publisher and production-evidence pull request have also been exercised on the deployed system.
+
+Live AI drafting is **blocked by Gateway account activation**. The team's Vercel dashboard requires card verification before its free AI Gateway credit can be used. The first live job recovered from an interrupted attempt, then stopped at Gateway access; it has produced no draft. End-to-end generation, draft approval and publication of a newly generated lesson remain unverified until the account is activated. This distinction is recorded in [the release review](docs/release-review.md).
+
+The existing library works without Gateway access. After the account step, use the author interface or the CLI below to resume testing. Configured models must be eligible for the account's available credits; catalog availability alone does not establish that eligibility.
 
 ## What is included
 
@@ -66,12 +74,12 @@ GitHub Actions runs the build, unit, mathematical and browser gates and stores s
 
 Existing lessons are free to search. Open `/generate/`, enter a question, and use author access to draft missing explanations. The owner reviews the preview and its checks, then approves a publication request. A scheduled/manual GitHub Actions worker rechecks the exact draft and opens a PR. Merging the reviewed PR triggers Vercel; no manual application rebuild is required.
 
-CLI generation is also available with server-side credentials loaded securely:
+CLI generation is also available with `ADMIN_TOKEN` loaded securely from the environment or an ignored `.env.local` file. Pass the deployed origin explicitly:
 
 ```sh
-npm run generate -- --prompt "Explain equivalent fractions visually" --concept 5-fractions
-npm run generate -- --batch-grade 6 --domain ratio --limit 5 --dry-run
-npm run generate -- --resume JOB_ID
+npm run generate -- --base-url https://mathexplained.vercel.app --prompt "Explain one-step equations with coefficients visually" --concept 6-equations --revision 2
+npm run generate -- --batch-grade 6 --limit 5 --dry-run
+npm run generate -- --base-url https://mathexplained.vercel.app --resume JOB_ID
 ```
 
 Use `npm run generate -- --help` for current options. Select an exact source concept from the manifest; a dry run lists candidates without spending. Unsupported visualization needs remain in review. A completed job with identical versioned inputs is reused; revisions create a new stable job identity.
