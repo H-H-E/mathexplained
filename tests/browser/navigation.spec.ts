@@ -3,6 +3,18 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 import { documentHasHorizontalOverflow, lessons } from './helpers';
 
+test('homepage grade filters include lessons outside the featured set', async ({ page }) => {
+  await page.goto('/');
+  for (const grade of [0, 1]) {
+    const matching = lessons.filter(lesson => lesson.grades.includes(grade));
+    expect(matching.length).toBeGreaterThan(0);
+    await page.getByLabel('Grade', { exact: true }).selectOption(String(grade));
+    await expect(page.locator('.lesson-preview')).toHaveCount(Math.min(6, matching.length));
+    await expect(page.getByRole('heading', { name: 'This question needs another explanation.', exact: true })).toHaveCount(0);
+    for (const lesson of matching.slice(0,6)) await expect(page.locator(`.lesson-preview[href="${lesson.route}"]`)).toBeVisible();
+  }
+});
+
 test('library search, grade selection, empty results and direct lesson navigation work', async ({ page }) => {
   await page.goto('/topics/');
   await expect(page.getByRole('heading', { name: 'The lesson library.', exact: true })).toBeVisible();

@@ -42,6 +42,7 @@ if (!mathOnly) {
   }
   const scope = ['coverage includes a real lesson for all 16 mathematical models', 'all internal lesson links and shared assets resolve', 'privileged generation and publishing reject anonymous writes', 'library search, grade selection, empty results and direct lesson navigation work', 'an existing explanation is found through the public request form', ...sceneKinds.flatMap(kind => ['desktop','tablet','mobile'].map(viewport => `accessibility:${kind}:${viewport}`)), ...['/','/topics/','/curriculum/','/generate/','/admin/'].map(route => `navigation accessibility and reflow ${route}`)];
   for (const name of scope) if (!specs.some((s) => s.title === name)) throw new Error(`Required browser suite check is missing: ${name}`);
+  if (!specs.some(s => s.title === 'homepage grade filters include lessons outside the featured set')) throw new Error('Missing homepage full-catalog grade regression check.');
 }
 const units: UnitEvidence[] = [];
 for (const lesson of lessons) {

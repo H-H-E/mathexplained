@@ -23,7 +23,7 @@ export async function fingerprintPaths(root: string, paths: string[]): Promise<{
 }
 
 export async function browserBuildFingerprint(root: string): Promise<string> {
-  const result = await fingerprintPaths(root, ['app', 'components', 'lib/rendering', 'lib/runtime', 'lib/scenes', 'public/runtime', 'public/lessons', 'scripts/export-lessons.ts', 'package-lock.json', 'next.config.ts']);
+  const result = await fingerprintPaths(root, ['app', 'components', 'lib', 'public/runtime', 'public/lessons', 'public/fonts', 'public/favicon.svg', 'scripts/export-html.ts', 'scripts/browser-evidence.ts', 'tests/browser', 'playwright.config.ts', 'package.json', 'package-lock.json', 'next.config.ts']);
   return result.hash;
 }
 
