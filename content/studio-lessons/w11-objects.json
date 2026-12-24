@@ -1,0 +1,1719 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w11-objects",
+  "title": "3D objects: front and top views with scale diagrams",
+  "meta": {
+    "skillId": "w11-objects",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "9-scale",
+      "8-nets",
+      "6-angles"
+    ],
+    "objectives": [
+      "Read a 3D object's front and top views and convert their dimensions with a given scale ratio",
+      "Use the base angles of a symmetrical gable roof view to find the peak angle"
+    ],
+    "summary": "Students read the front and top views of a storage shed, convert real dimensions to a 1:100 scale drawing, then find the gable roof peak angle from its base angles.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "3D objects: front and top views with scale diagrams",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a storage shed drawn in 3D. It is 6 metres wide, 4 metres deep and 3 metres high.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frontFace",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 170,
+                    "width": 300,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "front face of shed, 6 m wide and 3 m high"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideFace",
+                    "type": "polygon",
+                    "x": 450,
+                    "y": 170,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        140,
+                        -70
+                      ],
+                      [
+                        140,
+                        80
+                      ],
+                      [
+                        0,
+                        150
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "side face of shed, 4 m deep"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roofFace",
+                    "type": "polygon",
+                    "x": 150,
+                    "y": 170,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        140,
+                        -70
+                      ],
+                      [
+                        440,
+                        -70
+                      ],
+                      [
+                        300,
+                        0
+                      ]
+                    ],
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "roof of shed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wLabel",
+                    "type": "text",
+                    "x": 300,
+                    "y": 345,
+                    "text": "6 m wide",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "width label 6 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLabel",
+                    "type": "text",
+                    "x": 120,
+                    "y": 250,
+                    "text": "3 m",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "height label 3 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLabel",
+                    "type": "text",
+                    "x": 620,
+                    "y": 130,
+                    "text": "4 m deep",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "depth label 4 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "frontFace",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Looking straight at the front, you see a rectangle 6 metres by 3 metres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frontView",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 120,
+                    "width": 300,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "front view rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fvW",
+                    "type": "text",
+                    "x": 300,
+                    "y": 300,
+                    "text": "6 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "front view width 6 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fvH",
+                    "type": "text",
+                    "x": 120,
+                    "y": 200,
+                    "text": "3 m",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "front view height 3 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fvTitle",
+                    "type": "text",
+                    "x": 300,
+                    "y": 95,
+                    "text": "FRONT VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "front view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "frontView",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Looking straight down from above, you see a rectangle 6 metres by 4 metres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "topView",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 120,
+                    "width": 240,
+                    "height": 160,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "top view rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tvW",
+                    "type": "text",
+                    "x": 590,
+                    "y": 305,
+                    "text": "6 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top view width 6 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tvD",
+                    "type": "text",
+                    "x": 730,
+                    "y": 205,
+                    "text": "4 m",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "top view depth 4 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tvTitle",
+                    "type": "text",
+                    "x": 590,
+                    "y": 95,
+                    "text": "TOP VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "top view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "topView",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The scale is 1 to 100, so each real metre becomes one centimetre on the drawing.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "scaleBox",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 340,
+                    "width": 500,
+                    "height": 60,
+                    "color": "paper",
+                    "fillOpacity": 0.9,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "scale note box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "scaleText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 378,
+                    "text": "1 : 100  so  1 m = 1 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "scale statement one to one hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "scaleText",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The front view is 6 centimetres by 3 centimetres. The top view is 6 centimetres by 4 centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fvScale",
+                    "type": "text",
+                    "x": 300,
+                    "y": 340,
+                    "text": "6 cm x 3 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "front view scaled size 6 by 3 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tvScale",
+                    "type": "text",
+                    "x": 590,
+                    "y": 340,
+                    "text": "6 cm x 4 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "top view scaled size 6 by 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fvScale",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "tvScale",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This shed is 8 metres wide, 5 metres deep and 2 metres high, drawn at scale 1 to 100. Tap the two views that show the 8 metre width, then give the width on the drawing.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFront",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 320,
+                    "height": 80,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "front view rectangle, 8 m wide and 2 m high"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFrontLabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 225,
+                    "text": "FRONT VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "front view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTop",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 270,
+                    "width": 320,
+                    "height": 200,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "top view rectangle, 8 m wide and 5 m deep"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTopLabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 495,
+                    "text": "TOP VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "top view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSide",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 270,
+                    "width": 200,
+                    "height": 200,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "side view rectangle, 5 m deep and 2 m high"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSideLabel",
+                    "type": "text",
+                    "x": 620,
+                    "y": 495,
+                    "text": "SIDE VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "side view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 620,
+                    "y": 160,
+                    "text": "scale 1 : 100",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "scale one to one hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two views that show the 8 m width, then type the width on the drawing in centimetres.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gFront",
+                "gTop",
+                "gSide"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Width on the drawing (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gFront"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gTop"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  8,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Both the front view and the top view span the 8 m width, and at 1:100 that width is 8 cm. The side view shows only the 5 m depth."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Ask which views look across the 8 m width, then divide the real width by 100.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A shed 3 m wide at 1:100 is 3 cm wide on paper. Which views of this shed run along its width?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFront",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 140,
+                    "width": 150,
+                    "height": 60,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "small front view rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFrontLabel",
+                    "type": "text",
+                    "x": 275,
+                    "y": 225,
+                    "text": "FRONT",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "front label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTop",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 260,
+                    "width": 150,
+                    "height": 100,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "small top view rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTopLabel",
+                    "type": "text",
+                    "x": 275,
+                    "y": 385,
+                    "text": "TOP",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "top label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSide",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 260,
+                    "width": 100,
+                    "height": 100,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "small side view rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSideLabel",
+                    "type": "text",
+                    "x": 520,
+                    "y": 385,
+                    "text": "SIDE",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "side label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "3 m wide, 1 : 100",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "example note three metres wide at one to one hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A shipping crate is 5 metres long, 3 metres deep and 2 metres high. Its scale drawing uses 1 to 50.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "crateFront",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 150,
+                    "width": 300,
+                    "height": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "crate front view, 5 m long and 2 m high"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "crateFrontLabel",
+                    "type": "text",
+                    "x": 290,
+                    "y": 300,
+                    "text": "FRONT VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "front view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "crateTop",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 330,
+                    "width": 300,
+                    "height": 180,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "crate top view, 5 m long and 3 m deep"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "crateTopLabel",
+                    "type": "text",
+                    "x": 290,
+                    "y": 540,
+                    "text": "TOP VIEW",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "top view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "crateScale",
+                    "type": "text",
+                    "x": 600,
+                    "y": 200,
+                    "text": "scale 1 : 50",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "scale one to fifty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "crateDims",
+                    "type": "text",
+                    "x": 600,
+                    "y": 260,
+                    "text": "5 m x 3 m x 2 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "real dimensions five by three by two metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The top view shows the 3 m depth. How many centimetres deep is the top view on the drawing?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Depth on the drawing (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "At 1:50 each real metre becomes 2 cm, so the 3 m depth is 6 cm on the drawing."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the depth in metres, not the length on the drawing. The scale shrinks the real size by a factor of 50.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              "feedback": "Multiplying by 50 would enlarge the object. At 1:50 the drawing is smaller than the real depth.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the factor. At 1:50, 1 cm on paper stands for 50 cm, which is half a metre, so each metre is 2 cm.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Work out how many centimetres one real metre becomes at 1:50, then apply it to the depth.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "At 1:20, a 4 m wall is 20 cm on paper, because 4 m is 400 cm and 400 divided by 20 is 20. Use the same division with the scale 1:50.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hWall",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 140,
+                    "width": 200,
+                    "height": 100,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "example wall rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hWallLabel",
+                    "type": "text",
+                    "x": 320,
+                    "y": 275,
+                    "text": "4 m wall",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "wall label four metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hScale",
+                    "type": "text",
+                    "x": 320,
+                    "y": 330,
+                    "text": "1 : 20",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "scale one to twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hWork",
+                    "type": "text",
+                    "x": 320,
+                    "y": 380,
+                    "text": "400 cm / 20 = 20 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "example working four hundred divided by twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The front view of a symmetrical gable roof is an isosceles triangle. Each sloping side meets the horizontal base at 40 degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roofTri",
+                    "type": "polygon",
+                    "x": 180,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        440,
+                        0
+                      ],
+                      [
+                        220,
+                        -200
+                      ]
+                    ],
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "isosceles triangle roof front view"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "baseLine",
+                    "type": "line",
+                    "x": 180,
+                    "y": 340,
+                    "x2": 620,
+                    "y2": 340,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "none",
+                    "a11y": "horizontal base line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "leftAngle",
+                    "type": "text",
+                    "x": 235,
+                    "y": 325,
+                    "text": "40 deg",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "left base angle forty degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightAngle",
+                    "type": "text",
+                    "x": 565,
+                    "y": 325,
+                    "text": "40 deg",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "teal",
+                    "a11y": "right base angle forty degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "peakMark",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "peak = ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "unknown peak angle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 375,
+                    "text": "angles in a triangle sum to 180 deg",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "triangle angle sum note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the interior angle at the roof peak, in degrees.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Peak angle (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              100,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The two base angles add to 40 plus 40, which is 80 degrees. The peak is 180 minus 80, which is 100 degrees."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  140,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts only one base angle. Take both base angles off 180 degrees.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  80,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total of the two base angles. The peak is what is left after you remove them from 180 degrees.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "That halves the remaining angle. The peak is the whole remaining angle, not half of it.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add the two base angles, then subtract that total from 180 degrees.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a triangle with base angles of 25 degrees each, the two base angles total 50 degrees. The third angle is what is left of 180 degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTri",
+                    "type": "polygon",
+                    "x": 220,
+                    "y": 330,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        360,
+                        0
+                      ],
+                      [
+                        180,
+                        -170
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "example isosceles triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBase",
+                    "type": "line",
+                    "x": 220,
+                    "y": 330,
+                    "x2": 580,
+                    "y2": 330,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "none",
+                    "a11y": "example base line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLeft",
+                    "type": "text",
+                    "x": 265,
+                    "y": 315,
+                    "text": "25 deg",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "example left base angle twenty five degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRight",
+                    "type": "text",
+                    "x": 535,
+                    "y": 315,
+                    "text": "25 deg",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "teal",
+                    "a11y": "example right base angle twenty five degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSum",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "25 + 25 = 50",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "example base angle sum fifty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLeft180",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "180 - 50 = ?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "example remaining angle question"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

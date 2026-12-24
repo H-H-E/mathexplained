@@ -1,0 +1,2224 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-chance",
+  "title": "History of probability and statistics: interrupted games and state records",
+  "meta": {
+    "skillId": "h11-chance",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Explain how the problem of dividing stakes in an interrupted game of chance motivated the Pascal-Fermat correspondence on probability",
+      "Explain how government recordkeeping of populations, births, deaths and taxes supplied the data that made early statistics possible",
+      "Compute a fair stake split from equally likely futures and a recorded rate from parish counts"
+    ],
+    "summary": "Two historical roots of the field: the 1654 Pascal-Fermat letters on fairly splitting an interrupted game's stakes, and state recordkeeping that turned counts of people and births into patterns for planning. Learners read a stake-split diagram, then compute a fair split and a recorded death rate.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "History of probability and statistics: interrupted games and state records",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Probability grew out of gambling questions, not textbooks. In 1654 a French gambler asked Pascal how to split the stakes when a game stops early.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "demoTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Interrupted game: split the stakes",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pA",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pALabel",
+                    "type": "text",
+                    "x": 240,
+                    "y": 185,
+                    "text": "Player A",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pAScore",
+                    "type": "text",
+                    "x": 240,
+                    "y": 218,
+                    "text": "needs 1 more win",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pB",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 150,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pBLabel",
+                    "type": "text",
+                    "x": 560,
+                    "y": 185,
+                    "text": "Player B",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pBScore",
+                    "type": "text",
+                    "x": 560,
+                    "y": 218,
+                    "text": "needs 2 more wins",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pot",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 320,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "64",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "potLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 372,
+                    "text": "stakes in the pot",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pA",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "pB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Pascal and Fermat reasoned about the games still to be played. If A needs one win and B needs two, list the possible futures and count how often each player wins.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "futTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Possible futures from here",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 160,
+                    "text": "A wins next",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1b",
+                    "type": "text",
+                    "x": 200,
+                    "y": 192,
+                    "text": "A takes the pot",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "B, then A",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 192,
+                    "text": "A takes the pot",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3",
+                    "type": "text",
+                    "x": 600,
+                    "y": 160,
+                    "text": "B, then B",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3b",
+                    "type": "text",
+                    "x": 600,
+                    "y": 192,
+                    "text": "B takes the pot",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barA",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 240,
+                    "width": 200,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barAText",
+                    "type": "text",
+                    "x": 260,
+                    "y": 278,
+                    "text": "A wins 2 of 3",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barB",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 240,
+                    "width": 100,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barBText",
+                    "type": "text",
+                    "x": 490,
+                    "y": 278,
+                    "text": "B wins 1",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "So the fair split follows the chance of winning, not the score so far. A should receive two thirds of the pot and B one third.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "splitTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Fair split of 64",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "shareA",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 400,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "shareAText",
+                    "type": "text",
+                    "x": 320,
+                    "y": 200,
+                    "text": "A: 2/3 of 64",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "shareB",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 150,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "shareBText",
+                    "type": "text",
+                    "x": 620,
+                    "y": 200,
+                    "text": "B: 1/3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fracA",
+                    "type": "fraction",
+                    "x": 320,
+                    "y": 300,
+                    "num": "2",
+                    "den": "3",
+                    "size": 34,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fracB",
+                    "type": "fraction",
+                    "x": 620,
+                    "y": 300,
+                    "num": "1",
+                    "den": "3",
+                    "size": 34,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "shareA",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Statistics has a different origin: governments counting people. Parish registers of births, deaths and taxes gave early analysts large tables to compare.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "regTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Parish register, one year",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "regGrid",
+                    "type": "grid",
+                    "x": 150,
+                    "y": 130,
+                    "cols": 3,
+                    "rows": 4,
+                    "cell": 50,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 233,
+                    "y": 165,
+                    "text": "births",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 165,
+                    "text": "deaths",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 566,
+                    "y": 165,
+                    "text": "tax paid",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "text",
+                    "x": 233,
+                    "y": 225,
+                    "text": "120",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 225,
+                    "text": "30",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3",
+                    "type": "text",
+                    "x": 566,
+                    "y": 225,
+                    "text": "90",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4",
+                    "type": "text",
+                    "x": 233,
+                    "y": 285,
+                    "text": "140",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 285,
+                    "text": "35",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r6",
+                    "type": "text",
+                    "x": 566,
+                    "y": 285,
+                    "text": "105",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "r2",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Repeated counts turn into rates. Thirty deaths among 120 births is one quarter, and such ratios let administrators plan for a whole province.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rateTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "From counts to a rate",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rateFrac",
+                    "type": "fraction",
+                    "x": 260,
+                    "y": 200,
+                    "num": "30",
+                    "den": "120",
+                    "size": 44,
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqSign",
+                    "type": "text",
+                    "x": 380,
+                    "y": 205,
+                    "text": "=",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rateFrac2",
+                    "type": "fraction",
+                    "x": 480,
+                    "y": 200,
+                    "num": "1",
+                    "den": "4",
+                    "size": 44,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rateNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "same ratio, larger population",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rateBar",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 330,
+                    "width": 400,
+                    "height": 26,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rateFrac2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the interrupted game",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a game stopped early. Player A needs one more win, Player B needs two. The pot holds 60 coins. Tap the two futures in which A wins the pot, then work out A's fair share.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "A needs 1 win, B needs 2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPot",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 130,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "60",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 180,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAText",
+                    "type": "text",
+                    "x": 180,
+                    "y": 222,
+                    "text": "A wins next",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB",
+                    "type": "rect",
+                    "x": 310,
+                    "y": 180,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 222,
+                    "text": "B, then A",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gC",
+                    "type": "rect",
+                    "x": 530,
+                    "y": 180,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gCText",
+                    "type": "text",
+                    "x": 620,
+                    "y": 222,
+                    "text": "B, then B",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "each box is one possible future",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two futures where A wins the pot, then enter A's fair share of 60 coins.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gA",
+                "gB",
+                "gC"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "A's fair share (coins)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  40,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: A wins in two of the three equally likely futures, so A's chance is 2/3 and the fair share is 2/3 of 60 = 40 coins. B receives 20."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count the futures again and check who takes the pot in each one. Then compare the number of A's winning futures with the total number of futures.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With a smaller pot of 30 coins and the same two futures out of three, what fraction of 30 would A deserve?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Smaller version",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPot",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "30",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 270,
+                    "num": "2",
+                    "den": "3",
+                    "size": 40,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "A wins 2 futures out of 3",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: fair split of a larger pot",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A new interrupted game. Player A needs one more win, Player B needs three. The pot holds 80 coins. Work out A's fair share.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "A needs 1 win, B needs 3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nPot",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 130,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "80",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 180,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nAText",
+                    "type": "text",
+                    "x": 165,
+                    "y": 222,
+                    "text": "A wins",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nB",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 180,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBText",
+                    "type": "text",
+                    "x": 345,
+                    "y": 222,
+                    "text": "B, A",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nC",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 180,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nCText",
+                    "type": "text",
+                    "x": 525,
+                    "y": 222,
+                    "text": "B, B, A",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nD",
+                    "type": "rect",
+                    "x": 630,
+                    "y": 180,
+                    "width": 100,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nDText",
+                    "type": "text",
+                    "x": 680,
+                    "y": 222,
+                    "text": "B, B, B",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "four equally likely futures",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Using the four futures shown, enter A's fair share of the 80-coin pot.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "A's fair share (coins)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              60,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: A wins three of the four futures, so A's chance is 3/4 and the fair share is 3/4 of 80 = 60 coins. B receives 20."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That is B's share. Count the futures in which A takes the pot, not the ones where B does.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  40,
+                  1e-05
+                ]
+              },
+              "feedback": "That would be an even split. The futures are not evenly divided between the players here.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  26,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the fraction of futures A wins, then multiply the pot by that fraction rather than dividing by three.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count how many of the four futures end with A winning, write that as a fraction of four, then apply the fraction to 80.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Imagine a pot of 40 coins with the same four futures. What fraction of 40 would A deserve, and how did you get that fraction?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Same futures, smaller pot",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Pot",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "40",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Frac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 270,
+                    "num": "3",
+                    "den": "4",
+                    "size": 40,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "A wins 3 futures out of 4",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: a recorded death rate",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the statistics side. A parish register records 250 births and 50 deaths in one year. Use the records to compute the death rate as a fraction of births.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Parish register, one year",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBirthBox",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 150,
+                    "width": 220,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBirthLabel",
+                    "type": "text",
+                    "x": 250,
+                    "y": 190,
+                    "text": "births",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBirthNum",
+                    "type": "text",
+                    "x": 250,
+                    "y": 232,
+                    "text": "250",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sDeathBox",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 150,
+                    "width": 220,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sDeathLabel",
+                    "type": "text",
+                    "x": 550,
+                    "y": 190,
+                    "text": "deaths",
+                    "size": 19,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sDeathNum",
+                    "type": "text",
+                    "x": 550,
+                    "y": 232,
+                    "text": "50",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "rate = deaths / births",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the death rate as a decimal: deaths divided by births.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Death rate (deaths per birth)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              0.2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 50 divided by 250 equals 0.2, so one death was recorded for every five births. Historians compared such ratios across parishes to spot patterns."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is births per death, the ratio upside down. The rate is deaths divided by births.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  200,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like a subtraction. A rate compares the two counts by division, not by difference.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.5,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the divisor: the denominator is the number of births, 250, not the number of deaths.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the two counts as a fraction with deaths on top, then simplify it before converting to a decimal.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a village recorded 20 deaths among 100 births, what fraction is that, and what decimal does it equal?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Smaller parish",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Frac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 210,
+                    "num": "20",
+                    "den": "100",
+                    "size": 44,
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "deaths over births",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1757 @@
+{
+  "schemaVersion": 1,
+  "id": "balance-two-step-equation",
+  "title": "Keep the balance: 2x + 3 = 11",
+  "meta": {
+    "skillId": "algebra.linear-equations.two-step",
+    "gradeBand": "Grades 6–8",
+    "prerequisites": [
+      "algebra.variables.unknown-as-number",
+      "algebra.linear-equations.one-step",
+      "division.equal-sharing"
+    ],
+    "objectives": [
+      "Model a two-step equation as a balanced scale.",
+      "Remove the same amount from both sides to isolate the term with the unknown.",
+      "Share equally to find the value of one unknown, and check it in the original equation.",
+      "Solve a two-step equation in symbols, writing each step."
+    ],
+    "summary": "Solve 2x + 3 = 11 on a balance by removing 3 from both sides and sharing 8 between two boxes. Then solve 3x + 2 = 17 alone on a scale, and 4x + 5 = 29 in symbols only.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "startingScene": "setup",
+  "scenes": [
+    {
+      "id": "setup",
+      "title": "A balanced scale",
+      "kind": "main",
+      "next": "share",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "left",
+          "narration": "This scale is balanced. On the left are two boxes, each hiding the same number x, and 3 single units.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fulcrum",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 330,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -34,
+                        64
+                      ],
+                      [
+                        34,
+                        64
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 1.0
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "beam",
+                    "type": "line",
+                    "x": 110,
+                    "y": 330,
+                    "x2": 690,
+                    "y2": 330,
+                    "color": "ink",
+                    "strokeWidth": 7
+                  },
+                  "animate": "draw",
+                  "duration": 1.0
+                }
+              ]
+            },
+            {
+              "atText": "two boxes",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "left",
+                    "type": "group",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "animate": "none"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "xbox1",
+                    "type": "counter",
+                    "x": 170,
+                    "y": 291,
+                    "size": 70,
+                    "shape": "box",
+                    "label": "x",
+                    "color": "orange",
+                    "group": "left"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "xbox2",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 291,
+                    "size": 70,
+                    "shape": "box",
+                    "label": "x",
+                    "color": "orange",
+                    "group": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "3 single",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L1",
+                    "type": "counter",
+                    "x": 315,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 1",
+                    "group": "left"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L2",
+                    "type": "counter",
+                    "x": 361,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 2",
+                    "group": "left"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L3",
+                    "type": "counter",
+                    "x": 315,
+                    "y": 259,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 3",
+                    "group": "left"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "right",
+          "narration": "On the right are 11 units. In symbols: 2 x plus 3 equals 11.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "right",
+                    "type": "group",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "animate": "none"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R1",
+                    "type": "counter",
+                    "x": 440,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 1",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R2",
+                    "type": "counter",
+                    "x": 486,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 2",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R3",
+                    "type": "counter",
+                    "x": 532,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 3",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R4",
+                    "type": "counter",
+                    "x": 578,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 4",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R5",
+                    "type": "counter",
+                    "x": 624,
+                    "y": 305,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 5",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R6",
+                    "type": "counter",
+                    "x": 440,
+                    "y": 259,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 6",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R7",
+                    "type": "counter",
+                    "x": 486,
+                    "y": 259,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 7",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R8",
+                    "type": "counter",
+                    "x": 532,
+                    "y": 259,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 8",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R9",
+                    "type": "counter",
+                    "x": 578,
+                    "y": 259,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 9",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R10",
+                    "type": "counter",
+                    "x": 624,
+                    "y": 259,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 10",
+                    "group": "right"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R11",
+                    "type": "counter",
+                    "x": 440,
+                    "y": 213,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal",
+                    "a11y": "Unit 11",
+                    "group": "right"
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "In symbols",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "2x + 3 = 11",
+                    "size": 44,
+                    "style": "math",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-remove",
+          "prompt": "Take away the 3 loose units on the left, and keep the scale balanced. Tap a unit to remove it.",
+          "interactions": [
+            {
+              "type": "tap",
+              "id": "tap-left",
+              "variable": "remL",
+              "targets": [
+                "L1",
+                "L2",
+                "L3"
+              ],
+              "action": "remove"
+            },
+            {
+              "type": "tap",
+              "id": "tap-right",
+              "variable": "remR",
+              "targets": [
+                "R1",
+                "R2",
+                "R3",
+                "R4",
+                "R5",
+                "R6",
+                "R7",
+                "R8",
+                "R9",
+                "R10",
+                "R11"
+              ],
+              "action": "remove"
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 470
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "remL"
+                  },
+                  3
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "remR"
+                  },
+                  3
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Balanced. Two boxes now weigh the same as 8 units: 2 x equals 8.",
+            "do": [
+              {
+                "cmd": "remove",
+                "target": [
+                  "L1",
+                  "L2",
+                  "L3",
+                  "R1",
+                  "R2",
+                  "R3",
+                  "R4",
+                  "R5",
+                  "R6",
+                  "R7",
+                  "R8",
+                  "R9",
+                  "R10",
+                  "R11"
+                ]
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U1",
+                  "type": "counter",
+                  "x": 440,
+                  "y": 305,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 1"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U2",
+                  "type": "counter",
+                  "x": 486,
+                  "y": 305,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 2"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U3",
+                  "type": "counter",
+                  "x": 532,
+                  "y": 305,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 3"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U4",
+                  "type": "counter",
+                  "x": 578,
+                  "y": 305,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 4"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U5",
+                  "type": "counter",
+                  "x": 624,
+                  "y": 305,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 5"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U6",
+                  "type": "counter",
+                  "x": 440,
+                  "y": 259,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 6"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U7",
+                  "type": "counter",
+                  "x": 486,
+                  "y": 259,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 7"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "U8",
+                  "type": "counter",
+                  "x": 532,
+                  "y": 259,
+                  "size": 40,
+                  "shape": "disc",
+                  "label": "1",
+                  "color": "teal",
+                  "a11y": "Unit 8"
+                },
+                "animate": "none"
+              },
+              {
+                "cmd": "write",
+                "target": "eq",
+                "text": "2x = 8"
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "nothing",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "remL"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "remR"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              "feedback": "Nothing has been removed yet. Tap a unit to take it off the scale."
+            },
+            {
+              "id": "one-side",
+              "when": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "remL"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "remR"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Changes one side of the equation only",
+              "feedback": "You took units from one side only.",
+              "goto": "hint-balance"
+            },
+            {
+              "id": "unequal",
+              "when": {
+                "op": "neq",
+                "args": [
+                  {
+                    "var": "remL"
+                  },
+                  {
+                    "var": "remR"
+                  }
+                ]
+              },
+              "misconception": "Removes different amounts from the two sides",
+              "feedback": "The two sides lost different amounts.",
+              "goto": "hint-balance"
+            },
+            {
+              "id": "not-all",
+              "when": {
+                "op": "lt",
+                "args": [
+                  {
+                    "var": "remL"
+                  },
+                  3
+                ]
+              },
+              "feedback": "Still balanced, but loose units are left beside the boxes. Take away all 3, from both sides."
+            }
+          ],
+          "fallback": {
+            "feedback": "Whatever you take from one side, take from the other side too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint-balance",
+      "title": "Hint: the scale tips",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "tips",
+          "narration": "A scale only stays level when both sides change by the same amount. Right now it tips.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "style",
+                  "target": "beam",
+                  "color": "muted",
+                  "dash": true
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tilt",
+                    "type": "line",
+                    "x": 110,
+                    "y": 330,
+                    "x2": 690,
+                    "y2": 330,
+                    "color": "orange",
+                    "strokeWidth": 7,
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          330,
+                          {
+                            "op": "mul",
+                            "args": [
+                              7,
+                              {
+                                "op": "max",
+                                "args": [
+                                  -4,
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      4,
+                                      {
+                                        "op": "sub",
+                                        "args": [
+                                          {
+                                            "var": "remL"
+                                          },
+                                          {
+                                            "var": "remR"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y2": {
+                        "op": "add",
+                        "args": [
+                          330,
+                          {
+                            "op": "mul",
+                            "args": [
+                              7,
+                              {
+                                "op": "max",
+                                "args": [
+                                  -4,
+                                  {
+                                    "op": "min",
+                                    "args": [
+                                      4,
+                                      {
+                                        "op": "sub",
+                                        "args": [
+                                          {
+                                            "var": "remL"
+                                          },
+                                          {
+                                            "var": "remR"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tiltNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "",
+                    "size": 26,
+                    "color": "orange",
+                    "bind": {
+                      "text": {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "gt",
+                            "args": [
+                              {
+                                "var": "remL"
+                              },
+                              {
+                                "var": "remR"
+                              }
+                            ]
+                          },
+                          "The left side is lighter",
+                          "The right side is lighter"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "same",
+          "narration": "Take the same number of units from each side, and it balances again."
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Share equally",
+      "kind": "main",
+      "next": "transfer",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "trays",
+          "narration": "Both boxes hide the same number, so the 8 units must be shared equally between them.",
+          "cues": [
+            {
+              "atText": "shared equally",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "trayA",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 430,
+                    "width": 270,
+                    "height": 120,
+                    "rx": 14,
+                    "color": "orange",
+                    "dash": true,
+                    "strokeWidth": 3
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "trayB",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 430,
+                    "width": 270,
+                    "height": 120,
+                    "rx": 14,
+                    "color": "orange",
+                    "dash": true,
+                    "strokeWidth": 3
+                  }
+                },
+                {
+                  "cmd": "label",
+                  "id": "trayAlbl",
+                  "target": "trayA",
+                  "text": "share of the first x",
+                  "side": "bottom",
+                  "gap": 4,
+                  "size": 20,
+                  "color": "orange"
+                },
+                {
+                  "cmd": "label",
+                  "id": "trayBlbl",
+                  "target": "trayB",
+                  "text": "share of the second x",
+                  "side": "bottom",
+                  "gap": 4,
+                  "size": 20,
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-share",
+          "prompt": "Drag all 8 units into the two trays so that each box gets the same share.",
+          "interactions": [
+            {
+              "type": "drag",
+              "id": "drag-units",
+              "targets": [
+                "U1",
+                "U2",
+                "U3",
+                "U4",
+                "U5",
+                "U6",
+                "U7",
+                "U8"
+              ],
+              "zones": [
+                {
+                  "id": "zA",
+                  "target": "trayA",
+                  "variable": "inA"
+                },
+                {
+                  "id": "zB",
+                  "target": "trayB",
+                  "variable": "inB"
+                }
+              ]
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 400
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "inA"
+                  },
+                  4
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "inB"
+                  },
+                  4
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "4 units for each box, so x equals 4.",
+            "do": [
+              {
+                "cmd": "write",
+                "target": "eq",
+                "text": "x = 4"
+              },
+              {
+                "cmd": "highlight",
+                "target": [
+                  "xbox1",
+                  "xbox2"
+                ],
+                "color": "teal"
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "left-over",
+              "when": {
+                "op": "lt",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "var": "inA"
+                      },
+                      {
+                        "var": "inB"
+                      }
+                    ]
+                  },
+                  8
+                ]
+              },
+              "feedback": "Some units are still on the scale. Share out all 8."
+            },
+            {
+              "id": "unequal-share",
+              "when": {
+                "op": "neq",
+                "args": [
+                  {
+                    "var": "inA"
+                  },
+                  {
+                    "var": "inB"
+                  }
+                ]
+              },
+              "misconception": "Gives identical unknowns different values",
+              "feedback": "The trays hold different amounts, but both boxes hide the same number.",
+              "goto": "hint-equal"
+            }
+          ],
+          "fallback": {
+            "feedback": "Each tray needs the same number of units."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "check",
+          "narration": "Check it in the first equation: 2 times 4 is 8, plus 3 is 11. The scale agrees.",
+          "cues": [
+            {
+              "atText": "2 times 4",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "check",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "2 × 4 + 3 = 11  ✓",
+                    "size": 30,
+                    "style": "math",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hint-equal",
+      "title": "Hint: the same x",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "same-x",
+          "narration": "Both boxes carry the same letter. They hide the same number, so their shares must match.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "xbox1",
+                    "xbox2"
+                  ],
+                  "color": "orange"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cntA",
+                    "type": "text",
+                    "x": 245,
+                    "y": 415,
+                    "text": "",
+                    "size": 24,
+                    "color": "orange",
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "inA"
+                              }
+                            ]
+                          },
+                          " in this tray"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cntB",
+                    "type": "text",
+                    "x": 555,
+                    "y": 415,
+                    "text": "",
+                    "size": 24,
+                    "color": "orange",
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "inB"
+                              }
+                            ]
+                          },
+                          " in this tray"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "even-out",
+          "narration": "Move units from the fuller tray until the two trays hold equal amounts."
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "On your own: a new scale, then symbols only",
+      "kind": "main",
+      "enter": {
+        "board": "clear",
+        "transition": "fade"
+      },
+      "objects": [
+        {
+          "id": "tfulcrum",
+          "type": "polygon",
+          "x": 400,
+          "y": 330,
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              -34,
+              64
+            ],
+            [
+              34,
+              64
+            ]
+          ],
+          "color": "ink",
+          "fill": "ink",
+          "fillOpacity": 0.08,
+          "strokeWidth": 4
+        },
+        {
+          "id": "tbeam",
+          "type": "line",
+          "x": 110,
+          "y": 330,
+          "x2": 690,
+          "y2": 330,
+          "color": "ink",
+          "strokeWidth": 7
+        },
+        {
+          "id": "tx1",
+          "type": "counter",
+          "x": 150,
+          "y": 296,
+          "size": 60,
+          "shape": "box",
+          "label": "x",
+          "color": "orange"
+        },
+        {
+          "id": "tx2",
+          "type": "counter",
+          "x": 218,
+          "y": 296,
+          "size": 60,
+          "shape": "box",
+          "label": "x",
+          "color": "orange"
+        },
+        {
+          "id": "tx3",
+          "type": "counter",
+          "x": 286,
+          "y": 296,
+          "size": 60,
+          "shape": "box",
+          "label": "x",
+          "color": "orange"
+        },
+        {
+          "id": "tL1",
+          "type": "counter",
+          "x": 350,
+          "y": 305,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 1"
+        },
+        {
+          "id": "tL2",
+          "type": "counter",
+          "x": 350,
+          "y": 259,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 2"
+        },
+        {
+          "id": "tR1",
+          "type": "counter",
+          "x": 440,
+          "y": 305,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 1"
+        },
+        {
+          "id": "tR2",
+          "type": "counter",
+          "x": 486,
+          "y": 305,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 2"
+        },
+        {
+          "id": "tR3",
+          "type": "counter",
+          "x": 532,
+          "y": 305,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 3"
+        },
+        {
+          "id": "tR4",
+          "type": "counter",
+          "x": 578,
+          "y": 305,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 4"
+        },
+        {
+          "id": "tR5",
+          "type": "counter",
+          "x": 624,
+          "y": 305,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 5"
+        },
+        {
+          "id": "tR6",
+          "type": "counter",
+          "x": 440,
+          "y": 259,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 6"
+        },
+        {
+          "id": "tR7",
+          "type": "counter",
+          "x": 486,
+          "y": 259,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 7"
+        },
+        {
+          "id": "tR8",
+          "type": "counter",
+          "x": 532,
+          "y": 259,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 8"
+        },
+        {
+          "id": "tR9",
+          "type": "counter",
+          "x": 578,
+          "y": 259,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 9"
+        },
+        {
+          "id": "tR10",
+          "type": "counter",
+          "x": 624,
+          "y": 259,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 10"
+        },
+        {
+          "id": "tR11",
+          "type": "counter",
+          "x": 440,
+          "y": 213,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 11"
+        },
+        {
+          "id": "tR12",
+          "type": "counter",
+          "x": 486,
+          "y": 213,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 12"
+        },
+        {
+          "id": "tR13",
+          "type": "counter",
+          "x": 532,
+          "y": 213,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 13"
+        },
+        {
+          "id": "tR14",
+          "type": "counter",
+          "x": 578,
+          "y": 213,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 14"
+        },
+        {
+          "id": "tR15",
+          "type": "counter",
+          "x": 624,
+          "y": 213,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 15"
+        },
+        {
+          "id": "tR16",
+          "type": "counter",
+          "x": 440,
+          "y": 167,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 16"
+        },
+        {
+          "id": "tR17",
+          "type": "counter",
+          "x": 486,
+          "y": 167,
+          "size": 40,
+          "shape": "disc",
+          "label": "1",
+          "color": "teal",
+          "a11y": "Unit 17"
+        },
+        {
+          "id": "teq",
+          "type": "text",
+          "x": 400,
+          "y": 70,
+          "text": "3x + 2 = 17",
+          "size": 44,
+          "style": "math",
+          "color": "ink"
+        }
+      ],
+      "steps": [
+        {
+          "type": "beat",
+          "id": "new-scale",
+          "narration": "A new scale, for you to solve alone: 3 x plus 2 equals 17. You can tap units away to help you think."
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-transfer",
+          "transfer": true,
+          "prompt": "What number is hiding in each box? Type the value of x.",
+          "interactions": [
+            {
+              "type": "tap",
+              "id": "ttap-left",
+              "variable": "tRemL",
+              "targets": [
+                "tL1",
+                "tL2"
+              ],
+              "action": "remove"
+            },
+            {
+              "type": "tap",
+              "id": "ttap-right",
+              "variable": "tRemR",
+              "targets": [
+                "tR1",
+                "tR2",
+                "tR3",
+                "tR4",
+                "tR5",
+                "tR6",
+                "tR7",
+                "tR8",
+                "tR9",
+                "tR10",
+                "tR11",
+                "tR12",
+                "tR13",
+                "tR14",
+                "tR15",
+                "tR16",
+                "tR17"
+              ],
+              "action": "remove"
+            },
+            {
+              "type": "entry",
+              "id": "x-entry",
+              "variable": "xAns",
+              "kind": "number",
+              "x": 400,
+              "y": 470,
+              "label": "x ="
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 545
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "var": "xAns"
+              },
+              5
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes, x equals 5. Three boxes of 5 make 15, and 2 more makes 17.",
+            "do": [
+              {
+                "cmd": "write",
+                "target": "teq",
+                "text": "x = 5"
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "undivided",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "xAns"
+                  },
+                  15
+                ]
+              },
+              "misconception": "Stops after subtracting and does not divide",
+              "feedback": "That is what all three boxes hold together. A single box holds less."
+            },
+            {
+              "id": "divided-first",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "xAns"
+                  },
+                  5.67,
+                  0.08
+                ]
+              },
+              "misconception": "Divides before removing the constant",
+              "feedback": "You shared out every unit on the right, but the loose units on the left have to go first."
+            }
+          ],
+          "fallback": {
+            "feedback": "Undo one step at a time. First remove the loose units from both sides, then share what is left equally among the boxes."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "symbols",
+          "narration": "One more, with no scale to touch. Keep the balance in your head: 4 x plus 5 equals 29.",
+          "cues": [
+            {
+              "at": 0.1,
+              "do": [
+                {
+                  "cmd": "clear"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "4x + 5 = 29",
+                    "size": 52,
+                    "style": "math",
+                    "color": "ink"
+                  },
+                  "animate": "fade",
+                  "duration": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-symbols",
+          "transfer": true,
+          "prompt": "Solve it in two lines. Type what 4x equals, then the value of x.",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "line1",
+              "variable": "s1Ans",
+              "kind": "number",
+              "x": 400,
+              "y": 250,
+              "label": "4x ="
+            },
+            {
+              "type": "entry",
+              "id": "line2",
+              "variable": "x2Ans",
+              "kind": "number",
+              "x": 400,
+              "y": 400,
+              "label": "x ="
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 495
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "s1Ans"
+                  },
+                  24
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "x2Ans"
+                  },
+                  6
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. 4x equals 24, so x equals 6. Check in the first equation: 4 times 6 is 24, plus 5 is 29.",
+            "do": [
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "l1",
+                  "type": "text",
+                  "x": 400,
+                  "y": 250,
+                  "text": "4x = 24",
+                  "size": 40,
+                  "style": "math",
+                  "color": "ink"
+                }
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "l2",
+                  "type": "text",
+                  "x": 400,
+                  "y": 350,
+                  "text": "x = 6",
+                  "size": 40,
+                  "style": "math",
+                  "color": "teal"
+                }
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "l3",
+                  "type": "text",
+                  "x": 400,
+                  "y": 470,
+                  "text": "Check: 4 × 6 + 5 = 29",
+                  "size": 28,
+                  "style": "math",
+                  "color": "orange"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "added",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "s1Ans"
+                  },
+                  34
+                ]
+              },
+              "misconception": "Adds the constant to the other side instead of removing it from both",
+              "feedback": "Adding 5 on the right would tip the scale. What undoes the plus 5 on the left, and what must then happen on the right?"
+            },
+            {
+              "id": "divided-first",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "x2Ans"
+                  },
+                  7.25,
+                  0.01
+                ]
+              },
+              "misconception": "Divides before removing the constant",
+              "feedback": "You shared all 29 among the four x, but the loose 5 is still on the left. Remove it from both sides first."
+            },
+            {
+              "id": "first-line",
+              "when": {
+                "op": "neq",
+                "args": [
+                  {
+                    "var": "s1Ans"
+                  },
+                  24
+                ]
+              },
+              "feedback": "Look at the first line again. Take the loose 5 away from both sides. What is left on the right?"
+            },
+            {
+              "id": "undivided",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "x2Ans"
+                  },
+                  {
+                    "var": "s1Ans"
+                  }
+                ]
+              },
+              "misconception": "Stops after subtracting and does not divide",
+              "feedback": "The first line is right, but that is what all four x are worth together. One x is a smaller share."
+            }
+          ],
+          "fallback": {
+            "feedback": "The first line is right. Now share that amount equally among the four x."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "wrap",
+          "narration": "To solve an equation, keep the balance. Do the same thing to both sides until the unknown stands alone, then check your answer in the equation you started with."
+        }
+      ]
+    }
+  ]
+}

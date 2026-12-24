@@ -1,0 +1,1581 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-fmp10-linear",
+  "title": "Slope and equations of lines",
+  "meta": {
+    "skillId": "fmp10-linear",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "9-linear",
+      "9-equations"
+    ],
+    "objectives": [
+      "Compute a line's slope as rise over run from two points on a grid",
+      "Convert a point-slope equation into slope-intercept form and read off b",
+      "Read a slope and a y-intercept from a drawn line and match it to y = mx + b"
+    ],
+    "summary": "Students measure rise over run on one grid, then turn y - 7 = 3(x - 2) into y = 3x + 1, then read slope and y-intercept off a drawn line to pick its equation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Slope and equations of lines",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is one grid with two marked points. A is at negative two, five. B is at four, negative seven.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 560,
+                    "height": 320,
+                    "xMin": -4,
+                    "xMax": 8,
+                    "yMin": -8,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptA",
+                    "type": "circle",
+                    "x": 213,
+                    "y": 120,
+                    "r": 7,
+                    "color": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "point A at negative two, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptB",
+                    "type": "circle",
+                    "x": 493,
+                    "y": 360,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "point B at four, negative seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA",
+                    "type": "text",
+                    "x": 213,
+                    "y": 96,
+                    "text": "A(-2, 5)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB",
+                    "type": "text",
+                    "x": 493,
+                    "y": 384,
+                    "text": "B(4, -7)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ptA",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "ptB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Slope is rise over run. The run is the change in x, and the rise is the change in y.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "runSeg",
+                    "type": "line",
+                    "x": 213,
+                    "y": 360,
+                    "x2": 493,
+                    "y2": 360,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "horizontal run from x equals negative two to x equals four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riseSeg",
+                    "type": "line",
+                    "x": 493,
+                    "y": 360,
+                    "x2": 493,
+                    "y2": 120,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "vertical rise from y equals negative seven to y equals five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "runLab",
+                    "type": "text",
+                    "x": 353,
+                    "y": 384,
+                    "text": "run = 6",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riseLab",
+                    "type": "text",
+                    "x": 545,
+                    "y": 240,
+                    "text": "rise = -12",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "runSeg",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "riseSeg",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Going from A to B, y drops twelve while x grows six. The slope is negative twelve over six, which is negative two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frac",
+                    "type": "fraction",
+                    "x": 660,
+                    "y": 130,
+                    "num": "-12",
+                    "den": "6",
+                    "size": 26,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mVal",
+                    "type": "text",
+                    "x": 660,
+                    "y": 210,
+                    "text": "m = -2",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "frac",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now draw the line through A and B. It falls two units for every one unit you move right.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineAB",
+                    "type": "line",
+                    "x": 213,
+                    "y": 120,
+                    "x2": 493,
+                    "y2": 360,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line through A and B falling from left to right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "lineAB",
+                  "color": "ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Slope alone does not fix a line. The y-intercept b does. This line crosses the y-axis at one, so the equation is y equals negative two x plus one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bPt",
+                    "type": "circle",
+                    "x": 307,
+                    "y": 200,
+                    "r": 7,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "y-intercept at zero, one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bLab",
+                    "type": "text",
+                    "x": 355,
+                    "y": 186,
+                    "text": "b = 1",
+                    "size": 18,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqn",
+                    "type": "text",
+                    "x": 660,
+                    "y": 270,
+                    "text": "y = -2x + 1",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bPt",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "eqn",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: rise, run, slope",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This grid shows P at zero, one and Q at three, seven. Tap the horizontal run segment and the vertical rise segment, then type the slope of line PQ.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 560,
+                    "height": 320,
+                    "xMin": -2,
+                    "xMax": 8,
+                    "yMin": -2,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gP",
+                    "type": "circle",
+                    "x": 232,
+                    "y": 284,
+                    "r": 7,
+                    "color": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "point P at zero, one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gQ",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 92,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "point Q at three, seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPlab",
+                    "type": "text",
+                    "x": 232,
+                    "y": 308,
+                    "text": "P(0, 1)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gQlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 68,
+                    "text": "Q(3, 7)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gRun",
+                    "type": "line",
+                    "x": 232,
+                    "y": 284,
+                    "x2": 400,
+                    "y2": 284,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "horizontal run segment from x equals zero to x equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gRise",
+                    "type": "line",
+                    "x": 400,
+                    "y": 284,
+                    "x2": 400,
+                    "y2": 92,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "vertical rise segment from y equals one to y equals seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDiag",
+                    "type": "line",
+                    "x": 232,
+                    "y": 284,
+                    "x2": 400,
+                    "y2": 92,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "dashed segment from P to Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the run segment and the rise segment, then type the slope of line PQ.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gRun",
+                "gRise",
+                "gDiag"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Slope m",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gRun"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gRise"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The run is three and the rise is six, so m equals six over three, which is two. The dashed segment is the line itself, not a leg of the slope triangle."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Slope compares a vertical change with a horizontal change. Pick the two legs of the right triangle, not the slanted line.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a grid from zero, zero to two, four, the run is two and the rise is four. Which two segments form that triangle?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 80,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": -1,
+                    "xMax": 5,
+                    "yMin": -1,
+                    "yMax": 5,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRun",
+                    "type": "line",
+                    "x": 267,
+                    "y": 313,
+                    "x2": 400,
+                    "y2": 313,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "horizontal run of two units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRise",
+                    "type": "line",
+                    "x": 400,
+                    "y": 313,
+                    "x2": 400,
+                    "y2": 127,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "vertical rise of four units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "run 2, rise 4",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: equation from slope and point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A line has slope three and passes through the point two, seven. Start from y minus seven equals three times x minus two and simplify to slope-intercept form.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 560,
+                    "height": 320,
+                    "xMin": -2,
+                    "xMax": 6,
+                    "yMin": -2,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tLine",
+                    "type": "line",
+                    "x": 260,
+                    "y": 300,
+                    "x2": 400,
+                    "y2": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line with slope three crossing the y-axis at one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tPt",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 140,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "point at two, seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 116,
+                    "text": "(2, 7)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tSlope",
+                    "type": "text",
+                    "x": 660,
+                    "y": 110,
+                    "text": "m = 3",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tForm",
+                    "type": "text",
+                    "x": 660,
+                    "y": 160,
+                    "text": "y - 7 = 3(x - 2)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Rewrite y minus seven equals three times x minus two in the form y = mx + b, then type the value of b.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "y-intercept b",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Expanding gives y minus seven equals three x minus six, so y equals three x plus one and b is one. The line crosses the y-axis one unit below the given point."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -1,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the sign when you distribute. Three times negative two is negative six, and moving it across gives plus one, not minus one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  7,
+                  1e-05
+                ]
+              },
+              "feedback": "Seven is the y-value of the given point, not the y-intercept. Substitute x equals zero into the simplified equation.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  13,
+                  1e-05
+                ]
+              },
+              "feedback": "That comes from adding six instead of subtracting it. Solve y equals three x minus six plus seven carefully.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Distribute the three first, then isolate y by moving the constant to the other side.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For slope two through one, three: y minus three equals two times x minus one becomes y equals two x plus one, so b is one. Do the same steps with your numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2ax",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 80,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": -1,
+                    "xMax": 5,
+                    "yMin": -1,
+                    "yMax": 7,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Line",
+                    "type": "line",
+                    "x": 267,
+                    "y": 290,
+                    "x2": 333,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line with slope two crossing the y-axis at one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Pt",
+                    "type": "circle",
+                    "x": 333,
+                    "y": 220,
+                    "r": 6,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "point at one, three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2B",
+                    "type": "circle",
+                    "x": 267,
+                    "y": 290,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "y-intercept at zero, one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "y = 2x + 1",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: match the graph",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This line is already drawn on the grid. Read its y-intercept and its slope from the picture, then choose the equation that matches.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 560,
+                    "height": 320,
+                    "xMin": -4,
+                    "xMax": 8,
+                    "yMin": -4,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLine",
+                    "type": "line",
+                    "x": 307,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 113,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line crossing the y-axis at two and rising two units for every one unit right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sB",
+                    "type": "circle",
+                    "x": 307,
+                    "y": 220,
+                    "r": 7,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "y-intercept at zero, two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBLab",
+                    "type": "text",
+                    "x": 355,
+                    "y": 206,
+                    "text": "b = 2",
+                    "size": 18,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sP",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 113,
+                    "r": 7,
+                    "color": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "point at two, six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sPLab",
+                    "type": "text",
+                    "x": 448,
+                    "y": 100,
+                    "text": "(2, 6)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optA",
+                    "type": "text",
+                    "x": 200,
+                    "y": 440,
+                    "text": "y = 2x + 2",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "option A, y equals two x plus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optB",
+                    "type": "text",
+                    "x": 400,
+                    "y": 440,
+                    "text": "y = -2x + 2",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "option B, y equals negative two x plus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optC",
+                    "type": "text",
+                    "x": 600,
+                    "y": 440,
+                    "text": "y = 2x - 2",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle",
+                    "a11y": "option C, y equals two x minus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the equation whose line has the same y-intercept and the same slope as the drawn line.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "optA",
+                "optB",
+                "optC"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "optA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The line crosses the y-axis at two and rises two units for every one unit right, so m is two and b is two. That gives y equals two x plus two."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check two things separately: where the line meets the y-axis, and whether it rises or falls as x increases.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A line that rises from left to right has a positive slope. A line crossing above the origin has a positive y-intercept. Compare each option to the picture on those two features.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ax",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 80,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": -2,
+                    "xMax": 4,
+                    "yMin": -2,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Line",
+                    "type": "line",
+                    "x": 333,
+                    "y": 255,
+                    "x2": 467,
+                    "y2": 115,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line rising from left to right and crossing the y-axis above the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3B",
+                    "type": "circle",
+                    "x": 333,
+                    "y": 255,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "y-intercept at zero, one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 390,
+                    "text": "rises, crosses above origin",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2318 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-arrays",
+  "title": "Uses of Multidimensional Arrays: Indexing and Row-Major Storage",
+  "meta": {
+    "skillId": "c12-arrays",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c11-arrays"
+    ],
+    "objectives": [
+      "Read and write a cell of a 2-D array using its row and column index pair",
+      "Compute the number of entries in an m-by-n array from its dimensions",
+      "Convert a row-major (row, column) index pair into a single flat-array index"
+    ],
+    "summary": "A 3x4 grid is drawn as a table of cells. Students read A[row][col], count entries from dimensions, and convert an index pair to a flat row-major index 4i+j.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Uses of Multidimensional Arrays: Indexing and Row-Major Storage",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A multidimensional array is a grid of cells, and each cell is addressed by a row and a column. Here is a 3-by-4 array named A. It has 3 rows and 4 columns.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblA",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "A = 3 rows x 4 cols",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 110,
+                    "cols": 4,
+                    "rows": 3,
+                    "cell": 70,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "3 by 4 grid of cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c00",
+                    "type": "text",
+                    "x": 155,
+                    "y": 145,
+                    "text": "A[0][0]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c01",
+                    "type": "text",
+                    "x": 225,
+                    "y": 145,
+                    "text": "A[0][1]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c02",
+                    "type": "text",
+                    "x": 295,
+                    "y": 145,
+                    "text": "A[0][2]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c03",
+                    "type": "text",
+                    "x": 365,
+                    "y": 145,
+                    "text": "A[0][3]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c10",
+                    "type": "text",
+                    "x": 155,
+                    "y": 215,
+                    "text": "A[1][0]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c11",
+                    "type": "text",
+                    "x": 225,
+                    "y": 215,
+                    "text": "A[1][1]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c12",
+                    "type": "text",
+                    "x": 295,
+                    "y": 215,
+                    "text": "A[1][2]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c13",
+                    "type": "text",
+                    "x": 365,
+                    "y": 215,
+                    "text": "A[1][3]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c20",
+                    "type": "text",
+                    "x": 155,
+                    "y": 285,
+                    "text": "A[2][0]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c21",
+                    "type": "text",
+                    "x": 225,
+                    "y": 285,
+                    "text": "A[2][1]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c22",
+                    "type": "text",
+                    "x": 295,
+                    "y": 285,
+                    "text": "A[2][2]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c23",
+                    "type": "text",
+                    "x": 365,
+                    "y": 285,
+                    "text": "A[2][3]",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowlab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 215,
+                    "text": "row index first",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "collab",
+                    "type": "text",
+                    "x": 120,
+                    "y": 90,
+                    "text": "column index second",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c20",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The entry in row 2, column 0 is written A[2][0]. Row index first, column index second. Both counts start at zero.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note1",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "A[2][0] = row 2, col 0",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 200,
+                    "text": "rows 0,1,2  cols 0..3",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c20",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The size of the array is the product of its dimensions. Three rows times four columns is twelve entries.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note3",
+                    "type": "text",
+                    "x": 470,
+                    "y": 260,
+                    "text": "3 x 4 = 12 entries",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note4",
+                    "type": "text",
+                    "x": 470,
+                    "y": 310,
+                    "text": "count cells, not indices",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "g1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "In memory the grid is stored as one long row-major list. Row 0 fills the first four slots, then row 1, then row 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flat",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 400,
+                    "cols": 12,
+                    "rows": 1,
+                    "cell": 48,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "flat array of twelve slots"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f0",
+                    "type": "text",
+                    "x": 144,
+                    "y": 424,
+                    "text": "0",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1",
+                    "type": "text",
+                    "x": 192,
+                    "y": 424,
+                    "text": "1",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2",
+                    "type": "text",
+                    "x": 240,
+                    "y": 424,
+                    "text": "2",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3",
+                    "type": "text",
+                    "x": 288,
+                    "y": 424,
+                    "text": "3",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f4",
+                    "type": "text",
+                    "x": 336,
+                    "y": 424,
+                    "text": "4",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f5",
+                    "type": "text",
+                    "x": 384,
+                    "y": 424,
+                    "text": "5",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f6",
+                    "type": "text",
+                    "x": 432,
+                    "y": 424,
+                    "text": "6",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f7",
+                    "type": "text",
+                    "x": 480,
+                    "y": 424,
+                    "text": "7",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f8",
+                    "type": "text",
+                    "x": 528,
+                    "y": 424,
+                    "text": "8",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f9",
+                    "type": "text",
+                    "x": 576,
+                    "y": 424,
+                    "text": "9",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f10",
+                    "type": "text",
+                    "x": 624,
+                    "y": 424,
+                    "text": "10",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f11",
+                    "type": "text",
+                    "x": 672,
+                    "y": 424,
+                    "text": "11",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flatlab",
+                    "type": "text",
+                    "x": 120,
+                    "y": 380,
+                    "text": "flat array, row-major",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f8",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Each full row skips four slots, so the flat index is four times the row plus the column. For A[2][0] that is eight plus zero, slot eight.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "formula",
+                    "type": "text",
+                    "x": 120,
+                    "y": 480,
+                    "text": "flat = 4i + j",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "check",
+                    "type": "text",
+                    "x": 120,
+                    "y": 520,
+                    "text": "A[2][0] -> 4(2)+0 = 8",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f8",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read a cell and count entries",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This grid is a 4-by-3 array B: four rows and three columns. Tap the cell that holds the entry in row 2, column 1. Then type how many entries B has in total.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblB",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "B = 4 rows x 3 cols",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb",
+                    "type": "grid",
+                    "x": 140,
+                    "y": 110,
+                    "cols": 3,
+                    "rows": 4,
+                    "cell": 70,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "4 by 3 grid of cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b00",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 110,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 0 column 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b01",
+                    "type": "rect",
+                    "x": 210,
+                    "y": 110,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 0 column 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b02",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 110,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 0 column 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b10",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 180,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 1 column 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b11",
+                    "type": "rect",
+                    "x": 210,
+                    "y": 180,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 1 column 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b12",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 180,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 1 column 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b20",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 250,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 2 column 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b21",
+                    "type": "rect",
+                    "x": 210,
+                    "y": 250,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 2 column 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b22",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 250,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 2 column 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b30",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 320,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 3 column 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b31",
+                    "type": "rect",
+                    "x": 210,
+                    "y": 320,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 3 column 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b32",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 320,
+                    "width": 70,
+                    "height": 70,
+                    "fill": "paper",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 0,
+                    "a11y": "row 3 column 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rlab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 250,
+                    "text": "rows 0-3",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "clab",
+                    "type": "text",
+                    "x": 140,
+                    "y": 90,
+                    "text": "cols 0-2",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the cell for row 2, column 1, then type the total number of entries in B.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "b00",
+                "b01",
+                "b02",
+                "b10",
+                "b11",
+                "b12",
+                "b20",
+                "b21",
+                "b22",
+                "b30",
+                "b31",
+                "b32"
+              ],
+              "max": 12
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Total entries in B",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b21"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  12,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: row index 2 and column index 1 give B[2][1], and 4 rows times 3 columns is 12 entries."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count rows down from zero to reach row 2, then columns across from zero to reach column 1. For the total, multiply the number of rows by the number of columns.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a 2-by-5 array, the entry in row 1, column 3 is in the second row, fourth cell across. The array holds 2 times 5 entries.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 120,
+                    "cols": 5,
+                    "rows": 2,
+                    "cell": 60,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "2 by 5 grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 200,
+                    "y": 90,
+                    "text": "2 rows x 5 cols",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr",
+                    "type": "text",
+                    "x": 200,
+                    "y": 270,
+                    "text": "row index first",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "text",
+                    "x": 200,
+                    "y": 300,
+                    "text": "column index second",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: flat index in row-major order",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This array C has 5 rows and 6 columns, stored row-major in one flat list. Use the picture to work out which single flat index holds C[3][2].",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblC",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "C = 5 rows x 6 cols",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc",
+                    "type": "grid",
+                    "x": 100,
+                    "y": 110,
+                    "cols": 6,
+                    "rows": 5,
+                    "cell": 52,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "5 by 6 grid of cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "row3",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 266,
+                    "width": 312,
+                    "height": 52,
+                    "fill": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 0,
+                    "a11y": "row 3 highlighted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cell32",
+                    "type": "rect",
+                    "x": 204,
+                    "y": 266,
+                    "width": 52,
+                    "height": 52,
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "row 3 column 2 cell"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3lab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 296,
+                    "text": "row 3",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2lab",
+                    "type": "text",
+                    "x": 204,
+                    "y": 100,
+                    "text": "col 2",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flatc",
+                    "type": "grid",
+                    "x": 100,
+                    "y": 400,
+                    "cols": 6,
+                    "rows": 1,
+                    "cell": 52,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "one row of six slots"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flab",
+                    "type": "text",
+                    "x": 100,
+                    "y": 380,
+                    "text": "one row = 6 slots",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hintline",
+                    "type": "text",
+                    "x": 460,
+                    "y": 200,
+                    "text": "each row skips 6 slots",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hintline2",
+                    "type": "text",
+                    "x": 460,
+                    "y": 240,
+                    "text": "then step along the row",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Type the single flat index that stores C[3][2] in row-major order.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Flat index of C[3][2]",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              20,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: rows 0 to 2 hold 3 times 6 equals 18 slots, then 2 more along row 3 gives index 20. That matches 6i + j."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  32,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied the row by the column count, then added the row again. Add the column offset once, not the row.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the two indices directly. Each completed row skips a whole row of slots, not one slot.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  21,
+                  1e-05
+                ]
+              },
+              "feedback": "You counted the target cell as one past its own position. The first cell of a row sits at the row's starting slot.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count how many complete rows come before row 3, multiply by the row length, then add the column offset.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a 4-by-7 array, find the flat index of D[2][5] by skipping two full rows of 7 slots, then moving 5 slots along.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg2",
+                    "type": "grid",
+                    "x": 160,
+                    "y": 120,
+                    "cols": 7,
+                    "rows": 4,
+                    "cell": 44,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "4 by 7 grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "text",
+                    "x": 160,
+                    "y": 90,
+                    "text": "4 rows x 7 cols",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb2",
+                    "type": "text",
+                    "x": 160,
+                    "y": 330,
+                    "text": "skip whole rows first",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb3",
+                    "type": "text",
+                    "x": 160,
+                    "y": 360,
+                    "text": "then add the column",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: choose the dimensions that fit",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A seating chart must store 24 seats, with exactly 4 seats in every row. The grid shows the shape that works. Tap the two dimension labels that describe this array, then type how many rows it has.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblS",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "24 seats, 4 per row",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 110,
+                    "cols": 4,
+                    "rows": 6,
+                    "cell": 46,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "6 by 4 grid of seats"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 120,
+                    "width": 150,
+                    "height": 56,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "label 6 rows"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1t",
+                    "type": "text",
+                    "x": 475,
+                    "y": 148,
+                    "text": "6 rows",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 200,
+                    "width": 150,
+                    "height": 56,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "label 4 columns"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2t",
+                    "type": "text",
+                    "x": 475,
+                    "y": 228,
+                    "text": "4 columns",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 280,
+                    "width": 150,
+                    "height": 56,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "label 8 rows"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3t",
+                    "type": "text",
+                    "x": 475,
+                    "y": 308,
+                    "text": "8 rows",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 120,
+                    "width": 150,
+                    "height": 56,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "label 3 columns"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4t",
+                    "type": "text",
+                    "x": 655,
+                    "y": 148,
+                    "text": "3 columns",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 200,
+                    "width": 150,
+                    "height": 56,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "label 12 rows"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5t",
+                    "type": "text",
+                    "x": 655,
+                    "y": 228,
+                    "text": "12 rows",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d6",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 280,
+                    "width": 150,
+                    "height": 56,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "label 2 columns"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d6t",
+                    "type": "text",
+                    "x": 655,
+                    "y": 308,
+                    "text": "2 columns",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the two labels that give the row and column counts of this array, then type the number of rows.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "d1",
+                "d2",
+                "d3",
+                "d4",
+                "d5",
+                "d6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Number of rows",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "d1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "d2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 6 rows of 4 columns gives 6 times 4 equals 24 seats, so the dimensions are 6 by 4."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The seats per row fix the column count. Divide the total seats by that column count to get the row count, then pick the matching labels.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a chart holds 18 seats with 3 seats per row, divide 18 by 3 to get the row count. The labels would read 3 columns with that row count.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg3",
+                    "type": "grid",
+                    "x": 140,
+                    "y": 120,
+                    "cols": 3,
+                    "rows": 6,
+                    "cell": 44,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "6 by 3 grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht3",
+                    "type": "text",
+                    "x": 140,
+                    "y": 90,
+                    "text": "18 seats, 3 per row",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb4",
+                    "type": "text",
+                    "x": 140,
+                    "y": 420,
+                    "text": "rows = total / per row",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

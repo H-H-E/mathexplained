@@ -1,0 +1,2078 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-p12-polynomial",
+  "title": "Polynomial functions and equations: factors, roots and the remainder theorem",
+  "meta": {
+    "skillId": "p12-polynomial",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "p11-quadratic",
+      "p11-factor"
+    ],
+    "objectives": [
+      "Factor a cubic completely, read its roots as x-intercepts, and use the remainder theorem to evaluate a division remainder."
+    ],
+    "summary": "Factor cubics by grouping and by the factor theorem, connect factors to x-intercepts, then use f(a) to get the remainder when dividing by x - a.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 1,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Polynomial functions and equations: factors, roots and the remainder theorem",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with f of x equals x cubed minus 4x. Every term shares a factor of x, so pull it out first.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "f(x) = x^3 - 4x",
+                    "size": 30,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-step1",
+                    "type": "text",
+                    "x": 60,
+                    "y": 130,
+                    "text": "common factor x",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-fact",
+                    "type": "text",
+                    "x": 60,
+                    "y": 180,
+                    "text": "f(x) = x(x^2 - 4)",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-axes",
+                    "type": "axes",
+                    "x": 430,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -8,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d-step1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The bracket is a difference of squares, so it splits into x minus 2 and x plus 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-fact2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 240,
+                    "text": "f(x) = x(x-2)(x+2)",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 300,
+                    "text": "three linear factors",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d-fact2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Each factor gives a root: x equals 0, x equals 2, and x equals negative 2. Those are the x-intercepts.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-r0",
+                    "type": "circle",
+                    "x": 430,
+                    "y": 210,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-r2",
+                    "type": "circle",
+                    "x": 580,
+                    "y": 210,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-rm2",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 210,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-l0",
+                    "type": "text",
+                    "x": 430,
+                    "y": 240,
+                    "text": "0",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-l2",
+                    "type": "text",
+                    "x": 580,
+                    "y": 240,
+                    "text": "2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-lm2",
+                    "type": "text",
+                    "x": 280,
+                    "y": 240,
+                    "text": "-2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d-r0",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d-r2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d-rm2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now look at another cubic: g of x equals x cubed minus 2x plus 5. It has no common factor, so try dividing by x minus 2 instead.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-g-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 360,
+                    "text": "g(x) = x^3 - 2x + 5",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-g-div",
+                    "type": "text",
+                    "x": 60,
+                    "y": 405,
+                    "text": "divide by x - 2",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d-g-div",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The remainder theorem says the remainder is g of 2. Substitute 2 for every x: 8 minus 4 plus 5, which is 9.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-rem-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 450,
+                    "text": "remainder = g(2)",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-rem-eq",
+                    "type": "text",
+                    "x": 60,
+                    "y": 495,
+                    "text": "g(2) = 8 - 4 + 5 = 9",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d-rem-ans",
+                    "type": "text",
+                    "x": 60,
+                    "y": 545,
+                    "text": "remainder = 9",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d-rem-ans",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: factor and find the roots",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with g of x equals x cubed minus 9x. Factor out the common x, then split the difference of squares. Tap the three x-intercepts marked on the graph, then type the number of real roots.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "g(x) = x^3 - 9x",
+                    "size": 30,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-hintline",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "factor, then read intercepts",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-axes",
+                    "type": "axes",
+                    "x": 430,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -20,
+                    "yMax": 20,
+                    "xStep": 1,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-pm3",
+                    "type": "circle",
+                    "x": 317.5,
+                    "y": 210,
+                    "r": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-pm1",
+                    "type": "circle",
+                    "x": 392.5,
+                    "y": 210,
+                    "r": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-p0",
+                    "type": "circle",
+                    "x": 430,
+                    "y": 210,
+                    "r": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-p1",
+                    "type": "circle",
+                    "x": 467.5,
+                    "y": 210,
+                    "r": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-p2",
+                    "type": "circle",
+                    "x": 505,
+                    "y": 210,
+                    "r": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-p3",
+                    "type": "circle",
+                    "x": 542.5,
+                    "y": 210,
+                    "r": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-lm3",
+                    "type": "text",
+                    "x": 317.5,
+                    "y": 245,
+                    "text": "-3",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-lm1",
+                    "type": "text",
+                    "x": 392.5,
+                    "y": 245,
+                    "text": "-1",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-l0",
+                    "type": "text",
+                    "x": 430,
+                    "y": 245,
+                    "text": "0",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-l1",
+                    "type": "text",
+                    "x": 467.5,
+                    "y": 245,
+                    "text": "1",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-l2",
+                    "type": "text",
+                    "x": 505,
+                    "y": 245,
+                    "text": "2",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1-l3",
+                    "type": "text",
+                    "x": 542.5,
+                    "y": 245,
+                    "text": "3",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three x-intercepts of g(x) = x^3 - 9x, then enter how many real roots it has.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1-pm3",
+                "q1-pm1",
+                "q1-p0",
+                "q1-p1",
+                "q1-p2",
+                "q1-p3"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Number of real roots",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1-pm3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1-p0"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1-p3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "x(x-3)(x+3) gives roots 0, 3 and -3, so the cubic has exactly three real roots and crosses the x-axis at those three points."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Factor x out of both terms first, then treat x^2 - 9 as a difference of squares before choosing intercepts.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "A smaller cubic to try",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try the smaller cubic h(x) = x^3 - x. It factors as x(x-1)(x+1), so its intercepts sit at 0, 1 and -1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "h(x) = x^3 - x",
+                    "size": 28,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-fact",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "h(x) = x(x-1)(x+1)",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-axes",
+                    "type": "axes",
+                    "x": 430,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -6,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-a",
+                    "type": "circle",
+                    "x": 430,
+                    "y": 210,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-b",
+                    "type": "circle",
+                    "x": 530,
+                    "y": 210,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-c",
+                    "type": "circle",
+                    "x": 330,
+                    "y": 210,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1-note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 180,
+                    "text": "one intercept per factor",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Example: using the remainder theorem",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now use the remainder theorem on a different cubic. Dividing by x minus 3 means you only need f of 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "f(x) = x^3 - 2x + 5",
+                    "size": 30,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2-div",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "divide by x - 3",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2-rule",
+                    "type": "text",
+                    "x": 60,
+                    "y": 170,
+                    "text": "remainder = f(3)",
+                    "size": 26,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2-box",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 220,
+                    "width": 300,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2-boxlab",
+                    "type": "text",
+                    "x": 80,
+                    "y": 255,
+                    "text": "f(3) = 27 - 6 + 5",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2-note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 340,
+                    "text": "substitute, do not divide",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the remainder when x^3 - 2x + 5 is divided by x - 3.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Remainder",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              26,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "f(3) = 27 - 6 + 5 = 26, so the remainder is 26. The remainder theorem says the remainder equals the value of the polynomial at the root of the divisor."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted 6 from 27 but dropped the constant 5. Every term of f must be included when you substitute.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the middle term: -2 times 3 is -6, so it is subtracted, not added.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the root of the divisor, not the remainder. Substitute 3 into f and evaluate all three terms.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write f(3) with 3 in place of every x, then evaluate the three terms separately before combining.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Smaller numbers to check",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same three steps on a smaller cubic: for f(x) = x^3 + 1 divided by x - 2, write f(2) = 8 + 1. Cube the input, add the constant, and combine.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "f(x) = x^3 + 1",
+                    "size": 28,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2-div",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "divide by x - 2",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2-rule",
+                    "type": "text",
+                    "x": 60,
+                    "y": 170,
+                    "text": "remainder = f(2)",
+                    "size": 26,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2-eq",
+                    "type": "text",
+                    "x": 60,
+                    "y": 220,
+                    "text": "f(2) = 8 + 1",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2-note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 280,
+                    "text": "cube, then add the constant",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Reading a remainder from the graph",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the graph of f of x equals x cubed minus 4x plus 1. Drag the slider to move the dashed line to the root of the divisor, then read the height of the curve there.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "f(x) = x^3 - 4x + 1",
+                    "size": 30,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-div",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "divide by x - a",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-rule",
+                    "type": "text",
+                    "x": 60,
+                    "y": 170,
+                    "text": "remainder = f(a)",
+                    "size": 26,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 230,
+                    "text": "slide a, then read f(a)",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-axes",
+                    "type": "axes",
+                    "x": 430,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -6,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-c1",
+                    "type": "line",
+                    "x": 430,
+                    "y": 235,
+                    "x2": 480,
+                    "y2": 310,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-c2",
+                    "type": "line",
+                    "x": 480,
+                    "y": 310,
+                    "x2": 530,
+                    "y2": 310,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-c3",
+                    "type": "line",
+                    "x": 530,
+                    "y": 310,
+                    "x2": 580,
+                    "y2": 235,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-c4",
+                    "type": "line",
+                    "x": 580,
+                    "y": 235,
+                    "x2": 630,
+                    "y2": 85,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-c5",
+                    "type": "line",
+                    "x": 630,
+                    "y": 85,
+                    "x2": 680,
+                    "y2": 160,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-c6",
+                    "type": "line",
+                    "x": 680,
+                    "y": 160,
+                    "x2": 730,
+                    "y2": 235,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-vline",
+                    "type": "line",
+                    "x": 480,
+                    "y": 60,
+                    "x2": 480,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          430,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          430,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-dot",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 310,
+                    "r": 9,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          430,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          210,
+                          {
+                            "op": "mul",
+                            "args": [
+                              25,
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      {
+                                        "op": "mul",
+                                        "args": [
+                                          {
+                                            "var": "pick2"
+                                          },
+                                          {
+                                            "var": "pick2"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "var": "pick2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      -4,
+                                      {
+                                        "var": "pick2"
+                                      }
+                                    ]
+                                  },
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3-lab",
+                    "type": "text",
+                    "x": 480,
+                    "y": 385,
+                    "text": "x = a",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          430,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to a = 2, then enter the remainder when x^3 - 4x + 1 is divided by x - 2.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 3,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Value of a"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Remainder",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "With a = 2, f(2) = 8 - 8 + 1 = 1, so the remainder is 1. The dashed line sits at the divisor's root and the dot on the curve shows the polynomial's value there."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "You added 8 and 1 but ignored the -4x term. At x = 2 that term contributes -8.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of a, not the remainder. Substitute a into f and evaluate all three terms.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  17,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the sign of the middle term: -4 times 2 is -8, so it is subtracted from 8.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Put 2 in place of every x in x^3 - 4x + 1, then combine 8, -8 and 1.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "One simpler check",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a = 1 on a simpler cubic: for f(x) = x^3 + 2x divided by x - 1 you would evaluate f(1) = 1 + 2. The slider just picks which number goes in.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3-title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "f(x) = x^3 + 2x",
+                    "size": 28,
+                    "color": "ink",
+                    "weight": "bold",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3-div",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "divide by x - 1",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3-rule",
+                    "type": "text",
+                    "x": 60,
+                    "y": 170,
+                    "text": "remainder = f(1)",
+                    "size": 26,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3-eq",
+                    "type": "text",
+                    "x": 60,
+                    "y": 220,
+                    "text": "f(1) = 1 + 2",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3-note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 280,
+                    "text": "the slider picks the input",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

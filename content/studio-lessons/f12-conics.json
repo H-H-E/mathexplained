@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f12-conics",
+  "title": "Conics: identifying ellipses, circles and their centres",
+  "meta": {
+    "skillId": "f12-conics",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "f11-quadratic"
+    ],
+    "objectives": [
+      "Classify a conic from its standard-form equation and read off its intercepts or centre and radius",
+      "Complete the square to convert a circle equation into centre-radius form"
+    ],
+    "summary": "Read conic equations in standard form: an ellipse x²/a² + y²/b² = 1 has intercepts ±a and ±b; a circle (x−h)² + (y−k)² = r² has centre (h, k) and radius r, found by completing the square.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Conics: identifying ellipses, circles and their centres",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with the ellipse x squared over nine plus y squared over four equals one. The denominators tell you how far the curve reaches along each axis.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1ax",
+                    "type": "axes",
+                    "x": 250,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate axes from minus four to four on both axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 385,
+                    "text": "x²/9 + y²/4 = 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation x squared over nine plus y squared over four equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The square root of nine is three, so the ellipse crosses the x axis at plus and minus three. Those are the x intercepts.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1x1",
+                    "type": "circle",
+                    "x": 362.5,
+                    "y": 210,
+                    "r": 6,
+                    "fill": "orange",
+                    "a11y": "Point at x equals minus three on the x axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1x2",
+                    "type": "circle",
+                    "x": 437.5,
+                    "y": 210,
+                    "r": 6,
+                    "fill": "orange",
+                    "a11y": "Point at x equals three on the x axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1xl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "x-intercepts ±3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "x intercepts plus and minus three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d1x1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d1x2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The square root of four is two, so the ellipse crosses the y axis at plus and minus two. The larger denominator sits on the wider direction.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1y1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 135,
+                    "r": 6,
+                    "fill": "teal",
+                    "a11y": "Point at y equals two on the y axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1y2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 285,
+                    "r": 6,
+                    "fill": "teal",
+                    "a11y": "Point at y equals minus two on the y axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1yl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "y-intercepts ±2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "y intercepts plus and minus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d1y1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d1y2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a circle written as x squared plus y squared minus six x plus four y equals twelve. Group the x terms and the y terms, then complete each square.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "x² + y² − 6x + 4y = 12",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation x squared plus y squared minus six x plus four y equals twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2g",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "(x² − 6x) + (y² + 4y) = 12",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Grouped x terms and y terms equal twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "half of −6 is −3, half of 4 is 2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Half of negative six is negative three, half of four is two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Adding nine and four to both sides gives x minus three squared plus y plus two squared equals twenty five. The centre is three, negative two, and the radius is five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2f",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "(x−3)² + (y+2)² = 25",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "x minus three squared plus y plus two squared equals twenty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2r",
+                    "type": "text",
+                    "x": 400,
+                    "y": 345,
+                    "text": "centre (3, −2), radius 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Centre three comma negative two, radius five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d2f",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the ellipse",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the ellipse x squared over sixteen plus y squared over nine equals one, drawn on axes. Tap the two points where the curve crosses the x axis, then type the positive x intercept value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1ax",
+                    "type": "axes",
+                    "x": 250,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -5,
+                    "yMax": 5,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate axes from minus five to five on both axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 385,
+                    "text": "x²/16 + y²/9 = 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation x squared over sixteen plus y squared over nine equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1a",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 210,
+                    "r": 9,
+                    "fill": "orange",
+                    "a11y": "Point at x equals minus four on the x axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 9,
+                    "fill": "muted",
+                    "a11y": "Point at the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1c",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 210,
+                    "r": 9,
+                    "fill": "orange",
+                    "a11y": "Point at x equals four on the x axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1d",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 120,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "Point at y equals three on the y axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1e",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 300,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "Point at y equals minus three on the y axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two points where the ellipse meets the x axis, then enter the positive x-intercept value.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1a",
+                "q1b",
+                "q1c",
+                "q1d",
+                "q1e"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Positive x-intercept",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1c"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  4,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The x denominator is sixteen, so the curve reaches four units left and right of the origin. The y denominator nine gives three units up and down, so those points are not x intercepts."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look only along the horizontal axis. The points on the vertical axis are y intercepts, not x intercepts.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take the square root of the denominator under the x squared term. That distance is how far the curve travels sideways from the origin.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "x²/a² + y²/b² = 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Standard ellipse equation"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1s",
+                    "type": "text",
+                    "x": 400,
+                    "y": 215,
+                    "text": "sideways reach = √(x denominator)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Sideways reach equals the square root of the x denominator"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1u",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "upward reach = √(y denominator)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Upward reach equals the square root of the y denominator"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: centre and radius",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This circle is written in general form. Complete the square on the x terms and on the y terms, then give the radius.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "x² + y² − 8x + 2y = 8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation x squared plus y squared minus eight x plus two y equals eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2g",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "(x² − 8x) + (y² + 2y) = 8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Grouped x terms and y terms equal eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2h",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "half of −8 is −4, half of 2 is 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Half of negative eight is negative four, half of two is one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2n",
+                    "type": "text",
+                    "x": 400,
+                    "y": 305,
+                    "text": "square each half, add to both sides",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Square each half and add to both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Rewrite the circle in centre-radius form, then enter its radius.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Radius",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Adding sixteen and one to both sides gives x minus four squared plus y plus one squared equals twenty five. The centre is four, negative one, and the radius is the square root of twenty five."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the right-hand side after completing the square, so it equals the radius squared. Take its square root to get the radius.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "Four is the x coordinate of the centre, from half of the x coefficient. The radius comes from the square root of the completed right-hand side.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the constant you added: half of the x coefficient squared plus half of the y coefficient squared, added to the original constant.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Group the x terms and the y terms first. Then add the square of each half to both sides so each group becomes a perfect square.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "After grouping, halve each linear coefficient, square it, and add that amount to both sides. The right-hand side then equals the radius squared, so take its square root.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "(x−h)² + (y−k)² = r²",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Centre radius form of a circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2s",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "add (half of x coeff)² and (half of y coeff)²",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Add the square of half the x coefficient and the square of half the y coefficient"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2u",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "radius = √(right-hand side)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Radius equals the square root of the right hand side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: classify and read intercepts",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two conic equations are shown. Decide which one is the circle, tap it, then enter the radius of that circle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3a",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 280,
+                    "height": 150,
+                    "rx": 12,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card with equation x squared over twenty five plus y squared over nine equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3at",
+                    "type": "text",
+                    "x": 230,
+                    "y": 165,
+                    "text": "x²/25 + y²/9 = 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "x squared over twenty five plus y squared over nine equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3b",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 90,
+                    "width": 280,
+                    "height": 150,
+                    "rx": 12,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card with equation x minus two squared plus y plus three squared equals forty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3bt",
+                    "type": "text",
+                    "x": 570,
+                    "y": 165,
+                    "text": "(x−2)² + (y+3)² = 49",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "x minus two squared plus y plus three squared equals forty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3c",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 265,
+                    "width": 280,
+                    "height": 110,
+                    "rx": 12,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card with equation y equals x squared minus four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3ct",
+                    "type": "text",
+                    "x": 230,
+                    "y": 320,
+                    "text": "y = x² − 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "y equals x squared minus four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the card whose equation is a circle, then enter that circle's radius.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "q3a",
+                "q3b",
+                "q3c"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Radius",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "q3b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Only the second equation has x squared and y squared with equal coefficients and no xy term, which is the circle form. The right-hand side forty nine is the radius squared, so the radius is seven."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A circle needs x squared and y squared with the same coefficient and no product term. Check each card for that pattern before you read the radius.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Compare the coefficients of x squared and y squared. In the circle they match, and the number on the right is the square of the radius.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "circle: equal x² and y² coefficients",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "A circle has equal coefficients on x squared and y squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3s",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "right side = radius squared",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "The right hand side equals the radius squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

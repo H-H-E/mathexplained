@@ -1,0 +1,1605 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-chance",
+  "title": "Experimental Probability with Two Independent Events",
+  "meta": {
+    "skillId": "7-chance",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "6-chance"
+    ],
+    "objectives": [
+      "Find the experimental probability of a combined outcome from two independent events by putting joint successes over total trials. Then use that rate to predict counts in a larger run."
+    ],
+    "summary": "Run two independent events together. Count the trials where both outcomes happen, and write successes over trials as the experimental probability. Then use that rate to predict counts in a bigger run.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Experimental Probability with Two Independent Events",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two independent events means one result never changes the other. Here a coin flip and a die roll happen together in each trial.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Coin + Die: one trial",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCoin",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 220,
+                    "r": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCoinT",
+                    "type": "text",
+                    "x": 220,
+                    "y": 220,
+                    "text": "H / T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dDie",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 150,
+                    "width": 140,
+                    "height": 140,
+                    "rx": 18,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dDieT",
+                    "type": "text",
+                    "x": 550,
+                    "y": 220,
+                    "text": "1 to 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPlus",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "+",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Independent: no influence",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dCoin",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "dDie",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "We repeat the pair sixty times. Each trial gives one combined outcome, like heads with a six.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dGrid",
+                    "type": "grid",
+                    "x": 160,
+                    "y": 120,
+                    "cols": 10,
+                    "rows": 6,
+                    "cell": 34,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dGridLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "60 trials = 10 by 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCount",
+                    "type": "counter",
+                    "x": 660,
+                    "y": 150,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "60",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dGrid",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Heads and a six together happened seven times. Those seven trials are the successes we count.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMark",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Both happened: 7 trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dSucc",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 60,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTot",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 320,
+                    "size": 60,
+                    "shape": "disc",
+                    "label": "60",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dSucc",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Experimental probability is successes over trials. Seven out of sixty is the fraction seven sixtieths.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 200,
+                    "num": "7",
+                    "den": "60",
+                    "size": 60,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFracLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "successes / trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dFrac",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "That relative frequency predicts the future. In two hundred more trials, expect about seven sixtieths of two hundred, roughly twenty-three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dScale",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "7/60 of 200 trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPred",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 250,
+                    "size": 70,
+                    "shape": "disc",
+                    "label": "about 23",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPredLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "predicted joint successes",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dPred",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: count the joint successes",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Each disc is one trial of a spinner and a die. Orange discs are trials where both landed on the target. Tap the orange discs, then find the experimental probability.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Trials: spinner + die",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "counter",
+                    "x": 240,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "counter",
+                    "x": 440,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "counter",
+                    "x": 190,
+                    "y": 290,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "counter",
+                    "x": 290,
+                    "y": 290,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t9",
+                    "type": "counter",
+                    "x": 390,
+                    "y": 290,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t10",
+                    "type": "counter",
+                    "x": 490,
+                    "y": 290,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gKey",
+                    "type": "text",
+                    "x": 400,
+                    "y": 355,
+                    "text": "Orange = both targets hit",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three orange trials, then enter the experimental probability as a decimal.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "t1",
+                "t2",
+                "t3",
+                "t4",
+                "t5",
+                "t6",
+                "t7",
+                "t8",
+                "t9",
+                "t10"
+              ],
+              "max": 10
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Experimental probability (decimal)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t4"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  0.3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Three joint successes out of ten trials gives 3/10 = 0.3. The denominator is every trial, not just the successes."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count only the discs coloured orange, and remember the denominator is all ten trials.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If four of twenty trials hit both targets, the experimental probability would be four twentieths. Use the same successes-over-trials pattern here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Same pattern, new numbers",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSucc",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 220,
+                    "size": 60,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTot",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 220,
+                    "size": 60,
+                    "shape": "disc",
+                    "label": "20",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "successes over trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: predict from a spinner experiment",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two spinners were spun together eighty times. Both landed on blue in eighteen of those trials. Use that result to predict a larger run.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Both blue: 18 of 80 trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sFrac",
+                    "type": "fraction",
+                    "x": 250,
+                    "y": 200,
+                    "num": "18",
+                    "den": "80",
+                    "size": 55,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sArrow",
+                    "type": "line",
+                    "x": 330,
+                    "y": 200,
+                    "x2": 470,
+                    "y2": 200,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sNext",
+                    "type": "counter",
+                    "x": 570,
+                    "y": 200,
+                    "size": 66,
+                    "shape": "disc",
+                    "label": "200",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "same rate, more trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "At the same rate, how many of 200 trials would you predict land both blue?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Predicted both-blue trials",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              45,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "18/80 simplifies to 9/40, and 9/40 of 200 is 45. Scaling the relative frequency keeps the same rate."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the count from the eighty trials. The new run has 200 trials, so the count must grow with it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  36,
+                  1e-05
+                ]
+              },
+              "feedback": "That doubles the trials but not the successes. Both the trials and the predicted successes scale by the same factor.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  90,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses 18/40 instead of 18/80. The denominator must be all eighty trials.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the rate per trial first, then apply that rate to 200 trials.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Suppose both red happened 12 times in 60 trials. First simplify that rate, then think about how many groups of trials fit into the new total.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Try the pattern here",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Frac",
+                    "type": "fraction",
+                    "x": 260,
+                    "y": 210,
+                    "num": "12",
+                    "den": "60",
+                    "size": 55,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Tot",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 210,
+                    "size": 66,
+                    "shape": "disc",
+                    "label": "180",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "simplify, then scale",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: choose the correct experimental probability",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A coin and a number cube were used together in fifty trials. Both targets happened in nine of them. One card shows the correct experimental probability.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Both targets: 9 of 50 trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cA",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 150,
+                    "width": 170,
+                    "height": 110,
+                    "rx": 14,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cAT",
+                    "type": "text",
+                    "x": 195,
+                    "y": 205,
+                    "text": "9/50",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cB",
+                    "type": "rect",
+                    "x": 315,
+                    "y": 150,
+                    "width": 170,
+                    "height": 110,
+                    "rx": 14,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cBT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 205,
+                    "text": "50/9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cC",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 150,
+                    "width": 170,
+                    "height": 110,
+                    "rx": 14,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cCT",
+                    "type": "text",
+                    "x": 605,
+                    "y": 205,
+                    "text": "9/59",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "successes over all trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the card that shows the experimental probability of the combined outcome.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "cA",
+                "cB",
+                "cC"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "cA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Nine joint successes out of fifty trials is 9/50, which is 0.18. The denominator counts every trial, including the ones that missed."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Decide which number belongs on top and which belongs on the bottom before tapping.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If both targets happened 6 times in 40 trials, the successes go on top and all trials go on the bottom.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "Which order is right?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Succ",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 230,
+                    "size": 60,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Tot",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 230,
+                    "size": 60,
+                    "shape": "disc",
+                    "label": "40",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "top: successes, bottom: trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

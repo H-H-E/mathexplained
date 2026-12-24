@@ -1,0 +1,1934 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-6-transform",
+  "title": "Combine transformations",
+  "meta": {
+    "skillId": "6-transform",
+    "gradeBand": "Grade 6",
+    "prerequisites": [
+      "5-transform"
+    ],
+    "objectives": [
+      "Apply two transformations in a stated order to a point and report the final coordinates.",
+      "Explain that a translation slides a shape without changing its orientation, while a rotation changes the direction it points."
+    ],
+    "summary": "Students follow a two-step transformation recipe on a coordinate grid: slide then flip, and turn then slide. They track the point or shape one step at a time and report the final coordinates or pointing direction.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Combine transformations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is point A at (2, 3) on a grid. The recipe has two steps: slide 4 units right, then flip across the dashed line y = 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grid1",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 60,
+                    "cols": 10,
+                    "rows": 8,
+                    "cell": 40,
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 1,
+                    "a11y": "Coordinate grid, 10 columns and 8 rows, 40 pixels per unit, x from negative 2 to 8, y from negative 2 to 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mirror",
+                    "type": "line",
+                    "x": 120,
+                    "y": 260,
+                    "x2": 520,
+                    "y2": 260,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Mirror line y equals 1, drawn at pixel height 260"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mirrorLabel",
+                    "type": "text",
+                    "x": 532,
+                    "y": 260,
+                    "text": "y = 1",
+                    "size": 16,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "Label y equals 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptA",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 180,
+                    "r": 9,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Point A at 2 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labelA",
+                    "type": "text",
+                    "x": 280,
+                    "y": 152,
+                    "text": "A (2, 3)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label A at 2 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ptA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Step one is the slide. Moving 4 units right keeps the height the same, so A lands at (6, 3).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slideArrow",
+                    "type": "line",
+                    "x": 280,
+                    "y": 180,
+                    "x2": 440,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow showing a slide of 4 units right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptA2",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 180,
+                    "r": 9,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point after the slide at 6 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labelA2",
+                    "type": "text",
+                    "x": 440,
+                    "y": 152,
+                    "text": "(6, 3)",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label 6 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ptA2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Step two is the flip. The point sits 2 units above the line y = 1, so its image sits 2 units below the line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dropLine",
+                    "type": "line",
+                    "x": 440,
+                    "y": 180,
+                    "x2": 440,
+                    "y2": 260,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Distance of 2 units from the point down to the mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riseLine",
+                    "type": "line",
+                    "x": 440,
+                    "y": 260,
+                    "x2": 440,
+                    "y2": 340,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "The same 2 units below the mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "mirror",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The image lands at (6, -1). The x-coordinate stays the same, because a flip over a horizontal line only reverses the vertical distance.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptFinal",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 340,
+                    "r": 9,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "Final point at 6 comma negative 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labelFinal",
+                    "type": "text",
+                    "x": 440,
+                    "y": 364,
+                    "text": "(6, -1)",
+                    "size": 16,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Label 6 comma negative 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ptFinal",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now try the same two moves the other way round: flip first, then slide. The flip sends A to (2, -1), and the slide then gives (6, -1). Same finish, because a slide right and a flip over a horizontal line do not interfere. A turn and a slide are different: they do not commute, so always follow the recipe in the order given.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "altFlip",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 340,
+                    "r": 9,
+                    "color": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "Point after flipping A first, at 2 comma negative 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "altFlipLabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 364,
+                    "text": "(2, -1)",
+                    "size": 16,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label 2 comma negative 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "altArrow",
+                    "type": "line",
+                    "x": 280,
+                    "y": 340,
+                    "x2": 440,
+                    "y2": 340,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow showing the slide of 4 right applied second"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "altFlip",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Point S starts at (1, 3). The recipe is: slide 3 units right, then flip across the dashed line y = 1. Tap the point after the slide and the point after the flip, then type the final y-coordinate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1grid",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 60,
+                    "cols": 10,
+                    "rows": 8,
+                    "cell": 40,
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 1,
+                    "a11y": "Coordinate grid, 10 columns and 8 rows, 40 pixels per unit, x from negative 2 to 8, y from negative 2 to 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1mirror",
+                    "type": "line",
+                    "x": 120,
+                    "y": 260,
+                    "x2": 520,
+                    "y2": 260,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Mirror line y equals 1, drawn at pixel height 260"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1mirrorLabel",
+                    "type": "text",
+                    "x": 532,
+                    "y": 260,
+                    "text": "y = 1",
+                    "size": 16,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "Label y equals 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1start",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 180,
+                    "r": 9,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Start point S at 1 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1startLabel",
+                    "type": "text",
+                    "x": 240,
+                    "y": 152,
+                    "text": "S (1, 3)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label S at 1 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 180,
+                    "r": 11,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Option P at 4 comma 3, after the slide"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "aLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 152,
+                    "text": "P (4, 3)",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label option P at 4 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 340,
+                    "r": 11,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Option Q at 4 comma negative 1, after the flip"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 316,
+                    "text": "Q (4, -1)",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label option Q at 4 comma negative 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 340,
+                    "r": 11,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Option R at 1 comma negative 1, flipped but not slid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cLabel",
+                    "type": "text",
+                    "x": 240,
+                    "y": 316,
+                    "text": "R (1, -1)",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label option R at 1 comma negative 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 180,
+                    "r": 11,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Option U at 7 comma 3, slid too far"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLabel",
+                    "type": "text",
+                    "x": 480,
+                    "y": 152,
+                    "text": "U (7, 3)",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label option U at 7 comma 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the point after the slide of 3 right and the point after the flip over y = 1. Then type the final y-coordinate.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Final y-coordinate",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  -1,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Both points are right. Sliding 3 right takes (1, 3) to (4, 3), which is point P. That point is 2 units above the line y = 1, so its image is 2 units below at (4, -1), which is point Q. A flip over a horizontal line keeps x the same, so the final y-coordinate is -1."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Do the two steps separately. First the slide only: which point is 3 units right of S at the same height? Then flip that point over the dashed line, keeping the same x.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case. Point (0, 1) slid 2 right becomes (2, 1). Flipping (2, 1) over y = 0 gives (2, -1), because 1 is one unit above the line and the image is one unit below.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1grid",
+                    "type": "grid",
+                    "x": 140,
+                    "y": 80,
+                    "cols": 6,
+                    "rows": 6,
+                    "cell": 40,
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 1,
+                    "a11y": "Small grid for the hint, x from 0 to 6, y from negative 2 to 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1mirror",
+                    "type": "line",
+                    "x": 140,
+                    "y": 240,
+                    "x2": 380,
+                    "y2": 240,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Mirror line y equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1start",
+                    "type": "circle",
+                    "x": 140,
+                    "y": 200,
+                    "r": 8,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Hint start point at 0 comma 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1mid",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 200,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Hint point after sliding 2 right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1end",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 280,
+                    "r": 8,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "Hint point after flipping over the line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "slide 2 right",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "Note slide 2 right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1text2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 196,
+                    "text": "then flip over y = 0",
+                    "size": 16,
+                    "color": "red",
+                    "anchor": "start",
+                    "a11y": "Note flip over y equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Point B is at (2, 1). The recipe is: turn it 90 degrees clockwise about the origin, then slide it 5 units up. Work out the height after both steps and type the final y-coordinate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2grid",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 60,
+                    "cols": 8,
+                    "rows": 8,
+                    "cell": 40,
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 1,
+                    "a11y": "Coordinate grid, 8 columns and 8 rows, 40 pixels per unit, x from negative 4 to 4, y from negative 4 to 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2yaxis",
+                    "type": "line",
+                    "x": 280,
+                    "y": 60,
+                    "x2": 280,
+                    "y2": 380,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Vertical axis x equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2xaxis",
+                    "type": "line",
+                    "x": 120,
+                    "y": 220,
+                    "x2": 440,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Horizontal axis y equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2origin",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 220,
+                    "r": 5,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Origin at 0 comma 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2originLabel",
+                    "type": "text",
+                    "x": 296,
+                    "y": 240,
+                    "text": "(0, 0)",
+                    "size": 16,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "Label origin at 0 comma 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2start",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 180,
+                    "r": 10,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Start point B at 2 comma 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2startLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 156,
+                    "text": "B (2, 1)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label B at 2 comma 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2note",
+                    "type": "text",
+                    "x": 480,
+                    "y": 120,
+                    "text": "turn 90 clockwise",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "Note turn 90 degrees clockwise about the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2note2",
+                    "type": "text",
+                    "x": 480,
+                    "y": 156,
+                    "text": "then slide 5 up",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "Note then slide 5 units up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Turn B a quarter turn clockwise about the origin, then slide it 5 units up. Type the final y-coordinate.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Final y-coordinate",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              3,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. A quarter turn clockwise about the origin sends (2, 1) to (1, -2), so the height becomes -2. Sliding 5 units up adds 5 to that height, giving a final y-coordinate of 3."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the height right after the turn. The slide up still has to be applied to it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That height comes from flipping the point's height instead of turning it. A quarter turn clockwise about the origin swaps the coordinates and changes the sign of the new height, so the height after the turn is negative. Then add the slide to that height.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the slide to the starting height. The turn changes the height first, so slide from the height the point has after the turn.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Handle the two steps one at a time. First find where the quarter turn puts B, and read its height. Then add the slide to that height only.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Use a clock face. A hand pointing at twelve, turned a quarter turn clockwise, points at three. A slide afterwards moves the point but never changes which way it faces.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2circle",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 90,
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "Clock face outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2up",
+                    "type": "line",
+                    "x": 300,
+                    "y": 220,
+                    "x2": 300,
+                    "y2": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Hand pointing to twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2right",
+                    "type": "line",
+                    "x": 300,
+                    "y": 220,
+                    "x2": 380,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Hand pointing to three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2text",
+                    "type": "text",
+                    "x": 300,
+                    "y": 340,
+                    "text": "quarter turn clockwise",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Note a quarter turn clockwise"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2text2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 368,
+                    "text": "a slide keeps the facing",
+                    "size": 16,
+                    "color": "muted",
+                    "anchor": "middle",
+                    "a11y": "Note that a slide keeps the facing direction"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Point P is at (2, 1). The recipe is: flip across the vertical line x = 0, then slide 5 units up. Slide the marker to the final x-coordinate, then type the final y-coordinate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3grid",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 60,
+                    "cols": 8,
+                    "rows": 8,
+                    "cell": 40,
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 1,
+                    "a11y": "Coordinate grid, 8 columns and 8 rows, 40 pixels per unit, x from negative 4 to 4, y from negative 2 to 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3mirror",
+                    "type": "line",
+                    "x": 280,
+                    "y": 60,
+                    "x2": 280,
+                    "y2": 380,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Mirror line x equals 0, drawn at pixel column 280"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3mirrorLabel",
+                    "type": "text",
+                    "x": 296,
+                    "y": 80,
+                    "text": "x = 0",
+                    "size": 16,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "Label x equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3start",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 260,
+                    "r": 9,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Start point P at 2 comma 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3startLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 236,
+                    "text": "P (2, 1)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label P at 2 comma 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3marker",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 260,
+                    "r": 10,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Marker showing the chosen final x-coordinate, sitting at the height of the flipped point",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          280,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3markerLabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 236,
+                    "text": "chosen x",
+                    "size": 16,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label chosen x",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          280,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3note",
+                    "type": "text",
+                    "x": 480,
+                    "y": 120,
+                    "text": "flip over x = 0",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "Note flip over the vertical line x equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3note2",
+                    "type": "text",
+                    "x": 480,
+                    "y": 156,
+                    "text": "then slide 5 up",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "Note then slide 5 units up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the marker to the final x-coordinate after the flip, then type the final y-coordinate.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": -4,
+              "max": 4,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Final x-coordinate"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Final y-coordinate",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  -2,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Flipping (2, 1) across the vertical line x = 0 sends it to (-2, 1), because the horizontal distance flips sign while the height stays. Then 5 units up changes only the y-coordinate: 1 + 5 = 6, so the point is (-2, 6)."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the height before the slide. The slide up still has to be applied.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the size of the slide. Add it to the height the point has after the flip.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -1,
+                  1e-05
+                ]
+              },
+              "feedback": "The flip does not change the height. Only the slide changes it.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Handle the two steps one at a time. First find where the flip puts P, keeping the same height. Then add the slide to the height only.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture the mirror line. A point and its image sit on opposite sides of the line, at the same distance from it, and at the same height. A slide upward then lifts the image without moving it sideways.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3line",
+                    "type": "line",
+                    "x": 300,
+                    "y": 100,
+                    "x2": 300,
+                    "y2": 340,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3a",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 220,
+                    "r": 9,
+                    "color": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "A point on one side of the mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 220,
+                    "r": 9,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Its image on the other side of the mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3dash1",
+                    "type": "line",
+                    "x": 380,
+                    "y": 220,
+                    "x2": 300,
+                    "y2": 220,
+                    "color": "muted",
+                    "strokeWidth": 1,
+                    "dash": true,
+                    "a11y": "Distance from the point to the mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3dash2",
+                    "type": "line",
+                    "x": 300,
+                    "y": 220,
+                    "x2": 220,
+                    "y2": 220,
+                    "color": "muted",
+                    "strokeWidth": 1,
+                    "dash": true,
+                    "a11y": "The same distance on the other side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3text",
+                    "type": "text",
+                    "x": 300,
+                    "y": 80,
+                    "text": "same distance, other side",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Note same distance on the other side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3text2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 368,
+                    "text": "the flip keeps the height",
+                    "size": 16,
+                    "color": "muted",
+                    "anchor": "middle",
+                    "a11y": "Note that the flip keeps the height"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

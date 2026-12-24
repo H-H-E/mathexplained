@@ -1,0 +1,1583 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c11-models",
+  "title": "Model mathematical problems",
+  "meta": {
+    "skillId": "c11-models",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "c11-algorithms",
+      "8-expressions"
+    ],
+    "objectives": [
+      "Turn a real situation into a formula or simulation a program can run, and add a guard that keeps the output valid.",
+      "Pick the model form that fits the problem, a closed formula or repeated random trials, and read the result correctly."
+    ],
+    "summary": "Students build two program-ready models: a draining tank with a max(0, ...) guard, and a Monte Carlo estimate of pi from random points in a square. Then they read values off each model.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 4,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Model mathematical problems",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A model is a rule a program can repeat. This tank starts at 200 litres and loses 8 litres each minute.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tank",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 150,
+                    "height": 260,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "tank outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "water",
+                    "type": "rect",
+                    "x": 96,
+                    "y": 100,
+                    "width": 138,
+                    "height": 244,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 0,
+                    "a11y": "water level at 200 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap",
+                    "type": "text",
+                    "x": 165,
+                    "y": 78,
+                    "text": "200 L",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "capacity label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rate",
+                    "type": "text",
+                    "x": 300,
+                    "y": 130,
+                    "text": "rate = 8 L/min",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "drain rate"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 300,
+                    "y": 190,
+                    "text": "V = 200 - 8t",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "volume rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "guard",
+                    "type": "text",
+                    "x": 300,
+                    "y": 250,
+                    "text": "V = max(0, 200-8t)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "guarded volume rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "guard",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Run the rule at t equals 15. The raw value is 80 litres. The guard changes nothing because 80 is positive.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t15",
+                    "type": "text",
+                    "x": 300,
+                    "y": 320,
+                    "text": "t=15: 200-120 = 80 L",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "value at fifteen minutes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mark15",
+                    "type": "line",
+                    "x": 96,
+                    "y": 344,
+                    "x2": 234,
+                    "y2": 344,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "water level at fifteen minutes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t15",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now try t equals 30. The raw value is negative 40, so the guard clamps the model to 0 litres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t30",
+                    "type": "text",
+                    "x": 300,
+                    "y": 360,
+                    "text": "t=30: max(0,-40) = 0 L",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "clamped value at thirty minutes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "empty",
+                    "type": "text",
+                    "x": 165,
+                    "y": 372,
+                    "text": "empty",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "tank empty label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t30",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A second model uses random trials instead of a formula. Scatter points in the square and check whether each one lands inside the circle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 90,
+                    "width": 240,
+                    "height": 240,
+                    "rx": 4,
+                    "color": "muted",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3,
+                    "a11y": "square from minus one to one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circ",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 210,
+                    "r": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "test",
+                    "type": "text",
+                    "x": 540,
+                    "y": 356,
+                    "text": "inside if x*x + y*y <= 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "inside test"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 170,
+                    "r": 6,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "strokeWidth": 0,
+                    "a11y": "point inside circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 620,
+                    "y": 150,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "strokeWidth": 0,
+                    "a11y": "point outside circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "circle",
+                    "x": 560,
+                    "y": 250,
+                    "r": 6,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "strokeWidth": 0,
+                    "a11y": "point inside circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "test",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Count the hits H out of N trials. The circle covers pi quarters of the square, so pi is about 4H over N.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "est",
+                    "type": "text",
+                    "x": 540,
+                    "y": 396,
+                    "text": "pi ~ 4H / N",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "estimate formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ex",
+                    "type": "text",
+                    "x": 300,
+                    "y": 430,
+                    "text": "H=630, N=800 -> 3.15",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "worked estimate"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "est",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This tank holds 120 litres and drains 6 litres per minute. The program must never print a negative volume. Tap the two parts of the model that keep the output valid, then type the volume at t equals 10.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tank2",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 100,
+                    "width": 140,
+                    "height": 240,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "tank outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "water2",
+                    "type": "rect",
+                    "x": 106,
+                    "y": 110,
+                    "width": 128,
+                    "height": 224,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.4,
+                    "strokeWidth": 0,
+                    "a11y": "water at 120 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap2",
+                    "type": "text",
+                    "x": 170,
+                    "y": 88,
+                    "text": "120 L",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "capacity"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a",
+                    "type": "text",
+                    "x": 300,
+                    "y": 120,
+                    "text": "V = 120 - 6t",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "option a raw rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b",
+                    "type": "text",
+                    "x": 300,
+                    "y": 180,
+                    "text": "V = max(0, 120-6t)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "option b guarded rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c",
+                    "type": "text",
+                    "x": 300,
+                    "y": 240,
+                    "text": "V = 120 + 6t",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "option c growing rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d",
+                    "type": "text",
+                    "x": 300,
+                    "y": 300,
+                    "text": "t >= 0",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "option d domain restriction"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e",
+                    "type": "text",
+                    "x": 300,
+                    "y": 360,
+                    "text": "V = 6t - 120",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "option e reversed rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the guarded volume rule and the domain restriction. Then enter the volume at t = 10.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Volume at t = 10 (L)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "d"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  60,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. max(0, 120-6t) clamps the output at zero, and t >= 0 keeps time non-negative. At t = 10 the volume is 120 - 60 = 60 litres."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A valid model needs a rule that cannot go below zero, plus a stated range of times the program will accept.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take a smaller tank: 20 litres draining 5 litres per minute. Which expression stops at zero instead of going negative?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 140,
+                    "text": "20 L tank, 5 L/min",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "small tank"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 200,
+                    "text": "raw: 20 - 5t",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "weight": "bold",
+                    "a11y": "raw rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 120,
+                    "y": 260,
+                    "text": "at t=6 raw is -10",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "negative raw value"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 120,
+                    "y": 320,
+                    "text": "wrap it to stop at 0",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "clamp reminder"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A program scatters 500 random points in the square from minus one to one in both directions. It counts 395 points with x squared plus y squared at most 1. Use the model pi is about 4H over N.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 80,
+                    "width": 240,
+                    "height": 240,
+                    "rx": 4,
+                    "color": "muted",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3,
+                    "a11y": "square"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circ2",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 200,
+                    "r": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn",
+                    "type": "text",
+                    "x": 420,
+                    "y": 348,
+                    "text": "H = 395, N = 500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "hit and trial counts"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f",
+                    "type": "text",
+                    "x": 420,
+                    "y": 396,
+                    "text": "pi ~ 4H / N",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "estimate formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Compute the estimate 4H/N and enter it as a decimal.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Estimated pi",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              3.16,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right: 4 times 395 is 1580, and 1580 divided by 500 is 3.16. More trials would push the estimate closer to pi."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.79,
+                  1e-05
+                ]
+              },
+              "feedback": "That is H/N, the fraction of points inside the circle. The circle is a quarter of the square, so multiply by 4.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1.58,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided by 1000 instead of 500. N is the total number of trials, which is 500.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  790,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied H by 4 but did not divide by N. The estimate is a ratio, so divide by the trial count.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the ratio H over N first, then multiply that single number by 4.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With a smaller run, 40 hits out of 50 trials gives 4 times 40 over 50. Follow the same two steps with your numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 160,
+                    "text": "small run: H=40, N=50",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "small run counts"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 220,
+                    "text": "step 1: H / N",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "first step"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "text",
+                    "x": 120,
+                    "y": 280,
+                    "text": "step 2: times 4",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "second step"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A rain barrel starts with 90 litres and drains at 5 litres per minute. The model is V equals max of 0 and 90 minus 5t, for t at least 0. Drag the slider to the time when the barrel first reports exactly 0 litres, then enter the volume at t equals 8.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barrel",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 100,
+                    "width": 130,
+                    "height": 230,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "barrel outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "level",
+                    "type": "rect",
+                    "x": 96,
+                    "y": 110,
+                    "width": 118,
+                    "height": 214,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.4,
+                    "strokeWidth": 0,
+                    "a11y": "water level"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap3",
+                    "type": "text",
+                    "x": 155,
+                    "y": 88,
+                    "text": "90 L",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "capacity"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule3",
+                    "type": "text",
+                    "x": 280,
+                    "y": 130,
+                    "text": "V = max(0, 90-5t)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "model rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 190,
+                    "text": "t = 0 min",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "current time readout"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vlabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 250,
+                    "text": "V = 90 L",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "current volume readout"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 280,
+                    "y": 320,
+                    "length": 400,
+                    "min": 0,
+                    "max": 24,
+                    "step": 2,
+                    "labelEvery": 4,
+                    "color": "muted",
+                    "a11y": "time number line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dot",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 320,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "strokeWidth": 0,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          280,
+                          {
+                            "op": "mul",
+                            "args": [
+                              16.6667,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "slider marker on time line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Move the slider to the first whole minute where the model reports 0 litres. Then enter the volume at t = 8.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 0,
+              "max": 24,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Time t (minutes)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Volume at t = 8 (L)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  50,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 90 divided by 5 is 18, so the barrel empties at t = 18 and the guard holds it at 0 after that. At t = 8 the volume is 90 - 40 = 50 litres."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Find the minute when the raw expression reaches zero, then evaluate the rule at the other time separately.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a 60 litre barrel draining 4 litres per minute, ask how many groups of 4 fit into 60. Use the same division idea on your barrel.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 150,
+                    "text": "60 L barrel, 4 L/min",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "small barrel"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 210,
+                    "text": "raw: 60 - 4t",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "weight": "bold",
+                    "a11y": "raw rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "text",
+                    "x": 120,
+                    "y": 270,
+                    "text": "empty when raw hits 0",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "empty condition"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4",
+                    "type": "text",
+                    "x": 120,
+                    "y": 330,
+                    "text": "divide start by rate",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "division hint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

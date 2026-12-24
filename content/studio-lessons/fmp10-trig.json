@@ -1,0 +1,2064 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-fmp10-trig",
+  "title": "Primary trigonometric ratios: sin, cos, tan",
+  "meta": {
+    "skillId": "fmp10-trig",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "8-pythagoras",
+      "9-scale"
+    ],
+    "objectives": [
+      "Choose and apply sin, cos, or tan to find a missing side or angle in a right triangle, rounding as requested."
+    ],
+    "summary": "Label opposite, adjacent and hypotenuse relative to an acute angle, then use SOH-CAH-TOA to solve for a missing side or angle in right triangles.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Primary trigonometric ratios: sin, cos, tan",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with a right triangle. The right angle is at C. The acute angle we care about is theta, at A.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 160,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        400,
+                        0
+                      ],
+                      [
+                        400,
+                        -260
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Right triangle ABC with right angle at C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblA",
+                    "type": "text",
+                    "x": 148,
+                    "y": 362,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblB",
+                    "type": "text",
+                    "x": 566,
+                    "y": 76,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblC",
+                    "type": "text",
+                    "x": 566,
+                    "y": 362,
+                    "text": "C",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "theta",
+                    "type": "sector",
+                    "x": 160,
+                    "y": 340,
+                    "r": 62,
+                    "start": -34,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Angle theta at A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "thetaLbl",
+                    "type": "text",
+                    "x": 232,
+                    "y": 322,
+                    "text": "θ",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightMark",
+                    "type": "rect",
+                    "x": 552,
+                    "y": 316,
+                    "width": 24,
+                    "height": 24,
+                    "color": "ink",
+                    "fill": "paper",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker at C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "theta",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The side across from the right angle is the hypotenuse. It is always the longest side.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hypLbl",
+                    "type": "text",
+                    "x": 330,
+                    "y": 178,
+                    "text": "hypotenuse",
+                    "size": 20,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tri",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Relative to theta, the side across from it is the opposite side. The side that touches it is the adjacent side.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "oppLbl",
+                    "type": "text",
+                    "x": 592,
+                    "y": 210,
+                    "text": "opposite",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "adjLbl",
+                    "type": "text",
+                    "x": 360,
+                    "y": 366,
+                    "text": "adjacent",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "oppLbl",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "adjLbl",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "soh",
+                    "type": "fraction",
+                    "x": 120,
+                    "y": 430,
+                    "num": "sin θ = opp",
+                    "den": "hyp",
+                    "size": 22,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cah",
+                    "type": "fraction",
+                    "x": 340,
+                    "y": 430,
+                    "num": "cos θ = adj",
+                    "den": "hyp",
+                    "size": 22,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "toa",
+                    "type": "fraction",
+                    "x": 560,
+                    "y": 430,
+                    "num": "tan θ = opp",
+                    "den": "adj",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Here the hypotenuse is twelve and theta is thirty-five degrees. The opposite side is the one we don't know, so sine fits: x equals twelve times sine thirty-five, about six point nine centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hypVal",
+                    "type": "text",
+                    "x": 330,
+                    "y": 152,
+                    "text": "12 cm",
+                    "size": 20,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "oppVal",
+                    "type": "text",
+                    "x": 620,
+                    "y": 210,
+                    "text": "x",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "work",
+                    "type": "text",
+                    "x": 400,
+                    "y": 520,
+                    "text": "x = 12 sin 35° ≈ 6.9 cm",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "soh",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: name the sides, then find the side",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This right triangle has a right angle at C and the acute angle theta at A. Tap the sides that are opposite and adjacent to theta, then use tangent to find the opposite side.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTri",
+                    "type": "polygon",
+                    "x": 180,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        360,
+                        0
+                      ],
+                      [
+                        360,
+                        -240
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Right triangle with legs 12 and 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gA",
+                    "type": "text",
+                    "x": 168,
+                    "y": 362,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB",
+                    "type": "text",
+                    "x": 552,
+                    "y": 92,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gC",
+                    "type": "text",
+                    "x": 552,
+                    "y": 362,
+                    "text": "C",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTheta",
+                    "type": "sector",
+                    "x": 180,
+                    "y": 340,
+                    "r": 58,
+                    "start": -34,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Angle theta at A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gThetaLbl",
+                    "type": "text",
+                    "x": 250,
+                    "y": 322,
+                    "text": "θ",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gRight",
+                    "type": "rect",
+                    "x": 538,
+                    "y": 316,
+                    "width": 22,
+                    "height": 22,
+                    "color": "ink",
+                    "fill": "paper",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAdj",
+                    "type": "line",
+                    "x": 180,
+                    "y": 340,
+                    "x2": 540,
+                    "y2": 340,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Side AC, adjacent to theta"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gOpp",
+                    "type": "line",
+                    "x": 540,
+                    "y": 340,
+                    "x2": 540,
+                    "y2": 100,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Side BC, opposite theta"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHyp",
+                    "type": "line",
+                    "x": 180,
+                    "y": 340,
+                    "x2": 540,
+                    "y2": 100,
+                    "color": "red",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Side AB, the hypotenuse"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAdjVal",
+                    "type": "text",
+                    "x": 360,
+                    "y": 366,
+                    "text": "12 cm",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gOppVal",
+                    "type": "text",
+                    "x": 566,
+                    "y": 220,
+                    "text": "x",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAngle",
+                    "type": "text",
+                    "x": 250,
+                    "y": 288,
+                    "text": "37°",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the adjacent side and the opposite side to theta, then enter the length of the opposite side in centimetres, rounded to the nearest whole centimetre.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gAdj",
+                "gOpp",
+                "gHyp"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Opposite side (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gAdj"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gOpp"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  9,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: AC is adjacent because it touches theta, and BC is opposite because it faces theta. tan 37° = x/12 gives x = 12 tan 37° ≈ 9.04, which rounds to 9 cm."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Tangent uses the two legs, not the hypotenuse. Pick the leg that touches theta and the leg that faces it.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a triangle with legs 4 and 3 and hypotenuse 5, the leg of length 3 touches the marked angle. The leg of length 4 faces it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTri",
+                    "type": "polygon",
+                    "x": 220,
+                    "y": 330,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        240,
+                        0
+                      ],
+                      [
+                        240,
+                        -180
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Small right triangle with legs 3 and 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTheta",
+                    "type": "sector",
+                    "x": 220,
+                    "y": 330,
+                    "r": 50,
+                    "start": -37,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Marked angle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAdj",
+                    "type": "line",
+                    "x": 220,
+                    "y": 330,
+                    "x2": 460,
+                    "y2": 330,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Touching leg"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hOpp",
+                    "type": "line",
+                    "x": 460,
+                    "y": 330,
+                    "x2": 460,
+                    "y2": 150,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Facing leg"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAdjVal",
+                    "type": "text",
+                    "x": 340,
+                    "y": 356,
+                    "text": "3",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hOppVal",
+                    "type": "text",
+                    "x": 486,
+                    "y": 240,
+                    "text": "4",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "touching = adjacent, facing = opposite",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: find the opposite side",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A right triangle has hypotenuse 20 cm and an acute angle of 41 degrees. We want the side opposite that angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Tri",
+                    "type": "polygon",
+                    "x": 200,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        340,
+                        0
+                      ],
+                      [
+                        340,
+                        -250
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Right triangle with hypotenuse 20 cm and angle 41 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2A",
+                    "type": "text",
+                    "x": 188,
+                    "y": 362,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2B",
+                    "type": "text",
+                    "x": 552,
+                    "y": 92,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2C",
+                    "type": "text",
+                    "x": 552,
+                    "y": 362,
+                    "text": "C",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Theta",
+                    "type": "sector",
+                    "x": 200,
+                    "y": 340,
+                    "r": 56,
+                    "start": -41,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Angle 41 degrees at A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Angle",
+                    "type": "text",
+                    "x": 272,
+                    "y": 300,
+                    "text": "41°",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Right",
+                    "type": "rect",
+                    "x": 518,
+                    "y": 316,
+                    "width": 22,
+                    "height": 22,
+                    "color": "ink",
+                    "fill": "paper",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Hyp",
+                    "type": "line",
+                    "x": 200,
+                    "y": 340,
+                    "x2": 540,
+                    "y2": 90,
+                    "color": "red",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Hypotenuse AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2HypVal",
+                    "type": "text",
+                    "x": 330,
+                    "y": 190,
+                    "text": "20 cm",
+                    "size": 20,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Opp",
+                    "type": "line",
+                    "x": 540,
+                    "y": 340,
+                    "x2": 540,
+                    "y2": 90,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Opposite side BC"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OppVal",
+                    "type": "text",
+                    "x": 566,
+                    "y": 220,
+                    "text": "x",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the length of the side opposite the 41° angle, to the nearest tenth of a centimetre.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Opposite side (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              13.1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the opposite side and the hypotenuse are linked by sine, so x = 20 sin 41° ≈ 13.121, which rounds to 13.1 cm. Sine is the right ratio because the hypotenuse is the side we know."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15.1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 20 cos 41°, which gives the adjacent side. The side facing the 41° angle needs sine.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  17.4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 20 tan 41°, which mixes a leg with the hypotenuse. Tangent needs both legs, so use sine here.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  13,
+                  1e-05
+                ]
+              },
+              "feedback": "The ratio is right, but 20 sin 41° is about 13.12, so the nearest tenth is not a whole number. Round to one decimal place.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Decide which two sides are involved. The hypotenuse is known and the opposite side is wanted, so use sine.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a triangle with hypotenuse 10 cm and angle 30°. Sine of 30° is 0.5, so the opposite side is half the hypotenuse.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Tri",
+                    "type": "polygon",
+                    "x": 240,
+                    "y": 330,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        260,
+                        0
+                      ],
+                      [
+                        260,
+                        -150
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Right triangle with hypotenuse 10 and angle 30 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Theta",
+                    "type": "sector",
+                    "x": 240,
+                    "y": 330,
+                    "r": 52,
+                    "start": -30,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Angle 30 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Angle",
+                    "type": "text",
+                    "x": 306,
+                    "y": 296,
+                    "text": "30°",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Hyp",
+                    "type": "line",
+                    "x": 240,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 180,
+                    "color": "red",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Hypotenuse of length 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2HypVal",
+                    "type": "text",
+                    "x": 350,
+                    "y": 240,
+                    "text": "10 cm",
+                    "size": 20,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Opp",
+                    "type": "line",
+                    "x": 500,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 180,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Opposite side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "sin 30° = 0.5, so opposite = 0.5 × hypotenuse",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: find the angle",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In this right triangle both legs are known: the side opposite theta is 9 cm and the side adjacent to theta is 12 cm.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3Tri",
+                    "type": "polygon",
+                    "x": 200,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        360,
+                        0
+                      ],
+                      [
+                        360,
+                        -270
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Right triangle with legs 12 and 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3A",
+                    "type": "text",
+                    "x": 188,
+                    "y": 362,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3B",
+                    "type": "text",
+                    "x": 572,
+                    "y": 62,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3C",
+                    "type": "text",
+                    "x": 572,
+                    "y": 362,
+                    "text": "C",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3Theta",
+                    "type": "sector",
+                    "x": 200,
+                    "y": 340,
+                    "r": 58,
+                    "start": -37,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Angle theta at A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3ThetaLbl",
+                    "type": "text",
+                    "x": 272,
+                    "y": 322,
+                    "text": "θ",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3Right",
+                    "type": "rect",
+                    "x": 538,
+                    "y": 316,
+                    "width": 22,
+                    "height": 22,
+                    "color": "ink",
+                    "fill": "paper",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3Adj",
+                    "type": "line",
+                    "x": 200,
+                    "y": 340,
+                    "x2": 560,
+                    "y2": 340,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Adjacent side AC of length 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3AdjVal",
+                    "type": "text",
+                    "x": 380,
+                    "y": 366,
+                    "text": "12 cm",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3Opp",
+                    "type": "line",
+                    "x": 560,
+                    "y": 340,
+                    "x2": 560,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "opacity": 0.55,
+                    "a11y": "Opposite side BC of length 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3OppVal",
+                    "type": "text",
+                    "x": 586,
+                    "y": 200,
+                    "text": "9 cm",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find theta to the nearest degree.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Angle θ (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              37,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: both legs are known, so tan θ = 9/12 = 0.75 and θ = tan⁻¹(0.75) ≈ 36.87°, which rounds to 37°. Tangent works because neither side is the hypotenuse."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  49,
+                  1e-05
+                ]
+              },
+              "feedback": "That is sin⁻¹(9/12), which treats 12 as the hypotenuse. Here 12 is the adjacent leg, so the ratio must be opposite over adjacent.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  53,
+                  1e-05
+                ]
+              },
+              "feedback": "That is tan⁻¹(12/9), the ratio flipped upside down. Tangent for theta is opposite over adjacent, so 9 goes on top.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.75,
+                  1e-05
+                ]
+              },
+              "feedback": "0.75 is the tangent ratio itself. Take the inverse tangent to turn the ratio into an angle.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Both given sides are legs, so use tangent. Then apply the inverse tangent to get the angle.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try legs 3 and 3. The tangent ratio is 1, and the angle whose tangent is 1 is a special angle you may recognise.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Tri",
+                    "type": "polygon",
+                    "x": 260,
+                    "y": 330,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        180,
+                        0
+                      ],
+                      [
+                        180,
+                        -180
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Right triangle with equal legs 3 and 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Theta",
+                    "type": "sector",
+                    "x": 260,
+                    "y": 330,
+                    "r": 50,
+                    "start": -45,
+                    "end": 0,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Angle at the left vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3AdjVal",
+                    "type": "text",
+                    "x": 350,
+                    "y": 356,
+                    "text": "3",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3OppVal",
+                    "type": "text",
+                    "x": 206,
+                    "y": 240,
+                    "text": "3",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "tan θ = 3/3 = 1, so θ = tan⁻¹(1)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

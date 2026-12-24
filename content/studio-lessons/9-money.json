@@ -1,0 +1,1771 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-9-money",
+  "title": "Budgets and transactions: allocating income and applying discount then tax",
+  "meta": {
+    "skillId": "9-money",
+    "gradeBand": "Grade 9",
+    "prerequisites": [
+      "7-money",
+      "8-money"
+    ],
+    "objectives": [
+      "Allocate a monthly income across fixed budget categories and compute the remaining amount for other spending",
+      "Apply a percent discount first, then a percent sales tax, to find a total transaction cost"
+    ],
+    "summary": "Build a budget bar from income and category amounts to find what remains, then chain a discount and a tax on one price to get a total cost. You pick the committed category bars and enter the remaining amount, then work out two new totals.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Budgets and transactions: allocating income and applying discount then tax",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A budget starts with one income bar. The monthly income here is 480 dollars, drawn as a full bar.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "incBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 90,
+                    "width": 480,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "incLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 128,
+                    "text": "Income $480",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axisNote",
+                    "type": "text",
+                    "x": 120,
+                    "y": 180,
+                    "text": "1 cm = $10",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each category takes a slice of that income. Transportation takes 90 dollars, so its bar is 90 long.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 210,
+                    "width": 90,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tLabel",
+                    "type": "text",
+                    "x": 230,
+                    "y": 238,
+                    "text": "Transport $90",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tBar",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Food takes 120 dollars and the phone takes 45 dollars. Both bars start at the same left edge, so you can compare their lengths directly.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 270,
+                    "width": 120,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fLabel",
+                    "type": "text",
+                    "x": 260,
+                    "y": 298,
+                    "text": "Food $120",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 330,
+                    "width": 45,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pLabel",
+                    "type": "text",
+                    "x": 185,
+                    "y": 358,
+                    "text": "Phone $45",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Savings counts as a category too, at 100 dollars. Add the four bars and you get 355 dollars already committed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 390,
+                    "width": 100,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLabel",
+                    "type": "text",
+                    "x": 240,
+                    "y": 418,
+                    "text": "Savings $100",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sumEq",
+                    "type": "text",
+                    "x": 120,
+                    "y": 470,
+                    "text": "90+120+45+100 = 355",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sumEq",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "What's left is the gap between income and committed money: 480 minus 355 is 125 dollars for other spending.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gapBar",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 90,
+                    "width": 125,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gapLabel",
+                    "type": "text",
+                    "x": 662,
+                    "y": 128,
+                    "text": "Left $125",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gapEq",
+                    "type": "text",
+                    "x": 120,
+                    "y": 520,
+                    "text": "480 - 355 = 125",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "gapBar",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: which bars are committed money?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This budget has an income of 600 dollars. Four bars are drawn: rent 200, food 150, bus pass 60, and a movie night 40. Tap the bars that are committed budget categories, then enter how much remains.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Income",
+                    "type": "text",
+                    "x": 120,
+                    "y": 80,
+                    "text": "Income $600",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Rent",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 110,
+                    "width": 200,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1RentL",
+                    "type": "text",
+                    "x": 220,
+                    "y": 143,
+                    "text": "Rent $200",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Food",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 180,
+                    "width": 150,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1FoodL",
+                    "type": "text",
+                    "x": 195,
+                    "y": 213,
+                    "text": "Food $150",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Bus",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 250,
+                    "width": 60,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1BusL",
+                    "type": "text",
+                    "x": 210,
+                    "y": 283,
+                    "text": "Bus pass $60",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Movie",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 320,
+                    "width": 40,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1MovieL",
+                    "type": "text",
+                    "x": 190,
+                    "y": 353,
+                    "text": "Movie night $40",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three committed budget bars (rent, food, bus pass), then enter the amount remaining.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1Rent",
+                "q1Food",
+                "q1Bus",
+                "q1Movie"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Remaining ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1Rent"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1Food"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1Bus"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  190,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Rent, food and the bus pass are planned commitments totalling 410 dollars, so 600 minus 410 leaves 190 dollars. The movie night is discretionary spending, not a committed category."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A committed category is money you have to set aside each month. Look for the bar that's optional fun money, then subtract the committed total from 600.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller budget: income 300 with fixed costs of 100 and 50. Add the fixed costs first, then subtract that sum from the income.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1Income",
+                    "type": "text",
+                    "x": 120,
+                    "y": 90,
+                    "text": "Income $300",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1A",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 100,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1AL",
+                    "type": "text",
+                    "x": 170,
+                    "y": 163,
+                    "text": "Fixed $100",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1B",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 200,
+                    "width": 50,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1BL",
+                    "type": "text",
+                    "x": 190,
+                    "y": 233,
+                    "text": "Fixed $50",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1Note",
+                    "type": "text",
+                    "x": 120,
+                    "y": 300,
+                    "text": "Add fixed costs, then subtract",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: discount then tax",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A jacket costs 120 dollars. A 25 percent discount comes off, and then 12 percent tax is charged on the discounted price. Work out the final total.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Tag",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 100,
+                    "width": 220,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2TagL",
+                    "type": "text",
+                    "x": 230,
+                    "y": 145,
+                    "text": "Price $120",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Disc",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 200,
+                    "width": 165,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2DiscL",
+                    "type": "text",
+                    "x": 202,
+                    "y": 245,
+                    "text": "After 25% off",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Tax",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 300,
+                    "width": 185,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2TaxL",
+                    "type": "text",
+                    "x": 212,
+                    "y": 345,
+                    "text": "Then +12% tax",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Arrow1",
+                    "type": "line",
+                    "x": 230,
+                    "y": 175,
+                    "x2": 230,
+                    "y2": 195,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Arrow2",
+                    "type": "line",
+                    "x": 230,
+                    "y": 275,
+                    "x2": 230,
+                    "y2": 295,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Note",
+                    "type": "text",
+                    "x": 420,
+                    "y": 145,
+                    "text": "Tax uses the new price",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the final total cost in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Total cost ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              100.8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "25 percent off leaves 75 percent, so 120 times 0.75 is 90 dollars. Then 12 percent tax makes the total 90 times 1.12, which is 100.80 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  104.4,
+                  1e-05
+                ]
+              },
+              "feedback": "That charges the 12 percent tax on the original 120 dollars, before the discount. The tax goes on the discounted price.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  90,
+                  1e-05
+                ]
+              },
+              "feedback": "That's only the discounted price. The 12 percent tax still has to be added on top.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  67.2,
+                  1e-05
+                ]
+              },
+              "feedback": "That takes off 25 percent and then takes off 12 percent of the original price. Tax gets added, not subtracted.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Do it in two steps. First find the price after the discount, then apply the tax to that new price only.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a 200 dollar item with 50 percent off, then 10 percent tax. Halve the price first, then add one tenth of that halved price.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Tag",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 110,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2TagL",
+                    "type": "text",
+                    "x": 220,
+                    "y": 155,
+                    "text": "Price $200",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Step1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 230,
+                    "text": "Step 1: half the price",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Step2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 280,
+                    "text": "Step 2: add 10% of that",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 120,
+                    "y": 340,
+                    "text": "Tax applies to the new price",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: budget with a savings goal",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Monthly income is 750 dollars. Rent is 300, groceries 180, phone 45, and savings 150. The rest is free spending. Find the free spending amount.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Income",
+                    "type": "text",
+                    "x": 120,
+                    "y": 80,
+                    "text": "Income $750",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Rent",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 110,
+                    "width": 300,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3RentL",
+                    "type": "text",
+                    "x": 270,
+                    "y": 140,
+                    "text": "Rent $300",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Groc",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 175,
+                    "width": 180,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3GrocL",
+                    "type": "text",
+                    "x": 210,
+                    "y": 205,
+                    "text": "Groceries $180",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Phone",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 240,
+                    "width": 45,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3PhoneL",
+                    "type": "text",
+                    "x": 185,
+                    "y": 270,
+                    "text": "Phone $45",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Save",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 305,
+                    "width": 150,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3SaveL",
+                    "type": "text",
+                    "x": 195,
+                    "y": 335,
+                    "text": "Savings $150",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the amount left for free spending in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Free spending ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              75,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The committed categories total 300 plus 180 plus 45 plus 150, which is 675 dollars. Subtract that from 750 and you have 75 dollars of free spending."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  225,
+                  1e-05
+                ]
+              },
+              "feedback": "That leaves out the 150 dollars of savings. Savings is a committed category, so it comes out too.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  675,
+                  1e-05
+                ]
+              },
+              "feedback": "That's the total of the committed categories. The question asks what's left after those come out.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  105,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts 645 dollars, which drops the phone bill. All four listed categories come out of the income.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add every listed category first, then subtract that single total from the income.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try income 500 with categories of 200, 100 and 50. Add the three categories, then subtract the sum from the income.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Income",
+                    "type": "text",
+                    "x": 120,
+                    "y": 90,
+                    "text": "Income $500",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3A",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 200,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3AL",
+                    "type": "text",
+                    "x": 220,
+                    "y": 160,
+                    "text": "Cost A $200",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3B",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 195,
+                    "width": 100,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3BL",
+                    "type": "text",
+                    "x": 170,
+                    "y": 225,
+                    "text": "Cost B $100",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3C",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 260,
+                    "width": 50,
+                    "height": 45,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3CL",
+                    "type": "text",
+                    "x": 190,
+                    "y": 290,
+                    "text": "Cost C $50",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note",
+                    "type": "text",
+                    "x": 120,
+                    "y": 350,
+                    "text": "Sum all costs, then subtract",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

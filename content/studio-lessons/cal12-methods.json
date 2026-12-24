@@ -1,0 +1,1535 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-methods",
+  "title": "Methods of integration: substitution and log forms",
+  "meta": {
+    "skillId": "cal12-methods",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-rules",
+      "cal12-ftc"
+    ],
+    "objectives": [
+      "Recognize when an integrand contains an inner function and its derivative, and apply u-substitution to rewrite the integral",
+      "Evaluate integrals of the form 1/(ax+b) using the logarithmic rule with the correct constant factor",
+      "Verify a substitution by differentiating the inner function and matching it to the remaining factor"
+    ],
+    "summary": "Students build u-substitution from the chain rule, then handle linear-denominator integrals that produce natural logs. Guided selection asks them to pick the inner function and its derivative. Two transfer tasks then test substitution and log-form evaluation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Methods of integration: substitution and log forms",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the integrand: 2x times (x squared plus 5) cubed. The inner function is x squared plus 5. Its derivative is 2x, which is exactly the factor sitting outside.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "u-substitution",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "∫ 2x (x²+5)³ dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_inner",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 190,
+                    "width": 130,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_inner_lbl",
+                    "type": "text",
+                    "x": 315,
+                    "y": 228,
+                    "text": "inner: x²+5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_outer",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 190,
+                    "width": 130,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_outer_lbl",
+                    "type": "text",
+                    "x": 485,
+                    "y": 228,
+                    "text": "factor: 2x",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_inner",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d_outer",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Let u equal x squared plus 5. Then du equals 2x dx, so the outside factor is absorbed into du.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_u",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "u = x²+5,  du = 2x dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 250,
+                    "x2": 400,
+                    "y2": 275,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_u",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The integral becomes the integral of u cubed du. That is u to the fourth over four, plus C.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_new",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "∫ u³ du = u⁴/4 + C",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_new",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Back-substitute u equals x squared plus 5 to get one quarter of (x squared plus 5) to the fourth, plus C.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_final",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "¼(x²+5)⁴ + C",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_final",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A different shape appears when the denominator is linear. The integral of dx over 3x plus 2 is one third ln absolute 3x plus 2, plus C, because the derivative of the denominator is 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_log",
+                    "type": "text",
+                    "x": 400,
+                    "y": 440,
+                    "text": "∫ dx/(3x+2) = ⅓ ln|3x+2| + C",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_log_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 490,
+                    "text": "divide by derivative of 3x+2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_log",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: choose the substitution",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This integrand is 6x squared times (x cubed minus 4) to the fifth. Two of the four boxes are the pieces you need for a substitution: the inner function and its derivative. Tap those two boxes, then type the exponent on u after substituting.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "∫ 6x²(x³−4)⁵ dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_a",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 160,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_a_lbl",
+                    "type": "text",
+                    "x": 165,
+                    "y": 202,
+                    "text": "u = x³−4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_b",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 160,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_b_lbl",
+                    "type": "text",
+                    "x": 345,
+                    "y": 202,
+                    "text": "du = 3x² dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 160,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c_lbl",
+                    "type": "text",
+                    "x": 525,
+                    "y": 202,
+                    "text": "du = 6x dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_d",
+                    "type": "rect",
+                    "x": 630,
+                    "y": 160,
+                    "width": 150,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_d_lbl",
+                    "type": "text",
+                    "x": 705,
+                    "y": 202,
+                    "text": "u = x³",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "after substituting: ∫ 2u⁵ du",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_q",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "exponent on u?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the inner function box and its derivative box, then enter the exponent on u in ∫2u^n du.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_a",
+                "g_b",
+                "g_c",
+                "g_d"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Exponent on u",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. u = x³−4 gives du = 3x² dx, and 6x² dx = 2 du, so the integral is ∫2u⁵ du with exponent 5. The power rule then gives u⁶/3 + C."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the factors outside the parentheses. Which one is the derivative of the inside? Differentiate the inside expression and compare it to each outside factor.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler one. For ∫4x(x²+1)³ dx, differentiate x²+1 and see which outside factor matches.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "∫ 4x(x²+1)³ dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_inner",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 180,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_inner_lbl",
+                    "type": "text",
+                    "x": 250,
+                    "y": 222,
+                    "text": "inside: x²+1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_deriv",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "derivative of x²+1 is 2x",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_match",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "4x = 2 · (2x)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: substitute and evaluate",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a new integral: the integral of 3x squared times (x cubed plus 1) to the fourth power, dx. Use the substitution u equals x cubed plus 1, then enter the coefficient that multiplies (x cubed plus 1) to the fifth in the antiderivative.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "∫ 3x²(x³+1)⁴ dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_u",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 170,
+                    "width": 220,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_u_lbl",
+                    "type": "text",
+                    "x": 230,
+                    "y": 212,
+                    "text": "u = x³+1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_du",
+                    "type": "rect",
+                    "x": 380,
+                    "y": 170,
+                    "width": 220,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_du_lbl",
+                    "type": "text",
+                    "x": 490,
+                    "y": 212,
+                    "text": "du = 3x² dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_form",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "∫ u⁴ du = ? u⁵ + C",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_ask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 345,
+                    "text": "find the coefficient",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the coefficient k in k(x³+1)⁵ + C. Use a decimal if needed.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Coefficient of (x³+1)⁵",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0.2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. Since du = 3x² dx exactly, the integral is ∫u⁴ du = u⁵/5 + C, so the coefficient is 1/5 = 0.2 and the answer is (x³+1)⁵/5 + C."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the new exponent, not the reciprocal. The power rule divides by the new exponent, so the coefficient is 1/5.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "The 3 is already used up by du = 3x² dx. After substituting, no constant is left outside, so only the power-rule division applies.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the power rule: ∫u⁴ du = u⁵/5, so a factor of 1/5 must appear in front.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write du next to the outside factor and check that they match exactly. Then apply the power rule to u to the fourth.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For ∫2x(x²+7)² dx, du = 2x dx, so the integral is ∫u² du. Divide by the new exponent when you finish.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "∫ 2x(x²+7)² dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_u",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "u = x²+7, du = 2x dx",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "so the integral is ∫ u² du",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "power rule: divide by new exponent",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: linear denominator",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The last one uses the log form. Evaluate the integral of dx over 4x plus 9. Enter the constant multiplier in front of ln absolute 4x plus 9.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "∫ dx/(4x+9)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_den",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 180,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_den_lbl",
+                    "type": "text",
+                    "x": 250,
+                    "y": 222,
+                    "text": "denominator 4x+9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_der",
+                    "type": "rect",
+                    "x": 410,
+                    "y": 180,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_der_lbl",
+                    "type": "text",
+                    "x": 510,
+                    "y": 222,
+                    "text": "derivative = 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_form",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "∫ dx/(ax+b) = (1/a) ln|ax+b| + C",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_ask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 355,
+                    "text": "what is 1/a here?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the multiplier m in m·ln|4x+9| + C. Use a decimal if needed.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Multiplier before ln|4x+9|",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              0.25,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The derivative of 4x+9 is 4, so the antiderivative is (1/4)ln|4x+9| + C, and the multiplier is 0.25."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the derivative of the denominator. The rule divides by it, so the multiplier is its reciprocal.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "The 9 is the constant term inside the log argument. It does not affect the multiplier. Only the coefficient of x matters.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "A multiplier of 1 would only be right if the denominator were x plus a constant. Here the x coefficient is 4, so divide by 4.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Differentiate your candidate answer and see whether you get back 1/(4x+9). Adjust the constant until the chain-rule factor cancels.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For ∫ dx/(5x+1), the derivative of 5x+1 is 5, so the answer has the shape (1/5)ln|5x+1| + C. Apply the same pattern to your denominator.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_int",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "∫ dx/(5x+1)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_der",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "d/dx (5x+1) = 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_shape",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "answer shape: (1/5)ln|5x+1| + C",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_check",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "differentiate to check",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1844 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-nets",
+  "title": "Nets, Views and Construction of 3D Objects",
+  "meta": {
+    "skillId": "8-nets",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "3-shapes",
+      "5-shapes"
+    ],
+    "objectives": [
+      "Unfold a right prism or pyramid into a net and count its faces by shape",
+      "Match a 3D object to its top, front and side views",
+      "Use a net's dimensions to compute a surface area"
+    ],
+    "summary": "Students unfold prisms and pyramids into nets, count and name the faces, match solids to their three views, and use net dimensions to find surface area.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Nets, Views and Construction of 3D Objects",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a closed right triangular prism standing on one triangular face. It has two triangular ends and three rectangular sides.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "prismFront",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        160,
+                        0
+                      ],
+                      [
+                        80,
+                        170
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "front triangular face of the prism"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "prismBack",
+                    "type": "polygon",
+                    "x": 380,
+                    "y": 110,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        160,
+                        0
+                      ],
+                      [
+                        80,
+                        170
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "hidden back triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "edgeA",
+                    "type": "line",
+                    "x": 300,
+                    "y": 150,
+                    "x2": 380,
+                    "y2": 110,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "top left edge"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "edgeB",
+                    "type": "line",
+                    "x": 460,
+                    "y": 150,
+                    "x2": 540,
+                    "y2": 110,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "top right edge"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "edgeC",
+                    "type": "line",
+                    "x": 380,
+                    "y": 320,
+                    "x2": 460,
+                    "y2": 280,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "bottom edge"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblTri",
+                    "type": "text",
+                    "x": 380,
+                    "y": 200,
+                    "text": "2 triangles",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "two triangular faces"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblRect",
+                    "type": "text",
+                    "x": 380,
+                    "y": 350,
+                    "text": "3 rectangles",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "three rectangular faces"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "prismFront",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Now unfold it. The two triangles swing out to the left and right. The three rectangles lie flat in a row.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "netTriL",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        60,
+                        130
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "left triangular face of the net"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "netTriR",
+                    "type": "polygon",
+                    "x": 560,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        60,
+                        130
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "right triangular face of the net"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "netR1",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 150,
+                    "width": 100,
+                    "height": 130,
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "first rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "netR2",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 150,
+                    "width": 100,
+                    "height": 130,
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "second rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "netR3",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 150,
+                    "width": 120,
+                    "height": 130,
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "third rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "netNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "5 faces total",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "the net has five faces"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "netR2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "A net is a flat pattern that folds back into the solid. Every face appears exactly once, with no overlaps and no gaps.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "foldArrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 400,
+                    "x2": 400,
+                    "y2": 430,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "folding direction"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ruleText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 470,
+                    "text": "no overlaps, no gaps",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "net rule"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "netTriL",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "netTriR",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Views work the other way. Look straight down on an upright cylinder and you see a circle. Look from the front and you see a rectangle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylBody",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 140,
+                    "height": 200,
+                    "color": "teal",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylTop",
+                    "type": "circle",
+                    "x": 190,
+                    "y": 120,
+                    "r": 70,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder top circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "topView",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 220,
+                    "r": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "top view is a circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frontView",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 120,
+                    "width": 140,
+                    "height": 200,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "front view is a rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "topLbl",
+                    "type": "text",
+                    "x": 420,
+                    "y": 320,
+                    "text": "top view",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frontLbl",
+                    "type": "text",
+                    "x": 630,
+                    "y": 350,
+                    "text": "front view",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "front view label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "topView",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So a net and a set of views are two flat records of the same solid. For a net, count faces. For views, match outlines.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sumText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "net = faces, views = outlines",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "summary of net versus views"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sumText",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This net belongs to a closed right triangular prism. Two faces are triangles and three are rectangles. Tap the two triangular faces, then give the total number of faces.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTriL",
+                    "type": "polygon",
+                    "x": 100,
+                    "y": 120,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        130,
+                        0
+                      ],
+                      [
+                        65,
+                        140
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "left triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTriR",
+                    "type": "polygon",
+                    "x": 570,
+                    "y": 120,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        130,
+                        0
+                      ],
+                      [
+                        65,
+                        140
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "right triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gR1",
+                    "type": "rect",
+                    "x": 230,
+                    "y": 120,
+                    "width": 110,
+                    "height": 140,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "first rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gR2",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 120,
+                    "width": 110,
+                    "height": 140,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "second rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gR3",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 120,
+                    "width": 120,
+                    "height": 140,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "third rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "unfolded prism",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "label for the net"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two triangular faces, then type the total number of faces in the net.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gTriL",
+                "gTriR",
+                "gR1",
+                "gR2",
+                "gR3"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Total faces",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gTriL"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gTriR"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The two triangles are the prism's ends and the three rectangles are its sides, so 2 + 3 = 5 faces."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the shape of each outline. Only two of them have three straight sides.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a net of a prism, the two matching end faces are the ones that are not rectangles. Count the rectangles separately, then add.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTri",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        60,
+                        120
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "a triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRect",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 100,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "a rectangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "ends vs sides",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "compare end faces with side faces"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This net is for a closed right square-based pyramid. Its base is one square and its four sloping faces are triangles. Use the net to find the total number of faces.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pBase",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 190,
+                    "width": 160,
+                    "height": 160,
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "square base of the pyramid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pUp",
+                    "type": "polygon",
+                    "x": 320,
+                    "y": 190,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        160,
+                        0
+                      ],
+                      [
+                        80,
+                        -110
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "upper triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pDown",
+                    "type": "polygon",
+                    "x": 320,
+                    "y": 350,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        160,
+                        0
+                      ],
+                      [
+                        80,
+                        110
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "lower triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pLeft",
+                    "type": "polygon",
+                    "x": 320,
+                    "y": 190,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        160
+                      ],
+                      [
+                        -110,
+                        80
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "left triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pRight",
+                    "type": "polygon",
+                    "x": 480,
+                    "y": 190,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        160
+                      ],
+                      [
+                        110,
+                        80
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "right triangular face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "square base + triangles",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "net description"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many faces does this closed square-based pyramid have in total?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Total faces",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. One square base plus four triangular sloping faces gives 5 faces."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "Four counts only the triangles. The square base is a face too, because the pyramid is closed.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds an extra face. A square-based pyramid has one base and one triangle for each side of the base.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That counts edges, not faces. Count the flat regions of the net instead.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the flat regions in the net, including the square in the middle.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a pyramid, the number of triangular faces equals the number of sides on the base. Then add the base itself.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hxBase",
+                    "type": "polygon",
+                    "x": 340,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        120,
+                        120
+                      ],
+                      [
+                        0,
+                        120
+                      ]
+                    ],
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "a triangular base"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hxT1",
+                    "type": "polygon",
+                    "x": 340,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        60,
+                        -90
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "one sloping face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hxT2",
+                    "type": "polygon",
+                    "x": 340,
+                    "y": 320,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        60,
+                        90
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "second sloping face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hxT3",
+                    "type": "polygon",
+                    "x": 340,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        120
+                      ],
+                      [
+                        -90,
+                        60
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 3,
+                    "a11y": "third sloping face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hxTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "base sides = sloping faces",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "relationship between base sides and sloping faces"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This net is a closed rectangular prism, 6 cm long, 4 cm wide and 3 cm high. Each rectangle in the net is one face of the prism.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bTop",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 90,
+                    "width": 180,
+                    "height": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "top face 6 by 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bFront",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 180,
+                    "width": 180,
+                    "height": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "front face 6 by 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bBottom",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 250,
+                    "width": 180,
+                    "height": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "bottom face 6 by 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bBack",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 340,
+                    "width": 180,
+                    "height": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "back face 6 by 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bSideL",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 180,
+                    "width": 70,
+                    "height": 70,
+                    "color": "muted",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "left side face 4 by 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bSideR",
+                    "type": "rect",
+                    "x": 550,
+                    "y": 180,
+                    "width": 70,
+                    "height": 70,
+                    "color": "muted",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "right side face 4 by 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bDim",
+                    "type": "text",
+                    "x": 390,
+                    "y": 430,
+                    "text": "6 cm by 4 cm by 3 cm",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "prism dimensions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the total surface area of the prism in square centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Surface area (cm²)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              108,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Two 6x4 faces give 48, two 6x3 faces give 36, and two 4x3 faces give 24, so 48 + 36 + 24 = 108 cm²."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  54,
+                  1e-05
+                ]
+              },
+              "feedback": "That is half the surface area. A closed prism has two of each face, so double every pair.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  72,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses only the 6x4 and 6x3 pairs. The two 4x3 side faces are missing.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  84,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses only the 6x4 and 4x3 pairs. The two 6x3 front and back faces are missing.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "List the three different face sizes, find each area, then double each one.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A rectangular prism has three pairs of matching faces. Find the area of one face from each pair, add the three areas, then double the total.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hzA",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 140,
+                    "height": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "pair one face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hzB",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 120,
+                    "width": 140,
+                    "height": 60,
+                    "color": "orange",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "pair two face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hzC",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 120,
+                    "width": 90,
+                    "height": 60,
+                    "color": "muted",
+                    "fillOpacity": 0.14,
+                    "strokeWidth": 3,
+                    "a11y": "pair three face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hzTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "3 pairs, each doubled",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "three pairs of faces"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

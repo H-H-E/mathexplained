@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-roots",
+  "title": "Square and cube roots",
+  "meta": {
+    "skillId": "8-roots",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "8-squares"
+    ],
+    "objectives": [
+      "Evaluate square roots and cube roots by finding the side of a square or the edge of a cube whose area or volume is given, and locate a non-perfect root between two whole numbers."
+    ],
+    "summary": "Roots undo squaring and cubing. A square root gives the side of a square with a given area. A cube root gives the edge of a cube with a given volume. A non-perfect root sits between two whole numbers whose squares trap it.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 7,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Square and cube roots",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A square with side 14 has area 14 squared, which is 196.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 80,
+                    "width": 200,
+                    "height": 200,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Square with side 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "side = 14",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Side length 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "areaLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "area = 196",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Area 196"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "14 x 14 = 196",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Fourteen times fourteen equals one hundred ninety six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sq",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "So the square root of 196 is 14, because 14 squared is 196.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rootEq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "sqrt(196) = 14",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Square root of one hundred ninety six equals fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rootEq",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a cube with edge 6 has volume 6 cubed, which is 216.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeFront",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 160,
+                    "height": 160,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Front face of a cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeTop",
+                    "type": "polygon",
+                    "x": 320,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        60,
+                        -60
+                      ],
+                      [
+                        220,
+                        -60
+                      ],
+                      [
+                        160,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Top face of the cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeSide",
+                    "type": "polygon",
+                    "x": 480,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        60,
+                        -60
+                      ],
+                      [
+                        60,
+                        100
+                      ],
+                      [
+                        0,
+                        160
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "Right face of the cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "edgeLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "edge = 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Edge length 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "volLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "volume = 216",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Volume 216"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cubeFront",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "So the cube root of 216 is 6, because 6 cubed is 216.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeEq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "cbrt(216) = 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Cube root of two hundred sixteen equals six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cubeEq",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Root 50 is not a whole number. It sits between root 49 and root 64, so it is a little more than 7.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 6,
+                    "max": 9,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Number line of roots from 6 to 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p49",
+                    "type": "text",
+                    "x": 300,
+                    "y": 130,
+                    "text": "49 -> 7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Forty nine maps to seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p64",
+                    "type": "text",
+                    "x": 500,
+                    "y": 130,
+                    "text": "64 -> 8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Sixty four maps to eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p50",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "root 50 is just past 7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Root fifty is just past seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p50",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This square has area 144. Tap the label that matches its area, then type the side length.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSq",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 70,
+                    "width": 200,
+                    "height": 200,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Square with area 144"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gArea",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "area = 144",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Area 144"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSide",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "side = ?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Side length unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optA",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 90,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "paper",
+                    "strokeWidth": 3,
+                    "a11y": "Option: 12 x 12 = 144"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optAText",
+                    "type": "text",
+                    "x": 155,
+                    "y": 125,
+                    "text": "12 x 12 = 144",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Twelve times twelve equals one hundred forty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optB",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 200,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "paper",
+                    "strokeWidth": 3,
+                    "a11y": "Option: 14 x 14 = 196"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optBText",
+                    "type": "text",
+                    "x": 155,
+                    "y": 235,
+                    "text": "14 x 14 = 196",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Fourteen times fourteen equals one hundred ninety six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optC",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 90,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "paper",
+                    "strokeWidth": 3,
+                    "a11y": "Option: 11 x 11 = 121"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optCText",
+                    "type": "text",
+                    "x": 645,
+                    "y": 125,
+                    "text": "11 x 11 = 121",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Eleven times eleven equals one hundred twenty one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optD",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 200,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "paper",
+                    "strokeWidth": 3,
+                    "a11y": "Option: 13 x 13 = 169"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "optDText",
+                    "type": "text",
+                    "x": 645,
+                    "y": 235,
+                    "text": "13 x 13 = 169",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Thirteen times thirteen equals one hundred sixty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the multiplication that equals 144, then type the side length.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "optA",
+                "optB",
+                "optC",
+                "optD"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Side length",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "optA"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  12,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "12 x 12 = 144, so the side is 12 and sqrt(144) = 12."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Find the product that equals 144 exactly. That repeated factor is the side length.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller square. Area 25 comes from 5 x 5, so its side is 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSq",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 100,
+                    "width": 150,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Square with area 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hArea",
+                    "type": "text",
+                    "x": 375,
+                    "y": 180,
+                    "text": "area = 25",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Area 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "5 x 5 = 25, side 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Five times five equals twenty five, side five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Cube root",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A cube has volume 343 cubic centimetres. Work out its edge length.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cFront",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 140,
+                    "width": 150,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Front face of a cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cTop",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        55,
+                        -55
+                      ],
+                      [
+                        205,
+                        -55
+                      ],
+                      [
+                        150,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Top face of the cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cSide",
+                    "type": "polygon",
+                    "x": 450,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        55,
+                        -55
+                      ],
+                      [
+                        55,
+                        95
+                      ],
+                      [
+                        0,
+                        150
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "Right face of the cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cVol",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "volume = 343 cm3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Volume 343 cubic centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cQ",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "edge = ?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Edge length unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Type the edge length whose cube is 343.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Edge length (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              7,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "7 x 7 x 7 = 343, so the edge is 7 and cbrt(343) = 7."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  114.33,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the volume divided by three. A cube root needs three equal factors multiplied together, not one division.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That edge cubed is bigger than the given volume. Try a smaller repeated factor.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  49,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the square of the edge. A square's area works that way, but a cube's volume does not.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Pick a whole number. Multiply it by itself three times and compare with the given volume.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Warm up with a smaller cube. A cube with volume one hundred twenty five has edge five, since five times five times five gives that volume.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hCube",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 130,
+                    "width": 120,
+                    "height": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Small cube front face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hVol",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "volume = 125",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Volume 125"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "5 x 5 x 5 = 125",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Five times five times five equals one hundred twenty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Between perfect squares",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Root 70 is not a whole number. Slide the marker to the whole number just below root 70, then type the perfect square just below 70.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl2",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 180,
+                    "length": 600,
+                    "min": 7,
+                    "max": 10,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Number line of roots from 7 to 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "marker",
+                    "type": "circle",
+                    "x": 100,
+                    "y": 180,
+                    "r": 12,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          100,
+                          {
+                            "op": "mul",
+                            "args": [
+                              200,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "var": "pick2"
+                                  },
+                                  7
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Slider marker on the number line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "marker = 7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "bind": {
+                      "text": {
+                        "op": "add",
+                        "args": [
+                          "marker = ",
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Marker value label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq7",
+                    "type": "text",
+                    "x": 100,
+                    "y": 250,
+                    "text": "49",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Forty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq8",
+                    "type": "text",
+                    "x": 300,
+                    "y": 250,
+                    "text": "64",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Sixty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq9",
+                    "type": "text",
+                    "x": 500,
+                    "y": 250,
+                    "text": "81",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Eighty one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq10",
+                    "type": "text",
+                    "x": 700,
+                    "y": 250,
+                    "text": "100",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "One hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqCap",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "squares under each root",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Caption: squares under each root"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the marker to the whole number just below root 70, then type the perfect square just below 70.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 7,
+              "max": 10,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Whole number just below root 70"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Perfect square just below 70",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  64,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "8 squared is 64 and 9 squared is 81, so root 70 is between 8 and 9. The whole number just below it is 8, and the perfect square just below 70 is 64."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the target with the squares printed under the line. Put the marker on the root of the largest square that is still smaller than the target, then enter that square itself.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a different number. Root 40 sits between root 36 and root 49, so it is a bit more than 6.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 180,
+                    "length": 600,
+                    "min": 6,
+                    "max": 8,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Number line from 6 to 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h36",
+                    "type": "text",
+                    "x": 100,
+                    "y": 250,
+                    "text": "36",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Thirty six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h49",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "49",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Forty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h64",
+                    "type": "text",
+                    "x": 700,
+                    "y": 250,
+                    "text": "64",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Sixty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "40 is between 36 and 49",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Forty is between thirty six and forty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1652 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-9-linear",
+  "title": "Continuous linear relations: graphing, interpolating, extrapolating",
+  "meta": {
+    "skillId": "9-linear",
+    "gradeBand": "Grade 9",
+    "prerequisites": [
+      "8-linear"
+    ],
+    "objectives": [
+      "Graph the line through two points on a constant-rate relation, then use that rate to interpolate or extrapolate a third value."
+    ],
+    "summary": "Build a line from two data points, read the constant rate as slope, then use it to interpolate inside the data range and extrapolate beyond it.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Continuous linear relations: graphing, interpolating, extrapolating",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A tank holds 20 litres at 0 minutes and 80 litres at 6 minutes. Time goes on the horizontal axis, volume on the vertical axis.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 100,
+                    "xStep": 1,
+                    "yStep": 20,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 8 minutes, volume 0 to 100 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p0",
+                    "type": "circle",
+                    "x": 140,
+                    "y": 310,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at 0 minutes, 20 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p6",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 130,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at 6 minutes, 80 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l0",
+                    "type": "text",
+                    "x": 96,
+                    "y": 322,
+                    "text": "(0, 20)",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l6",
+                    "type": "text",
+                    "x": 520,
+                    "y": 122,
+                    "text": "(6, 80)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p0",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "p6",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The line through both points is the relation. It rises 60 litres over 6 minutes, so the rate is 10 litres per minute.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seg",
+                    "type": "line",
+                    "x": 140,
+                    "y": 310,
+                    "x2": 500,
+                    "y2": 130,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Line segment from 0 minutes 20 litres to 6 minutes 80 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rise",
+                    "type": "line",
+                    "x": 500,
+                    "y": 310,
+                    "x2": 500,
+                    "y2": 130,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run",
+                    "type": "line",
+                    "x": 140,
+                    "y": 310,
+                    "x2": 500,
+                    "y2": 310,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rt",
+                    "type": "text",
+                    "x": 512,
+                    "y": 230,
+                    "text": "+60 L",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rn",
+                    "type": "text",
+                    "x": 320,
+                    "y": 336,
+                    "text": "+6 min",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rate",
+                    "type": "text",
+                    "x": 140,
+                    "y": 400,
+                    "text": "rate = 10 L/min",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "seg",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Interpolating means reading a value inside the data range. At 4 minutes, go up from the axis to the line, then across to the volume.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v4",
+                    "type": "line",
+                    "x": 380,
+                    "y": 370,
+                    "x2": 380,
+                    "y2": 190,
+                    "color": "orange",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "line",
+                    "x": 140,
+                    "y": 190,
+                    "x2": 380,
+                    "y2": 190,
+                    "color": "orange",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 190,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at 4 minutes, 60 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l4",
+                    "type": "text",
+                    "x": 392,
+                    "y": 182,
+                    "text": "(4, 60)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Extrapolating means continuing beyond the data range. Each extra minute adds 10 litres, so at 8 minutes the volume is 100 litres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ext",
+                    "type": "line",
+                    "x": 500,
+                    "y": 130,
+                    "x2": 620,
+                    "y2": 70,
+                    "color": "red",
+                    "strokeWidth": 4,
+                    "dash": true,
+                    "a11y": "Dashed extension of the line beyond 6 minutes."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p8",
+                    "type": "circle",
+                    "x": 620,
+                    "y": 70,
+                    "r": 7,
+                    "fill": "red",
+                    "a11y": "Point at 8 minutes, 100 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l8",
+                    "type": "text",
+                    "x": 600,
+                    "y": 96,
+                    "text": "(8, 100)",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ext",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "One rule covers both: find the constant rate, then add or subtract it the right number of steps. The graph shows the same answer.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 140,
+                    "y": 440,
+                    "text": "value = 20 + 10t",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rule",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the line",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph shows a candle burning at a constant rate. Height is 18 centimetres at 1 hour and 14 centimetres at 3 hours. Tap the two plotted data points, then enter the height at 2 hours.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 24,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "time (h)",
+                    "yLabel": "height (cm)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 6 hours, height 0 to 24 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 145,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "Point at 1 hour, 18 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 195,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "Point at 3 hours, 14 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 170,
+                    "r": 9,
+                    "fill": "muted",
+                    "a11y": "Point at 2 hours, 16 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 270,
+                    "r": 9,
+                    "fill": "muted",
+                    "a11y": "Point at 5 hours, 8 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gl1",
+                    "type": "text",
+                    "x": 220,
+                    "y": 122,
+                    "text": "A",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gl3",
+                    "type": "text",
+                    "x": 380,
+                    "y": 172,
+                    "text": "B",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gl2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 147,
+                    "text": "C",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gl5",
+                    "type": "text",
+                    "x": 540,
+                    "y": 247,
+                    "text": "D",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two given data points (A, B, C or D), then enter the candle height at 2 hours.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1",
+                "g3",
+                "g2",
+                "g5"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Height at 2 hours (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  16,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Points A and B are the given data. The rate is (14 - 18) / (3 - 1) = -2 cm per hour, so at 2 hours the height is 18 - 2 = 16 cm, which sits halfway between the two points."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check which points match the two given measurements exactly, then use the change in height over the change in time.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler pair: a plant is 10 cm at 1 day and 16 cm at 3 days. It grows 3 cm each day, so at 2 days it is 13 cm. Now do the candle the same way, one hour at a time.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 5,
+                    "yMin": 0,
+                    "yMax": 20,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "days",
+                    "yLabel": "height (cm)",
+                    "color": "ink",
+                    "a11y": "Hint axes: days 0 to 5, height 0 to 20 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "circle",
+                    "x": 236,
+                    "y": 220,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Hint point at 1 day, 10 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "circle",
+                    "x": 428,
+                    "y": 130,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Hint point at 3 days, 16 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hseg",
+                    "type": "line",
+                    "x": 236,
+                    "y": 220,
+                    "x2": 428,
+                    "y2": 130,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 140,
+                    "y": 400,
+                    "text": "rise 6 cm over 2 days",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: interpolate a fill",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A pool is filled at a constant rate. It holds 30 litres at 2 minutes and 90 litres at 8 minutes. The graph shows the two given points only.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 120,
+                    "xStep": 2,
+                    "yStep": 20,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 10 minutes, volume 0 to 120 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "circle",
+                    "x": 236,
+                    "y": 295,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "Point at 2 minutes, 30 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "circle",
+                    "x": 524,
+                    "y": 145,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "Point at 8 minutes, 90 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tl2",
+                    "type": "text",
+                    "x": 236,
+                    "y": 322,
+                    "text": "(2, 30)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tl8",
+                    "type": "text",
+                    "x": 524,
+                    "y": 122,
+                    "text": "(8, 90)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tq",
+                    "type": "text",
+                    "x": 140,
+                    "y": 400,
+                    "text": "volume at 5 minutes?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Use the constant rate to find the volume at 5 minutes.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Volume at 5 minutes (L)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              60,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The rate is (90 - 30) / (8 - 2) = 10 litres per minute. From 2 minutes, 3 more minutes add 30 litres, so the volume is 60 litres, halfway between the two points."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "That treats the volume as rising 20 litres per minute. Divide the change in volume by the change in time between the two points.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  75,
+                  1e-05
+                ]
+              },
+              "feedback": "The average of 30 and 90 is 60, not 75. Use the constant rate from 2 minutes to 5 minutes instead.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  45,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds only 15 litres. The rate is the same for every minute, so count all three minutes from 2 to 5.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the change in volume and the change in time between the two points, then divide.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler pair: a tub holds 20 litres at 1 minute and 50 litres at 4 minutes. The rate is 10 litres per minute, so each extra minute adds the same amount. Apply that to the pool.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax2",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 60,
+                    "xStep": 1,
+                    "yStep": 10,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Hint axes: time 0 to 6 minutes, volume 0 to 60 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp1",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 270,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Hint point at 1 minute, 20 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp4",
+                    "type": "circle",
+                    "x": 460,
+                    "y": 120,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Hint point at 4 minutes, 50 litres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hseg2",
+                    "type": "line",
+                    "x": 220,
+                    "y": 270,
+                    "x2": 460,
+                    "y2": 120,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "text",
+                    "x": 140,
+                    "y": 400,
+                    "text": "rise 30 L over 3 min",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: extrapolate a burn",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A candle burns at a constant rate. Its height is 20 centimetres at 1 hour and 15 centimetres at 3 hours. The graph shows those two points.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 25,
+                    "xStep": 1,
+                    "yStep": 5,
+                    "xLabel": "time (h)",
+                    "yLabel": "height (cm)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 8 hours, height 0 to 25 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e1",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 130,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "Point at 1 hour, 20 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e3",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 190,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "Point at 3 hours, 15 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "el1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 108,
+                    "text": "(1, 20)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "el3",
+                    "type": "text",
+                    "x": 320,
+                    "y": 216,
+                    "text": "(3, 15)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 140,
+                    "y": 400,
+                    "text": "height at 6 hours?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Extend the constant rate past the given data to find the height at 6 hours.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Height at 6 hours (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              7.5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The rate is (15 - 20) / (3 - 1) = -2.5 cm per hour. From 3 hours, 3 more hours remove 7.5 cm, so the height is 7.5 cm, on the same straight line extended."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses a rate of about -3.3 cm per hour. Divide the change in height by the change in time between the two points.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts 5 cm over 3 hours. The candle loses the same amount every hour, so count each hour separately.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12.5,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds height instead of removing it. The candle is getting shorter, so the rate is negative.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find how much height changes each hour, then apply that change for every hour after 3 hours.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler pair: a stick is 16 cm at 1 hour and 12 cm at 3 hours. It loses 2 cm each hour, so keep subtracting the same amount for each extra hour. Apply that to the candle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax3",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 7,
+                    "yMin": 0,
+                    "yMax": 20,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "hours",
+                    "yLabel": "height (cm)",
+                    "color": "ink",
+                    "a11y": "Hint axes: hours 0 to 7, height 0 to 20 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs1",
+                    "type": "circle",
+                    "x": 209,
+                    "y": 130,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Hint point at 1 hour, 16 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs3",
+                    "type": "circle",
+                    "x": 346,
+                    "y": 190,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Hint point at 3 hours, 12 centimetres."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hseg3",
+                    "type": "line",
+                    "x": 209,
+                    "y": 130,
+                    "x2": 346,
+                    "y2": 190,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht3",
+                    "type": "text",
+                    "x": 140,
+                    "y": 400,
+                    "text": "drops 4 cm over 2 hours",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

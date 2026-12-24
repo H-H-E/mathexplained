@@ -1,0 +1,1417 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-pi",
+  "title": "Pi: Bounding a Circle with Polygons",
+  "meta": {
+    "skillId": "h11-pi",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Explain how Archimedes trapped pi between the perimeters of inscribed and circumscribed regular polygons",
+      "Use a historical approximation of pi to compute a circumference and justify the result"
+    ],
+    "summary": "Students meet pi as a number squeezed between two polygon perimeters, then use Archimedes' 22/7 bound to compute circumferences and reason about the error.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Pi: Bounding a Circle with Polygons",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Pi is the ratio of a circle's circumference to its diameter. It isn't a fraction, but you can trap it between two fractions.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.2,
+                    "a11y": "Circle of radius 140 pixels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "line",
+                    "x": 260,
+                    "y": 220,
+                    "x2": 540,
+                    "y2": 220,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Diameter of the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "d = 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Diameter equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Archimedes drew a regular hexagon inside the circle. Its perimeter is shorter than the circumference, so it gives a lower bound.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "in6",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        140,
+                        0
+                      ],
+                      [
+                        70,
+                        121
+                      ],
+                      [
+                        -70,
+                        121
+                      ],
+                      [
+                        -140,
+                        0
+                      ],
+                      [
+                        -70,
+                        -121
+                      ],
+                      [
+                        70,
+                        -121
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "a11y": "Regular hexagon inscribed in the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "inscribed hexagon: perimeter 3.000",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Inscribed hexagon perimeter is three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "in6",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Then he drew a hexagon outside the circle. Its perimeter is longer than the circumference, so it gives an upper bound.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "out6",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        162,
+                        0
+                      ],
+                      [
+                        81,
+                        140
+                      ],
+                      [
+                        -81,
+                        140
+                      ],
+                      [
+                        -162,
+                        0
+                      ],
+                      [
+                        -81,
+                        -140
+                      ],
+                      [
+                        81,
+                        -140
+                      ]
+                    ],
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "fill": "orange",
+                    "fillOpacity": 0.1,
+                    "a11y": "Regular hexagon circumscribed about the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "circumscribed hexagon: perimeter 3.464",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Circumscribed hexagon perimeter is three point four six four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "out6",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "So pi lies between 3.000 and 3.464. Double the number of sides and the gap gets tighter.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 500,
+                    "length": 600,
+                    "min": 2.9,
+                    "max": 3.6,
+                    "step": 0.1,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Number line from two point nine to three point six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lo",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 500,
+                    "size": 14,
+                    "shape": "disc",
+                    "label": "3.000",
+                    "color": "teal",
+                    "a11y": "Lower bound marker at three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi",
+                    "type": "counter",
+                    "x": 664,
+                    "y": 500,
+                    "size": 14,
+                    "shape": "disc",
+                    "label": "3.464",
+                    "color": "orange",
+                    "a11y": "Upper bound marker at three point four six four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "move",
+                  "target": "lo",
+                  "to": {
+                    "x": 300,
+                    "y": 500
+                  },
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "move",
+                  "target": "hi",
+                  "to": {
+                    "x": 560,
+                    "y": 500
+                  },
+                  "duration": 0.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "With 96 sides Archimedes reached 3.1408 and 3.1429. The true value sits inside that gap, and 22/7 is a well-known fraction close to it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 560,
+                    "text": "3.1408 < pi < 3.1429",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "Pi lies between three point one four zero eight and three point one four two nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "22/7 = 3.142857...",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Twenty two sevenths equals three point one four two eight five seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t4",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: which polygons trap pi?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a circle with a square drawn inside it and a square drawn around it. Tap the two squares whose perimeters bracket the circumference, then give the lower bound for a circle of diameter 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 130,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.15,
+                    "a11y": "Circle of radius 130 pixels, diameter 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qin",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        91.92,
+                        91.92
+                      ],
+                      [
+                        -91.92,
+                        91.92
+                      ],
+                      [
+                        -91.92,
+                        -91.92
+                      ],
+                      [
+                        91.92,
+                        -91.92
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "a11y": "Square inscribed in the circle, corners on the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qout",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        130,
+                        130
+                      ],
+                      [
+                        -130,
+                        130
+                      ],
+                      [
+                        -130,
+                        -130
+                      ],
+                      [
+                        130,
+                        -130
+                      ]
+                    ],
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "fill": "orange",
+                    "fillOpacity": 0.1,
+                    "a11y": "Square circumscribed about the circle, sides touching the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qdec",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        130
+                      ],
+                      [
+                        130,
+                        0
+                      ],
+                      [
+                        0,
+                        -130
+                      ],
+                      [
+                        -130,
+                        0
+                      ]
+                    ],
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "fill": "muted",
+                    "fillOpacity": 0.05,
+                    "a11y": "Diamond shape, a square rotated 45 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "diameter = 1",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Diameter equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the inscribed square and the circumscribed square. Then enter the lower bound for pi from the inscribed square's perimeter, rounded to 4 decimal places.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "qin",
+                "qout",
+                "qdec"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Lower bound for pi (4 decimals)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "qin"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "qout"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2.8284,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The inscribed square has diagonal 1, so its side is 1/sqrt(2) and its perimeter is 4/sqrt(2) = 2 sqrt(2) = 2.8284. That is a lower bound. The circumscribed square has side 1 and perimeter 4, an upper bound, so 2.8284 < pi < 4."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "One square touches the circle from inside and one touches it from outside. The diamond is just a rotated square, so it doesn't bound the circle.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a circle of diameter 2, an inscribed square has diagonal 2 and side sqrt(2). Halve the side for diameter 1, then multiply by 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 120,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.15,
+                    "a11y": "Circle of diameter 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsq",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        84.85,
+                        84.85
+                      ],
+                      [
+                        -84.85,
+                        84.85
+                      ],
+                      [
+                        -84.85,
+                        -84.85
+                      ],
+                      [
+                        84.85,
+                        -84.85
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "a11y": "Inscribed square with diagonal 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hdiag",
+                    "type": "line",
+                    "x": 315.15,
+                    "y": 135.15,
+                    "x2": 484.85,
+                    "y2": 304.85,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Diagonal of the square, length 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "diagonal = 2, so side = sqrt(2)",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Diagonal is two so side is root two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: circumference with 22/7",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Archimedes' fraction 22/7 is slightly larger than pi. Use it to estimate the circumference of a circle with diameter 14 units.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.15,
+                    "a11y": "Circle of diameter 14 units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "td",
+                    "type": "line",
+                    "x": 260,
+                    "y": 220,
+                    "x2": 540,
+                    "y2": 220,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "Diameter of length 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "d = 14",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Diameter is fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "C = (22/7) x d",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Circumference equals twenty two sevenths times diameter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Compute the estimated circumference in units.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Circumference (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              44,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "22/7 times 14 equals 22 times 2, which is 44 units. Because 22/7 is bigger than pi, this estimate comes out slightly too large."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  22,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 22/7 times 7, so you used the radius as if it were the diameter. The formula multiplies the diameter.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  88,
+                  1e-05
+                ]
+              },
+              "feedback": "That doubles the correct value, as if you used 2d. Circumference is pi times d, not pi times 2d.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  43.98,
+                  1e-05
+                ]
+              },
+              "feedback": "That is close, but it uses 3.1416 instead of the requested 22/7. Multiply 22/7 by 14 exactly.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write 22/7 times 14 as a single fraction, then simplify before you multiply.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try diameter 7 first: 22/7 times 7 simplifies to a whole number. Then use the same reasoning for diameter 14.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 90,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.15,
+                    "a11y": "Smaller circle of diameter 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd2",
+                    "type": "line",
+                    "x": 310,
+                    "y": 220,
+                    "x2": 490,
+                    "y2": 220,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "Diameter of length 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "d = 7",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Diameter is seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "(22/7) x 7 = 22",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Twenty two sevenths times seven equals twenty two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: how good is 22/7?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A wheel has diameter 7 units. Using pi = 22/7 gives a whole-number circumference. Compare that with the true circumference to see the error.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 110,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.15,
+                    "a11y": "Wheel of diameter 7 units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wd",
+                    "type": "line",
+                    "x": 290,
+                    "y": 220,
+                    "x2": 510,
+                    "y2": 220,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "Diameter of length 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "d = 7",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Diameter is seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wt2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "true C = 7 pi = 21.9911...",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "True circumference is about twenty one point nine nine one one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the circumference you get from pi = 22/7, in units.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Circumference using 22/7 (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              22,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "22/7 times 7 equals 22 units, while the true value is about 21.9911. The estimate is too large by roughly 0.0089 units, under one percent."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  154,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 22/7 times 49, so you squared the diameter. Circumference grows in proportion to the diameter, not its square.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  21.99,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the true circumference, not the value from 22/7. Multiply 22/7 by 7 exactly.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  11,
+                  1e-05
+                ]
+              },
+              "feedback": "That is half of 22, so you used the radius 3.5 in place of the diameter.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply the fraction 22/7 by the diameter 7 and simplify the product.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try diameter 14 with 22/7: the sevens cancel and you get 44. Do the same cancellation with diameter 7.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc3",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 130,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "fill": "paper",
+                    "fillOpacity": 0.15,
+                    "a11y": "Circle of diameter 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd3",
+                    "type": "line",
+                    "x": 270,
+                    "y": 220,
+                    "x2": 530,
+                    "y2": 220,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "Diameter of length 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "d = 14",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Diameter is fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "(22/7) x 14 = 44",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Twenty two sevenths times fourteen equals forty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

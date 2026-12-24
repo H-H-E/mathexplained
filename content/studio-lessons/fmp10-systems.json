@@ -1,0 +1,1423 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-fmp10-systems",
+  "title": "Systems of linear equations: the crossing point and substitution",
+  "meta": {
+    "skillId": "fmp10-systems",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "fmp10-linear",
+      "9-equations"
+    ],
+    "objectives": [
+      "Read the solution of a two-variable linear system as the intersection point of its two lines on a grid.",
+      "Solve a linear system by substituting one equation into the other and state the ordered pair.",
+      "Model a ticket-price situation as a system and solve it for the number of each ticket type."
+    ],
+    "summary": "Two lines meet at one point, and that point satisfies both equations. Substitution finds it exactly. A ticket-price problem shows where this gets used.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Systems of linear equations: the crossing point and substitution",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A system is two equations that must both be true. Here are y = 2x + 1 and x + y = 10, drawn on one grid.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 12,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from 0 to 8 across and 0 to 12 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 345,
+                    "x2": 395,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Line y equals 2x plus 1, from 0 comma 1 to 5.5 comma 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1lab",
+                    "type": "text",
+                    "x": 430,
+                    "y": 90,
+                    "text": "y = 2x + 1",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label y equals 2x plus 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 120,
+                    "x2": 520,
+                    "y2": 320,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Line x plus y equals 10, from 0 comma 10 to 8 comma 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 330,
+                    "text": "x + y = 10",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label x plus y equals 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "l1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "l2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each line is every pair that satisfies one equation. The crossing point satisfies both, so that is the solution.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt",
+                    "type": "circle",
+                    "x": 270,
+                    "y": 195,
+                    "r": 8,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "Intersection point at x equals 3, y equals 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptlab",
+                    "type": "text",
+                    "x": 300,
+                    "y": 175,
+                    "text": "(3, 7)",
+                    "size": 24,
+                    "color": "red",
+                    "anchor": "start",
+                    "a11y": "Ordered pair 3 comma 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pt",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Substitution finds that point without guessing. Since y equals 2x plus 1, replace y in the second equation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "x + (2x + 1) = 10",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "x plus 2x plus 1 equals 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Combine the x terms: 3x plus 1 equals 10. Then 3x equals 9, so x equals 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 480,
+                    "text": "3x = 9, so x = 3",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "3x equals 9 so x equals 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Put x equals 3 back into y equals 2x plus 1. That gives y equals 7. Check it: 3 plus 7 is 10, so the pair (3, 7) works in both equations.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 530,
+                    "text": "y = 2(3) + 1 = 7",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "y equals 2 times 3 plus 1 equals 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "chk",
+                    "type": "text",
+                    "x": 400,
+                    "y": 570,
+                    "text": "3 + 7 = 10",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Check 3 plus 7 equals 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "chk",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: find the crossing point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This grid shows y = x + 2 and y = 2x - 1. Tap the circle that sits on the crossing point, then type the y-value of that point.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid 0 to 8 across, 0 to 10 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ga",
+                    "type": "line",
+                    "x": 120,
+                    "y": 310,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Line y equals x plus 2, from 0 comma 2 to 8 comma 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "galab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 80,
+                    "text": "y = x + 2",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label y equals x plus 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb",
+                    "type": "line",
+                    "x": 145,
+                    "y": 370,
+                    "x2": 395,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Line y equals 2x minus 1, from 0.5 comma 0 to 5.5 comma 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gblab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "y = 2x - 1",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label y equals 2x minus 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "circle",
+                    "x": 270,
+                    "y": 220,
+                    "r": 12,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Candidate point at 3 comma 5, on both lines"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 280,
+                    "r": 12,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Candidate point at 1 comma 3, on the teal line only"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "circle",
+                    "x": 370,
+                    "y": 100,
+                    "r": 12,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Candidate point at 5 comma 9, on the orange line only"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 250,
+                    "r": 12,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Candidate point at 6 comma 4, on neither line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the circle sitting on the crossing point, then enter the y-value of that point.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "c1",
+                "c2",
+                "c3",
+                "c4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "y-value of the crossing point",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The lines cross at (3, 5): 3 + 2 = 5 and 2(3) - 1 = 5, so both equations hold at that pair."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A crossing point has to lie on both lines at once. Put each circle's x into both equations and see which one gives the same y twice.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Test a circle by putting its x into both equations. If the two y-values disagree, that circle is not on both lines.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Small grid 0 to 6 across, 0 to 8 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ha",
+                    "type": "line",
+                    "x": 120,
+                    "y": 332.5,
+                    "x2": 520,
+                    "y2": 107.5,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Line y equals x plus 1, from 0 comma 1 to 6 comma 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "halab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 110,
+                    "text": "y = x + 1",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label y equals x plus 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "line",
+                    "x": 186.7,
+                    "y": 370,
+                    "x2": 453.3,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Line y equals 2x minus 2, from 1 comma 0 to 5 comma 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hblab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 60,
+                    "text": "y = 2x - 2",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label y equals 2x minus 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hpt",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 10,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "Marked crossing point on the small grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: substitution with a new system",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now solve y = 3x - 4 and x + y = 12 by substitution. Find x first, then use it to get y.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "y = 3x - 4",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals 3x minus 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "x + y = 12",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Equation x plus y equals 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "x + (3x - 4) = 12",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Substituted equation x plus 3x minus 4 equals 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "4x - 4 = 12",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Simplified equation 4x minus 4 equals 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Solve the system and enter the x-value of the solution.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "x-value of the solution",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              4,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "4x = 16 gives x = 4, and then y = 3(4) - 4 = 8. Check: 4 + 8 = 12, so (4, 8) satisfies both equations."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  16,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of 4x, not x. Divide both sides by 4 to get x on its own.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the y-value. The question asks for x, so finish isolating x in 4x - 4 = 12.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "Look at the step 4x - 4 = 12. Add 4 to both sides first, then divide by 4.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add 4 to both sides of 4x - 4 = 12, then divide by the coefficient of x.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler system first: y = 2x and x + y = 9. Substituting gives x + 2x = 9, so 3x = 9. Use those same two steps on the harder one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "y = 2x",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals 2x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "x + y = 9",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Equation x plus y equals 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "x + 2x = 9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Substituted equation x plus 2x equals 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2d",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "3x = 9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Simplified equation 3x equals 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: ticket sales system",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Adult tickets cost 12 dollars and student tickets cost 8 dollars. There are 25 tickets in total, and the sales add up to 240 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "a + s = 25",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Equation a plus s equals 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "12a + 8s = 240",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Equation 12a plus 8s equals 240"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "s = 25 - a",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Rearranged equation s equals 25 minus a"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "12a + 8(25 - a) = 240",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Substituted equation 12a plus 8 times 25 minus a equals 240"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "4a + 200 = 240",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Simplified equation 4a plus 200 equals 240"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Use the system to find how many adult tickets were sold, then enter that number.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "number of adult tickets",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "4a = 40 gives a = 10, so s = 25 - 10 = 15. Check: 12(10) + 8(15) = 120 + 120 = 240, which matches the sales total."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the student count. The question asks for adult tickets, so solve 4a + 200 = 240 for a.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  40,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of 4a. Divide both sides by 4 to get the number of adult tickets.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "25 is the total number of tickets, not the adult count. Use the money equation to split that total.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Subtract 200 from both sides of 4a + 200 = 240, then divide by 4.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try smaller numbers: tickets cost 5 and 3 dollars, 10 tickets in total, 38 dollars collected. With s = 10 - a, substitute to get 5a + 3(10 - a) = 38, then simplify.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "a + s = 10",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Equation a plus s equals 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "5a + 3s = 38",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Equation 5a plus 3s equals 38"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "5a + 3(10 - a) = 38",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Substituted equation 5a plus 3 times 10 minus a equals 38"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3d",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "2a + 30 = 38",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Simplified equation 2a plus 30 equals 38"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

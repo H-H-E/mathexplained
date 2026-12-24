@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-circles",
+  "title": "Circumference and area of circles",
+  "meta": {
+    "skillId": "7-circles",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "5-area",
+      "6-ratio"
+    ],
+    "objectives": [
+      "Compute the circumference of a circle from its diameter or radius using pi ≈ 3.14",
+      "Compute the area of a circle from its radius using A = pi r^2",
+      "Choose the right formula by deciding whether the question asks for distance around or space inside"
+    ],
+    "summary": "Two formulas come from one labelled diagram. C = pi d (or 2 pi r) measures the rim. A = pi r^2 measures the inside. Then use each formula on new circles, including one where you halve the diameter first.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Circumference and area of circles",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a circle with radius 4 centimetres. The radius goes from the centre out to the rim.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "circle of radius 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ctr",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "centre point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rad",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 520,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "radius of 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "radlbl",
+                    "type": "text",
+                    "x": 460,
+                    "y": 200,
+                    "text": "r = 4 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The diameter is twice the radius, so the whole circle is 8 centimetres across.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dia",
+                    "type": "line",
+                    "x": 280,
+                    "y": 220,
+                    "x2": 520,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "diameter of 8 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dialbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "d = 8 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "diameter label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dia",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Circumference is the distance around the rim. Multiply pi by the diameter: 3.14 times 8 is 25.12 centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circ",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "C = pi d = 3.14 x 8 = 25.12 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "circumference formula and result"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Area is the space inside. Square the radius first, then multiply by pi. 4 squared is 16, and 3.14 times 16 is 50.24 square centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arealbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 440,
+                    "text": "A = pi r^2 = 3.14 x 16 = 50.24 cm^2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "area formula and result"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So the rim is about 25 centimetres and the inside is about 50 square centimetres. Watch the units: centimetres for the rim, square centimetres for the inside.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "unitnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 480,
+                    "text": "rim: cm   inside: cm^2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "unit reminder"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the diagram",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This circle has a diameter of 10 centimetres. Tap the diameter segment, then work out the circumference.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 110,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "circle with diameter 10 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gctr",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "centre point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gdia",
+                    "type": "line",
+                    "x": 290,
+                    "y": 210,
+                    "x2": 510,
+                    "y2": 210,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "diameter segment, 10 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grad",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 510,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "radius segment, 5 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gdlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "d = 10 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "diameter label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grlbl",
+                    "type": "text",
+                    "x": 455,
+                    "y": 190,
+                    "text": "r = 5 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the diameter segment, then type the circumference using pi ≈ 3.14.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gdia",
+                "grad",
+                "gctr"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Circumference (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gdia"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  31.4,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The diameter is the full width, 10 cm, so C = 3.14 x 10 = 31.4 cm. The radius is only half of that."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Circumference uses the whole width of the circle, not the half-width.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a circle 6 cm across. The full width is 6 cm, so the rim is 3.14 x 6.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 200,
+                    "r": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "smaller circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1d",
+                    "type": "line",
+                    "x": 310,
+                    "y": 200,
+                    "x2": 490,
+                    "y2": 200,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "diameter of 6 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "d = 6 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "diameter label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: area from a radius",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now find the area of a circle with radius 3 metres. Square the radius before you multiply by pi.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 100,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "circle of radius 3 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1ctr",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "centre point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1rad",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 500,
+                    "y2": 210,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "radius of 3 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1lbl",
+                    "type": "text",
+                    "x": 450,
+                    "y": 190,
+                    "text": "r = 3 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the area of this circle using pi ≈ 3.14.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Area (m^2)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              28.26,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "A = 3.14 x 3^2 = 3.14 x 9 = 28.26 square metres. You square the radius, you don't double it."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  18.84,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.14 x 6, which doubles the radius. Area needs the radius squared.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9.42,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.14 x 3, which is only one radius. Area needs radius times radius.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  37.68,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.14 x 12, which uses the diameter twice. Area uses the radius squared.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Square the radius first, then multiply that result by 3.14.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a circle with radius 2 cm. Square the 2 first, then multiply by 3.14.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 200,
+                    "r": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "small circle of radius 2 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2rad",
+                    "type": "line",
+                    "x": 400,
+                    "y": 200,
+                    "x2": 470,
+                    "y2": 200,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "radius of 2 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2lbl",
+                    "type": "text",
+                    "x": 435,
+                    "y": 180,
+                    "text": "r = 2 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: diameter given",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This circle is 12 centimetres across. Decide what you need before you calculate the distance around the rim.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "circle with diameter 12 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2ctr",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "centre point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2dia",
+                    "type": "line",
+                    "x": 280,
+                    "y": 210,
+                    "x2": 520,
+                    "y2": 210,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "diameter of 12 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "d = 12 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "diameter label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Calculate the circumference of this circle using pi ≈ 3.14.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Circumference (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              37.68,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "C = 3.14 x 12 = 37.68 cm. The diameter is already the full width, so you don't halve anything."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  18.84,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.14 x 6, which halves the diameter first. Circumference can use the diameter directly.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  452.16,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.14 x 144, which squares the diameter. Squaring belongs to area, not circumference.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  75.36,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.14 x 24, which doubles the diameter. The diameter is already the full width.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "The rim is pi times the full width of the circle.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a circle 4 cm across. The full width is 4 cm, so the rim is 3.14 x 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 200,
+                    "r": 60,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "small circle of diameter 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3dia",
+                    "type": "line",
+                    "x": 340,
+                    "y": 200,
+                    "x2": 460,
+                    "y2": 200,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "diameter of 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "d = 4 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "diameter label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

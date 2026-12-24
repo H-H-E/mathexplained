@@ -1,0 +1,1487 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-encapsulation",
+  "title": "Encapsulate data: private fields and guarded methods",
+  "meta": {
+    "skillId": "c12-encapsulation",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c11-modular",
+      "c12-structures"
+    ],
+    "objectives": [
+      "Distinguish a class's private fields from its public interface",
+      "Explain how a guarded method prevents an invalid object state",
+      "Choose the public member that preserves an invariant when a field is hidden"
+    ],
+    "summary": "A class hides its fields and exposes methods. Methods can check inputs, so the object never reaches an invalid state. You sort members into private and public, then work through a guard condition and a derived value.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Encapsulate data: private fields and guarded methods",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This box represents a BankAccount class. The field balance sits inside the box, so outside code cannot touch it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "box",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 70,
+                    "width": 400,
+                    "height": 250,
+                    "rx": 14,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3,
+                    "a11y": "Class box for BankAccount"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "class BankAccount",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Class name BankAccount"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fld",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 130,
+                    "width": 320,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Private field balance"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fldTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 168,
+                    "text": "- balance : number",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Private balance field"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 202,
+                    "width": 320,
+                    "height": 48,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Public method deposit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1Txt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 234,
+                    "text": "+ deposit(x)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Public method deposit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 262,
+                    "width": 320,
+                    "height": 48,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Public method getBalance"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2Txt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 294,
+                    "text": "+ getBalance()",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Public method getBalance"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fld",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The minus sign marks balance as private. Only code inside the class may read or write it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lock",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "private: inside only",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Private means inside the class only"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fldTxt",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "deposit is public, so outside code calls it. Inside, it first checks that x is positive.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "guard",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 340,
+                    "width": 560,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Guard condition inside deposit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "guardTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 378,
+                    "text": "if x > 0 then balance += x",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Guard condition requires x greater than zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "m1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The call deposit(-50) fails the check, so it is rejected. The balance stays valid.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bad",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "deposit(-50) rejected",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Negative deposit is rejected"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bad",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Direct access would skip the check and allow a negative balance. Encapsulation prevents that invalid state.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmp",
+                    "type": "text",
+                    "x": 400,
+                    "y": 460,
+                    "text": "direct write: no check",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Direct field write skips the check"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cmp",
+                  "color": "muted"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: sort the members",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This Rectangle class has three members. Two belong to the hidden state and one is the public interface. Tap the two members that must stay private.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rbox",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 60,
+                    "width": 440,
+                    "height": 300,
+                    "rx": 14,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3,
+                    "a11y": "Class box for Rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rtitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 92,
+                    "text": "class Rectangle",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Class name Rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 120,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Member width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 158,
+                    "text": "width",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Member width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 190,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Member height"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 228,
+                    "text": "height",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Member height"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 260,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Member area"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "aTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 298,
+                    "text": "area()",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Member area method"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two members that should be private fields.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "w",
+                "h",
+                "a"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "w"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "h"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "width and height store the object's state, so they stay private. area() computes width times height and is public."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A private member holds data the object stores. A public member is something outside code is allowed to call.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller case",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a class with a stored length and a stored breadth, which two hold data and which one computes a result?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 120,
+                    "width": 400,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3,
+                    "a11y": "Hint class box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "stored data vs computed",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Stored data versus computed result"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "data: hidden",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Data is hidden"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "computed: callable",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Computed results are callable"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: the guard condition",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A SavingsAccount stores a private balance and exposes withdraw(x). The method rejects any call that would push the balance below zero. The current balance is 120.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sbox",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 60,
+                    "width": 440,
+                    "height": 300,
+                    "rx": 14,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3,
+                    "a11y": "Class box for SavingsAccount"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "stitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 92,
+                    "text": "class SavingsAccount",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Class name SavingsAccount"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sfld",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 120,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Private balance field"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sfldTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 158,
+                    "text": "- balance = 120",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Private balance equals 120"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sm",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 190,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Public method withdraw"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "smTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 228,
+                    "text": "+ withdraw(x)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Public method withdraw"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "srule",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 260,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Rule keeps balance nonnegative"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sruleTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 298,
+                    "text": "balance - x >= 0",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Rule requires balance minus x at least zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Using the rule shown, find the largest withdrawal the method will accept.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Largest allowed withdrawal",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              120,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The guard requires balance minus x to be at least zero, so x can be at most 120. A call of 121 would leave a negative balance and is rejected."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  121,
+                  1e-05
+                ]
+              },
+              "feedback": "That value makes balance minus x equal to negative one, so the guard rejects it. The rule allows equality with zero.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only half of the stored balance. The guard permits any withdrawal up to the full balance.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  240,
+                  1e-05
+                ]
+              },
+              "feedback": "That doubles the balance. The guard compares the balance with x, not with twice x.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Set the guard expression to its smallest allowed value and solve for x.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller value",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a stored amount were 75 and the rule were amount minus x at least zero, what is the largest x the method would accept?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnl",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 200,
+                    "length": 560,
+                    "min": 0,
+                    "max": 100,
+                    "step": 25,
+                    "labelEvery": 25,
+                    "color": "ink",
+                    "a11y": "Number line from zero to one hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "x cannot pass the stored amount",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "x cannot exceed the stored amount"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: derived value through the interface",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A Temperature class keeps celsius private and exposes toFahrenheit(). Outside code never reads the field directly. The stored value is 25 degrees Celsius.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tbox",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 60,
+                    "width": 440,
+                    "height": 300,
+                    "rx": 14,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3,
+                    "a11y": "Class box for Temperature"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ttitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 92,
+                    "text": "class Temperature",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Class name Temperature"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tfld",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 120,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Private celsius field"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tfldTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 158,
+                    "text": "- celsius = 25",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Private celsius equals 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tm",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 190,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Public method toFahrenheit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tmTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 228,
+                    "text": "+ toFahrenheit()",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Public method toFahrenheit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "trule",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 260,
+                    "width": 360,
+                    "height": 56,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Conversion formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "truleTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 298,
+                    "text": "F = 9c/5 + 32",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Formula F equals nine c over five plus thirty two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Apply the formula inside the method to the stored value.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Fahrenheit value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              77,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Nine times 25 over five is 45, and adding 32 gives 77. The method returns the converted value while the field stays hidden."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  57,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds 32 to 25 and skips the scaling by nine fifths. Apply the whole formula in order.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  45,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the scaled part. The formula also adds 32.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  257,
+                  1e-05
+                ]
+              },
+              "feedback": "That multiplies 25 by 9 and adds 32 without dividing by 5 first.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Scale the stored value by nine fifths first, then add the offset.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller example",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a stored value of 10, the same formula gives nine times 10 over five, then adds 32. Work that smaller case first.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hstep1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "step 1: multiply by 9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "First multiply by nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hstep2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "step 2: divide by 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Then divide by five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hstep3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "step 3: add 32",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Then add thirty two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

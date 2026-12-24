@@ -1,0 +1,1989 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-bigo",
+  "title": "Big-O notation and predicting run time",
+  "meta": {
+    "skillId": "c12-bigo",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c12-algorithms"
+    ],
+    "objectives": [
+      "Identify the dominant term of a step count and write it in Big-O notation",
+      "Predict how run time scales when the input size is multiplied, using the growth order"
+    ],
+    "summary": "Count the dominant operations of an algorithm, drop constants and lower-order terms, then use the growth order to predict run time when n grows.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Big-O notation and predicting run time",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Big-O describes how the number of steps grows as the input size n grows. Take a single loop over n items. It does about n steps.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "One loop: ~n steps",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b5",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b6",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b7",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b8",
+                    "type": "rect",
+                    "x": 610,
+                    "y": 120,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "n items, n steps: O(n)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "A doubly nested loop visits every pair, so the step count is n times n. That is n squared, written O(n squared).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Nested loop: n x n = n^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 320,
+                    "cols": 8,
+                    "rows": 8,
+                    "cell": 22,
+                    "color": "muted",
+                    "strokeWidth": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 520,
+                    "text": "64 pairs when n = 8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "g1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Binary search halves the list each time, so it needs about log base 2 of n steps. Double n and you add just one step.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "Binary search: O(log n)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 150,
+                    "length": 600,
+                    "min": 1,
+                    "max": 16,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "circle",
+                    "x": 100,
+                    "y": 210,
+                    "r": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 210,
+                    "r": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 210,
+                    "r": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "16 items: about 4 halvings",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "To predict run time, keep only the fastest-growing term. In 3n squared plus 50n, n squared dominates, so the order is O(n squared).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "Steps = 3n^2 + 50n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 110,
+                    "width": 520,
+                    "height": 260,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 400,
+                    "xStep": 2,
+                    "yStep": 100,
+                    "xLabel": "n",
+                    "yLabel": "steps",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ln",
+                    "type": "line",
+                    "x": 140,
+                    "y": 370,
+                    "x2": 660,
+                    "y2": 110,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Curve grows like n^2: O(n^2)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ln",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now scale it. Multiply n by 4 and an O(n squared) algorithm takes 4 squared, that is 16 times as long. An O(n) algorithm takes only 4 times as long.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t9",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "n x 4: time x 16 for O(n^2)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 120,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t10",
+                    "type": "text",
+                    "x": 200,
+                    "y": 270,
+                    "text": "n = 1000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 120,
+                    "width": 340,
+                    "height": 120,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t11",
+                    "type": "text",
+                    "x": 530,
+                    "y": 270,
+                    "text": "n = 4000, 16x work",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "r2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the growth order",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Each card shows a step count for an algorithm. Two of them are O(n squared). Tap those two cards, then type how many cards you selected.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "Which step counts are O(n^2)?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 110,
+                    "width": 180,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1t",
+                    "type": "text",
+                    "x": 170,
+                    "y": 155,
+                    "text": "5n + 20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "rect",
+                    "x": 310,
+                    "y": 110,
+                    "width": 180,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 155,
+                    "text": "2n^2 + 7n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 110,
+                    "width": 180,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3t",
+                    "type": "text",
+                    "x": 630,
+                    "y": 155,
+                    "text": "3 log n + 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 230,
+                    "width": 180,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4t",
+                    "type": "text",
+                    "x": 170,
+                    "y": 275,
+                    "text": "n^2 + 1000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k5",
+                    "type": "rect",
+                    "x": 310,
+                    "y": 230,
+                    "width": 180,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k5t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 275,
+                    "text": "9n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k6",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 230,
+                    "width": 180,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k6t",
+                    "type": "text",
+                    "x": 630,
+                    "y": 275,
+                    "text": "n log n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two cards whose step count is O(n^2), then enter how many cards you selected.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Number of O(n^2) cards",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "k2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "k4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 2n^2 + 7n and n^2 + 1000 both have n squared as the fastest-growing term, so both are O(n^2). The others grow like n, log n, or n log n."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the fastest-growing term on each card. A constant multiplier or an extra smaller term does not change the order.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Compare 4n^2 + 3n with 6n + 9. The first grows like n squared, the second grows like n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Fastest-growing term wins",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 160,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2t",
+                    "type": "text",
+                    "x": 240,
+                    "y": 205,
+                    "text": "4n^2 + 3n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 160,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3t",
+                    "type": "text",
+                    "x": 540,
+                    "y": 205,
+                    "text": "6n + 9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 240,
+                    "y": 290,
+                    "text": "grows like n^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 540,
+                    "y": 290,
+                    "text": "grows like n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: scale the run time",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An O(n^2) algorithm takes 3 seconds when n = 500. Predict its run time when n = 2000, in seconds.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "O(n^2): 3 s at n = 500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 120,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 200,
+                    "y": 270,
+                    "text": "n = 500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 120,
+                    "width": 360,
+                    "height": 120,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 540,
+                    "y": 270,
+                    "text": "n = 2000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "n is multiplied by 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the predicted run time in seconds for n = 2000.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Run time (s)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              48,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. n grows by a factor of 4, and for O(n^2) the time grows by 4 squared = 16, so 3 x 16 = 48 seconds."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "You scaled the time by 4, which is the O(n) rule. For O(n^2) the factor gets squared.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "That doubles the O(n) factor. Squaring the growth factor of 4 gives 16, not 8.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "That squares the starting time instead of the growth factor. Square the factor by which n grew.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the factor by which n grew, then raise that factor to the power in the Big-O order.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An O(n^2) algorithm takes 2 s at n = 100. Compare with n = 300: n grew by 3, so the time grows by 3 squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Time factor = (n factor)^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 160,
+                    "width": 100,
+                    "height": 100,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 190,
+                    "y": 290,
+                    "text": "n = 100",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 160,
+                    "width": 300,
+                    "height": 100,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 490,
+                    "y": 290,
+                    "text": "n = 300",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "n x 3, so time x 9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: choose the faster order",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two algorithms solve the same task. Algorithm A does 40n steps and algorithm B does n log n steps. Use the slider to set n, then enter the number of steps algorithm A does at that n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "A: 40n steps, B: n log n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 300,
+                    "width": 80,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          40,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "Bar length = 40n steps",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "n = 2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "bind": {
+                      "text": {
+                        "op": "add",
+                        "args": [
+                          "n = ",
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to n = 5, then enter the number of steps algorithm A performs at that n.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 10,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Input size n"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Steps for A",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  200,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. At n = 5 algorithm A does 40 x 5 = 200 steps, while B does about 5 x 2.3, roughly 12 steps. B's n log n order wins for large n."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  45,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds 40 and 5. The step count 40n means multiply 40 by n.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is n itself. Algorithm A does 40 steps per item, so multiply by 40.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  400,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses n = 10. Check the slider value you set.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the slider value, then substitute it into the step count for algorithm A.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If an algorithm does 7n steps and n = 4, the step count is 7 times 4. Same multiplication idea here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Steps = coefficient x n",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 160,
+                    "width": 280,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "7n at n = 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "multiply, do not add",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

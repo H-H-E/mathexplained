@@ -1,0 +1,1896 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-5-time",
+  "title": "Elapsed time: measuring how long something takes",
+  "meta": {
+    "skillId": "5-time",
+    "gradeBand": "Grade 5",
+    "prerequisites": [
+      "4-time"
+    ],
+    "objectives": [
+      "Find the elapsed time between two clock times. Jump to the next friendly hour, then count on.",
+      "Add hours and minutes to a start time to find the end time. When the minutes reach 60, regroup them into 1 hour."
+    ],
+    "summary": "Students measure duration on a time line: jump to the next friendly hour, then count the leftover minutes. Then they add a duration to a start time, regrouping 60 minutes into an hour.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 4,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Elapsed time: measuring how long something takes",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A lesson starts at 9:35 and ends at 10:20. We can measure how long it lasts on a time line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 200,
+                    "length": 620,
+                    "min": 9,
+                    "max": 11,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 9 to 11 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "startDot",
+                    "type": "circle",
+                    "x": 271,
+                    "y": 200,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Start time 9:35"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "startLbl",
+                    "type": "text",
+                    "x": 271,
+                    "y": 165,
+                    "text": "9:35 start",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "endDot",
+                    "type": "circle",
+                    "x": 503,
+                    "y": 200,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "End time 10:20"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "endLbl",
+                    "type": "text",
+                    "x": 503,
+                    "y": 165,
+                    "text": "10:20 end",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "First jump from 9:35 up to 10:00. That jump is 25 minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump1",
+                    "type": "line",
+                    "x": 271,
+                    "y": 200,
+                    "x2": 400,
+                    "y2": 200,
+                    "color": "teal",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "Jump of 25 minutes to 10:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump1Lbl",
+                    "type": "text",
+                    "x": 335,
+                    "y": 245,
+                    "text": "25 min",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "startDot",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Then jump from 10:00 to 10:20. That jump is 20 minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 200,
+                    "x2": 503,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "Jump of 20 minutes to 10:20"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump2Lbl",
+                    "type": "text",
+                    "x": 452,
+                    "y": 245,
+                    "text": "20 min",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "endDot",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Add the two jumps: 25 plus 20 is 45. The lesson lasts 45 minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "total",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "25 + 20 = 45 minutes",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now go the other way. A movie starts at 1:45 and lasts 1 hour 35 minutes. One hour later is 2:45. Then 35 more minutes lands on 3:20.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tl2",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 200,
+                    "length": 620,
+                    "min": 1,
+                    "max": 4,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 1 to 4 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mStart",
+                    "type": "circle",
+                    "x": 245,
+                    "y": 200,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Movie start 1:45"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mStartLbl",
+                    "type": "text",
+                    "x": 245,
+                    "y": 165,
+                    "text": "1:45",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mHour",
+                    "type": "line",
+                    "x": 245,
+                    "y": 200,
+                    "x2": 452,
+                    "y2": 200,
+                    "color": "teal",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "One hour jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mHourLbl",
+                    "type": "text",
+                    "x": 348,
+                    "y": 245,
+                    "text": "1 h",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMin",
+                    "type": "line",
+                    "x": 452,
+                    "y": 200,
+                    "x2": 572,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "35 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMinLbl",
+                    "type": "text",
+                    "x": 512,
+                    "y": 245,
+                    "text": "35 min",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mEnd",
+                    "type": "circle",
+                    "x": 572,
+                    "y": 200,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "End time 3:20"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mEndLbl",
+                    "type": "text",
+                    "x": 572,
+                    "y": 165,
+                    "text": "3:20",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a time line from 2:00 to 4:00. A swim practice runs from 2:40 to 3:15. Tap the two clock times that mark the start and the end of the practice. Then type how many minutes it lasted.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gtl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 2,
+                    "max": 4,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 2 to 4 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t200",
+                    "type": "counter",
+                    "x": 90,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "2:00",
+                    "color": "muted",
+                    "a11y": "2:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t240",
+                    "type": "counter",
+                    "x": 297,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "2:40",
+                    "color": "muted",
+                    "a11y": "2:40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t300",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "3:00",
+                    "color": "muted",
+                    "a11y": "3:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t315",
+                    "type": "counter",
+                    "x": 478,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "3:15",
+                    "color": "muted",
+                    "a11y": "3:15"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t330",
+                    "type": "counter",
+                    "x": 555,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "3:30",
+                    "color": "muted",
+                    "a11y": "3:30"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t400",
+                    "type": "counter",
+                    "x": 710,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "4:00",
+                    "color": "muted",
+                    "a11y": "4:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the start time and the end time, then type the duration in minutes.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "t200",
+                "t240",
+                "t300",
+                "t315",
+                "t330",
+                "t400"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Duration (minutes)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t240"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t315"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  35,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "You picked 2:40 and 3:15. From 2:40 to 3:00 is 20 minutes. From 3:00 to 3:15 is 15 minutes. So 20 + 15 = 35 minutes."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The practice starts at the first time in the story and stops at the second. The other discs are different times on the line. Check the two times named in the story.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller one. From 5:50 to 6:10 you jump 10 minutes to 6:00, then 10 more. That is 20 minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 5,
+                    "max": 7,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 5 to 7 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h550",
+                    "type": "counter",
+                    "x": 348,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "5:50",
+                    "color": "teal",
+                    "a11y": "5:50"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h600",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "6:00",
+                    "color": "muted",
+                    "a11y": "6:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h610",
+                    "type": "counter",
+                    "x": 452,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "6:10",
+                    "color": "orange",
+                    "a11y": "6:10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hj1",
+                    "type": "line",
+                    "x": 348,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "10 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hj2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 452,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "10 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "10 + 10 = 20 minutes",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A bus leaves at 8:50 a.m. and arrives at 10:25 a.m. Use the time line to find how long the trip takes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "btl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 8,
+                    "max": 11,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 8 to 11 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b850",
+                    "type": "circle",
+                    "x": 262,
+                    "y": 220,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Departure 8:50"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b850Lbl",
+                    "type": "text",
+                    "x": 262,
+                    "y": 185,
+                    "text": "8:50 leave",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b900",
+                    "type": "circle",
+                    "x": 297,
+                    "y": 220,
+                    "r": 6,
+                    "fill": "muted",
+                    "a11y": "9:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b900Lbl",
+                    "type": "text",
+                    "x": 297,
+                    "y": 265,
+                    "text": "9:00",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1000",
+                    "type": "circle",
+                    "x": 503,
+                    "y": 220,
+                    "r": 6,
+                    "fill": "muted",
+                    "a11y": "10:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1000Lbl",
+                    "type": "text",
+                    "x": 503,
+                    "y": 265,
+                    "text": "10:00",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1025",
+                    "type": "circle",
+                    "x": 589,
+                    "y": 220,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "Arrival 10:25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1025Lbl",
+                    "type": "text",
+                    "x": 589,
+                    "y": 185,
+                    "text": "10:25 arrive",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many minutes is the bus trip?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Trip time (minutes)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              95,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "8:50 to 9:00 is 10 minutes. 9:00 to 10:00 is 60 minutes. 10:00 to 10:25 is 25 minutes. 10 + 60 + 25 = 95 minutes."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  35,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted the minutes past the hour, 25 minus 10. The trip also crosses two whole hours, so add those 120 minutes too.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  75,
+                  1e-05
+                ]
+              },
+              "feedback": "You stopped at 10:00. The bus keeps going to 10:25, so add those last 25 minutes.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  135,
+                  1e-05
+                ]
+              },
+              "feedback": "You counted three whole hours instead of two. From 8:50 to 10:25 the trip passes 9:00 and 10:00 only, so use two hour-length jumps.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Jump to the next round hour first. Then count whole hours. Then count the minutes left over.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 7:40 to 8:15. That is 20 minutes to 8:00, then 15 more, so 35 minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbtl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 7,
+                    "max": 9,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 7 to 9 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h740",
+                    "type": "counter",
+                    "x": 297,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "7:40",
+                    "color": "teal",
+                    "a11y": "7:40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h800",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "8:00",
+                    "color": "muted",
+                    "a11y": "8:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h815",
+                    "type": "counter",
+                    "x": 478,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "8:15",
+                    "color": "orange",
+                    "a11y": "8:15"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hjump1",
+                    "type": "line",
+                    "x": 297,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "20 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hjump2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 478,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "15 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlbl2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "20 + 15 = 35 minutes",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Another example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A rehearsal starts at 4:40 p.m. and lasts 50 minutes. Slide the marker along the time line to the end time. Then type how many minutes after 4:00 the rehearsal ends.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rtl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 4,
+                    "max": 6,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 4 to 6 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r440",
+                    "type": "circle",
+                    "x": 297,
+                    "y": 220,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "Start 4:40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r440Lbl",
+                    "type": "text",
+                    "x": 297,
+                    "y": 185,
+                    "text": "4:40 start",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r500",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 6,
+                    "fill": "muted",
+                    "a11y": "5:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r500Lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 265,
+                    "text": "5:00",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r600",
+                    "type": "circle",
+                    "x": 710,
+                    "y": 220,
+                    "r": 6,
+                    "fill": "muted",
+                    "a11y": "6:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r600Lbl",
+                    "type": "text",
+                    "x": 710,
+                    "y": 265,
+                    "text": "6:00",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "marker",
+                    "type": "circle",
+                    "x": 297,
+                    "y": 220,
+                    "r": 12,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "a11y": "End time marker",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          90,
+                          {
+                            "op": "mul",
+                            "args": [
+                              310,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "var": "pick2"
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "markerLbl",
+                    "type": "text",
+                    "x": 297,
+                    "y": 320,
+                    "text": "end time",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          90,
+                          {
+                            "op": "mul",
+                            "args": [
+                              310,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "var": "pick2"
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the marker to the end time, then type how many minutes after 4:00 the rehearsal ends.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 4,
+              "max": 6,
+              "step": 0.05,
+              "x": 400,
+              "y": 435,
+              "label": "End time (hours after 4:00)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "End time (minutes after 4:00)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  5.5,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  90,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "50 minutes after 4:40 is 5:30. 20 minutes reach 5:00, and 30 more reach 5:30. That is 90 minutes after 4:00."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "50 is the length of the rehearsal, not a clock reading. Count the minutes from 4:00 up to the end time instead.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "You counted only the minutes past 5:00. Include the 60 minutes from 4:00 to 5:00 as well.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  130,
+                  1e-05
+                ]
+              },
+              "feedback": "You added 50 minutes to 4:80, as if the minutes could pass 60. Regroup instead: 4:40 plus 20 minutes is 5:00, then 30 minutes more is 5:30.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Jump from the start time to the next round hour first. Then keep counting the minutes that are left.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a different one. A class starts at 6:45 and runs 30 minutes. Jump 15 minutes to 7:00, then 15 more, landing on 7:15.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hrtl",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 6,
+                    "max": 8,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Time line from 6 to 8 hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h645",
+                    "type": "counter",
+                    "x": 322,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "6:45",
+                    "color": "teal",
+                    "a11y": "6:45"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h700",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "7:00",
+                    "color": "muted",
+                    "a11y": "7:00"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h715",
+                    "type": "counter",
+                    "x": 478,
+                    "y": 220,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "7:15",
+                    "color": "orange",
+                    "a11y": "7:15"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hjumpA",
+                    "type": "line",
+                    "x": 322,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "15 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hjumpB",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 478,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "arrow": "end",
+                    "a11y": "15 minute jump"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlbl3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "15 + 15 = 30 minutes",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

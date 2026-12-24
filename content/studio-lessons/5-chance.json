@@ -1,0 +1,1846 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-5-chance",
+  "title": "Single-event probability experiments",
+  "meta": {
+    "skillId": "5-chance",
+    "gradeBand": "Grade 5",
+    "prerequisites": [
+      "4-chance"
+    ],
+    "objectives": [
+      "Predict which single outcome is more likely from the contents of a bag, and express the results of an experiment as a fraction of the trials."
+    ],
+    "summary": "Compare likely outcomes from counts of items in a bag, then run a single-event experiment and write the result as a fraction of the total trials.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Single-event probability experiments",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A bag holds 3 red counters and 7 blue counters. Every counter has the same chance of being drawn.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bag",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 90,
+                    "width": 200,
+                    "height": 240,
+                    "rx": 24,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "Bag: 10 counters",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "counter",
+                    "x": 350,
+                    "y": 150,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 150,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3",
+                    "type": "counter",
+                    "x": 450,
+                    "y": 150,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "counter",
+                    "x": 430,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b5",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b6",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b7",
+                    "type": "counter",
+                    "x": 430,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "redCount",
+                    "type": "text",
+                    "x": 560,
+                    "y": 150,
+                    "text": "Red: 3",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "blueCount",
+                    "type": "text",
+                    "x": 560,
+                    "y": 210,
+                    "text": "Blue: 7",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "blueCount",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Blue is more likely. There are more blue counters than red ones, so more of the bag is blue.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moreLikely",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Blue is more likely",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b7",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now flip a coin 20 times. Say 12 flips land heads. Then 12 out of 20 flips were heads.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "trialLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "20 flips",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "headsFrac",
+                    "type": "fraction",
+                    "x": 300,
+                    "y": 200,
+                    "num": "12",
+                    "den": "20",
+                    "size": 60,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "headsWord",
+                    "type": "text",
+                    "x": 300,
+                    "y": 300,
+                    "text": "heads",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tailsFrac",
+                    "type": "fraction",
+                    "x": 520,
+                    "y": 200,
+                    "num": "8",
+                    "den": "20",
+                    "size": 60,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tailsWord",
+                    "type": "text",
+                    "x": 520,
+                    "y": 300,
+                    "text": "tails",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "headsFrac",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Twelve out of twenty simplifies to three fifths. So three fifths of the flips landed heads.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "simplified",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 200,
+                    "num": "3",
+                    "den": "5",
+                    "size": 60,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "simplifiedWord",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "of the flips were heads",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "simplified",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bag holds 4 green counters and 6 yellow counters. Tap the label of the colour that is more likely, then write the total number of counters.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bag2",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 80,
+                    "width": 240,
+                    "height": 260,
+                    "rx": 24,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bag2Label",
+                    "type": "text",
+                    "x": 400,
+                    "y": 62,
+                    "text": "Bag: green and yellow",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 140,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 140,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "counter",
+                    "x": 470,
+                    "y": 140,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 210,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y1",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y2",
+                    "type": "counter",
+                    "x": 470,
+                    "y": 210,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y3",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 280,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y4",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 280,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y5",
+                    "type": "counter",
+                    "x": 470,
+                    "y": 280,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y6",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 345,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "greenCount",
+                    "type": "text",
+                    "x": 560,
+                    "y": 140,
+                    "text": "Green: 4",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "yellowCount",
+                    "type": "text",
+                    "x": 560,
+                    "y": 210,
+                    "text": "Yellow: 6",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the label of the colour that is more likely, then enter the total number of counters in the bag.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "greenCount",
+                "yellowCount",
+                "g1",
+                "y1"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Total counters",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "yellowCount"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  10,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yellow is more likely because there are 6 yellow counters but only 4 green ones. The bag holds 4 + 6 = 10 counters."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the two counts first. Then add them to get the total.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a bag with 2 green and 5 yellow counters. Which colour takes up more of the bag?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbag",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 100,
+                    "width": 200,
+                    "height": 200,
+                    "rx": 20,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg1",
+                    "type": "counter",
+                    "x": 350,
+                    "y": 160,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg2",
+                    "type": "counter",
+                    "x": 450,
+                    "y": 160,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hy1",
+                    "type": "counter",
+                    "x": 350,
+                    "y": 230,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hy2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 230,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hy3",
+                    "type": "counter",
+                    "x": 450,
+                    "y": 230,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Count each colour",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A spinner has 8 equal sections: 5 blue and 3 white. You spin it once and record the colour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinner",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 0,
+                    "end": 45,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 45,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 90,
+                    "end": 135,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 135,
+                    "end": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s5",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 180,
+                    "end": 225,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s6",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 225,
+                    "end": 270,
+                    "color": "paper",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s7",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 270,
+                    "end": 315,
+                    "color": "paper",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s8",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "start": 315,
+                    "end": 360,
+                    "color": "paper",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 62,
+                    "text": "8 equal sections",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "blueKey",
+                    "type": "text",
+                    "x": 600,
+                    "y": 180,
+                    "text": "Blue: 5",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "whiteKey",
+                    "type": "text",
+                    "x": 600,
+                    "y": 240,
+                    "text": "White: 3",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many of the 8 sections are blue?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Blue sections",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "There are 5 blue sections out of 8, so blue is the more likely colour on one spin."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the number of white sections. Count the blue sections instead.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "8 is every section on the spinner. Count only the blue ones.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the blue sections one at a time around the circle.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a spinner with 4 equal sections, 3 of them shaded. Count only the shaded ones.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspin",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs1",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs2",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "start": 90,
+                    "end": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs3",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "start": 180,
+                    "end": 270,
+                    "color": "teal",
+                    "fillOpacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs4",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "start": 270,
+                    "end": 360,
+                    "color": "paper",
+                    "fillOpacity": 0.9
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "Count the shaded parts",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "You roll a number cube 24 times and get 9 sixes. Write the fraction of rolls that were sixes, in simplest form.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cube",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 120,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 16,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeFace",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "6",
+                    "size": 60,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rollLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "24 rolls",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sixLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "9 rolls were sixes",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fracFrame",
+                    "type": "fraction",
+                    "x": 620,
+                    "y": 180,
+                    "num": "?",
+                    "den": "?",
+                    "size": 56,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "The fraction of sixes is 9 out of 24. Once you simplify it, what is the numerator?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Numerator in simplest form",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              3,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Divide both parts of 9 out of 24 by 3. That gives 3 eighths, so the numerator is 3."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "9 is the count of sixes. The fraction still needs simplifying.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "8 is the denominator after simplifying. The question asks for the numerator.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "24 is the total number of rolls, so it goes in the denominator.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find a number that divides both 9 and 24 evenly. Then divide both by it.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 6 sixes out of 15 rolls. What number divides both 6 and 15 evenly?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hfrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 180,
+                    "num": "6",
+                    "den": "15",
+                    "size": 60,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Divide both parts by 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

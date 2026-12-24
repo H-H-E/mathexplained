@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-p11-trig",
+  "title": "Non-right triangles and angles in standard position",
+  "meta": {
+    "skillId": "p11-trig",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "fmp10-trig",
+      "7-coordinates"
+    ],
+    "objectives": [
+      "Use the cosine law to find a side of a non-right triangle, and compute exact sine, cosine and tangent ratios from a terminal-arm point in standard position."
+    ],
+    "summary": "Two tools for triangles that are not right triangles: the cosine law for a side given two sides and the contained angle, and the reference-triangle ratios sin=y/r, cos=x/r, tan=y/x for an angle in standard position.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Non-right triangles and angles in standard position",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A right triangle lets us use SOH CAH TOA. Here the angle at A is 60 degrees, and the triangle has no right angle, so we need a new tool.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triA",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        180,
+                        340
+                      ],
+                      [
+                        620,
+                        340
+                      ],
+                      [
+                        300,
+                        120
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Triangle ABC with A at lower left, B at lower right, C above"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblA",
+                    "type": "text",
+                    "x": 160,
+                    "y": 362,
+                    "text": "A",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblB",
+                    "type": "text",
+                    "x": 628,
+                    "y": 362,
+                    "text": "B",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblC",
+                    "type": "text",
+                    "x": 292,
+                    "y": 100,
+                    "text": "C",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "angA",
+                    "type": "text",
+                    "x": 200,
+                    "y": 312,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "angle A is 60 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideAB",
+                    "type": "text",
+                    "x": 392,
+                    "y": 366,
+                    "text": "AB = 7",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "side AB is 7 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideAC",
+                    "type": "text",
+                    "x": 200,
+                    "y": 210,
+                    "text": "AC = 10",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "side AC is 10 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideBC",
+                    "type": "text",
+                    "x": 470,
+                    "y": 210,
+                    "text": "BC = ?",
+                    "size": 22,
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "side BC is unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "angA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The cosine law says BC squared equals AB squared plus AC squared minus twice AB times AC times cosine of the contained angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "law",
+                    "type": "text",
+                    "x": 200,
+                    "y": 420,
+                    "text": "a² = b² + c² − 2bc·cos A",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "cosine law formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sideBC",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Substitute: 49 plus 100 minus 140 times cosine 60 degrees. Cosine 60 is one half, so we subtract 70 and get 79.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sub1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 470,
+                    "text": "BC² = 49 + 100 − 70 = 79",
+                    "size": 24,
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "BC squared equals 79"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "law",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "So BC is the square root of 79, about 8.9 centimetres. Second tool: an angle in standard position, measured from the positive x-axis.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ansBC",
+                    "type": "text",
+                    "x": 200,
+                    "y": 520,
+                    "text": "BC ≈ 8.9 cm",
+                    "size": 25,
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "BC is about 8.9 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 470,
+                    "y": 60,
+                    "width": 260,
+                    "height": 260,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -5,
+                    "yMax": 5,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "coordinate axes from minus 5 to 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ansBC",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The terminal arm passes through minus 3, 4. The radius r is the square root of 9 plus 16, which is 5. So sine is 4 over 5, cosine is minus 3 over 5, and tangent is minus 4 over 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arm",
+                    "type": "line",
+                    "x": 600,
+                    "y": 190,
+                    "x2": 522,
+                    "y2": 86,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "terminal arm from origin to point minus 3 comma 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt",
+                    "type": "circle",
+                    "x": 522,
+                    "y": 86,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "point minus 3 comma 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptLbl",
+                    "type": "text",
+                    "x": 452,
+                    "y": 72,
+                    "text": "(−3, 4)",
+                    "size": 22,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "point minus 3 comma 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rLbl",
+                    "type": "text",
+                    "x": 540,
+                    "y": 120,
+                    "text": "r = 5",
+                    "size": 22,
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "radius is 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ratios",
+                    "type": "text",
+                    "x": 200,
+                    "y": 560,
+                    "text": "sin = 4/5, cos = −3/5, tan = −4/3",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "sine is four fifths, cosine is negative three fifths, tangent is negative four thirds"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pt",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: cosine law setup",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Triangle PQR has PQ = 6, PR = 9, and angle QPR = 120 degrees. Tap the two sides that meet at the 120 degree angle, then find QR squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triP",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        200,
+                        340
+                      ],
+                      [
+                        640,
+                        340
+                      ],
+                      [
+                        320,
+                        140
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Triangle PQR"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vP",
+                    "type": "text",
+                    "x": 180,
+                    "y": 362,
+                    "text": "P",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vQ",
+                    "type": "text",
+                    "x": 648,
+                    "y": 362,
+                    "text": "Q",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vR",
+                    "type": "text",
+                    "x": 312,
+                    "y": 118,
+                    "text": "R",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "angP",
+                    "type": "text",
+                    "x": 222,
+                    "y": 306,
+                    "text": "120°",
+                    "size": 22,
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "angle P is 120 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sPQ",
+                    "type": "line",
+                    "x": 200,
+                    "y": 340,
+                    "x2": 640,
+                    "y2": 340,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "side PQ, length 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sPR",
+                    "type": "line",
+                    "x": 200,
+                    "y": 340,
+                    "x2": 320,
+                    "y2": 140,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "side PR, length 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sQR",
+                    "type": "line",
+                    "x": 640,
+                    "y": 340,
+                    "x2": 320,
+                    "y2": 140,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "side QR, unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tPQ",
+                    "type": "text",
+                    "x": 400,
+                    "y": 366,
+                    "text": "PQ = 6",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "PQ is 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tPR",
+                    "type": "text",
+                    "x": 190,
+                    "y": 220,
+                    "text": "PR = 9",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "PR is 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tQR",
+                    "type": "text",
+                    "x": 500,
+                    "y": 210,
+                    "text": "QR = ?",
+                    "size": 22,
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "QR is unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly the two sides that form the 120° angle, then enter QR squared.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "sPQ",
+                "sPR",
+                "sQR",
+                "angP"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "QR squared",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sPQ"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sPR"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  171,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: PQ and PR contain the 120° angle, so QR² = 36 + 81 − 2(6)(9)cos120° = 117 − 108(−0.5) = 117 + 54 = 171."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  63,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted 54 instead of adding it. Cosine of 120° is negative one half, so the minus sign in front of 2bc·cos A turns into a plus.",
+              "goto": "hint0"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  117,
+                  1e-05
+                ]
+              },
+              "feedback": "You left out the angle term. The 2bc·cos A part is what makes the cosine law work when there is no right angle.",
+              "goto": "hint0"
+            }
+          ],
+          "fallback": {
+            "feedback": "The cosine law needs the two sides that meet at the known angle, not the side opposite it. Tap those two sides, then enter the squared value.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a triangle with sides 4 and 5 meeting at 60°, the opposite side squared is 16 + 25 − 2(4)(5)(0.5). Which two sides get multiplied, and what sign does the angle term carry?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTri",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        220,
+                        330
+                      ],
+                      [
+                        600,
+                        330
+                      ],
+                      [
+                        340,
+                        150
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "small triangle with sides 4 and 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAng",
+                    "type": "text",
+                    "x": 240,
+                    "y": 296,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "angle 60 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hS1",
+                    "type": "text",
+                    "x": 380,
+                    "y": 356,
+                    "text": "4",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "side 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hS2",
+                    "type": "text",
+                    "x": 210,
+                    "y": 220,
+                    "text": "5",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "side 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 200,
+                    "y": 420,
+                    "text": "the two sides at the angle",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "the two sides at the angle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: standard position ratios",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An angle in standard position has its terminal arm through the point 5, 12. Find the exact value of sine of the angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 6,
+                    "yMin": -2,
+                    "yMax": 14,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "axes with x from minus 2 to 6 and y from minus 2 to 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arm2",
+                    "type": "line",
+                    "x": 220,
+                    "y": 337,
+                    "x2": 470,
+                    "y2": 87,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "terminal arm through 5 comma 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt2",
+                    "type": "circle",
+                    "x": 470,
+                    "y": 87,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "point 5 comma 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt2Lbl",
+                    "type": "text",
+                    "x": 486,
+                    "y": 74,
+                    "text": "(5, 12)",
+                    "size": 22,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "point 5 comma 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "drop",
+                    "type": "line",
+                    "x": 470,
+                    "y": 87,
+                    "x2": 470,
+                    "y2": 337,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "vertical drop of length 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run",
+                    "type": "line",
+                    "x": 220,
+                    "y": 337,
+                    "x2": 470,
+                    "y2": 337,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "horizontal run of length 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 200,
+                    "text": "x = 5, y = 12",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "x equals 5 and y equals 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 250,
+                    "text": "r = √(x² + y²)",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "r is the square root of x squared plus y squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Compute r, then enter sin θ as a decimal rounded to three places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "sin θ (3 decimals)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0.923,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "r = √(25 + 144) = 13, so sin θ = y/r = 12/13 ≈ 0.923."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.385,
+                  1e-05
+                ]
+              },
+              "feedback": "That is x/r, which gives cosine, not sine. Sine uses the y-coordinate.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2.4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is y/x, which gives tangent. Sine divides by the radius r.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.92,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 12/13 cut off after two places. Round the third decimal up, since the next digit is a three followed by more.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find r first with the Pythagorean relation, then divide the y-coordinate by r.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a terminal arm through 8, 6, the radius is √(64 + 36). Which coordinate goes on top for sine?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 10,
+                    "yMin": -2,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "axes for the hint point 8 comma 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hArm",
+                    "type": "line",
+                    "x": 187,
+                    "y": 300,
+                    "x2": 520,
+                    "y2": 120,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "terminal arm through 8 comma 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPt",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 120,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "point 8 comma 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPtLbl",
+                    "type": "text",
+                    "x": 536,
+                    "y": 108,
+                    "text": "(8, 6)",
+                    "size": 22,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "point 8 comma 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote2",
+                    "type": "text",
+                    "x": 200,
+                    "y": 420,
+                    "text": "sin θ = y ÷ r",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "sine equals y divided by r"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: cosine law side",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In triangle XYZ, XY = 8, XZ = 5, and angle YXZ = 60 degrees. Find YZ to the nearest tenth.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triX",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        200,
+                        340
+                      ],
+                      [
+                        600,
+                        340
+                      ],
+                      [
+                        320,
+                        160
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Triangle XYZ"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vX",
+                    "type": "text",
+                    "x": 180,
+                    "y": 362,
+                    "text": "X",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex X"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vY",
+                    "type": "text",
+                    "x": 608,
+                    "y": 362,
+                    "text": "Y",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex Y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vZ",
+                    "type": "text",
+                    "x": 312,
+                    "y": 138,
+                    "text": "Z",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "vertex Z"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "angX",
+                    "type": "text",
+                    "x": 222,
+                    "y": 306,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "angle X is 60 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tXY",
+                    "type": "text",
+                    "x": 380,
+                    "y": 366,
+                    "text": "XY = 8",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "XY is 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tXZ",
+                    "type": "text",
+                    "x": 190,
+                    "y": 230,
+                    "text": "XZ = 5",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "XZ is 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tYZ",
+                    "type": "text",
+                    "x": 470,
+                    "y": 220,
+                    "text": "YZ = ?",
+                    "size": 22,
+                    "color": "red",
+                    "weight": "bold",
+                    "a11y": "YZ is unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "remind",
+                    "type": "text",
+                    "x": 200,
+                    "y": 420,
+                    "text": "a² = b² + c² − 2bc·cos A",
+                    "size": 22,
+                    "color": "muted",
+                    "a11y": "cosine law reminder"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Use the cosine law and enter YZ to the nearest tenth.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "YZ (nearest tenth)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              7,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "YZ² = 64 + 25 − 2(8)(5)(0.5) = 89 − 40 = 49, so YZ = 7.0."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9.4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is √89, which skips the −2bc·cos A term. The 60° angle makes the third side shorter than that.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 8 − 5, which only works when the sides lie on a straight line, not at a 60° angle.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  13,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 8 + 5, the degenerate case. The angle term has to be subtracted.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Square both given sides, subtract twice their product times cosine 60°, then take the square root.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For sides 3 and 4 meeting at 60°, the opposite side squared is 9 + 16 − 2(3)(4)(0.5). Work that out first, then take the root.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTri2",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        220,
+                        330
+                      ],
+                      [
+                        560,
+                        330
+                      ],
+                      [
+                        330,
+                        180
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "triangle with sides 3 and 4 at 60 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAng2",
+                    "type": "text",
+                    "x": 240,
+                    "y": 296,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "angle 60 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hS3",
+                    "type": "text",
+                    "x": 380,
+                    "y": 356,
+                    "text": "3",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "side 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hS4",
+                    "type": "text",
+                    "x": 210,
+                    "y": 240,
+                    "text": "4",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "side 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote3",
+                    "type": "text",
+                    "x": 200,
+                    "y": 420,
+                    "text": "subtract 2bc·cos A",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "subtract twice b c cosine A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

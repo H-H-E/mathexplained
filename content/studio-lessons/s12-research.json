@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-s12-research",
+  "title": "Statistical thinking and research design",
+  "meta": {
+    "skillId": "s12-research",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "9-statistics"
+    ],
+    "objectives": [
+      "Distinguish observational studies from randomized experiments and explain why only randomization supports causal claims",
+      "Identify confounding variables that could explain an observed difference between groups",
+      "Read a two-group comparison plot and a distribution plot to answer a statistical question"
+    ],
+    "summary": "Students compare two group means on a plot, decide whether the difference is causal, spot confounders, and read bar heights to answer a statistical question.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Statistical thinking and research design",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A study compares breakfast eaters with non-eaters. The plot shows the mean test score for each group.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 80,
+                    "xStep": 1,
+                    "yStep": 20,
+                    "xLabel": "group",
+                    "yLabel": "mean score",
+                    "color": "muted",
+                    "a11y": "Axes with score 0 to 80 and two group positions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 145,
+                    "width": 90,
+                    "height": 225,
+                    "rx": 4,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Bar for breakfast eaters, mean 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 182.5,
+                    "width": 90,
+                    "height": 187.5,
+                    "rx": 4,
+                    "fill": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Bar for non-eaters, mean 50"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 245,
+                    "y": 130,
+                    "text": "60",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mean 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 475,
+                    "y": 167,
+                    "text": "50",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mean 50"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "text",
+                    "x": 245,
+                    "y": 395,
+                    "text": "breakfast",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label breakfast"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "text",
+                    "x": 475,
+                    "y": 395,
+                    "text": "no breakfast",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label no breakfast"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The gap is 10 marks. But nobody was assigned to eat breakfast. The students chose their own group.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gap",
+                    "type": "line",
+                    "x": 290,
+                    "y": 145,
+                    "x2": 430,
+                    "y2": 145,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "arrow": "both",
+                    "a11y": "Arrow marking the 10 mark gap"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 360,
+                    "y": 128,
+                    "text": "gap 10",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Gap of 10 marks"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "gap",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Sleep, income and study habits differ between the groups. Each one is a confounding variable.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 120,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "sleep",
+                    "color": "muted",
+                    "a11y": "Confounder sleep"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "income",
+                    "color": "muted",
+                    "a11y": "Confounder income"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "study",
+                    "color": "muted",
+                    "a11y": "Confounder study habits"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "c2",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "c3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "An observational study shows association only. A causal claim needs random assignment to groups.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 430,
+                    "width": 220,
+                    "height": 60,
+                    "rx": 8,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "a11y": "Box observational study"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "text",
+                    "x": 230,
+                    "y": 465,
+                    "text": "observational",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Observational study label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 430,
+                    "width": 220,
+                    "height": 60,
+                    "rx": 8,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "a11y": "Box randomized experiment"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4",
+                    "type": "text",
+                    "x": 530,
+                    "y": 465,
+                    "text": "randomized",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Randomized experiment label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r5",
+                    "type": "text",
+                    "x": 230,
+                    "y": 515,
+                    "text": "association",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Association only"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r6",
+                    "type": "text",
+                    "x": 530,
+                    "y": 515,
+                    "text": "causation",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Causation possible"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "r5",
+                  "color": "muted"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "r6",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two groups were compared, but students picked their own group. Tap the two confounders that could explain the gap, then enter the size of the gap.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 80,
+                    "xStep": 1,
+                    "yStep": 20,
+                    "xLabel": "group",
+                    "yLabel": "mean score",
+                    "color": "muted",
+                    "a11y": "Axes for two group means"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 145,
+                    "width": 90,
+                    "height": 225,
+                    "rx": 4,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Group A mean 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb2",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 182.5,
+                    "width": 90,
+                    "height": 187.5,
+                    "rx": 4,
+                    "fill": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Group B mean 50"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt1",
+                    "type": "text",
+                    "x": 245,
+                    "y": 130,
+                    "text": "60",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mean 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt2",
+                    "type": "text",
+                    "x": 475,
+                    "y": 167,
+                    "text": "50",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mean 50"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc1",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 110,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "sleep",
+                    "color": "muted",
+                    "a11y": "Option sleep"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc2",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 190,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "income",
+                    "color": "muted",
+                    "a11y": "Option income"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc3",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "random",
+                    "color": "muted",
+                    "a11y": "Option random assignment"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 350,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "sample",
+                    "color": "muted",
+                    "a11y": "Option sample size"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two confounders, then enter the gap between the group means.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gc1",
+                "gc2",
+                "gc3",
+                "gc4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Gap in marks",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gc1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gc2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  10,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Sleep and income differ between the groups and could each raise scores. So the 10-mark gap is association, not proof of cause."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A confounder has to differ between the groups and also affect the score. Random assignment and sample size are design features, not variables.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For each option, ask: could this differ between the two groups and also change a test score?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 150,
+                    "size": 40,
+                    "shape": "box",
+                    "label": "tutoring",
+                    "color": "muted",
+                    "a11y": "Example confounder tutoring"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 150,
+                    "size": 40,
+                    "shape": "box",
+                    "label": "survey",
+                    "color": "muted",
+                    "a11y": "Example non-confounder survey"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 200,
+                    "y": 230,
+                    "text": "varies + affects",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Confounder test"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "design choice",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Not a confounder"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A researcher randomly assigns 120 volunteers to a 20-minute walk or 20 minutes of sitting, then measures pulse. The walkers average 8 beats per minute higher.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 100,
+                    "xStep": 1,
+                    "yStep": 25,
+                    "xLabel": "condition",
+                    "yLabel": "mean pulse",
+                    "color": "muted",
+                    "a11y": "Axes for mean pulse by condition"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nb1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 100,
+                    "width": 90,
+                    "height": 270,
+                    "rx": 4,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Walk group mean 90"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nb2",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 124,
+                    "width": 90,
+                    "height": 246,
+                    "rx": 4,
+                    "fill": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Sit group mean 82"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nt1",
+                    "type": "text",
+                    "x": 245,
+                    "y": 88,
+                    "text": "90",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mean 90"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nt2",
+                    "type": "text",
+                    "x": 475,
+                    "y": 112,
+                    "text": "82",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mean 82"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl1",
+                    "type": "text",
+                    "x": 245,
+                    "y": 395,
+                    "text": "walk",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label walk"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl2",
+                    "type": "text",
+                    "x": 475,
+                    "y": 395,
+                    "text": "sit",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label sit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nnote",
+                    "type": "counter",
+                    "x": 660,
+                    "y": 200,
+                    "size": 40,
+                    "shape": "box",
+                    "label": "random",
+                    "color": "teal",
+                    "a11y": "Random assignment noted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Read the two bars and enter the difference in mean pulse between the groups.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Difference in mean pulse",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "90 minus 82 is 8 beats per minute. Assignment was random, so confounders are balanced across the groups. That makes this difference support a causal claim."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  172,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds the two means. A difference means subtracting the smaller bar from the larger one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  90,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the walk group mean on its own. The question asks how far apart the two bars are.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  82,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sit group mean on its own. Compare the two bars, not one of them.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the top of each bar on the vertical axis, then subtract the smaller value from the larger.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If one group averaged 70 and the other 64, you would subtract the two bar heights to get the difference.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 130,
+                    "width": 80,
+                    "height": 240,
+                    "rx": 4,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Example bar 70"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 154,
+                    "width": 80,
+                    "height": 216,
+                    "rx": 4,
+                    "fill": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Example bar 64"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 240,
+                    "y": 118,
+                    "text": "70",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Example 70"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh4",
+                    "type": "text",
+                    "x": 440,
+                    "y": 142,
+                    "text": "64",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Example 64"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh5",
+                    "type": "text",
+                    "x": 360,
+                    "y": 420,
+                    "text": "subtract the heights",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Subtract the heights"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A survey asks 200 Grade 12 students how many hours per week they work at a paid job. The bars show how many students gave each answer.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 20,
+                    "yMin": 0,
+                    "yMax": 60,
+                    "xStep": 5,
+                    "yStep": 20,
+                    "xLabel": "hours worked",
+                    "yLabel": "students",
+                    "color": "muted",
+                    "a11y": "Axes hours worked 0 to 20 and students 0 to 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sb1",
+                    "type": "rect",
+                    "x": 168,
+                    "y": 220,
+                    "width": 24,
+                    "height": 150,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Bar at 2 hours, 30 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sb2",
+                    "type": "rect",
+                    "x": 288,
+                    "y": 145,
+                    "width": 24,
+                    "height": 225,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Bar at 7 hours, 45 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sb3",
+                    "type": "rect",
+                    "x": 408,
+                    "y": 195,
+                    "width": 24,
+                    "height": 175,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Bar at 12 hours, 35 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sb4",
+                    "type": "rect",
+                    "x": 528,
+                    "y": 295,
+                    "width": 24,
+                    "height": 75,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Bar at 17 hours, 15 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st1",
+                    "type": "text",
+                    "x": 180,
+                    "y": 208,
+                    "text": "30",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "30 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 133,
+                    "text": "45",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "45 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st3",
+                    "type": "text",
+                    "x": 420,
+                    "y": 183,
+                    "text": "35",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "35 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st4",
+                    "type": "text",
+                    "x": 540,
+                    "y": 283,
+                    "text": "15",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "15 students"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "snote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 415,
+                    "text": "n = 200 students",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Sample size 200"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Add the students in the bars at 7, 12 and 17 hours and enter the total.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Students working 7 or more hours",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              95,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "45 plus 35 plus 15 is 95, so 95 of the 200 students work at least 7 hours a week. The bar at 2 hours sits below the cutoff, so leave it out."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  125,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds all four bars, including the 30 students at 2 hours. The cutoff is 7 hours, so leave that bar out.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  80,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds only the bars at 7 and 12 hours. Include the bar at 17 hours too.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds only the bars at 12 and 17 hours. The bar at 7 hours is also at or above the cutoff.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the height of each bar at 7, 12 and 17 hours, then add those three heights.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a cutoff, list the bars at or above it, read each height, and add them up.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 200,
+                    "width": 30,
+                    "height": 170,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Example bar 34"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh2",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 240,
+                    "width": 30,
+                    "height": 130,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Example bar 26"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh3",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 280,
+                    "width": 30,
+                    "height": 90,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2,
+                    "a11y": "Example bar 18"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh4",
+                    "type": "text",
+                    "x": 215,
+                    "y": 188,
+                    "text": "34",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Example 34"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh5",
+                    "type": "text",
+                    "x": 355,
+                    "y": 228,
+                    "text": "26",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Example 26"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh6",
+                    "type": "text",
+                    "x": 495,
+                    "y": 268,
+                    "text": "18",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Example 18"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kh7",
+                    "type": "text",
+                    "x": 360,
+                    "y": 420,
+                    "text": "add the chosen bars",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Add the chosen bars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

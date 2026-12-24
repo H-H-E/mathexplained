@@ -1,0 +1,2349 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-algorithms",
+  "title": "Binary search halving and one bubble-sort pass",
+  "meta": {
+    "skillId": "c12-algorithms",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c11-algorithms",
+      "c11-arrays"
+    ],
+    "objectives": [
+      "Predict the maximum number of comparisons binary search needs on a sorted list of n items using ceil(log2 n)",
+      "Trace a single pass of bubble sort and state the array after that pass",
+      "Decide which half of a sorted list survives after comparing the target with the middle value"
+    ],
+    "summary": "Binary search compares with the middle value, throws away that middle and one half, then repeats, so n items need at most ceil(log2 n) comparisons. Bubble sort compares neighbours and swaps them, so one pass carries the largest value to the last position.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Binary search halving and one bubble-sort pass",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Binary search needs a sorted list. Here are eight sorted values. We want 23.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 15"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 23"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 31"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "rect",
+                    "x": 610,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 52"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "rect",
+                    "x": 700,
+                    "y": 120,
+                    "width": 40,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 67"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "text",
+                    "x": 110,
+                    "y": 158,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2",
+                    "type": "text",
+                    "x": 200,
+                    "y": 158,
+                    "text": "9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3",
+                    "type": "text",
+                    "x": 290,
+                    "y": 158,
+                    "text": "15",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v4",
+                    "type": "text",
+                    "x": 380,
+                    "y": 158,
+                    "text": "23",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v5",
+                    "type": "text",
+                    "x": 470,
+                    "y": 158,
+                    "text": "31",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v6",
+                    "type": "text",
+                    "x": 560,
+                    "y": 158,
+                    "text": "40",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v7",
+                    "type": "text",
+                    "x": 650,
+                    "y": 158,
+                    "text": "52",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v8",
+                    "type": "text",
+                    "x": 720,
+                    "y": 158,
+                    "text": "67",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "goal",
+                    "type": "text",
+                    "x": 70,
+                    "y": 80,
+                    "text": "Find 23",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Check the middle box, 23. It matches, so the search stops after one comparison.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mid",
+                    "type": "line",
+                    "x": 380,
+                    "y": 100,
+                    "x2": 380,
+                    "y2": 190,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "marker on the middle box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "midlab",
+                    "type": "text",
+                    "x": 380,
+                    "y": 92,
+                    "text": "middle",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now search for 52. The middle is 23, which is too small, so we discard that middle box and the whole left half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cut",
+                    "type": "line",
+                    "x": 425,
+                    "y": 105,
+                    "x2": 425,
+                    "y2": 195,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "cut line after the middle box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 70,
+                    "y": 240,
+                    "text": "23 < 52: keep the right half",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t5",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t6",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t7",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t8",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Four boxes remain, then two, then one. Each halving costs one comparison, so eight items need at most three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "halve",
+                    "type": "text",
+                    "x": 70,
+                    "y": 300,
+                    "text": "8 to 4 to 2 to 1",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "formula",
+                    "type": "text",
+                    "x": 70,
+                    "y": 345,
+                    "text": "ceil(log2 8) = 3",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Bubble sort works differently. It compares neighbours and swaps them when they are out of order, so one pass pushes the largest value to the end.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 120,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 120,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "rect",
+                    "x": 290,
+                    "y": 120,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "rect",
+                    "x": 390,
+                    "y": 120,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w1",
+                    "type": "text",
+                    "x": 135,
+                    "y": 158,
+                    "text": "5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w2",
+                    "type": "text",
+                    "x": 235,
+                    "y": 158,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w3",
+                    "type": "text",
+                    "x": 335,
+                    "y": 158,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w4",
+                    "type": "text",
+                    "x": 435,
+                    "y": 158,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pass",
+                    "type": "text",
+                    "x": 90,
+                    "y": 240,
+                    "text": "One pass: 5,2,4,1",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "result",
+                    "type": "text",
+                    "x": 90,
+                    "y": 300,
+                    "text": "After one pass: 2,4,1,5",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This sorted list has eight values and we search for 41. The middle box is 19. Tap the boxes binary search would still consider after that first comparison, then give the maximum number of comparisons.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 19"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 26"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 34"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g7",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 120,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 41"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g8",
+                    "type": "rect",
+                    "x": 690,
+                    "y": 120,
+                    "width": 50,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 55"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 100,
+                    "y": 158,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 190,
+                    "y": 158,
+                    "text": "8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 280,
+                    "y": 158,
+                    "text": "12",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 370,
+                    "y": 158,
+                    "text": "19",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 460,
+                    "y": 158,
+                    "text": "26",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 550,
+                    "y": 158,
+                    "text": "34",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "text",
+                    "x": 640,
+                    "y": 158,
+                    "text": "41",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h8",
+                    "type": "text",
+                    "x": 715,
+                    "y": 158,
+                    "text": "55",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "target",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Search for 41",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.53,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "midmark",
+                    "type": "line",
+                    "x": 370,
+                    "y": 100,
+                    "x2": 370,
+                    "y2": 190,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "marker on the middle box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.67,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "midlabel",
+                    "type": "text",
+                    "x": 370,
+                    "y": 92,
+                    "text": "middle",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the four boxes still in play after comparing with the middle. The middle box itself is used up. Then enter the maximum number of comparisons for this eight-item list.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "g6",
+                "g7",
+                "g8"
+              ],
+              "max": 8
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Maximum comparisons",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g5"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g6"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g7"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The middle value 19 is less than 41, so the middle box and the three boxes to its left are discarded, and 26, 34, 41, 55 remain. Eight items halve as 8, 4, 2, 1, which is three comparisons, and ceil(log2 8) = 3."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the target with the middle value first. Then decide which half survives.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With four items the middle is the second box, and the boxes after it survive. Count the halvings until a single box is left.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 140,
+                    "width": 70,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 140,
+                    "width": 70,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 70,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 140,
+                    "width": 70,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kmark",
+                    "type": "line",
+                    "x": 275,
+                    "y": 120,
+                    "x2": 275,
+                    "y2": 205,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "marker on the second box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "knote",
+                    "type": "text",
+                    "x": 160,
+                    "y": 260,
+                    "text": "Four items: middle is box two",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "knote2",
+                    "type": "text",
+                    "x": 160,
+                    "y": 310,
+                    "text": "Halve until one box is left",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a new unsorted list of five values. Work out the array after exactly one pass of bubble sort.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 130,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 130,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 130,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n4",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 130,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n5",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 130,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "text",
+                    "x": 150,
+                    "y": 172,
+                    "text": "7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "text",
+                    "x": 270,
+                    "y": 172,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m3",
+                    "type": "text",
+                    "x": 390,
+                    "y": 172,
+                    "text": "9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m4",
+                    "type": "text",
+                    "x": 510,
+                    "y": 172,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m5",
+                    "type": "text",
+                    "x": 630,
+                    "y": 172,
+                    "text": "6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "start",
+                    "type": "text",
+                    "x": 100,
+                    "y": 90,
+                    "text": "Start: 7, 3, 9, 1, 6",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ask",
+                    "type": "text",
+                    "x": 100,
+                    "y": 260,
+                    "text": "One pass: compare each pair once",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Compare neighbours left to right, swapping when the left value is bigger. Enter the value that ends up in the last box after one pass.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Value in the last box after one pass",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              9,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The pass runs 7,3 to 3,7, then 7,9 stays, then 9,1 to 1,9, then 9,6 to 6,9. The array is 3,7,1,6,9, and the largest value 9 sits last."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "3 is the value left in the first box after the first swap. The last box receives the largest value carried right through the whole pass.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  7,
+                  1e-05
+                ]
+              },
+              "feedback": "7 is swapped left at the very first comparison, so it cannot reach the last box.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "6 starts in the last box, but a larger value overtakes it during the pass.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Compare the first two values and swap if needed. Then carry the winner forward one box at a time.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a shorter list: 4, 2, 8. Compare 4 and 2, then compare the winner with 8. Notice which value reaches the last box.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 140,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 140,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 140,
+                    "width": 100,
+                    "height": 65,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "box holding 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "text",
+                    "x": 230,
+                    "y": 182,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "text",
+                    "x": 350,
+                    "y": 182,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "text",
+                    "x": 470,
+                    "y": 182,
+                    "text": "8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qnote",
+                    "type": "text",
+                    "x": 180,
+                    "y": 260,
+                    "text": "Swap 4 and 2, then compare with 8",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A sorted list holds one thousand items. Use the halving rule to find the worst-case comparison count for binary search.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "chain",
+                    "type": "text",
+                    "x": 80,
+                    "y": 110,
+                    "text": "1000 to 500 to 250 to 125",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "chain2",
+                    "type": "text",
+                    "x": 80,
+                    "y": 165,
+                    "text": "then 63, 32, 16, 8, 4, 2, 1",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 80,
+                    "y": 235,
+                    "text": "Comparisons = ceil(log2 n)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 80,
+                    "y": 320,
+                    "length": 620,
+                    "min": 0,
+                    "max": 12,
+                    "step": 1,
+                    "labelEvery": 2,
+                    "color": "ink",
+                    "a11y": "number line from zero to twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Count the halvings until one item remains, or use ceil(log2 n). Enter the maximum number of comparisons for 1000 items.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Maximum comparisons",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Two to the tenth power is 1024, which covers 1000 items, so ten comparisons always suffice."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1000,
+                  1e-05
+                ]
+              },
+              "feedback": "That is linear search, which checks items one by one. Binary search halves the list each step.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  500,
+                  1e-05
+                ]
+              },
+              "feedback": "500 is the size after one halving, not the number of comparisons.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "Two to the ninth power is 512, which is fewer than 1000 items, so nine comparisons are not always enough.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Keep halving 1000 and count how many steps it takes to reach a single item.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a list of 100 items. Halve it repeatedly and count the steps until one item is left, then compare with the powers of two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hchain",
+                    "type": "text",
+                    "x": 80,
+                    "y": 120,
+                    "text": "100 to 50 to 25 to 13",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hchain2",
+                    "type": "text",
+                    "x": 80,
+                    "y": 175,
+                    "text": "then 7, 4, 2, 1",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 80,
+                    "y": 245,
+                    "text": "Count the arrows in the chain",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnl",
+                    "type": "numberLine",
+                    "x": 80,
+                    "y": 320,
+                    "length": 620,
+                    "min": 0,
+                    "max": 10,
+                    "step": 1,
+                    "labelEvery": 2,
+                    "color": "ink",
+                    "a11y": "number line from zero to ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f11-graphical",
+  "title": "Reading graphs in context: intercepts, slopes and segments",
+  "meta": {
+    "skillId": "f11-graphical",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "fmp10-functions",
+      "fmp10-linear"
+    ],
+    "objectives": [
+      "Interpret the vertical intercept, slope and individual segments of a real-world graph in context, and compute a rate of change from two points on the graph."
+    ],
+    "summary": "Students read a distance-time graph segment by segment, then interpret the intercept and slope of a draining reservoir graph, and finally compute a rate of change from a graph of a cooling object.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Reading graphs in context: intercepts, slopes and segments",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph shows a cyclist's distance from home over five hours. The horizontal axis is time in hours, the vertical axis is distance in kilometres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "time (h)",
+                    "yLabel": "distance (km)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 6 hours, distance 0 to 8 kilometres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seg1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 280,
+                    "y2": 145,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Segment from 0,0 to 2,6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seg2",
+                    "type": "line",
+                    "x": 280,
+                    "y": 145,
+                    "x2": 360,
+                    "y2": 145,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Segment from 2,6 to 3,6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seg3",
+                    "type": "line",
+                    "x": 360,
+                    "y": 145,
+                    "x2": 520,
+                    "y2": 370,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Segment from 3,6 to 5,0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptA",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 145,
+                    "r": 6,
+                    "color": "orange",
+                    "a11y": "Point at 2 hours, 6 kilometres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptB",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 145,
+                    "r": 6,
+                    "color": "orange",
+                    "a11y": "Point at 3 hours, 6 kilometres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblA",
+                    "type": "text",
+                    "x": 292,
+                    "y": 130,
+                    "text": "(2, 6)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "From zero to two hours the graph climbs from zero to six kilometres. That is a rise of six over a run of two, so the speed is three kilometres per hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rise1",
+                    "type": "line",
+                    "x": 280,
+                    "y": 370,
+                    "x2": 280,
+                    "y2": 145,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical rise of 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 280,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Horizontal run of 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rate1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 300,
+                    "text": "6 / 2 = 3 km/h",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "seg1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Between two and three hours the distance stays at six kilometres. A flat segment means the cyclist is not moving.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flatNote",
+                    "type": "text",
+                    "x": 320,
+                    "y": 115,
+                    "text": "flat = stopped",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "seg2",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "From three to five hours the graph falls back to zero. The slope is negative six over two, which is minus three kilometres per hour. The cyclist rides home at three kilometres per hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rate3",
+                    "type": "text",
+                    "x": 470,
+                    "y": 300,
+                    "text": "-6 / 2 = -3 km/h",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "seg3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So the slope of each segment is a speed, and its sign tells you the direction. The vertical intercept is the starting distance. The horizontal intercept is when the cyclist is home again.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "startNote",
+                    "type": "text",
+                    "x": 150,
+                    "y": 400,
+                    "text": "starts at 0 km",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "endNote",
+                    "type": "text",
+                    "x": 520,
+                    "y": 400,
+                    "text": "home at 5 h",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the reservoir graph",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A reservoir drains steadily. The graph passes through zero minutes at 1200 litres and eight minutes at 600 litres. Tap the two points that give the slope, then find the rate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 1400,
+                    "xStep": 2,
+                    "yStep": 200,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 10 minutes, volume 0 to 1400 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "drain",
+                    "type": "line",
+                    "x": 120,
+                    "y": 113,
+                    "x2": 504,
+                    "y2": 241,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Straight line from 0,1200 to 8,600"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p0",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 113,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point at 0 minutes, 1200 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p8",
+                    "type": "circle",
+                    "x": 504,
+                    "y": 241,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point at 8 minutes, 600 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "circle",
+                    "x": 312,
+                    "y": 177,
+                    "r": 9,
+                    "color": "muted",
+                    "a11y": "Point at 4 minutes, 900 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p10",
+                    "type": "circle",
+                    "x": 600,
+                    "y": 370,
+                    "r": 9,
+                    "color": "muted",
+                    "a11y": "Point at 10 minutes, 0 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t0",
+                    "type": "text",
+                    "x": 132,
+                    "y": 100,
+                    "text": "(0, 1200)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "text",
+                    "x": 470,
+                    "y": 265,
+                    "text": "(8, 600)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two points that define the slope, then enter the rate of change in litres per minute.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "p0",
+                "p8",
+                "p4",
+                "p10"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Rate of change (L/min)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "p0"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "p8"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  -75,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The slope is (600 - 1200) / (8 - 0) = -75, so the reservoir loses 75 litres every minute."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The slope needs two points whose coordinates you can read exactly. Look for the points where the line meets the axes.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a simpler graph through (0, 200) and (4, 100), the change in volume is 100 - 200 and the change in time is 4 - 0. Divide the two changes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 80,
+                    "width": 440,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 250,
+                    "xStep": 1,
+                    "yStep": 50,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Hint axes: time 0 to 6 minutes, volume 0 to 250 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hline",
+                    "type": "line",
+                    "x": 140,
+                    "y": 136,
+                    "x2": 433,
+                    "y2": 248,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Hint line from 0,200 to 4,100"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp1",
+                    "type": "circle",
+                    "x": 140,
+                    "y": 136,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "Hint point at 0 minutes, 200 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp2",
+                    "type": "circle",
+                    "x": 433,
+                    "y": 248,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "Hint point at 4 minutes, 100 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht1",
+                    "type": "text",
+                    "x": 152,
+                    "y": 124,
+                    "text": "(0, 200)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 272,
+                    "text": "(4, 100)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: cooling water",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A pot of water cools. The graph shows temperature against time. Use the two marked points to find how fast the temperature falls.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax3",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 12,
+                    "yMin": 0,
+                    "yMax": 100,
+                    "xStep": 2,
+                    "yStep": 20,
+                    "xLabel": "time (min)",
+                    "yLabel": "temp (C)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 12 minutes, temperature 0 to 100 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cool",
+                    "type": "line",
+                    "x": 120,
+                    "y": 130,
+                    "x2": 600,
+                    "y2": 250,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Straight line from 0,80 to 12,40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c0",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 130,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point at 0 minutes, 80 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c12",
+                    "type": "circle",
+                    "x": 600,
+                    "y": 250,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point at 12 minutes, 40 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ct0",
+                    "type": "text",
+                    "x": 132,
+                    "y": 118,
+                    "text": "(0, 80)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ct12",
+                    "type": "text",
+                    "x": 566,
+                    "y": 274,
+                    "text": "(12, 40)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the rate of change of temperature in degrees Celsius per minute, rounded to two decimal places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Rate of change (C/min)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              -3.33,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The slope is (40 - 80) / (12 - 0) = -40/12, about -3.33 degrees per minute, so the water cools by roughly 3.33 degrees each minute."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3.33,
+                  1e-05
+                ]
+              },
+              "feedback": "The magnitude is right, but the temperature is falling, so the slope must be negative.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -40,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the change in temperature. Divide by the change in time as well.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -0.3,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the division: the change in temperature is 40 and the change in time is 12.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Slope is change in temperature divided by change in time. Read both coordinates from the marked points.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler graph through (0, 60) and (5, 30). Find the change in temperature, find the change in time, then divide.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax2",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 80,
+                    "width": 440,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 80,
+                    "xStep": 1,
+                    "yStep": 10,
+                    "xLabel": "time (min)",
+                    "yLabel": "temp (C)",
+                    "color": "ink",
+                    "a11y": "Hint axes: time 0 to 8 minutes, temperature 0 to 80 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hline2",
+                    "type": "line",
+                    "x": 140,
+                    "y": 150,
+                    "x2": 415,
+                    "y2": 255,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Hint line from 0,60 to 5,30"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp3",
+                    "type": "circle",
+                    "x": 140,
+                    "y": 150,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "Hint point at 0 minutes, 60 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp4",
+                    "type": "circle",
+                    "x": 415,
+                    "y": 255,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "Hint point at 5 minutes, 30 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht3",
+                    "type": "text",
+                    "x": 152,
+                    "y": 138,
+                    "text": "(0, 60)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht4",
+                    "type": "text",
+                    "x": 382,
+                    "y": 279,
+                    "text": "(5, 30)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: filling a tank",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A tank fills at a steady rate. The graph starts at 200 litres and reaches 800 litres after six minutes. Tap the two points that give the slope, then find the rate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax4",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 1000,
+                    "xStep": 2,
+                    "yStep": 200,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Axes: time 0 to 10 minutes, volume 0 to 1000 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fill",
+                    "type": "line",
+                    "x": 120,
+                    "y": 310,
+                    "x2": 408,
+                    "y2": 130,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Straight line from 0,200 to 6,800"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f0",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 310,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point at 0 minutes, 200 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f6",
+                    "type": "circle",
+                    "x": 408,
+                    "y": 130,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point at 6 minutes, 800 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3",
+                    "type": "circle",
+                    "x": 264,
+                    "y": 220,
+                    "r": 9,
+                    "color": "muted",
+                    "a11y": "Point at 3 minutes, 500 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f9",
+                    "type": "circle",
+                    "x": 552,
+                    "y": 70,
+                    "r": 9,
+                    "color": "muted",
+                    "a11y": "Point at 9 minutes, 1000 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ft0",
+                    "type": "text",
+                    "x": 132,
+                    "y": 298,
+                    "text": "(0, 200)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ft6",
+                    "type": "text",
+                    "x": 420,
+                    "y": 118,
+                    "text": "(6, 800)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the two points that define the slope, then enter the rate of change in litres per minute.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "f0",
+                "f6",
+                "f3",
+                "f9"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Rate of change (L/min)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "f0"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "f6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  100,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The slope is (800 - 200) / (6 - 0) = 100, so the tank gains 100 litres each minute."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Pick the two points whose coordinates are stated exactly. Then divide the change in volume by the change in time.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a simpler graph through (0, 50) and (5, 200), the change in volume is 200 - 50 and the change in time is 5 - 0. Divide them.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax3",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 80,
+                    "width": 440,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 250,
+                    "xStep": 1,
+                    "yStep": 50,
+                    "xLabel": "time (min)",
+                    "yLabel": "volume (L)",
+                    "color": "ink",
+                    "a11y": "Hint axes: time 0 to 8 minutes, volume 0 to 250 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hline3",
+                    "type": "line",
+                    "x": 140,
+                    "y": 304,
+                    "x2": 415,
+                    "y2": 136,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Hint line from 0,50 to 5,200"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp5",
+                    "type": "circle",
+                    "x": 140,
+                    "y": 304,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "Hint point at 0 minutes, 50 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp6",
+                    "type": "circle",
+                    "x": 415,
+                    "y": 136,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "Hint point at 5 minutes, 200 litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht5",
+                    "type": "text",
+                    "x": 152,
+                    "y": 292,
+                    "text": "(0, 50)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht6",
+                    "type": "text",
+                    "x": 427,
+                    "y": 124,
+                    "text": "(5, 200)",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

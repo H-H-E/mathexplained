@@ -1,0 +1,1685 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f12-combinatorics",
+  "title": "Counting Arrangements and Selections",
+  "meta": {
+    "skillId": "f12-combinatorics",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "3-multiply",
+      "8-chance"
+    ],
+    "objectives": [
+      "Distinguish permutations from combinations and compute each with factorials",
+      "Count distinct arrangements of a multiset by dividing out repeated letters"
+    ],
+    "summary": "Students build the multiplication principle, separate order-matters from order-does-not-matter counting, and divide out repeats when arranging a multiset.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 1,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Counting Arrangements and Selections",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Three students line up for a photo. There are three choices for the first slot.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot2",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 140,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot3",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab1",
+                    "type": "text",
+                    "x": 180,
+                    "y": 195,
+                    "text": "slot 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab2",
+                    "type": "text",
+                    "x": 340,
+                    "y": 195,
+                    "text": "slot 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab3",
+                    "type": "text",
+                    "x": 500,
+                    "y": 195,
+                    "text": "slot 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a1",
+                    "type": "counter",
+                    "x": 180,
+                    "y": 100,
+                    "size": 46,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 100,
+                    "size": 46,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 100,
+                    "size": 46,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "slot1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Once one student is placed, two remain for the second slot.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "text",
+                    "x": 180,
+                    "y": 290,
+                    "text": "3",
+                    "size": 40,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "text",
+                    "x": 340,
+                    "y": 290,
+                    "text": "2",
+                    "size": 40,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "text",
+                    "x": 500,
+                    "y": 290,
+                    "text": "1",
+                    "size": 40,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "slot2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The last slot has one choice, so the product is six line-ups.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "prod",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "3 x 2 x 1 = 6",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "slot3",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now pick two of the three students for a pair. Order does not matter here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pair1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pair2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 140,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pair3",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 140,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pl1",
+                    "type": "text",
+                    "x": 220,
+                    "y": 195,
+                    "text": "A B",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pl2",
+                    "type": "text",
+                    "x": 460,
+                    "y": 195,
+                    "text": "A C",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pl3",
+                    "type": "text",
+                    "x": 660,
+                    "y": 195,
+                    "text": "B C",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmb",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "6 / 2 = 3 pairs",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pair1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Each pair got counted twice, so divide by two. That is the combination count.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "formula",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 400,
+                    "num": "3 x 2",
+                    "den": "2 x 1",
+                    "size": 30,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pair2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are four letter tiles. Tap the two tiles that show the same letter, then type how many times that letter repeats.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "N"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "orange",
+                    "label": "A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "counter",
+                    "x": 440,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "red",
+                    "label": "N"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "counter",
+                    "x": 580,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "muted",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "Repeated letters shrink the count",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two matching tiles, then enter how many times that letter repeats.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "t1",
+                "t2",
+                "t3",
+                "t4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Repeats of that letter",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The two N tiles are identical, so swapping them gives the same arrangement. That is why the total is divided by 2 factorial."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for two tiles carrying the same letter. The other two letters each appear once.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In the word TREE, the two E tiles are the repeated pair, so the repeat count is two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "counter",
+                    "x": 360,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "orange",
+                    "label": "R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "red",
+                    "label": "E"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 200,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "red",
+                    "label": "E"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "Two identical E tiles",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A club has five members and needs a president and a vice-president. The two roles are different, so order matters.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 160,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 160,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 160,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 160,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p5",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 160,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roleA",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 250,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roleB",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 250,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roleAt",
+                    "type": "text",
+                    "x": 230,
+                    "y": 295,
+                    "text": "president",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roleBt",
+                    "type": "text",
+                    "x": 570,
+                    "y": 295,
+                    "text": "vice-president",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many ways can the two roles be filled?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Ways to fill both roles",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              20,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Five choices for president, then four left for vice-president, giving 5 x 4 = 20 ordered pairs."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the number of unordered pairs. Because the roles differ, each pair counts twice.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "That allows the same person in both roles. The vice-president has to be someone else.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  120,
+                  1e-05
+                ]
+              },
+              "feedback": "That fills all five positions. Only two roles are being filled.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the choices for president first, then the choices left for vice-president.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With three members and two different roles, the count is three choices, then two choices.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 180,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "counter",
+                    "x": 360,
+                    "y": 180,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 180,
+                    "size": 60,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "first role, then second role",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The word LEVEL has five letters, with two L tiles and two E tiles. Drag the slider to set how many L tiles you see.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "L"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e1",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "orange",
+                    "label": "E"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "counter",
+                    "x": 420,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "muted",
+                    "label": "V"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e2",
+                    "type": "counter",
+                    "x": 560,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "orange",
+                    "label": "E"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "counter",
+                    "x": 700,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "L"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bar",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 300,
+                    "width": 60,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          60,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "L tiles shown",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to the number of L tiles in LEVEL, then enter how many distinct arrangements the word has.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Number of L tiles"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Distinct arrangements of LEVEL",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Five letters give 5 factorial. Dividing by 2 factorial for the L tiles and 2 factorial for the E tiles gives 120 / 4 = 30."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  120,
+                  1e-05
+                ]
+              },
+              "feedback": "That treats all five letters as different. The identical L tiles and identical E tiles each create duplicates.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That divides out only one repeated letter. Both L and E repeat, so divide by 2 factorial twice.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That divides by 3 factorial. Only two letters repeat, and each repeats twice.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Start from five factorial, then divide by the factorial of each repeat count.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In the word BOOK, one letter repeats twice, so divide four factorial by two factorial.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "muted",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "orange",
+                    "label": "O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "orange",
+                    "label": "O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 180,
+                    "size": 70,
+                    "shape": "box",
+                    "color": "muted",
+                    "label": "K"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "knote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "one repeated pair",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

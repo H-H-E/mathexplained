@@ -1,0 +1,2048 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-a12-money",
+  "title": "Business investments and loans: compound growth and total borrowing cost",
+  "meta": {
+    "skillId": "a12-money",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "w11-money"
+    ],
+    "objectives": [
+      "Compute a compound-interest balance with A = P(1+i)^n and report the interest earned",
+      "Compare two loan offers by total cost of borrowing, including fees, and state the savings"
+    ],
+    "summary": "Compound a business investment year by year. Then compare two loans by total payments plus fees minus principal. Learners compute a balance, a total borrowing cost, and a savings amount.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Business investments and loans: compound growth and total borrowing cost",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A business invests 12,000 dollars at 4.5 percent compounded annually for 3 years. Each year the balance is multiplied by 1.045, so the growth factor is 1.045 cubed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Investment: $12,000 at 4.5%/yr",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Title: investment of 12000 dollars at 4.5 percent per year"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_bar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 100,
+                    "width": 680,
+                    "height": 6,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.9,
+                    "a11y": "Divider line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y0",
+                    "type": "text",
+                    "x": 90,
+                    "y": 160,
+                    "text": "Year 0: 12000.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year zero balance 12000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 215,
+                    "text": "Year 1: 12540.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year one balance 12540 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 270,
+                    "text": "Year 2: 13104.30",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year two balance 13104 dollars 30 cents"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 325,
+                    "text": "Year 3: 13693.99",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "Year three balance 13693 dollars 99 cents"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_factor",
+                    "type": "text",
+                    "x": 470,
+                    "y": 160,
+                    "text": "x1.045 each year",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Each year multiply by 1.045"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_arrow1",
+                    "type": "line",
+                    "x": 430,
+                    "y": 150,
+                    "x2": 430,
+                    "y2": 205,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow from year zero to year one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_arrow2",
+                    "type": "line",
+                    "x": 430,
+                    "y": 205,
+                    "x2": 430,
+                    "y2": 260,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow from year one to year two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_arrow3",
+                    "type": "line",
+                    "x": 430,
+                    "y": 260,
+                    "x2": 430,
+                    "y2": 315,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow from year two to year three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_y1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The final balance is 13,693.99 dollars. Interest earned is the balance minus the original 12,000, which is 1,693.99 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_interest",
+                    "type": "text",
+                    "x": 90,
+                    "y": 400,
+                    "text": "Interest = 1693.99",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "Interest earned is 1693 dollars 99 cents"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_y3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now compare two loans of 20,000 dollars. Loan A is 36 payments of 620 dollars with no fee. Loan B is 48 payments of 480 dollars plus a 200 dollar fee.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_clear_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Two loans of $20,000",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Title: two loans of 20000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_loanA",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 120,
+                    "width": 300,
+                    "height": 200,
+                    "rx": 12,
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "color": "teal",
+                    "a11y": "Loan A box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_loanB",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 300,
+                    "height": 200,
+                    "rx": 12,
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "color": "orange",
+                    "a11y": "Loan B box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_A1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 165,
+                    "text": "Loan A",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Loan A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_A2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 215,
+                    "text": "36 x $620",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "36 payments of 620 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_A3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 265,
+                    "text": "fee $0",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "no fee"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_B1",
+                    "type": "text",
+                    "x": 450,
+                    "y": 165,
+                    "text": "Loan B",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Loan B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_B2",
+                    "type": "text",
+                    "x": 450,
+                    "y": 215,
+                    "text": "48 x $480",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "48 payments of 480 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_B3",
+                    "type": "text",
+                    "x": 450,
+                    "y": 265,
+                    "text": "fee $200",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "upfront fee of 200 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_loanA",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Total cost of borrowing is all payments plus fees, minus the 20,000 received. Loan A costs 2,320 dollars and Loan B costs 3,240 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_costA",
+                    "type": "text",
+                    "x": 90,
+                    "y": 360,
+                    "text": "A cost: 2320",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "Loan A total borrowing cost 2320 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_costB",
+                    "type": "text",
+                    "x": 450,
+                    "y": 360,
+                    "text": "B cost: 3240",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold",
+                    "a11y": "Loan B total borrowing cost 3240 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_costB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Loan A is cheaper by 3,240 minus 2,320, which is 920 dollars. Fewer payments and no fee beat the smaller monthly amount.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_save",
+                    "type": "text",
+                    "x": 90,
+                    "y": 420,
+                    "text": "A saves $920",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "Loan A saves 920 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_costA",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A business invests 8,000 dollars at 5 percent compounded annually for 2 years. One card shows the correct year 1 balance and one shows the correct year 2 balance. Tap those two cards, then enter the interest earned.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "$8,000 at 5% for 2 years",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Investment of 8000 dollars at 5 percent for 2 years"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_start",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "Start: 8000.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Starting balance 8000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c1",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 165,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card A: year 1 balance 8400 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c1t",
+                    "type": "text",
+                    "x": 90,
+                    "y": 205,
+                    "text": "Year 1: 8400.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year 1 balance 8400 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 165,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card B: year 1 balance 8000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c2t",
+                    "type": "text",
+                    "x": 320,
+                    "y": 205,
+                    "text": "Year 1: 8000.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year 1 balance 8000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c3",
+                    "type": "rect",
+                    "x": 530,
+                    "y": 165,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card C: year 2 balance 8820 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c3t",
+                    "type": "text",
+                    "x": 550,
+                    "y": 205,
+                    "text": "Year 2: 8820.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year 2 balance 8820 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c4",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 280,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card D: year 2 balance 8800 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c4t",
+                    "type": "text",
+                    "x": 90,
+                    "y": 320,
+                    "text": "Year 2: 8800.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year 2 balance 8800 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c5",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 280,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "a11y": "Card E: year 2 balance 8400 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c5t",
+                    "type": "text",
+                    "x": 320,
+                    "y": 320,
+                    "text": "Year 2: 8400.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year 2 balance 8400 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 530,
+                    "y": 320,
+                    "text": "x1.05 each year",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Reminder: multiply by 1.05 each year"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the correct year 1 card and the correct year 2 card, then enter the interest earned in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_c1",
+                "g_c2",
+                "g_c3",
+                "g_c4",
+                "g_c5"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Interest earned ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_c1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_c3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  820,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 8000 x 1.05 = 8400 after year 1, and 8400 x 1.05 = 8820 after year 2, so interest is 8820 - 8000 = 820 dollars."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check each card by multiplying the previous balance by 1.05. Interest is the final balance minus the 8000 invested.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: 1000 dollars at 5 percent for 2 years gives 1050 after one year. Multiply 1050 by 1.05 for the second year.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Small case: $1000 at 5%",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Small example with 1000 dollars at 5 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_y0",
+                    "type": "text",
+                    "x": 80,
+                    "y": 160,
+                    "text": "Year 0: 1000.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year zero balance 1000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_y1",
+                    "type": "text",
+                    "x": 80,
+                    "y": 220,
+                    "text": "Year 1: 1050.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Year one balance 1050 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_y2",
+                    "type": "text",
+                    "x": 80,
+                    "y": 280,
+                    "text": "Year 2: ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Year two balance unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 400,
+                    "y2": 270,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow showing repeated multiplication by 1.05"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_factor",
+                    "type": "text",
+                    "x": 430,
+                    "y": 215,
+                    "text": "x1.05 each year",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Multiply by 1.05 each year"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A business invests 15,000 dollars at 6 percent compounded annually for 2 years. Work out the final balance, then the interest earned.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "$15,000 at 6% for 2 years",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Investment of 15000 dollars at 6 percent for 2 years"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_bar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 100,
+                    "width": 680,
+                    "height": 6,
+                    "rx": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.9,
+                    "a11y": "Divider line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_y0",
+                    "type": "text",
+                    "x": 90,
+                    "y": 170,
+                    "text": "Year 0: 15000.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year zero balance 15000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_y1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 240,
+                    "text": "Year 1: ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Year one balance unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_y2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 310,
+                    "text": "Year 2: ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Year two balance unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_arrow",
+                    "type": "line",
+                    "x": 420,
+                    "y": 160,
+                    "x2": 420,
+                    "y2": 300,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow showing compounding over two years"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_factor",
+                    "type": "text",
+                    "x": 450,
+                    "y": 235,
+                    "text": "x1.06 each year",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Multiply by 1.06 each year"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the final balance after 2 years, to the nearest dollar.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Final balance ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              16854,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. 15000 x 1.06 = 15900 after year 1, and 15900 x 1.06 = 16854 after year 2, so interest is 1854 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  16800,
+                  1e-05
+                ]
+              },
+              "feedback": "That is simple interest: 15000 plus 2 years of 900. Compounding also earns interest on the first year's interest.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15900,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the year 1 balance. Apply the 1.06 factor a second time.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1854,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the interest earned, not the balance. Add it back to the 15000 invested.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply 15000 by 1.06 once for year 1, then multiply that result by 1.06 again for year 2.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 2000 dollars at 6 percent for 2 years: after one year you have 2120. Multiply 2120 by 1.06 to finish.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Small case: $2000 at 6%",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Small example with 2000 dollars at 6 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_y0",
+                    "type": "text",
+                    "x": 80,
+                    "y": 160,
+                    "text": "Year 0: 2000.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Year zero balance 2000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_y1",
+                    "type": "text",
+                    "x": 80,
+                    "y": 220,
+                    "text": "Year 1: 2120.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Year one balance 2120 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_y2",
+                    "type": "text",
+                    "x": 80,
+                    "y": 280,
+                    "text": "Year 2: ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Year two balance unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 400,
+                    "y2": 270,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow showing repeated multiplication by 1.06"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_factor",
+                    "type": "text",
+                    "x": 430,
+                    "y": 215,
+                    "text": "x1.06 each year",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Multiply by 1.06 each year"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two loans each give 10,000 dollars. Loan A is 24 payments of 470 dollars with no fee. Loan B is 36 payments of 340 dollars plus a 150 dollar fee. First find the total borrowing cost of Loan B, then find how much Loan A saves.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Two loans of $10,000",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Title: two loans of 10000 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_boxA",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 120,
+                    "width": 300,
+                    "height": 200,
+                    "rx": 12,
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "color": "teal",
+                    "a11y": "Loan A box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_boxB",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 300,
+                    "height": 200,
+                    "rx": 12,
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "color": "orange",
+                    "a11y": "Loan B box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_A1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 165,
+                    "text": "Loan A",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Loan A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_A2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 215,
+                    "text": "24 x $470",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "24 payments of 470 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_A3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 265,
+                    "text": "fee $0",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "no fee"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_B1",
+                    "type": "text",
+                    "x": 450,
+                    "y": 165,
+                    "text": "Loan B",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Loan B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_B2",
+                    "type": "text",
+                    "x": 450,
+                    "y": 215,
+                    "text": "36 x $340",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "36 payments of 340 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_B3",
+                    "type": "text",
+                    "x": 450,
+                    "y": 265,
+                    "text": "fee $150",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "upfront fee of 150 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_note",
+                    "type": "text",
+                    "x": 70,
+                    "y": 355,
+                    "text": "Cost = payments + fee - 10000",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Cost of borrowing equals payments plus fee minus 10000"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the total borrowing cost of Loan B in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Loan B borrowing cost ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              2390,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Loan B payments total 36 x 340 = 12240, plus the 150 fee is 12390, minus 10000 gives 2390. Loan A costs 24 x 470 - 10000 = 1280, so Loan A saves 1110 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2240,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted the principal but left out the 150 dollar fee. Add the fee to the total payments before subtracting the 10000.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12240,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total of the payments only. Subtract the 10000 dollars the business actually received.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12390,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the fee correctly but did not subtract the 10000 dollars borrowed. Only the amount above the principal is a cost.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply the number of payments by the payment amount, add the fee, then subtract the 10000 dollars borrowed.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller pair: 10 payments of 200 dollars with a 50 dollar fee on a 1500 dollar loan. Add the payments and the fee, then subtract the principal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Small case: $1500 loan",
+                    "size": 25,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Small example with a 1500 dollar loan"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_pay",
+                    "type": "text",
+                    "x": 80,
+                    "y": 160,
+                    "text": "10 payments of $200",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "10 payments of 200 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_fee",
+                    "type": "text",
+                    "x": 80,
+                    "y": 220,
+                    "text": "plus fee $50",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "plus a 50 dollar fee"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_principal",
+                    "type": "text",
+                    "x": 80,
+                    "y": 280,
+                    "text": "minus principal $1500",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "minus the 1500 dollar principal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_arrow",
+                    "type": "line",
+                    "x": 470,
+                    "y": 150,
+                    "x2": 470,
+                    "y2": 270,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow showing the order of operations"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_order",
+                    "type": "text",
+                    "x": 500,
+                    "y": 215,
+                    "text": "pay, add, subtract",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Multiply, add the fee, then subtract the principal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

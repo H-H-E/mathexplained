@@ -1,0 +1,1528 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-crypto",
+  "title": "Cryptography: plaintext, ciphertext and Caesar shift keys",
+  "meta": {
+    "skillId": "h11-crypto",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Identify plaintext, ciphertext and key in a cipher system, and apply a Caesar shift key forward to encrypt and backward to decrypt a short word"
+    ],
+    "summary": "A Caesar shift is a key that moves every letter the same number of places. Encrypting shifts forward; decrypting shifts back by the same key.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "pick1": 0,
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Cryptography: plaintext, ciphertext and Caesar shift keys",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Cryptography hides a message so only the right reader can recover it. The original message is called the plaintext.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Plaintext: the real message",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPlainBox",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 120,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPlainWord",
+                    "type": "text",
+                    "x": 400,
+                    "y": 165,
+                    "text": "MATH",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dPlainBox",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "A key is a rule that transforms the letters. Here the key is shift three: every letter moves three places forward in the alphabet.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dKeyBox",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 220,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dKeyText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 265,
+                    "text": "Key = shift 3 forward",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dArrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 195,
+                    "x2": 400,
+                    "y2": 215,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dKeyBox",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Applying the key gives the ciphertext. M becomes P, A becomes D, T becomes W, H becomes K.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCipherBox",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 320,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCipherWord",
+                    "type": "text",
+                    "x": 400,
+                    "y": 365,
+                    "text": "PDWK",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dArrow2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 295,
+                    "x2": 400,
+                    "y2": 315,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dCipherBox",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "To read it, the reader reverses the key and shifts three places backward. P goes back to M, D to A, W to T, K to H. The plaintext is recovered.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBackArrow",
+                    "type": "line",
+                    "x": 200,
+                    "y": 355,
+                    "x2": 200,
+                    "y2": 155,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBackLabel",
+                    "type": "text",
+                    "x": 150,
+                    "y": 255,
+                    "text": "reverse",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBackNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "Decrypt: shift 3 backward",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dBackArrow",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This board shows a cipher system with three labelled boxes. Tap exactly two: the box holding the original message and the box holding the rule that transforms it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "Which two boxes?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPlain",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPlainLabel",
+                    "type": "text",
+                    "x": 190,
+                    "y": 145,
+                    "text": "MEET AT NOON",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPlainTag",
+                    "type": "text",
+                    "x": 190,
+                    "y": 180,
+                    "text": "original message",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gKey",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 110,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gKeyLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 145,
+                    "text": "shift 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gKeyTag",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "transformation rule",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gCipher",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 110,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gCipherLabel",
+                    "type": "text",
+                    "x": 610,
+                    "y": 145,
+                    "text": "RJJY FY STTS",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gCipherTag",
+                    "type": "text",
+                    "x": 610,
+                    "y": 180,
+                    "text": "scrambled message",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "Tap exactly two boxes.",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly two boxes: the original message and the transformation rule.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gPlain",
+                "gKey",
+                "gCipher"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "gPlain"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "gKey"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The original message is the plaintext and the shift rule is the key. The scrambled message is the ciphertext, which is the output, not an input."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the second box you chose. The key is the instruction that changes letters, not the changed result.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The plaintext is what the sender wrote before any change. The key is the instruction that changes it, not the changed result.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Inputs versus output",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hIn",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 220,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hInText",
+                    "type": "text",
+                    "x": 230,
+                    "y": 185,
+                    "text": "inputs: message + rule",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hOut",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 140,
+                    "width": 220,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hOutText",
+                    "type": "text",
+                    "x": 570,
+                    "y": 185,
+                    "text": "output: scrambled",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A message is encrypted with a shift of four places forward. The plaintext word is GOLD. Work out the ciphertext, then tap the box that shows it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "Encrypt GOLD with shift 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Plain",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 110,
+                    "width": 500,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1PlainText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 155,
+                    "text": "plaintext: G O L D",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 215,
+                    "text": "each letter moves 4 forward",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1OptA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 250,
+                    "width": 190,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1OptAText",
+                    "type": "text",
+                    "x": 185,
+                    "y": 298,
+                    "text": "KSPH",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1OptB",
+                    "type": "rect",
+                    "x": 305,
+                    "y": 250,
+                    "width": 190,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1OptBText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 298,
+                    "text": "GOLD",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1OptC",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 250,
+                    "width": 190,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1OptCText",
+                    "type": "text",
+                    "x": 615,
+                    "y": 298,
+                    "text": "CSPH",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Shift each letter of GOLD four places forward, then tap the box holding the correct ciphertext.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select1",
+              "variable": "pick1",
+              "targets": [
+                "t1OptA",
+                "t1OptB",
+                "t1OptC"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick1"
+                  },
+                  "t1OptA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. G, O, L, D each move four places forward to K, S, P, H, so the ciphertext is KSPH."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check one letter at a time against the alphabet. Only one box moves every letter forward by the same amount.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Write the alphabet in a row and step forward the same number of places for each letter in turn. A shift never changes a letter into a different letter of the same word.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Step forward, letter by letter",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Row",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "A B C D E F G H I J K L M N",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "same step for every letter",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the reader receives ciphertext only. The key is a shift of two places backward, which decrypts it. The ciphertext is QTVJG. Decrypt it, then tap the box holding the plaintext.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "Decrypt QTVJG with shift 2 back",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Cipher",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 110,
+                    "width": 500,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2CipherText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 155,
+                    "text": "ciphertext: Q T V J G",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 215,
+                    "text": "each letter moves 2 backward",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OptA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 250,
+                    "width": 190,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OptAText",
+                    "type": "text",
+                    "x": 185,
+                    "y": 298,
+                    "text": "ORANGE",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OptB",
+                    "type": "rect",
+                    "x": 305,
+                    "y": 250,
+                    "width": 190,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OptBText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 298,
+                    "text": "QTVJG",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OptC",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 250,
+                    "width": 190,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2OptCText",
+                    "type": "text",
+                    "x": 615,
+                    "y": 298,
+                    "text": "S V X L I",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Shift each ciphertext letter two places backward, then tap the box holding the plaintext.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "t2OptA",
+                "t2OptB",
+                "t2OptC"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "t2OptA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Q, T, V, J, G each move two places backward to O, R, A, N, E, so the plaintext is ORANGE."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check the direction of the shift. Decrypting undoes the key, so each letter moves the opposite way from encryption.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Lay the alphabet out and step backward the same number of places for each letter. One box just repeats the ciphertext, and another steps the wrong way.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Step backward, one for one",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Row",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "A B C D E F G H I J K L M N",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "decrypting undoes the key",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1416 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-continuity",
+  "title": "Continuity at a Point",
+  "meta": {
+    "skillId": "cal12-continuity",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-onesided"
+    ],
+    "objectives": [
+      "Decide whether a function is continuous at a point by comparing the left limit, the right limit, and the function value.",
+      "Solve for a parameter that makes a piecewise function continuous at the join.",
+      "Read a limit from a graph that has a removable hole."
+    ],
+    "summary": "Continuity at x = a needs three things to agree: the left limit, the right limit, and f(a). A gap or a hole breaks it. Matching branches repair it.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Continuity at a Point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the line y equals x, on axes from zero to eight across and zero to six up.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 360,
+                    "x2": 420,
+                    "y2": 60,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "y = x, unbroken",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_line",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Pick the point where x is two. The line passes straight through it, so the height there is two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p2",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 260,
+                    "r": 7,
+                    "fill": "orange",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p2lab",
+                    "type": "text",
+                    "x": 250,
+                    "y": 250,
+                    "text": "f(2) = 2",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_p2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now approach that same x from the left and from the right. Both heights close in on two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_left",
+                    "type": "line",
+                    "x": 170,
+                    "y": 310,
+                    "x2": 215,
+                    "y2": 265,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_right",
+                    "type": "line",
+                    "x": 270,
+                    "y": 210,
+                    "x2": 225,
+                    "y2": 255,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_limlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "left limit = right limit",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_left",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d_right",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "All three numbers agree, so the function is continuous at x equals two. A break in the curve would spoil that agreement.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_check",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "limits and value agree",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_check",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two graphs sit side by side. Compare how each one behaves at its marked x-value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_axesL",
+                    "type": "axes",
+                    "x": 60,
+                    "y": 90,
+                    "width": 300,
+                    "height": 240,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_curveL",
+                    "type": "line",
+                    "x": 60,
+                    "y": 330,
+                    "x2": 360,
+                    "y2": 90,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_dotL",
+                    "type": "circle",
+                    "x": 160,
+                    "y": 250,
+                    "r": 7,
+                    "fill": "orange",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_labL",
+                    "type": "text",
+                    "x": 210,
+                    "y": 360,
+                    "text": "Graph A",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_axesR",
+                    "type": "axes",
+                    "x": 440,
+                    "y": 90,
+                    "width": 300,
+                    "height": 240,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_lowR",
+                    "type": "line",
+                    "x": 440,
+                    "y": 330,
+                    "x2": 590,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_highR",
+                    "type": "line",
+                    "x": 590,
+                    "y": 150,
+                    "x2": 740,
+                    "y2": 90,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_openR",
+                    "type": "circle",
+                    "x": 590,
+                    "y": 210,
+                    "r": 7,
+                    "fill": "paper",
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_labR",
+                    "type": "text",
+                    "x": 590,
+                    "y": 360,
+                    "text": "Graph B",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the unbroken curve and its filled point to show continuity.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1_curveL",
+                "q1_dotL",
+                "q1_lowR",
+                "q1_highR"
+              ],
+              "max": 4
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "q1_curveL"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "q1_dotL"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Graph A's curve runs through the marked point with no break, so the left limit, the right limit and the value all agree. Graph B's branches stop at different heights, so its limits disagree."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for the graph whose curve passes through the marked point without lifting. The other graph has two branches ending at different heights.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A continuous graph can be traced through the point in one stroke. A jump means the two branches end at different heights.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1_axes",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 100,
+                    "width": 400,
+                    "height": 240,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1_line",
+                    "type": "line",
+                    "x": 200,
+                    "y": 340,
+                    "x2": 600,
+                    "y2": 100,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1_dot",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 7,
+                    "fill": "orange",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1_lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "trace it in one stroke",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Matching the join",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This piecewise function uses x squared to the left of x equals one and k x plus one to the right. For continuity the two branches must meet at the join.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_left",
+                    "type": "text",
+                    "x": 90,
+                    "y": 110,
+                    "text": "left: x^2 at x = 1",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_leftval",
+                    "type": "text",
+                    "x": 90,
+                    "y": 160,
+                    "text": "left limit = 1",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_right",
+                    "type": "text",
+                    "x": 90,
+                    "y": 230,
+                    "text": "right: kx + 1 at x = 1",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_rightval",
+                    "type": "text",
+                    "x": 90,
+                    "y": 280,
+                    "text": "right limit = k + 1",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_axes",
+                    "type": "axes",
+                    "x": 460,
+                    "y": 90,
+                    "width": 260,
+                    "height": 240,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 4,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_join",
+                    "type": "circle",
+                    "x": 525,
+                    "y": 270,
+                    "r": 7,
+                    "fill": "orange",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "branches must meet",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_curve0",
+                    "type": "line",
+                    "x": 460.0,
+                    "y": 330.0,
+                    "x2": 476.25,
+                    "y2": 326.25,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_curve1",
+                    "type": "line",
+                    "x": 476.25,
+                    "y": 326.25,
+                    "x2": 492.5,
+                    "y2": 315.0,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_curve2",
+                    "type": "line",
+                    "x": 492.5,
+                    "y": 315.0,
+                    "x2": 508.75,
+                    "y2": 296.25,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_curve3",
+                    "type": "line",
+                    "x": 508.75,
+                    "y": 296.25,
+                    "x2": 525.0,
+                    "y2": 270.0,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Set the two one-sided limits equal, then enter the value of k.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "k",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Continuity needs the left limit to equal the right limit, so k plus one must equal one, which gives k equals zero. Both branches then meet at the same height at the join."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That makes the right limit two while the left limit is one, so the branches end at different heights. Set the two limit expressions equal instead.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -1,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the sign. The right limit is k plus one, and it has to match the left limit, which is positive.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That value comes from adding rather than equating. Write the left limit equal to the right limit, then solve for k.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the left limit and the right limit as expressions in k, set them equal, then solve.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Continuity at the join means the two branch formulas give the same height there. Substitute the join x-value into each formula and equate the results.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "left limit = right limit",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr",
+                    "type": "text",
+                    "x": 400,
+                    "y": 245,
+                    "text": "substitute, equate, solve",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Reading a hole",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph is the line y equals x plus one with a single point removed at x equals two. A filled point sits above the hole at height five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3_left",
+                    "type": "line",
+                    "x": 120,
+                    "y": 310,
+                    "x2": 220,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3_right",
+                    "type": "line",
+                    "x": 220,
+                    "y": 210,
+                    "x2": 370,
+                    "y2": 60,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3_hole",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 210,
+                    "r": 8,
+                    "fill": "paper",
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3_point",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 110,
+                    "r": 7,
+                    "fill": "orange",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3_lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 395,
+                    "text": "hole at x = 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Follow the line toward the hole from both sides, then enter the limit as x approaches two.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "limit as x approaches 2",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              3,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The line approaches the hole's height from both sides, so the limit is three. The filled point at height five is the function value, and it does not match the limit, so the function is discontinuous there."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the height of the filled point, which is the function value, not the limit. The limit follows the line toward the hole.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the x-value where the hole sits, not the height the line approaches.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "The line does not level off at the horizontal axis near the hole. Read the height the line closes in on.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Trace the line from the left and from the right toward the hole, and read the height they both approach.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a smaller, different example. Ignore the open point and follow the line from both directions.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_axes",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 100,
+                    "width": 400,
+                    "height": 240,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_line",
+                    "type": "line",
+                    "x": 200,
+                    "y": 340,
+                    "x2": 600,
+                    "y2": 100,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_hole",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 8,
+                    "fill": "paper",
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "follow the line, not the dot",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

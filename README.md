@@ -105,3 +105,8 @@ The default sync reads the pinned vendored snapshot and combines it with current
 - `THIRD_PARTY_NOTICES.md`: curriculum rights, fonts and design-skill attribution.
 
 Read `AGENTS.md` before editing. Preserve the separation between source standards, inferred relationships, authored instruction and actual learner evidence.
+
+### Guided Studio beta (K–12)
+The live library exposes the separate guided whiteboard collection at `/learn/`: 281 curriculum-aligned candidates and four original Studio demonstrations. It keeps the existing 38 independently addressable explainers and does not enable server-side generation. The immutable candidate bytes and source/renderer provenance are indexed in `content/studio-manifest.json`. Automated engine/evidence checks are not complete educator or visual review; the new routes are marked preview/noindex and use caption text rather than rendered narration. The shared player is adapted from the pinned Studio renderer for this Next.js host; passive diagram labels cannot intercept clickable SVG targets, and the player uses its own full-screen navigation.
+
+Run `node --import tsx --test tests/platform/studio-release.test.ts` to verify exact lesson hashes and source coverage. With a built server running, `BASE_URL=http://127.0.0.1:3418 node scripts/test-studio-live.mjs` checks every guided URL, catalogue filtering, and thirteen representative browser journeys with synthetic wrong-answer/retry and correct-answer witnesses. The environment variables `CHROMIUM_EXECUTABLE_PATH`, `STUDIO_WITNESSES`, and `STUDIO_OUTPUT` are optional. No student data, model generation or paid API calls are used.

@@ -1,0 +1,1339 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-integration",
+  "title": "Integration: Antiderivatives and Definite Integrals",
+  "meta": {
+    "skillId": "cal12-integration",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-limits",
+      "5-area"
+    ],
+    "objectives": [
+      "Compute an antiderivative with +C and evaluate a definite integral as a signed area using the power rule in reverse."
+    ],
+    "summary": "Reverse the power rule to find antiderivatives, then use F(b) - F(a) to evaluate definite integrals as areas under curves. Practice with polynomials, a shaded region, and a slider-driven area model.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Integration: Antiderivatives and Definite Integrals",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Integration reverses differentiation. If the derivative of x cubed is 3x squared, then an antiderivative of 3x squared is x cubed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "d/dx [x^3] = 3x^2",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "so  ∫ 3x^2 dx = x^3 + C",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The plus C matters because constants vanish when you differentiate. Any constant added to x cubed still has derivative 3x squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "x^3 + 5  and  x^3 - 2",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 305,
+                    "text": "both differentiate to 3x^2",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now the power rule in reverse: raise the exponent by one, then divide by the new exponent. For 6x squared minus 4x, that gives 2x cubed minus 2x squared plus C.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "∫ (6x^2 - 4x) dx",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "6x^3/3 - 4x^2/2 + C",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "= 2x^3 - 2x^2 + C",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t7",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A definite integral has limits. It equals the antiderivative at the top limit minus the antiderivative at the bottom limit, so the C cancels.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 90,
+                    "width": 400,
+                    "height": 260,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 30,
+                    "xStep": 1,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curve1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 350,
+                    "x2": 520,
+                    "y2": 90,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "y = 3x^2",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 200,
+                    "text": "area 0 to 2",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "curve1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Evaluate x cubed from 0 to 2: that's 8 minus 0, so the area is 8. The picture shows the region under the curve from x equals 0 to x equals 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "[x^3] from 0 to 2 = 8 - 0 = 8",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a shaded region under y equals 2x from x equals 0 to x equals 3. Tap the two boundary lines that mark the limits of integration, then find the area.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 80,
+                    "width": 420,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curve2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 360,
+                    "x2": 540,
+                    "y2": 80,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "leftEdge",
+                    "type": "line",
+                    "x": 120,
+                    "y": 360,
+                    "x2": 120,
+                    "y2": 80,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightEdge",
+                    "type": "line",
+                    "x": 435,
+                    "y": 360,
+                    "x2": 435,
+                    "y2": 150,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "farEdge",
+                    "type": "line",
+                    "x": 540,
+                    "y": 360,
+                    "x2": 540,
+                    "y2": 80,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl3",
+                    "type": "text",
+                    "x": 600,
+                    "y": 110,
+                    "text": "y = 2x",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl4",
+                    "type": "text",
+                    "x": 435,
+                    "y": 400,
+                    "text": "x = 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl5",
+                    "type": "text",
+                    "x": 120,
+                    "y": 400,
+                    "text": "x = 0",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two dashed boundary lines at x = 0 and x = 3, then enter the area under y = 2x from 0 to 3.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "leftEdge",
+                "rightEdge",
+                "farEdge"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Area",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "leftEdge"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "rightEdge"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  9,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The limits are x = 0 and x = 3. The antiderivative x squared gives 9 minus 0, so the area is 9."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check which dashed lines sit at the stated limits. The area is the antiderivative at 3 minus the antiderivative at 0.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Start with a shorter interval",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try y = 2x from x = 0 to x = 1 first: the antiderivative is x squared, so the area is 1 squared minus 0 squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "∫ 2x dx = x^2 + C",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "area = F(top) - F(bottom)",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "limits come from the dashed edges",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "An example without a picture",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Find an antiderivative without a picture this time. Apply the power rule in reverse to each term separately.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "∫ (4x^3 - 6x) dx",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "raise each exponent by 1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "then divide by the new exponent",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Integrate 4x^3 - 6x. Enter the coefficient of x^4 in your antiderivative.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Coefficient of x^4",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. 4x cubed integrates to x to the fourth, since 4 divided by 4 is 1. The -6x term becomes -3x squared."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "You kept the original coefficient. Divide by the new exponent, 4, to change it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  16,
+                  1e-05
+                ]
+              },
+              "feedback": "That multiplies by the new exponent instead of dividing by it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the coefficient of the x squared term, not the x to the fourth term.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Apply the rule term by term: raise the exponent, then divide the coefficient by that new exponent.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try one term first",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler one: the integral of 5x squared is 5x cubed over 3, because you divide by the new exponent 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "∫ x^n dx = x^(n+1)/(n+1)",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "∫ 5x^2 dx = 5x^3/3 + C",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "handle each term separately",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Read the area from the slider",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This time the region is drawn for you. Drag the slider to set the upper limit b, and watch the shaded rectangle grow. Then find the area under y equals 4 from x equals 0 to x equals b.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax3",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 80,
+                    "width": 420,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "topLine",
+                    "type": "line",
+                    "x": 120,
+                    "y": 173,
+                    "x2": 540,
+                    "y2": 173,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "region",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 173,
+                    "width": 140,
+                    "height": 187,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          70,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "edgeLine",
+                    "type": "line",
+                    "x": 260,
+                    "y": 360,
+                    "x2": 260,
+                    "y2": 173,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              70,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              70,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl6",
+                    "type": "text",
+                    "x": 600,
+                    "y": 165,
+                    "text": "y = 4",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "area = 4 x b",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to b = 4, then enter the area of the shaded region under y = 4 from x = 0 to x = 4.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Upper limit b"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Area",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  16,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The region is a rectangle of height 4 and width 4. The definite integral of 4 from 0 to 4 is 4x evaluated at 4, giving 16."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "You used width 2. Set the slider to b = 4, so the width is 4.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That's the height only. Multiply it by the width b to get the area.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses width 3. Check the slider position before multiplying.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the width from the slider position, then multiply by the constant height of the curve.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a rectangle with smaller numbers",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: under y = 3 from x = 0 to x = 2 the region is a rectangle, and area is height times width.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "∫ k dx = kx + C",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h8",
+                    "type": "text",
+                    "x": 400,
+                    "y": 225,
+                    "text": "constant height gives a rectangle",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h9",
+                    "type": "text",
+                    "x": 400,
+                    "y": 295,
+                    "text": "area = height x width",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1879 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-s12-association",
+  "title": "Association between two variables",
+  "meta": {
+    "skillId": "s12-association",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "s12-graphs",
+      "9-linear"
+    ],
+    "objectives": [
+      "Describe the direction, strength and form of an association from a scatterplot and from r, and interpret r-squared and the slope of a least-squares line in context."
+    ],
+    "summary": "Read scatterplots for direction, strength and form, connect r to r-squared as the fraction of variation explained, and interpret the slope of a least-squares line in context.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 5,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Association between two variables",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a scatterplot of study hours against test score. The points drift upward from left to right, so the association is positive.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 40,
+                    "yMax": 100,
+                    "xStep": 2,
+                    "yStep": 20,
+                    "xLabel": "Hours",
+                    "yLabel": "Score",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 320,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 285,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 250,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p5",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 235,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p6",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 200,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p7",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 175,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p8",
+                    "type": "circle",
+                    "x": 570,
+                    "y": 150,
+                    "r": 6,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 620,
+                    "y": 110,
+                    "text": "Positive",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "p8",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The points hug a straight band, so the form is linear and the strength is strong. A correlation near one would confirm that.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fit1",
+                    "type": "line",
+                    "x": 150,
+                    "y": 330,
+                    "x2": 600,
+                    "y2": 145,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 100,
+                    "text": "Strong, linear",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fit1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a different plot. These points fall from left to right, so the association is negative, and it is fairly strong.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 2,
+                    "yStep": 10,
+                    "xLabel": "Practice",
+                    "yLabel": "Errors",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 130,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 160,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 175,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 215,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q5",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 240,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q6",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 275,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q7",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 620,
+                    "y": 110,
+                    "text": "Negative",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "q1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "q7",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The correlation here is r equals negative zero point eight five. Squaring it gives r squared equals zero point seven two, so seventy two percent of the variation in errors is explained by the line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 410,
+                    "text": "r = -0.85   r^2 = 0.72",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bar",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 430,
+                    "width": 200,
+                    "height": 18,
+                    "rx": 4,
+                    "fill": "muted",
+                    "fillOpacity": 0.4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barfill",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 430,
+                    "width": 144,
+                    "height": 18,
+                    "rx": 4,
+                    "fill": "teal",
+                    "fillOpacity": 0.8
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 470,
+                    "text": "72% explained",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "barfill",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Finally, the least-squares line y hat equals zero point eight x plus twelve. The slope zero point eight means each extra hour predicts about zero point eight more points.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 520,
+                    "text": "y-hat = 0.8x + 12",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 555,
+                    "text": "+1 hour -> +0.8 points",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t6",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This scatterplot shows hours of sleep against reaction time in milliseconds. Two points are marked. Tap the two points that show the overall downward trend, then give the correlation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 200,
+                    "yMax": 400,
+                    "xStep": 2,
+                    "yStep": 50,
+                    "xLabel": "Sleep (h)",
+                    "yLabel": "Reaction (ms)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ga",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 130,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 165,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 190,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gd",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 230,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ge",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 260,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gf",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 290,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gg",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 320,
+                    "r": 9,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "glab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "r = -0.9",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two points that mark the ends of the downward trend, then enter r.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "ga",
+                "gb",
+                "gc",
+                "gd",
+                "ge",
+                "gf",
+                "gg"
+              ],
+              "max": 7
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Correlation r",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "ga"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gg"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  -0.9,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the leftmost point is high and the rightmost is low, so the trend is negative and strong, matching r = -0.9."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for the point with the smallest x and the point with the largest x, then read the sign of the trend.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a plot where y falls as x rises, the correlation is negative. Pick the two extreme points on the horizontal axis.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 30,
+                    "xStep": 2,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ha",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 120,
+                    "r": 9,
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 190,
+                    "r": 9,
+                    "fill": "muted",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 320,
+                    "r": 9,
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Ends of the trend",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A study reports r equals zero point six between weekly exercise hours and resting heart rate improvement. Use r squared to find the percent of variation explained.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "Exercise (h)",
+                    "yLabel": "Improvement",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ta",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 300,
+                    "r": 7,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tb",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 270,
+                    "r": 7,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tc",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 250,
+                    "r": 7,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "td",
+                    "type": "circle",
+                    "x": 390,
+                    "y": 215,
+                    "r": 7,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "te",
+                    "type": "circle",
+                    "x": 460,
+                    "y": 190,
+                    "r": 7,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tf",
+                    "type": "circle",
+                    "x": 530,
+                    "y": 160,
+                    "r": 7,
+                    "fill": "teal",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "r = 0.6",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the percent of variation in improvement explained by the model.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Percent explained (%)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              36,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: r squared equals 0.36, so 36 percent of the variation in improvement is explained by the linear model."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That is r as a percent. r squared is the fraction of variation explained, so square the decimal first.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "Squaring 0.6 gives 0.36, not 0.06. Then convert the decimal to a percent.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  64,
+                  1e-05
+                ]
+              },
+              "feedback": "You squared 0.8. Use the given r of 0.6.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Square the correlation, then multiply by one hundred.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If r equals 0.5, then r squared equals 0.25, which is twenty five percent explained. Apply the same two steps to the given r.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "r = 0.5",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2b",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 240,
+                    "width": 200,
+                    "height": 20,
+                    "rx": 4,
+                    "fill": "muted",
+                    "fillOpacity": 0.4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2f",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 240,
+                    "width": 50,
+                    "height": 20,
+                    "rx": 4,
+                    "fill": "teal",
+                    "fillOpacity": 0.8
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "one quarter of the bar",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A least-squares line predicts plant height in centimetres from days of growth: y hat equals one point five x plus four. Use the slider to set the predicted height at ten days, then enter the slope.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 20,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 5,
+                    "yStep": 10,
+                    "xLabel": "Days",
+                    "yLabel": "Height (cm)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sline",
+                    "type": "line",
+                    "x": 120,
+                    "y": 340,
+                    "x2": 600,
+                    "y2": 40,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sdot",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 190,
+                    "r": 8,
+                    "fill": "teal",
+                    "fillOpacity": 1,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              24,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          340,
+                          {
+                            "op": "mul",
+                            "args": [
+                              7.5,
+                              {
+                                "op": "add",
+                                "args": [
+                                  4,
+                                  {
+                                    "op": "mul",
+                                    "args": [
+                                      1.5,
+                                      {
+                                        "var": "pick2"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sdrop",
+                    "type": "line",
+                    "x": 360,
+                    "y": 190,
+                    "x2": 360,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "arrow": "none",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              24,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              24,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "y-hat = 1.5x + 4",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide to ten days so the dot sits on the line at the predicted height, then enter the slope.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Days of growth"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Slope (cm per day)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1.5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: at ten days the line gives 1.5 times 10 plus 4, which is 19 cm, and the slope 1.5 means each extra day predicts 1.5 more centimetres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "Four is the intercept, the predicted height at zero days. The slope is the coefficient of x.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the height gain over ten days, not the per-day rate. The slope is the coefficient of x.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  19,
+                  1e-05
+                ]
+              },
+              "feedback": "Nineteen is the predicted height at ten days. The slope is the change per one day.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the number multiplying x in the equation, and check the slider position matches ten days.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y hat equals two x plus one, each extra day adds two centimetres, so the slope is two. Find the number multiplying x in your equation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "y-hat = 2x + 1",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3a",
+                    "type": "line",
+                    "x": 200,
+                    "y": 330,
+                    "x2": 200,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b",
+                    "type": "line",
+                    "x": 200,
+                    "y": 300,
+                    "x2": 260,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "one day -> +2 cm",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

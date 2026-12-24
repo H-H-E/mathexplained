@@ -1,0 +1,1477 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-data",
+  "title": "Circle graphs: angles, percents and counts",
+  "meta": {
+    "skillId": "7-data",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "6-percent",
+      "6-angles"
+    ],
+    "objectives": [
+      "Read a sector's central angle on a circle graph and turn it into a fraction, a percent and a count of people",
+      "Work out a category's central angle from its part-to-whole ratio"
+    ],
+    "summary": "A circle graph shows each category as a sector of a full turn of 360 degrees. Divide the sector angle by 360 to get the fraction of the whole. That fraction becomes a percent, and the percent gives you a count.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Circle graphs: angles, percents and counts",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A circle graph splits one full turn of 360 degrees into sectors. In this one, 120 students chose a favourite sport.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cg",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle graph outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "soccer",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 0,
+                    "end": 90,
+                    "color": "orange",
+                    "fillOpacity": 0.55,
+                    "a11y": "soccer sector, quarter turn"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "swim",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 90,
+                    "end": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "a11y": "swimming sector, quarter turn"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 180,
+                    "end": 270,
+                    "color": "muted",
+                    "fillOpacity": 0.4,
+                    "a11y": "running sector, quarter turn"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "other",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 270,
+                    "end": 360,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "a11y": "other sports sector, quarter turn"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblSoccer",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "soccer 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblSwim",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "swim 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblRun",
+                    "type": "text",
+                    "x": 120,
+                    "y": 300,
+                    "text": "run 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblOther",
+                    "type": "text",
+                    "x": 120,
+                    "y": 150,
+                    "text": "other 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "total",
+                    "type": "text",
+                    "x": 300,
+                    "y": 400,
+                    "text": "120 students in all",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "soccer",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The soccer sector is 90 degrees out of 360. That is one quarter of the circle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frac",
+                    "type": "fraction",
+                    "x": 600,
+                    "y": 200,
+                    "num": "90",
+                    "den": "360",
+                    "size": 40,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 600,
+                    "y": 280,
+                    "text": "= 1/4 = 25%",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "soccer",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "One quarter of 120 students is 30 students. So 30 students chose soccer.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "calc",
+                    "type": "text",
+                    "x": 600,
+                    "y": 340,
+                    "text": "0.25 x 120 = 30",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "lblSoccer",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now go the other way. Suppose 15 of 60 students chose cycling. Fifteen sixtieths of 360 degrees is 90 degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cyc",
+                    "type": "fraction",
+                    "x": 600,
+                    "y": 200,
+                    "num": "15",
+                    "den": "60",
+                    "size": 40,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cycEq",
+                    "type": "text",
+                    "x": 600,
+                    "y": 280,
+                    "text": "x 360° = 90°",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "frac",
+                  "color": "muted"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This circle graph shows 200 students and their favourite fruit. Tap the two sectors that each take a quarter turn. Then work out how many students chose apples.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1c",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle graph outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "apples",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 0,
+                    "end": 90,
+                    "color": "orange",
+                    "fillOpacity": 0.55,
+                    "a11y": "apples sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bananas",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 90,
+                    "end": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "a11y": "bananas sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grapes",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 180,
+                    "end": 270,
+                    "color": "muted",
+                    "fillOpacity": 0.4,
+                    "a11y": "grapes sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pears",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 270,
+                    "end": 360,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "a11y": "pears sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "apples 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "bananas 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1g",
+                    "type": "text",
+                    "x": 120,
+                    "y": 300,
+                    "text": "grapes 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1p",
+                    "type": "text",
+                    "x": 120,
+                    "y": 150,
+                    "text": "pears 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1t",
+                    "type": "text",
+                    "x": 300,
+                    "y": 400,
+                    "text": "200 students in all",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two sectors that each show a quarter turn. Then enter how many students chose apples.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "apples",
+                "bananas",
+                "grapes",
+                "pears"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Students who chose apples",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "apples"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "bananas"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  50,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Each quarter turn is 90 of 360 degrees, so apples is one quarter of 200 students, which is 50 students."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A quarter turn is 90 degrees. Look for the sectors labelled 90 degrees, then take one quarter of the total.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a circle of 360 degrees, a sector of 90 degrees is one quarter of the whole. One quarter of 80 students would be 20 students.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1c",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 120,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "small circle graph"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1s",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 120,
+                    "start": 0,
+                    "end": 90,
+                    "color": "orange",
+                    "fillOpacity": 0.55,
+                    "a11y": "quarter sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "text",
+                    "x": 300,
+                    "y": 380,
+                    "text": "90° of 360° = 1/4",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here 240 students named a favourite season. The winter sector is 120 degrees. Work out how many students chose winter.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2c",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle graph outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "winter",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 0,
+                    "end": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "a11y": "winter sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spring",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 120,
+                    "end": 210,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "a11y": "spring sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "summer",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 210,
+                    "end": 300,
+                    "color": "muted",
+                    "fillOpacity": 0.4,
+                    "a11y": "summer sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fall",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "start": 300,
+                    "end": 360,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "a11y": "fall sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2w",
+                    "type": "text",
+                    "x": 430,
+                    "y": 300,
+                    "text": "winter 120°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2sp",
+                    "type": "text",
+                    "x": 150,
+                    "y": 320,
+                    "text": "spring 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2su",
+                    "type": "text",
+                    "x": 150,
+                    "y": 130,
+                    "text": "summer 90°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2f",
+                    "type": "text",
+                    "x": 430,
+                    "y": 130,
+                    "text": "fall 60°",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2t",
+                    "type": "text",
+                    "x": 300,
+                    "y": 400,
+                    "text": "240 students in all",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Use the winter sector angle to work out how many students chose winter.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Students who chose winter",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              80,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "120 out of 360 degrees is one third, and one third of 240 students is 80 students."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  120,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sector angle in degrees, not a count of students. Divide the angle by 360 first.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses one quarter of the students. Compare the winter angle with 90 degrees, not with a quarter.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  40,
+                  1e-05
+                ]
+              },
+              "feedback": "That is one sixth of the students. Check the fraction 120 out of 360 again.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the sector angle over 360, simplify the fraction, then multiply by the total number of students.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A sector of 180 degrees is half the circle. A sector of 120 degrees is smaller than half, so compare it with 360 first.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 120,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "small circle graph"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2s",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 120,
+                    "start": 0,
+                    "end": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "a11y": "sector of 120 degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2t",
+                    "type": "text",
+                    "x": 300,
+                    "y": 380,
+                    "text": "120° of 360°",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now go the other way. In a survey of 90 students, 30 chose cycling. Find the central angle for cycling.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3c",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "empty circle graph outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3t",
+                    "type": "text",
+                    "x": 300,
+                    "y": 400,
+                    "text": "90 students, 30 chose cycling",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3f",
+                    "type": "fraction",
+                    "x": 620,
+                    "y": 200,
+                    "num": "30",
+                    "den": "90",
+                    "size": 40,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3h",
+                    "type": "text",
+                    "x": 620,
+                    "y": 280,
+                    "text": "x 360° = ?",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Work out the central angle, in degrees, that should represent cycling.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Central angle (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              120,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "30 out of 90 is one third, and one third of 360 degrees is 120 degrees."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the number of students. The angle comes from the fraction of the whole circle.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  90,
+                  1e-05
+                ]
+              },
+              "feedback": "That is a quarter turn. Check whether 30 out of 90 is one quarter.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That is one sixth of a turn. Simplify 30 over 90 again before multiplying.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Divide the part by the whole to get a fraction, then multiply that fraction by 360 degrees.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If 20 of 80 students chose a sport, that is one quarter of the group, so the sector would be a quarter turn.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3c",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 120,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "small circle graph"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3s",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 220,
+                    "r": 120,
+                    "start": 0,
+                    "end": 90,
+                    "color": "orange",
+                    "fillOpacity": 0.5,
+                    "a11y": "quarter sector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3t",
+                    "type": "text",
+                    "x": 300,
+                    "y": 380,
+                    "text": "20 of 80 = 1/4 turn",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

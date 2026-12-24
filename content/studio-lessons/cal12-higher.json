@@ -1,0 +1,1529 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-higher",
+  "title": "Higher-order and implicit derivatives",
+  "meta": {
+    "skillId": "cal12-higher",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-rules"
+    ],
+    "objectives": [
+      "Differentiate a polynomial twice to obtain its second derivative",
+      "Differentiate x^2 + y^2 = 25 implicitly and solve for dy/dx = -x/y",
+      "Evaluate a second derivative at a given x-value"
+    ],
+    "summary": "Differentiate y = x^4 - 2x^2 twice to get y'' = 12x^2 - 4. Then differentiate x^2 + y^2 = 25 implicitly, treating y as a function of x, to get dy/dx = -x/y, and read the tangent slope at (3, 4). Finally, evaluate y'' at x = 2.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Higher-order and implicit derivatives",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with y equals x to the fourth minus two x squared. The first derivative drops each power by one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1t",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y = x^4 - 2x^2",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1a",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "y' = 4x^3 - 4x",
+                    "size": 30,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1n",
+                    "type": "text",
+                    "x": 90,
+                    "y": 205,
+                    "text": "power rule, once",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d1a",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Differentiate again. The second derivative is twelve x squared minus four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2r",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 240,
+                    "width": 320,
+                    "height": 64,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2t",
+                    "type": "text",
+                    "x": 90,
+                    "y": 262,
+                    "text": "y'' = 12x^2 - 4",
+                    "size": 30,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d2t",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a curve given implicitly: x squared plus y squared equals twenty five. That is a circle of radius five, centered at the origin.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 420,
+                    "y": 70,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -6,
+                    "yMax": 6,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cir",
+                    "type": "circle",
+                    "x": 570,
+                    "y": 220,
+                    "r": 125,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 90,
+                    "y": 340,
+                    "text": "x^2 + y^2 = 25",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cir",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Differentiate both sides with respect to x. The y squared term gives two y times dy dx, by the chain rule.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "imp1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 400,
+                    "text": "2x + 2y(dy/dx) = 0",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt",
+                    "type": "circle",
+                    "x": 645,
+                    "y": 120,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptl",
+                    "type": "text",
+                    "x": 660,
+                    "y": 96,
+                    "text": "(3, 4)",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "imp1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Solve for dy dx. It equals negative x over y. At the point three comma four the slope is negative three quarters, so the tangent falls as x grows.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "imp2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 460,
+                    "text": "dy/dx = -x/y",
+                    "size": 28,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tan",
+                    "type": "line",
+                    "x": 570,
+                    "y": 220,
+                    "x2": 720,
+                    "y2": 332,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "imp2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is y equals x cubed minus three x. Exactly two of these four boxes hold correct derivatives of it: one first derivative and one second derivative. Tap those two boxes, then type the value of the second derivative at x equals one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gq",
+                    "type": "text",
+                    "x": 90,
+                    "y": 80,
+                    "text": "y = x^3 - 3x",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o1",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 140,
+                    "width": 280,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 110,
+                    "y": 165,
+                    "text": "y' = 3x^2 - 3",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o2",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 240,
+                    "width": 280,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 110,
+                    "y": 265,
+                    "text": "y'' = 6x",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o3",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 140,
+                    "width": 280,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 440,
+                    "y": 165,
+                    "text": "y' = 3x^2 - 3x",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o4",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 240,
+                    "width": 280,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 440,
+                    "y": 265,
+                    "text": "y'' = 6x - 3",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly two boxes: the correct first derivative and the correct second derivative. Then enter y'' at x = 1.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "o1",
+                "o2",
+                "o3",
+                "o4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Value of y'' at x = 1",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "o1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "o2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  6,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The power rule gives y' = 3x^2 - 3, and differentiating that gives y'' = 6x, so at x = 1 the second derivative is 6. The other two boxes keep a leftover -3x or -3 that the second pass should have removed."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Differentiate term by term, then differentiate your result once more. A constant term becomes zero on the second pass, so check which boxes still carry one.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y = x^2, the first derivative is 2x and the second is 2. Apply the same two passes here, and remember the constant term vanishes on the second pass.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y = x^2",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "y' = 2x",
+                    "size": 28,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 210,
+                    "text": "y'' = 2",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 90,
+                    "y": 280,
+                    "text": "the constant term drops out",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Implicit slope",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The circle x squared plus y squared equals twenty five passes through the point three comma four. Use implicit differentiation to find the slope of the tangent there.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 90,
+                    "y": 70,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -6,
+                    "yMax": 6,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 220,
+                    "r": 125,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 315,
+                    "y": 120,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2l",
+                    "type": "text",
+                    "x": 330,
+                    "y": 96,
+                    "text": "(3, 4)",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e2",
+                    "type": "text",
+                    "x": 430,
+                    "y": 110,
+                    "text": "x^2 + y^2 = 25",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e3",
+                    "type": "text",
+                    "x": 430,
+                    "y": 170,
+                    "text": "2x + 2y(dy/dx) = 0",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e4",
+                    "type": "text",
+                    "x": 430,
+                    "y": 230,
+                    "text": "dy/dx = -x/y",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the value of dy/dx at the point (3, 4). Use a decimal or a fraction.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Slope dy/dx at (3, 4)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              -0.75,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Substituting x = 3 and y = 4 into dy/dx = -x/y gives -3/4. The marked point sits on the circle at (3, 4), and a slope of -3/4 means the tangent falls three units for every four units right."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.75,
+                  1e-05
+                ]
+              },
+              "feedback": "You dropped the negative sign. The formula is dy/dx = -x/y, so in the first quadrant, where x and y are both positive, the slope is negative.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -1.3333,
+                  1e-05
+                ]
+              },
+              "feedback": "That is -y/x, the reciprocal. Keep x in the numerator and y in the denominator.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -7,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like a difference of coordinates. Substitute into -x/y instead of subtracting.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Differentiate both sides with respect to x, then isolate dy/dx before substituting the point.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try the point (0, 5) on the same circle. The tangent there is horizontal, and -x/y gives zero, which agrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 90,
+                    "y": 70,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -6,
+                    "yMax": 6,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 220,
+                    "r": 125,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 95,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl",
+                    "type": "line",
+                    "x": 150,
+                    "y": 95,
+                    "x2": 330,
+                    "y2": 95,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 430,
+                    "y": 110,
+                    "text": "at (0, 5): slope 0",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second derivative value",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take y equals x to the fourth minus two x squared again. Its second derivative is twelve x squared minus four. The graph shows that second derivative as a parabola. Find the value of the second derivative when x equals two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y = x^4 - 2x^2",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "y' = 4x^3 - 4x",
+                    "size": 28,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 210,
+                    "text": "y'' = 12x^2 - 4",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax3",
+                    "type": "axes",
+                    "x": 430,
+                    "y": 70,
+                    "width": 280,
+                    "height": 280,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -4,
+                    "yMax": 20,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "x",
+                    "yLabel": "y''",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par",
+                    "type": "polygon",
+                    "x": 430,
+                    "y": 70,
+                    "points": [
+                      [
+                        -3,
+                        20
+                      ],
+                      [
+                        -2,
+                        12
+                      ],
+                      [
+                        -1,
+                        0
+                      ],
+                      [
+                        0,
+                        -4
+                      ],
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        2,
+                        12
+                      ],
+                      [
+                        3,
+                        20
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vx",
+                    "type": "line",
+                    "x": 616.7,
+                    "y": 70,
+                    "x2": 616.7,
+                    "y2": 303.3,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vxl",
+                    "type": "text",
+                    "x": 600,
+                    "y": 380,
+                    "text": "x = 2",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the value of y'' when x = 2.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Value of y'' at x = 2",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              44,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Twelve times four is forty eight, minus four gives forty four. On the graph, the dashed guide at x = 2 meets the parabola at height 44, which is the second derivative there."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "You squared twelve instead of squaring x. Square the x-value first, then multiply by twelve.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  48,
+                  1e-05
+                ]
+              },
+              "feedback": "You forgot the minus four constant term after substituting.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of y' at x = 2, not y''. Use the second derivative expression.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Substitute x = 2 into the second derivative expression and evaluate carefully, squaring before multiplying.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Test the same expression at x = 1. Squaring one gives one, so the value is twelve minus four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y'' = 12x^2 - 4",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 160,
+                    "text": "at x = 1: 12(1) - 4",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 220,
+                    "text": "square first, then multiply",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

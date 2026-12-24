@@ -1,0 +1,2345 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-6-chance",
+  "title": "Theoretical and experimental chance",
+  "meta": {
+    "skillId": "6-chance",
+    "gradeBand": "Grade 6",
+    "prerequisites": [
+      "5-chance"
+    ],
+    "objectives": [
+      "Compute a single-outcome theoretical probability from a bag and an experimental probability from trial results, and express each as a percent."
+    ],
+    "summary": "A bag of 10 counters gives a theoretical probability of 5/10 for blue. A spinner spun 60 times lands on green 18 times, giving an experimental probability of 18/60 = 3/10. Theoretical comes from the design; experimental comes from the results. Then you compute each one from a new bag and new trials.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Theoretical and experimental chance",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bag has 3 red, 5 blue and 2 yellow counters. Every counter has the same chance of being drawn.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bag",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 80,
+                    "width": 300,
+                    "height": 260,
+                    "rx": 24,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Bag holding ten counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 140,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "counter",
+                    "x": 225,
+                    "y": 140,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3",
+                    "type": "counter",
+                    "x": 290,
+                    "y": 140,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "counter",
+                    "x": 225,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "counter",
+                    "x": 290,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "counter",
+                    "x": 355,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b5",
+                    "type": "counter",
+                    "x": 355,
+                    "y": 140,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "y2",
+                    "type": "counter",
+                    "x": 225,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagLabel",
+                    "type": "text",
+                    "x": 250,
+                    "y": 350,
+                    "text": "10 counters total",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Ten counters in total"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Theoretical probability counts outcomes, not luck. Five of the ten counters are blue, so the theoretical probability of blue is five tenths. That is one half, or fifty percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "theoTitle",
+                    "type": "text",
+                    "x": 440,
+                    "y": 100,
+                    "text": "Theoretical",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "Theoretical probability"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "theoFrac",
+                    "type": "fraction",
+                    "x": 540,
+                    "y": 180,
+                    "num": "5",
+                    "den": "10",
+                    "size": 46,
+                    "color": "teal",
+                    "a11y": "Five tenths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "theoEq",
+                    "type": "text",
+                    "x": 440,
+                    "y": 270,
+                    "text": "= 1/2 = 50%",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Equals one half, fifty percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "theoNote",
+                    "type": "text",
+                    "x": 440,
+                    "y": 320,
+                    "text": "blue out of all counters",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Blue counters out of all counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b2",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b3",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b4",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b5",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Here is a spinner with four equal parts, one of them green. By design, green should come up one quarter of the time.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinG",
+                    "type": "sector",
+                    "x": 220,
+                    "y": 210,
+                    "r": 100,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "a11y": "Green quarter of the spinner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinT",
+                    "type": "text",
+                    "x": 220,
+                    "y": 350,
+                    "text": "1 green part of 4",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "One green part out of four equal parts"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinDesign",
+                    "type": "text",
+                    "x": 420,
+                    "y": 140,
+                    "text": "design: 1/4 = 25%",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "The design gives one quarter, twenty five percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "We spun it sixty times. Green came up eighteen times, so the experimental probability is eighteen sixtieths. That simplifies to three tenths, or thirty percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "expTitle",
+                    "type": "text",
+                    "x": 420,
+                    "y": 200,
+                    "text": "Experimental",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "Experimental probability"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "expFrac",
+                    "type": "fraction",
+                    "x": 520,
+                    "y": 270,
+                    "num": "18",
+                    "den": "60",
+                    "size": 46,
+                    "color": "orange",
+                    "a11y": "Eighteen sixtieths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "expEq",
+                    "type": "text",
+                    "x": 420,
+                    "y": 340,
+                    "text": "= 3/10 = 30%",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Equals three tenths, thirty percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Theoretical uses what should happen. Experimental uses what did happen. Both are favourable results over total results.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmp1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 420,
+                    "text": "theoretical: should happen",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Theoretical is what should happen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmp2",
+                    "type": "text",
+                    "x": 430,
+                    "y": 420,
+                    "text": "experimental: did happen",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Experimental is what did happen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bag holds 4 red, 6 blue and 2 yellow counters, all equally likely. Tap every blue counter, then enter the theoretical probability of blue as a percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1bag",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 70,
+                    "width": 420,
+                    "height": 270,
+                    "rx": 24,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Bag holding twelve counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1r1",
+                    "type": "counter",
+                    "x": 130,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1r2",
+                    "type": "counter",
+                    "x": 190,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1r3",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1r4",
+                    "type": "counter",
+                    "x": 310,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b1",
+                    "type": "counter",
+                    "x": 130,
+                    "y": 205,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b2",
+                    "type": "counter",
+                    "x": 190,
+                    "y": 205,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b3",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 205,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b4",
+                    "type": "counter",
+                    "x": 310,
+                    "y": 205,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b5",
+                    "type": "counter",
+                    "x": 370,
+                    "y": 205,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b6",
+                    "type": "counter",
+                    "x": 430,
+                    "y": 205,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1y1",
+                    "type": "counter",
+                    "x": 130,
+                    "y": 285,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1y2",
+                    "type": "counter",
+                    "x": 190,
+                    "y": 285,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1total",
+                    "type": "text",
+                    "x": 290,
+                    "y": 350,
+                    "text": "12 counters total",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Twelve counters in total"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1key",
+                    "type": "text",
+                    "x": 540,
+                    "y": 140,
+                    "text": "P(blue) = ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Find the theoretical probability of blue"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1note",
+                    "type": "text",
+                    "x": 540,
+                    "y": 190,
+                    "text": "give a percent",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Answer as a percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap every blue counter, then enter the theoretical probability of blue as a percent.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1b1",
+                "q1b2",
+                "q1b3",
+                "q1b4",
+                "q1b5",
+                "q1b6",
+                "q1r1",
+                "q1r2",
+                "q1r3",
+                "q1r4",
+                "q1y1",
+                "q1y2"
+              ],
+              "max": 12
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Theoretical probability of blue (%)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      6
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1b1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1b2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1b3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1b4"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1b5"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1b6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  50,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Six of the twelve counters are blue, so P(blue) = 6/12 = 1/2 = 50%."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Two steps here. First count only the counters labelled B. Then write blue counters over all counters and turn that fraction into a percent.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a bag with 2 red and 3 blue counters, the favourable counters are the 3 blue ones out of 5 in all. That fraction is 3/5, and 3/5 = 0.6 = 60%.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1bag",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 100,
+                    "width": 300,
+                    "height": 220,
+                    "rx": 20,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Smaller bag"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1r1",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 170,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1r2",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 170,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1b1",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 250,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1b2",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 250,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1b3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 250,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1frac",
+                    "type": "fraction",
+                    "x": 580,
+                    "y": 170,
+                    "num": "3",
+                    "den": "5",
+                    "size": 40,
+                    "color": "teal",
+                    "a11y": "Three fifths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1eq",
+                    "type": "text",
+                    "x": 580,
+                    "y": 260,
+                    "text": "= 0.6 = 60%",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Equals zero point six, sixty percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1note",
+                    "type": "text",
+                    "x": 350,
+                    "y": 350,
+                    "text": "favourable over total",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Favourable outcomes over total outcomes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A spinner is spun 50 times and lands on green 15 times. Use the observed results only, not the spinner's design.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2spin",
+                    "type": "sector",
+                    "x": 240,
+                    "y": 220,
+                    "r": 110,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "a11y": "Green sector of spinner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2green",
+                    "type": "text",
+                    "x": 240,
+                    "y": 355,
+                    "text": "15 green of 50 spins",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Fifteen green spins out of fifty spins"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2key",
+                    "type": "text",
+                    "x": 470,
+                    "y": 140,
+                    "text": "P(green) = ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Find the experimental probability of green"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2note",
+                    "type": "text",
+                    "x": 470,
+                    "y": 190,
+                    "text": "give a percent",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Answer as a percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the experimental probability of green as a percent.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Experimental probability of green (%)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              30,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "15 out of 50 spins gave green, so 15/50 = 3/10 = 30%. Experimental probability uses the results you actually observed."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "15 is the number of green spins, not a probability. Compare green spins to all spins.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "50 is the total number of spins. Divide the green spins by that total.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  70,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the share of spins that were not green. The experimental probability of green is the green share itself, not its complement.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write green spins over total spins, then convert that fraction to a percent.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a spinner lands on blue 8 times in 40 spins, the fraction is 8/40. That simplifies to 1/5, and 1/5 is 20%.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2spin",
+                    "type": "sector",
+                    "x": 240,
+                    "y": 200,
+                    "r": 100,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "a11y": "Blue sector of a spinner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2blue",
+                    "type": "text",
+                    "x": 240,
+                    "y": 335,
+                    "text": "8 blue of 40 spins",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Blue landed eight times out of forty spins"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2frac",
+                    "type": "fraction",
+                    "x": 520,
+                    "y": 180,
+                    "num": "8",
+                    "den": "40",
+                    "size": 40,
+                    "color": "ink",
+                    "a11y": "Eight fortieths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2eq",
+                    "type": "text",
+                    "x": 520,
+                    "y": 280,
+                    "text": "= 1/5 = 20%",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Equals one fifth, twenty percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bag has 5 red, 3 blue and 4 yellow counters, all equally likely. Slide to set the total number of counters in the bag, then give the theoretical probability of red as a percent, rounded to the nearest whole percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3bag",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 70,
+                    "width": 400,
+                    "height": 255,
+                    "rx": 24,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Bag of red, blue and yellow counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3r1",
+                    "type": "counter",
+                    "x": 145,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3r2",
+                    "type": "counter",
+                    "x": 210,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3r3",
+                    "type": "counter",
+                    "x": 275,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3r4",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3r5",
+                    "type": "counter",
+                    "x": 405,
+                    "y": 125,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3b1",
+                    "type": "counter",
+                    "x": 145,
+                    "y": 200,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3b2",
+                    "type": "counter",
+                    "x": 210,
+                    "y": 200,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3b3",
+                    "type": "counter",
+                    "x": 275,
+                    "y": 200,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3y1",
+                    "type": "counter",
+                    "x": 145,
+                    "y": 275,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3y2",
+                    "type": "counter",
+                    "x": 210,
+                    "y": 275,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3y3",
+                    "type": "counter",
+                    "x": 275,
+                    "y": 275,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3y4",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 275,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3key",
+                    "type": "text",
+                    "x": 530,
+                    "y": 140,
+                    "text": "P(red) = ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Find the theoretical probability of red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3note",
+                    "type": "text",
+                    "x": 530,
+                    "y": 190,
+                    "text": "nearest whole percent",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Round to the nearest whole percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3barLabel",
+                    "type": "text",
+                    "x": 120,
+                    "y": 335,
+                    "text": "your total count",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Bar shows the total you set"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3bar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 355,
+                    "width": 40,
+                    "height": 14,
+                    "rx": 7,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "Bar showing the total you set",
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          20,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide to set the total number of counters in the bag, then enter the theoretical probability of red as a percent, rounded to the nearest whole percent.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 20,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Total counters you count"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Theoretical probability of red (%)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  42,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "There are 5 + 3 + 4 = 12 counters, and 5 are red. So 5/12 ≈ 0.4167 = 41.7%, which rounds to 42%."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "5 is the number of red counters. A probability compares red counters to all counters.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "12 is the total number of counters. Divide the red counters by that total.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  58,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the share of counters that are not red. The question asks for red.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count every counter in the bag first, then divide the red ones by that total and convert to a percent.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a bag has 2 red and 6 other counters, the total is 8 and the red fraction is 2/8 = 1/4 = 25%.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3bag",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 90,
+                    "width": 300,
+                    "height": 230,
+                    "rx": 20,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Smaller bag"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3r1",
+                    "type": "counter",
+                    "x": 270,
+                    "y": 160,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3r2",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 160,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "R",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b1",
+                    "type": "counter",
+                    "x": 270,
+                    "y": 240,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b2",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 240,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b3",
+                    "type": "counter",
+                    "x": 410,
+                    "y": 240,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3y1",
+                    "type": "counter",
+                    "x": 410,
+                    "y": 160,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3y2",
+                    "type": "counter",
+                    "x": 470,
+                    "y": 160,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3y3",
+                    "type": "counter",
+                    "x": 470,
+                    "y": 240,
+                    "size": 36,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Y",
+                    "a11y": "Yellow counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3note",
+                    "type": "text",
+                    "x": 350,
+                    "y": 350,
+                    "text": "red over all counters",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Red counters over all counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

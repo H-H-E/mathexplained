@@ -1,0 +1,1313 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c11-logic",
+  "title": "Construct and evaluate logical statements",
+  "meta": {
+    "skillId": "c11-logic",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Build a compound condition from a word rule using AND, OR and NOT, then evaluate it for given truth values."
+    ],
+    "summary": "Students translate a rule into a logical expression, evaluate AND/OR/NOT with truth values, and test a slider-driven condition on a number line.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 1,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Construct and evaluate logical statements",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A logical statement is built from simpler statements joined by AND, OR and NOT. Here are the two building blocks for a door rule: age at least 16, and permission granted.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 110,
+                    "text": "A: age a ≥ 16",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "Statement A: age a is at least 16"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 175,
+                    "text": "B: p is true",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "Statement B: p is true"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 80,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Box around statement A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxB",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 145,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Box around statement B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "boxA",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "boxB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The rule says a user may enter only if both parts hold. That is an AND, written with the wedge symbol.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 120,
+                    "y": 260,
+                    "text": "(a ≥ 16) ∧ p",
+                    "size": 40,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "The condition a is at least 16 AND p"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 120,
+                    "y": 330,
+                    "text": "AND needs both true",
+                    "size": 26,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "AND is true only when both parts are true"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now evaluate a statement with numbers. Take x greater than 5, OR NOT y equals 2, with x equal to 4 and y equal to 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 120,
+                    "y": 110,
+                    "text": "(x > 5) ∨ ¬(y = 2)",
+                    "size": 36,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "x greater than 5 OR NOT y equals 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "text",
+                    "x": 120,
+                    "y": 180,
+                    "text": "x = 4, y = 2",
+                    "size": 30,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "x equals 4 and y equals 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t5",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "x greater than 5 is false, since 4 is not above 5. y equals 2 is true, so NOT that is false.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "text",
+                    "x": 120,
+                    "y": 260,
+                    "text": "false ∨ false",
+                    "size": 36,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "false OR false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "text",
+                    "x": 120,
+                    "y": 330,
+                    "text": "OR needs one true",
+                    "size": 26,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "OR is true when at least one part is true"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t7",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Both parts are false, so the whole statement is false. Make one part true and the OR becomes true.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t9",
+                    "type": "text",
+                    "x": 120,
+                    "y": 420,
+                    "text": "false ∨ false = false",
+                    "size": 34,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "false OR false equals false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t9",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A locker opens only if the code is correct AND the badge is scanned. Three statements are drawn: C for the code being correct, S for the badge being scanned, and N for the door being locked. Tap the two statements that the rule joins with AND, then enter how many of those two must be true.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cC",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 190,
+                    "r": 70,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Statement C: code is correct"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lC",
+                    "type": "text",
+                    "x": 180,
+                    "y": 190,
+                    "text": "C",
+                    "size": 40,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cS",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 190,
+                    "r": 70,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Statement S: badge is scanned"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lS",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "S",
+                    "size": 40,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label S"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cN",
+                    "type": "circle",
+                    "x": 620,
+                    "y": 190,
+                    "r": 70,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Statement N: the door is locked"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lN",
+                    "type": "text",
+                    "x": 620,
+                    "y": 190,
+                    "text": "N",
+                    "size": 40,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label N"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "key",
+                    "type": "text",
+                    "x": 120,
+                    "y": 320,
+                    "text": "C = code correct   S = badge scanned   N = door locked",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "Legend for the three statements"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two statements joined by AND, then enter how many of those two must be true.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "cC",
+                "cS",
+                "cN"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Statements that must be true",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "cC"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "cS"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the rule is C ∧ S, so both statements must be true, which is 2 of them. N is not part of the rule, and AND fails if either part is false."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "You picked the right two statements, but AND is not satisfied by one of them alone. Both parts must hold, so the count is 2.",
+              "goto": "hint0"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "The count is the number of parts joined by AND, not the number of circles drawn. N is not in the rule, so only C and S are joined, giving 2.",
+              "goto": "hint0"
+            }
+          ],
+          "fallback": {
+            "feedback": "Reread the rule. Which two facts does the door check, and does AND require one or both of them?",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Think of a simpler rule: a snack is allowed if you have money AND you have time. Both parts are needed, so the count is the number of parts joined by AND.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 140,
+                    "text": "money ∧ time",
+                    "size": 34,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "money AND time"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 220,
+                    "text": "AND: every part must be true",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "AND requires every part to be true"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 110,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Box around money AND time"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A game unlocks a level if the score is above 100 OR the player has a key. Here score s = 80 and key k is false. Evaluate the statement.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 120,
+                    "text": "(s > 100) ∨ k",
+                    "size": 40,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "s greater than 100 OR k"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 200,
+                    "text": "s = 80, k = false",
+                    "size": 30,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "s equals 80 and k is false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 90,
+                    "width": 340,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Box around the statement"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "text",
+                    "x": 120,
+                    "y": 300,
+                    "text": "Enter 1 for true, 0 for false",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "Enter 1 for true or 0 for false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Evaluate (s > 100) ∨ k and enter 1 for true or 0 for false.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Value (1 = true, 0 = false)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: s > 100 is false because 80 is not above 100, and k is false. OR is false only when both parts are false, so the value is 0."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "You may have treated OR as needing only one part to be possible rather than actually true. Check each part with the given values first.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  80,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the score, not the truth value. Evaluate each part as true or false, then combine with OR.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Work left to right: decide the truth value of each part, then apply the OR rule.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: (7 > 10) ∨ false. The first part is false, the second is false, so what does OR give?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 120,
+                    "y": 140,
+                    "text": "(7 > 10) ∨ false",
+                    "size": 34,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "7 greater than 10 OR false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 120,
+                    "y": 220,
+                    "text": "OR is false only if both parts are false",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "OR is false only when both parts are false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Another example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A number line shows a value n. The statement is (n ≥ 4) ∧ ¬(n = 7). Drag the slider to set n, then enter the truth value of the whole statement at that n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 150,
+                    "length": 560,
+                    "min": 1,
+                    "max": 10,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Number line from 1 to 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dot",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 150,
+                    "r": 12,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              62.22222222222222,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "var": "pick2"
+                                  },
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Marker for the chosen value of n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab",
+                    "type": "text",
+                    "x": 120,
+                    "y": 90,
+                    "text": "n = 1",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          "n = ",
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Current value of n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st",
+                    "type": "text",
+                    "x": 120,
+                    "y": 260,
+                    "text": "(n ≥ 4) ∧ ¬(n = 7)",
+                    "size": 34,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "n at least 4 AND NOT n equals 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 330,
+                    "text": "Enter 1 for true, 0 for false",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "Enter 1 for true or 0 for false"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Drag the slider to n = 5, then enter 1 for true or 0 for false for the statement (n ≥ 4) ∧ ¬(n = 7) at that n.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 10,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Value of n"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Value (1 = true, 0 = false)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: at n = 5, n ≥ 4 is true and n = 7 is false, so ¬(n = 7) is true. True AND true gives 1. Other values such as 4, 6, 8, 9 or 10 would also give 1, but the slider is set to 5 here."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the slider position first. At n = 5, is 5 at least 4? Is 5 equal to 7? Those two answers decide the two parts, and AND needs both parts true.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of n, not the truth value. Evaluate each part as true or false at n = 5, then combine with AND.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Test the two parts separately at n = 5, then combine them with AND.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try n = 3 first: is 3 at least 4? Then try n = 6 and compare which parts change.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 160,
+                    "length": 500,
+                    "min": 1,
+                    "max": 8,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "ink",
+                    "a11y": "Number line from 1 to 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "text",
+                    "x": 120,
+                    "y": 90,
+                    "text": "n ≥ 4 ?",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "Is n at least 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h8",
+                    "type": "text",
+                    "x": 120,
+                    "y": 250,
+                    "text": "¬(n = 7) ?",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "Is n not equal to 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

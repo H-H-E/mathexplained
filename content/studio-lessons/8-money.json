@@ -1,0 +1,1491 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-money",
+  "title": "Compare best buys by unit price",
+  "meta": {
+    "skillId": "8-money",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "8-ratio",
+      "7-money"
+    ],
+    "objectives": [
+      "Compute a unit price for each package and choose the lower one as the better buy",
+      "Compare two discounted prices by applying each percent discount before comparing"
+    ],
+    "summary": "Unit price = price ÷ quantity. Divide each offer to get a price per unit, then compare. For discounts, apply the percent to each price first, then compare the final amounts.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Compare best buys by unit price",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two bags of rice sit on the shelf. The small bag holds 500 grams for 2.40 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagA",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 150,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "500 gram bag of rice"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagALabel",
+                    "type": "text",
+                    "x": 195,
+                    "y": 240,
+                    "text": "500 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "500 grams"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagAPrice",
+                    "type": "text",
+                    "x": 195,
+                    "y": 285,
+                    "text": "$2.40",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "two dollars forty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagB",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 110,
+                    "width": 190,
+                    "height": 230,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "750 gram bag of rice"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagBLabel",
+                    "type": "text",
+                    "x": 515,
+                    "y": 215,
+                    "text": "750 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "750 grams"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagBPrice",
+                    "type": "text",
+                    "x": 515,
+                    "y": 265,
+                    "text": "$3.15",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "three dollars fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bagA",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "A unit price lets you compare them fairly. Divide price by grams, then scale to 100 grams.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "workA",
+                    "type": "text",
+                    "x": 120,
+                    "y": 380,
+                    "text": "2.40 / 5 = 0.48",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "2.40 divided by 5 equals 0.48"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "workB",
+                    "type": "text",
+                    "x": 420,
+                    "y": 380,
+                    "text": "3.15 / 7.5 = 0.42",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "3.15 divided by 7.5 equals 0.42"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bagB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Per 100 grams, the big bag costs 42 cents and the small bag costs 48 cents. The big bag is the better buy.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmpA",
+                    "type": "text",
+                    "x": 195,
+                    "y": 430,
+                    "text": "$0.48 / 100 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "48 cents per 100 grams"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmpB",
+                    "type": "text",
+                    "x": 515,
+                    "y": 430,
+                    "text": "$0.42 / 100 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "42 cents per 100 grams"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cmpB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Discounts work the same way. Take each percent off first, then compare the final prices.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeA",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 90,
+                    "width": 240,
+                    "height": 150,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Store A offer"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeAText",
+                    "type": "text",
+                    "x": 240,
+                    "y": 150,
+                    "text": "$60, 25% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "sixty dollars with twenty five percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeAFinal",
+                    "type": "text",
+                    "x": 240,
+                    "y": 205,
+                    "text": "60 x 0.75 = 45",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "sixty times zero point seven five equals forty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeB",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 90,
+                    "width": 240,
+                    "height": 150,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Store B offer"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeBText",
+                    "type": "text",
+                    "x": 560,
+                    "y": 150,
+                    "text": "$48, 10% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "forty eight dollars with ten percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeBFinal",
+                    "type": "text",
+                    "x": 560,
+                    "y": 205,
+                    "text": "48 x 0.90 = 43.20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "forty eight times zero point nine equals forty three point two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "storeB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Store B ends at 43.20 dollars, which is 1.80 dollars less than Store A. Compare final prices, not the discount percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "diff",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "45 - 43.20 = 1.80",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "forty five minus forty three point two equals one point eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "diff",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two cereal boxes are on the board. Tap the box with the lower unit price, then type that unit price per 100 grams.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxA",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 120,
+                    "width": 220,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "400 gram box for 3.20 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxAText",
+                    "type": "text",
+                    "x": 220,
+                    "y": 200,
+                    "text": "400 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "400 grams"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxAPrice",
+                    "type": "text",
+                    "x": 220,
+                    "y": 250,
+                    "text": "$3.20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "three dollars twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxB",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 220,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "600 gram box for 4.20 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxBText",
+                    "type": "text",
+                    "x": 540,
+                    "y": 200,
+                    "text": "600 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "600 grams"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxBPrice",
+                    "type": "text",
+                    "x": 540,
+                    "y": 250,
+                    "text": "$4.20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "four dollars twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the better buy, then enter its price per 100 grams in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "boxA",
+                "boxB"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Unit price per 100 g (dollars)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "boxB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  0.7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 4.20 divided by 6 is 0.70 dollars per 100 grams, while 3.20 divided by 4 is 0.80 dollars, so the 600 gram box is cheaper per gram."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Divide each price by its number of hundreds of grams, then compare the two results.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler pair: a 200 gram pack for 1.00 dollar and a 400 gram pack for 1.60 dollars. Which price per 100 grams is smaller?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hA",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 130,
+                    "width": 200,
+                    "height": 170,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "200 gram pack for one dollar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAText",
+                    "type": "text",
+                    "x": 240,
+                    "y": 200,
+                    "text": "200 g, $1.00",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "200 grams for one dollar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 130,
+                    "width": 200,
+                    "height": 170,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "400 gram pack for one dollar sixty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBText",
+                    "type": "text",
+                    "x": 540,
+                    "y": 200,
+                    "text": "400 g, $1.60",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "400 grams for one dollar sixty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a juice comparison. Bottle P holds 1.5 litres for 4.50 dollars. Bottle Q holds 2 litres for 5.60 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "botP",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 110,
+                    "width": 180,
+                    "height": 220,
+                    "rx": 14,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "1.5 litre bottle for 4.50 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "botPText",
+                    "type": "text",
+                    "x": 220,
+                    "y": 190,
+                    "text": "1.5 L",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "one point five litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "botPPrice",
+                    "type": "text",
+                    "x": 220,
+                    "y": 245,
+                    "text": "$4.50",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "four dollars fifty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "botQ",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 110,
+                    "width": 180,
+                    "height": 220,
+                    "rx": 14,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "2 litre bottle for 5.60 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "botQText",
+                    "type": "text",
+                    "x": 540,
+                    "y": 190,
+                    "text": "2 L",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "two litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "botQPrice",
+                    "type": "text",
+                    "x": 540,
+                    "y": 245,
+                    "text": "$5.60",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "five dollars sixty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find each price per litre, then enter the unit price of the better buy.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Unit price of the better buy (dollars per litre)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              2.8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 5.60 divided by 2 is 2.80 dollars per litre, and 4.50 divided by 1.5 is 3.00 dollars per litre, so bottle Q is the better buy."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the price per litre of the other bottle. Compare both unit prices and keep the smaller one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2.24,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided the larger price by the smaller volume. Divide each price by its own volume.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1.4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the difference in litres, not a price. Divide price by volume for each bottle.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Divide each price by its own number of litres, then pick the smaller result.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller pair: 1 litre for 3 dollars and 2 litres for 4 dollars. Work out the price of one litre in each case.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 140,
+                    "width": 160,
+                    "height": 180,
+                    "rx": 14,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "1 litre for three dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPText",
+                    "type": "text",
+                    "x": 230,
+                    "y": 220,
+                    "text": "1 L, $3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "one litre for three dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hQ",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 140,
+                    "width": 160,
+                    "height": 180,
+                    "rx": 14,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "2 litres for four dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hQText",
+                    "type": "text",
+                    "x": 540,
+                    "y": 220,
+                    "text": "2 L, $4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "two litres for four dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Last one uses discounts. Store X sells headphones for 80 dollars with 20 percent off. Store Y sells the same headphones for 70 dollars with 10 percent off.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeX",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 100,
+                    "width": 250,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Store X offer"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeXText",
+                    "type": "text",
+                    "x": 235,
+                    "y": 175,
+                    "text": "$80, 20% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "eighty dollars with twenty percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeY",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 100,
+                    "width": 250,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Store Y offer"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "storeYText",
+                    "type": "text",
+                    "x": 555,
+                    "y": 175,
+                    "text": "$70, 10% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "seventy dollars with ten percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Apply each discount first",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "apply each discount first"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Apply both discounts, then enter the lower final price in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Lower final price (dollars)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              63,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 70 times 0.90 is 63 dollars, and 80 times 0.80 is 64 dollars, so Store Y is cheaper by 1 dollar."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  64,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the other store's final price. Compare both discounted amounts and keep the smaller one.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That is a difference between the original prices, not a discounted price. Multiply each price by the percent still being paid.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  56,
+                  1e-05
+                ]
+              },
+              "feedback": "You took 20 percent off 70. Each store's discount applies only to its own price.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply each price by the percent still being paid, then compare the two results.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler pair: 50 dollars with 10 percent off, and 40 dollars with 25 percent off. Work out what you actually pay in each store.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hX",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 130,
+                    "width": 230,
+                    "height": 170,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "fifty dollars with ten percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hXText",
+                    "type": "text",
+                    "x": 245,
+                    "y": 215,
+                    "text": "$50, 10% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "fifty dollars with ten percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hY",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 130,
+                    "width": 230,
+                    "height": 170,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "forty dollars with twenty five percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hYText",
+                    "type": "text",
+                    "x": 545,
+                    "y": 215,
+                    "text": "$40, 25% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "forty dollars with twenty five percent off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

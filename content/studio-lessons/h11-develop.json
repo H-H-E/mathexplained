@@ -1,0 +1,2312 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-develop",
+  "title": "Geometry through time: parallel postulates and curved surfaces",
+  "meta": {
+    "skillId": "h11-develop",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Explain how non-Euclidean geometries arose from questioning Euclid's parallel postulate",
+      "Compute the angle sum of a spherical triangle from great-circle arcs and compare it with 180 degrees",
+      "Identify which geometric facts are postulate-dependent rather than universal"
+    ],
+    "summary": "Students trace geometry from Euclid's five postulates to the 19th-century discovery of hyperbolic and spherical geometry, then measure angle sums on a sphere to see that the Euclidean 180-degree rule is a choice, not a necessity.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 120,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Geometry through time: parallel postulates and curved surfaces",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Euclid built geometry on five postulates. The fifth one, about parallel lines, always looked like a theorem that had not been proved yet.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Euclid, Elements (~300 BCE)",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_line",
+                    "type": "line",
+                    "x": 180,
+                    "y": 320,
+                    "x2": 620,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_linelbl",
+                    "type": "text",
+                    "x": 640,
+                    "y": 326,
+                    "text": "line l",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_pt",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 8,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_ptlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 186,
+                    "text": "P",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_par",
+                    "type": "line",
+                    "x": 180,
+                    "y": 210,
+                    "x2": 620,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_parlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "Euclid's choice: exactly one parallel through P",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_par",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "For two thousand years mathematicians tried to derive that fifth postulate from the other four. Every attempt failed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_try1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 410,
+                    "text": "Proclus, Omar Khayyam, Saccheri, Legendre ...",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_try1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Then Gauss, Bolyai and Lobachevsky assumed the opposite. They got a consistent geometry in which many lines through a point never meet the base line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_many1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 640,
+                    "y2": 150,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_many2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 640,
+                    "y2": 270,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_many3",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 160,
+                    "y2": 150,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_hlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "Hyperbolic choice: infinitely many parallels through P",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_par",
+                  "color": "muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Riemann took the other route. On a sphere the straight lines are great circles, and any two great circles meet at two opposite points, so there are no parallels at all.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sphere",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 240,
+                    "r": 120,
+                    "color": "teal",
+                    "fill": "paper",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_eq",
+                    "type": "line",
+                    "x": 280,
+                    "y": 240,
+                    "x2": 520,
+                    "y2": 240,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_eqlbl",
+                    "type": "text",
+                    "x": 528,
+                    "y": 246,
+                    "text": "equator",
+                    "size": 16,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_mer",
+                    "type": "line",
+                    "x": 400,
+                    "y": 120,
+                    "x2": 400,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_np",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 120,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_nplbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 98,
+                    "text": "N",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sp",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 360,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_splbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 384,
+                    "text": "S",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_slbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "Spherical choice: no parallels at all",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_mer",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So the parallel postulate is a choice. Each choice gives a different geometry that holds together, with its own angle rules.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sum_e",
+                    "type": "text",
+                    "x": 160,
+                    "y": 480,
+                    "text": "Euclid: sum = 180",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sum_h",
+                    "type": "text",
+                    "x": 400,
+                    "y": 480,
+                    "text": "Hyperbolic: sum < 180",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sum_s",
+                    "type": "text",
+                    "x": 640,
+                    "y": 480,
+                    "text": "Spherical: sum > 180",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_sum_s",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the spherical triangle",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a spherical triangle on the globe: the North Pole N, and two points A and B on the equator ninety degrees of longitude apart. Each side is a great-circle arc. Tap the three corner points N, A and B, then enter their angle sum in degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_globe",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 230,
+                    "r": 140,
+                    "color": "teal",
+                    "fill": "paper",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_eq",
+                    "type": "line",
+                    "x": 260,
+                    "y": 230,
+                    "x2": 540,
+                    "y2": 230,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_arcNA",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 260,
+                    "y2": 230,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_arcNB",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 540,
+                    "y2": 230,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_arcAB",
+                    "type": "line",
+                    "x": 260,
+                    "y": 230,
+                    "x2": 540,
+                    "y2": 230,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_N",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 90,
+                    "r": 12,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Nlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 62,
+                    "text": "N",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_A",
+                    "type": "circle",
+                    "x": 260,
+                    "y": 230,
+                    "r": 12,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Albl",
+                    "type": "text",
+                    "x": 232,
+                    "y": 236,
+                    "text": "A",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_B",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 230,
+                    "r": 12,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Blbl",
+                    "type": "text",
+                    "x": 568,
+                    "y": 236,
+                    "text": "B",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_angA",
+                    "type": "text",
+                    "x": 300,
+                    "y": 208,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_angB",
+                    "type": "text",
+                    "x": 500,
+                    "y": 208,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_angN",
+                    "type": "text",
+                    "x": 400,
+                    "y": 122,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Longitude difference A to B = 90 degrees",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three corner points N, A and B, then enter the sum of the triangle's three angles in degrees.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_N",
+                "g_A",
+                "g_B"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Angle sum (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_N"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_A"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_B"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  270,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Each meridian meets the equator at a right angle, so the angles at A and B are 90 degrees each. The two meridians are 90 degrees of longitude apart, so the angle at the pole is also 90. The sum is 270 degrees, which is 180 plus a spherical excess of 90."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Tap the three corner points only, not the arcs. Then add the three angles: two sit where a meridian meets the equator, and the third is at the pole.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a flat page, a triangle with a right angle at A and a right angle at B has already used 180 degrees. Here the pole angle is a right angle too, so the total has to pass 180.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_sq",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        120,
+                        120
+                      ],
+                      [
+                        0,
+                        120
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "paper",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_r1",
+                    "type": "text",
+                    "x": 360,
+                    "y": 140,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_r2",
+                    "type": "text",
+                    "x": 440,
+                    "y": 215,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_r3",
+                    "type": "text",
+                    "x": 360,
+                    "y": 290,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_r4",
+                    "type": "text",
+                    "x": 280,
+                    "y": 215,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Flat square: four right angles, 360 total",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: a wider spherical triangle",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same globe, but now A and B are one hundred twenty degrees of longitude apart on the equator. Both points still sit on the equator, so the two meridian arcs still meet it at right angles. Work out the angle at the pole, then the total angle sum.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_globe",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 230,
+                    "r": 140,
+                    "color": "teal",
+                    "fill": "paper",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_eq",
+                    "type": "line",
+                    "x": 260,
+                    "y": 230,
+                    "x2": 540,
+                    "y2": 230,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_arcNA",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 260,
+                    "y2": 230,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_arcNB",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 470,
+                    "y2": 230,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_arcAB",
+                    "type": "line",
+                    "x": 260,
+                    "y": 230,
+                    "x2": 470,
+                    "y2": 230,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_N",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 90,
+                    "r": 9,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_Nlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 66,
+                    "text": "N",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_A",
+                    "type": "circle",
+                    "x": 260,
+                    "y": 230,
+                    "r": 9,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_Albl",
+                    "type": "text",
+                    "x": 236,
+                    "y": 236,
+                    "text": "A",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_B",
+                    "type": "circle",
+                    "x": 470,
+                    "y": 230,
+                    "r": 9,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_Blbl",
+                    "type": "text",
+                    "x": 470,
+                    "y": 258,
+                    "text": "B",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_angA",
+                    "type": "text",
+                    "x": 300,
+                    "y": 208,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_angB",
+                    "type": "text",
+                    "x": 430,
+                    "y": 208,
+                    "text": "90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_angN",
+                    "type": "text",
+                    "x": 400,
+                    "y": 122,
+                    "text": "120",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Longitude difference A to B = 120 degrees",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The pole angle equals the longitude difference, and the two equator angles are right angles. Enter the triangle's angle sum in degrees.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Angle sum (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              300,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The pole angle is 120 degrees and the two equator angles are 90 degrees each, giving 300 degrees. The spherical excess is 120, up from 90 in the narrower triangle. Widening the triangle increased the excess."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  180,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the flat-page rule. On a sphere the angle sum always exceeds 180, and here two of the angles are already right angles.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  240,
+                  1e-05
+                ]
+              },
+              "feedback": "You used 60 degrees at the pole. The pole angle equals the longitude separation of the two meridians, which is 120.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  270,
+                  1e-05
+                ]
+              },
+              "feedback": "That was the previous triangle, with a 90 degree separation. Here the meridians are 120 degrees apart, so the pole angle is larger.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add three numbers: the angle at N, the angle at A, and the angle at B. Two of them come straight from the right angles at the equator.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a separation of 30 degrees first. The pole angle would be 30 and the equator angles 90 each, so the sum would be 210. Now apply the same reasoning to 120.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_globe",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 120,
+                    "color": "teal",
+                    "fill": "paper",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_eq",
+                    "type": "line",
+                    "x": 280,
+                    "y": 220,
+                    "x2": 520,
+                    "y2": 220,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_arc1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 100,
+                    "x2": 280,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_arc2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 100,
+                    "x2": 460,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_arc3",
+                    "type": "line",
+                    "x": 280,
+                    "y": 220,
+                    "x2": 460,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "Narrow triangle: pole angle 30, equator angles 90, 90",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: hyperbolic angle sum",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the hyperbolic picture. Through point P there are many lines that never meet the base line, and triangles there have angle sums below 180 degrees. Drag the slider to set the triangle's angle sum, and stop where the sum is exactly 150 degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_base",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 680,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_P",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 140,
+                    "r": 9,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_Plbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 116,
+                    "text": "P",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_par1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 140,
+                    "x2": 640,
+                    "y2": 300,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_par2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 140,
+                    "x2": 160,
+                    "y2": 300,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_par3",
+                    "type": "line",
+                    "x": 400,
+                    "y": 140,
+                    "x2": 400,
+                    "y2": 300,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_bar",
+                    "type": "line",
+                    "x": 200,
+                    "y": 200,
+                    "x2": 600,
+                    "y2": 200,
+                    "color": "muted",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_tick100",
+                    "type": "line",
+                    "x": 200,
+                    "y": 190,
+                    "x2": 200,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_tick180",
+                    "type": "line",
+                    "x": 600,
+                    "y": 190,
+                    "x2": 600,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_marker",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 200,
+                    "r": 10,
+                    "color": "teal",
+                    "fill": "teal",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          200,
+                          {
+                            "op": "mul",
+                            "args": [
+                              5,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "var": "pick2"
+                                  },
+                                  100
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_read",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "sum = 120",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold",
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          "sum = ",
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_scale",
+                    "type": "text",
+                    "x": 200,
+                    "y": 350,
+                    "text": "100",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_scale2",
+                    "type": "text",
+                    "x": 600,
+                    "y": 350,
+                    "text": "180",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider so the hyperbolic triangle's angle sum is 150 degrees, then enter how many degrees short of 180 that sum falls.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 100,
+              "max": 180,
+              "step": 5,
+              "x": 400,
+              "y": 435,
+              "label": "Angle sum (degrees)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Defect from 180 (degrees)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. A hyperbolic triangle with angle sum 150 degrees falls 30 degrees short of the Euclidean 180. That shortfall is the hyperbolic defect, the counterpart of spherical excess."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the angle sum itself. The question asks for the shortfall from 180, so subtract.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  180,
+                  1e-05
+                ]
+              },
+              "feedback": "180 is the flat Euclidean sum, not the gap. Compare 150 with 180.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the subtraction: 180 minus 150, not 200 minus 150.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "The slider has to sit at 150 before the subtraction means anything. Move the marker to the 150 position on the scale, then subtract that value from 180.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a hyperbolic triangle had angle sum 170, the shortfall would be 10 degrees. Do the same subtraction for 150.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_base",
+                    "type": "line",
+                    "x": 140,
+                    "y": 300,
+                    "x2": 660,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_P",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 150,
+                    "r": 9,
+                    "color": "orange",
+                    "fill": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_Plbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 126,
+                    "text": "P",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_l1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 620,
+                    "y2": 285,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_l2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 180,
+                    "y2": 285,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_l3",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 400,
+                    "y2": 285,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Many lines through P miss the base: hyperbolic",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

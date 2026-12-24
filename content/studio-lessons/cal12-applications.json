@@ -1,0 +1,1285 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-applications",
+  "title": "Applications of differentiation: extrema from the derivative sign chart",
+  "meta": {
+    "skillId": "cal12-applications",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-rules",
+      "cal12-higher"
+    ],
+    "objectives": [
+      "Use the sign of the derivative on either side of a critical number to classify a local maximum or local minimum, and apply this to an optimisation problem."
+    ],
+    "summary": "Read a derivative sign chart: plus then minus gives a local maximum, minus then plus gives a local minimum. Then use it on a quadratic and on a surface-area minimisation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Applications of differentiation: extrema from the derivative sign chart",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the derivative sign chart for f of x equals x cubed minus three x. The derivative is three times x squared minus one, which is zero at x equals negative one and x equals one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "f'(x) = 3(x^2 - 1)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAxis",
+                    "type": "line",
+                    "x": 120,
+                    "y": 220,
+                    "x2": 680,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "number line for x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dC1",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 220,
+                    "r": 6,
+                    "color": "ink",
+                    "a11y": "critical number at x equals negative one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dC2",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 220,
+                    "r": 6,
+                    "color": "ink",
+                    "a11y": "critical number at x equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dL1",
+                    "type": "text",
+                    "x": 300,
+                    "y": 250,
+                    "text": "x = -1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dL2",
+                    "type": "text",
+                    "x": 500,
+                    "y": 250,
+                    "text": "x = 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Left of negative one the derivative is positive, so the curve is rising. Between negative one and one the derivative is negative, so the curve is falling.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPlus1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 180,
+                    "text": "+",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMinus1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "-",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dPlus1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Right of one the derivative is positive again, so the curve rises. Rising then falling at x equals negative one makes a local maximum there.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPlus2",
+                    "type": "text",
+                    "x": 600,
+                    "y": 180,
+                    "text": "+",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMax",
+                    "type": "text",
+                    "x": 300,
+                    "y": 320,
+                    "text": "local maximum",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dC1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Falling then rising at x equals one makes a local minimum there. So the sign change decides the type of extremum, not the value of the derivative.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMin",
+                    "type": "text",
+                    "x": 500,
+                    "y": 320,
+                    "text": "local minimum",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dC2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: classify the critical number",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This sign chart is for a derivative that is negative before x equals three and positive after it. Look at the two sign bands and the marker between them.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "f'(x) = 2(x - 3)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAxis",
+                    "type": "line",
+                    "x": 120,
+                    "y": 220,
+                    "x2": 680,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "number line for x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNeg",
+                    "type": "text",
+                    "x": 260,
+                    "y": 180,
+                    "text": "-",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPos",
+                    "type": "text",
+                    "x": 540,
+                    "y": 180,
+                    "text": "+",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gMark",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 8,
+                    "color": "orange",
+                    "a11y": "marker at x equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "x = 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBandL",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 205,
+                    "width": 240,
+                    "height": 30,
+                    "rx": 6,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "a11y": "region where derivative is negative"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBandR",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 205,
+                    "width": 240,
+                    "height": 30,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "a11y": "region where derivative is positive"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the marker where the derivative changes sign, then enter the x-value of that critical number.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gMark",
+                "gNeg",
+                "gPos",
+                "gBandL",
+                "gBandR"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Critical x-value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gMark"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The derivative is negative then positive, so the curve falls then rises. That makes x equals three a local minimum."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Choose the single point where the sign changes, not a whole band, and read its x-value from the label.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A sign change from negative to positive means falling then rising. Which kind of extremum is that?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hArrow",
+                    "type": "line",
+                    "x": 200,
+                    "y": 200,
+                    "x2": 600,
+                    "y2": 200,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "number line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDown",
+                    "type": "text",
+                    "x": 300,
+                    "y": 160,
+                    "text": "falling",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hUp",
+                    "type": "text",
+                    "x": 500,
+                    "y": 160,
+                    "text": "rising",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: minimum of a quadratic",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For f of x equals x squared minus eight x plus three, the derivative is two x minus eight. The sign chart shows the derivative changing from negative to positive at one critical number.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "f(x) = x^2 - 8x + 3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Der",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "f'(x) = 2x - 8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Axis",
+                    "type": "line",
+                    "x": 120,
+                    "y": 260,
+                    "x2": 680,
+                    "y2": 260,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "number line for x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Neg",
+                    "type": "text",
+                    "x": 240,
+                    "y": 220,
+                    "text": "-",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Pos",
+                    "type": "text",
+                    "x": 560,
+                    "y": 220,
+                    "text": "+",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Q",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "sign changes - to +",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Set the derivative equal to zero and enter the x-coordinate of the local minimum.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "x-coordinate of the minimum",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              4,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Two x minus eight is zero at x equals four, and the sign change from negative to positive confirms a local minimum."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "You read the constant term of the derivative. Solve the whole equation two x minus eight equals zero, so divide by the coefficient of x.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided the constant by the wrong number. Divide the constant term by the coefficient attached to x.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -4,
+                  1e-05
+                ]
+              },
+              "feedback": "The sign flipped. Moving the constant to the other side keeps the critical number positive here.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Isolate x in the derivative equation, then check the sign chart to confirm the type of extremum.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take the derivative, set it to zero, and solve for x by dividing by the coefficient in front of x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Line",
+                    "type": "line",
+                    "x": 200,
+                    "y": 220,
+                    "x2": 600,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "number line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Neg",
+                    "type": "text",
+                    "x": 300,
+                    "y": 180,
+                    "text": "-",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Pos",
+                    "type": "text",
+                    "x": 500,
+                    "y": 180,
+                    "text": "+",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: minimising surface area",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An open box has a square base of side x and height h, with volume thirty-two cubic centimetres. The surface area is x squared plus four x h, and using the volume gives S of x equals x squared plus one hundred twenty-eight over x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Base",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 200,
+                    "width": 160,
+                    "height": 120,
+                    "rx": 4,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "a11y": "square base of side x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2BaseLbl",
+                    "type": "text",
+                    "x": 260,
+                    "y": 345,
+                    "text": "base: x by x",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Side",
+                    "type": "rect",
+                    "x": 380,
+                    "y": 200,
+                    "width": 90,
+                    "height": 120,
+                    "rx": 4,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "a11y": "one of four side faces, x by h"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2SideLbl",
+                    "type": "text",
+                    "x": 425,
+                    "y": 345,
+                    "text": "side: x by h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Vol",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "V = x^2 h = 32",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2S",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "S = x^2 + 128/x",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Der",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "S'(x) = 2x - 128/x^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the derivative of S equal to zero and enter the positive critical value of x in centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Positive critical x (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              4,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Setting two x equal to one hundred twenty-eight over x squared gives x cubed equals sixty-four, so x equals four, and the derivative changes from negative to positive there."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "You stopped before taking the cube root. After clearing the fraction you have x cubed equal to a number, so take a cube root.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  64,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of x cubed, not x. Take the cube root to finish solving.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the cube root again: you need the number whose cube is sixty-four, and that is larger than two.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply both sides by x squared to clear the fraction, then take a cube root.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Clear the fraction by multiplying through by x squared, then undo the cube by taking a cube root.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Box",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 180,
+                    "width": 140,
+                    "height": 110,
+                    "rx": 4,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "a11y": "square base of side x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Lbl",
+                    "type": "text",
+                    "x": 370,
+                    "y": 320,
+                    "text": "base x by x",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

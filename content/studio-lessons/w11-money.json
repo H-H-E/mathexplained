@@ -1,0 +1,1707 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w11-money",
+  "title": "Simple interest, loan payments and budget room",
+  "meta": {
+    "skillId": "w11-money",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "w10-money",
+      "9-money"
+    ],
+    "objectives": [
+      "Compute simple interest value A = P + Prt and decide whether a loan payment fits inside a monthly budget."
+    ],
+    "summary": "Build the simple-interest formula from a labelled bar, then test a loan payment against a take-home budget and solve for the interest rate that makes a savings goal.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Simple interest, loan payments and budget room",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Simple interest adds the same dollar amount every year. Here the principal is 2500 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barP",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "principal bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP",
+                    "type": "text",
+                    "x": 270,
+                    "y": 190,
+                    "text": "P = $2500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "principal label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axisLine",
+                    "type": "line",
+                    "x": 120,
+                    "y": 250,
+                    "x2": 620,
+                    "y2": 250,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "time axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tick0",
+                    "type": "text",
+                    "x": 120,
+                    "y": 285,
+                    "text": "0 yr",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "year zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tick4",
+                    "type": "text",
+                    "x": 620,
+                    "y": 285,
+                    "text": "4 yr",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "year four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "barP",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each year adds 3.2 percent of 2500, which is 80 dollars. Over four years that is 320 dollars of interest.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barI",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 150,
+                    "width": 96,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.4,
+                    "strokeWidth": 2,
+                    "a11y": "interest bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labI",
+                    "type": "text",
+                    "x": 468,
+                    "y": 190,
+                    "text": "I = $320",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "interest label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 120,
+                    "y": 100,
+                    "text": "I = 2500 x 0.032 x 4",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "interest formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "barI",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Add the interest to the principal: 2500 plus 320 gives 2820 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 120,
+                    "y": 340,
+                    "text": "A = 2500 + 320 = $2820",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "total value"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a budget. Take-home pay is 2800 dollars and the fixed costs total 2380 dollars, so 420 dollars is left over.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "payBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 560,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "take home pay bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "payLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 158,
+                    "text": "take-home $2800",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "pay label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "costBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 200,
+                    "width": 476,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "fixed costs bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "costLab",
+                    "type": "text",
+                    "x": 358,
+                    "y": 238,
+                    "text": "fixed costs $2380",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "costs label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roomBar",
+                    "type": "rect",
+                    "x": 596,
+                    "y": 200,
+                    "width": 84,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "leftover bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "roomLab",
+                    "type": "text",
+                    "x": 638,
+                    "y": 290,
+                    "text": "$420 left",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "leftover label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "roomBar",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A 350 dollar loan payment fits. 420 minus 350 leaves 70 dollars of cushion.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "loanBar",
+                    "type": "rect",
+                    "x": 596,
+                    "y": 200,
+                    "width": 70,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 2,
+                    "a11y": "loan payment bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq3",
+                    "type": "text",
+                    "x": 120,
+                    "y": 340,
+                    "text": "420 - 350 = $70 spare",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "spare money"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "loanBar",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bar shows a 4000 dollar investment at 2.5 percent simple interest for 3 years. Tap the two bars that make up the final value, then enter that value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gP",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 120,
+                    "width": 320,
+                    "height": 80,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "principal bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPlab",
+                    "type": "text",
+                    "x": 260,
+                    "y": 170,
+                    "text": "principal $4000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "principal label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gI",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 120,
+                    "width": 90,
+                    "height": 80,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.4,
+                    "strokeWidth": 2,
+                    "a11y": "interest bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gIlab",
+                    "type": "text",
+                    "x": 485,
+                    "y": 170,
+                    "text": "interest",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "interest label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFee",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 120,
+                    "width": 90,
+                    "height": 80,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "admin fee bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFeelab",
+                    "type": "text",
+                    "x": 605,
+                    "y": 170,
+                    "text": "admin fee",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "fee label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 100,
+                    "y": 260,
+                    "text": "r = 2.5%, t = 3 yr",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "rate and time"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the principal bar and the interest bar, then enter the investment value in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gP",
+                "gI",
+                "gFee"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Investment value ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gP"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gI"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  4300,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: interest is 4000 x 0.025 x 3 = 300, and 4000 + 300 = 4300 dollars. The admin fee is not part of the investment value."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Value means principal plus interest only. Check which bars belong to the investment.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With 2000 dollars at 5 percent for 2 years, one year of interest is 100 dollars. Two years add 200 dollars to the principal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "hint principal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPlab",
+                    "type": "text",
+                    "x": 250,
+                    "y": 185,
+                    "text": "principal $2000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint principal label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hI",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 140,
+                    "width": 60,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.4,
+                    "strokeWidth": 2,
+                    "a11y": "hint interest"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hIlab",
+                    "type": "text",
+                    "x": 430,
+                    "y": 250,
+                    "text": "interest",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "hint interest label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 120,
+                    "y": 320,
+                    "text": "5% of 2000 = 100 per year",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "hint rate note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Monthly take-home pay is 3200 dollars. Rent is 1300, food 500, transport 260, utilities 190, and savings 400. A loan payment of 480 dollars is proposed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nPay",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 100,
+                    "width": 620,
+                    "height": 55,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "pay bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nPayLab",
+                    "type": "text",
+                    "x": 410,
+                    "y": 137,
+                    "text": "take-home $3200",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "pay label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nCost",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 180,
+                    "width": 513,
+                    "height": 55,
+                    "rx": 6,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "costs bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nCostLab",
+                    "type": "text",
+                    "x": 356,
+                    "y": 217,
+                    "text": "budgeted $2650",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "costs label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nRoom",
+                    "type": "rect",
+                    "x": 613,
+                    "y": 180,
+                    "width": 107,
+                    "height": 55,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "leftover bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nRoomLab",
+                    "type": "text",
+                    "x": 666,
+                    "y": 265,
+                    "text": "left over",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "leftover label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nList",
+                    "type": "text",
+                    "x": 100,
+                    "y": 320,
+                    "text": "1300 + 500 + 260 + 190 + 400",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "cost list"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter how many dollars remain each month after the 480 dollar loan payment is made.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Money left after the loan payment ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              70,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 3200 - 2650 = 550 dollars is free, and 550 - 480 = 70 dollars remains, so the payment fits."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  550,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the money free before the loan payment. Subtract the 480 dollar payment as well.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  480,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the payment itself. Compare it with the free money, then report what is left over.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  620,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the sum of the five budget items. One of them was added twice.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add the five budget items, subtract from take-home pay, then subtract the loan payment.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With take-home pay of 1500 dollars and budgeted costs of 1100 dollars, the free money is the difference. Then compare that free money with the payment.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPay",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 480,
+                    "height": 55,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "hint pay bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPayLab",
+                    "type": "text",
+                    "x": 360,
+                    "y": 167,
+                    "text": "take-home $1500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint pay label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hCost",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 210,
+                    "width": 352,
+                    "height": 55,
+                    "rx": 6,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "hint costs bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hCostLab",
+                    "type": "text",
+                    "x": 296,
+                    "y": 247,
+                    "text": "budgeted $1100",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint costs label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRoom",
+                    "type": "rect",
+                    "x": 472,
+                    "y": 210,
+                    "width": 128,
+                    "height": 55,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "hint leftover bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRoomLab",
+                    "type": "text",
+                    "x": 536,
+                    "y": 295,
+                    "text": "free money",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "hint leftover label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A savings account pays simple interest. You deposit 1500 dollars and want 1800 dollars after 4 years. Drag the slider to the annual rate that reaches the goal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sP",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 110,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "deposit bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sPlab",
+                    "type": "text",
+                    "x": 250,
+                    "y": 155,
+                    "text": "deposit $1500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "deposit label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sGoal",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 210,
+                    "width": 360,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "goal bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sGoalLab",
+                    "type": "text",
+                    "x": 280,
+                    "y": 255,
+                    "text": "goal $1800",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "goal label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sGrow",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 210,
+                    "width": 60,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "growth bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sGrowLab",
+                    "type": "text",
+                    "x": 430,
+                    "y": 310,
+                    "text": "growth",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "growth label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sNote",
+                    "type": "text",
+                    "x": 100,
+                    "y": 340,
+                    "text": "t = 4 years, simple interest",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "time note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Move the slider to the annual rate that reaches the goal, then enter the total interest earned in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 10,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Annual rate (%)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Interest earned ($)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  300,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the goal needs 300 dollars of interest, and 1500 x r x 4 = 300 gives r = 0.05, so 5 percent per year."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1800,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the goal balance. Interest is only the growth above the 1500 dollar deposit.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  75,
+                  1e-05
+                ]
+              },
+              "feedback": "That is one year of interest at the chosen rate. The account runs for four years.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1500,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the deposit. Report the growth needed to reach the goal.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the growth needed first, then divide by the deposit and by the number of years.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If 1000 dollars must grow by 240 dollars over 3 years, divide the growth by the deposit and then by the years to get the yearly rate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDep",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 240,
+                    "height": 65,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "hint deposit"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDepLab",
+                    "type": "text",
+                    "x": 240,
+                    "y": 172,
+                    "text": "deposit $1000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint deposit label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hGrow",
+                    "type": "rect",
+                    "x": 380,
+                    "y": 130,
+                    "width": 58,
+                    "height": 65,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "hint growth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hGrowLab",
+                    "type": "text",
+                    "x": 409,
+                    "y": 230,
+                    "text": "growth $240",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "hint growth label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 120,
+                    "y": 300,
+                    "text": "over 3 years",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "hint years"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

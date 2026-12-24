@@ -1,0 +1,1517 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c11-scope",
+  "title": "Variable scope: local versus global names",
+  "meta": {
+    "skillId": "c11-scope",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "c11-program"
+    ],
+    "objectives": [
+      "Predict whether an assignment inside a function changes a global variable or creates a new local one, and share a local value by returning it."
+    ],
+    "summary": "Two memory boxes (global and local) show why an assignment inside a function creates a local name, and why returning a value is the clean way to share it.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Variable scope: local versus global names",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Scope means which box a name lives in. There are two boxes here: the global box on the left, the local box on the right.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gbox",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 280,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbox",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 110,
+                    "width": 280,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "glabel",
+                    "type": "text",
+                    "x": 230,
+                    "y": 90,
+                    "text": "global scope",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "llabel",
+                    "type": "text",
+                    "x": 570,
+                    "y": 90,
+                    "text": "inside function",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The global box already holds score equals ten. That name is visible everywhere in the file.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gscore",
+                    "type": "text",
+                    "x": 230,
+                    "y": 210,
+                    "text": "score = 10",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "gscore",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a function runs and assigns four to score, with no global declaration. Python builds a new local name instead of touching the global one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lscore",
+                    "type": "text",
+                    "x": 570,
+                    "y": 210,
+                    "text": "score = 4",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow1",
+                    "type": "line",
+                    "x": 380,
+                    "y": 210,
+                    "x2": 420,
+                    "y2": 210,
+                    "arrow": "end",
+                    "color": "muted",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "lscore",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "When the function ends, its local box is thrown away. The global score is still ten, because the two names were never the same name.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gstill",
+                    "type": "text",
+                    "x": 230,
+                    "y": 275,
+                    "text": "still 10",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gone",
+                    "type": "text",
+                    "x": 570,
+                    "y": 275,
+                    "text": "discarded",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "gstill",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "To share a value, return it. The caller receives the returned value and passes it in as an argument, so you never need a global name.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ret",
+                    "type": "text",
+                    "x": 570,
+                    "y": 340,
+                    "text": "return mean",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pass",
+                    "type": "text",
+                    "x": 230,
+                    "y": 340,
+                    "text": "other(mean)",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow2",
+                    "type": "line",
+                    "x": 430,
+                    "y": 340,
+                    "x2": 380,
+                    "y2": 340,
+                    "arrow": "end",
+                    "color": "muted",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ret",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two boxes again. Tap the box where the new name is created, then read the global value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qg",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 120,
+                    "width": 280,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ql",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 280,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qgt",
+                    "type": "text",
+                    "x": 230,
+                    "y": 100,
+                    "text": "global",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qlt",
+                    "type": "text",
+                    "x": 570,
+                    "y": 100,
+                    "text": "function body",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qgv",
+                    "type": "text",
+                    "x": 230,
+                    "y": 215,
+                    "text": "total = 7",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qlv",
+                    "type": "text",
+                    "x": 570,
+                    "y": 215,
+                    "text": "total = 3",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the box where the assignment creates a new local name, then type the value the global total holds afterwards.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "qg",
+                "ql"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Global total after the call",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "ql"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The assignment inside the function makes a local total, so the global total keeps its old value of 7."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Ask which box the assignment statement sits in, then ask whether that box is the global one.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a function assigns x = 5 with no global declaration, the global x is untouched. Which box did the assignment happen in?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 240,
+                    "height": 160,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 240,
+                    "height": 160,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hgt",
+                    "type": "text",
+                    "x": 240,
+                    "y": 120,
+                    "text": "global",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlt",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "function body",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hgtx",
+                    "type": "text",
+                    "x": 240,
+                    "y": 225,
+                    "text": "x = 9",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hltx",
+                    "type": "text",
+                    "x": 560,
+                    "y": 225,
+                    "text": "x = 5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same idea, different name and number. Read the two boxes carefully.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ng",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 120,
+                    "width": 280,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 280,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ngt",
+                    "type": "text",
+                    "x": 230,
+                    "y": 100,
+                    "text": "global",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nlt",
+                    "type": "text",
+                    "x": 570,
+                    "y": 100,
+                    "text": "function body",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ngv",
+                    "type": "text",
+                    "x": 230,
+                    "y": 215,
+                    "text": "level = 12",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nlv",
+                    "type": "text",
+                    "x": 570,
+                    "y": 215,
+                    "text": "level = 5",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "no global declaration",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The function assigns 5 to level with no global declaration. What value does the global level hold after the function runs?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Global level after the call",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              12,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The assignment created a local level, so the global level is unchanged at 12."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the local value. Without a global declaration the assignment never reaches the global name.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  17,
+                  1e-05
+                ]
+              },
+              "feedback": "Nothing adds the two values. The assignment replaces a local name; it does not combine with the global one.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Decide first which box the assignment statement lives in, then ask whether that box is the global one.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: global y = 8, and a function assigns y = 2 with no global declaration. Which box changed?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg2",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 240,
+                    "height": 160,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl2",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 240,
+                    "height": 160,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg2t",
+                    "type": "text",
+                    "x": 240,
+                    "y": 120,
+                    "text": "global",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl2t",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "function body",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg2v",
+                    "type": "text",
+                    "x": 240,
+                    "y": 225,
+                    "text": "y = 8",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl2v",
+                    "type": "text",
+                    "x": 560,
+                    "y": 225,
+                    "text": "y = 2",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the function returns a value instead of assigning a global. Follow the arrow.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fg",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 120,
+                    "width": 280,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fl",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 280,
+                    "height": 190,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fgt",
+                    "type": "text",
+                    "x": 230,
+                    "y": 100,
+                    "text": "caller",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flt",
+                    "type": "text",
+                    "x": 570,
+                    "y": 100,
+                    "text": "average()",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "flv",
+                    "type": "text",
+                    "x": 570,
+                    "y": 200,
+                    "text": "mean = 6",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fret",
+                    "type": "text",
+                    "x": 570,
+                    "y": 255,
+                    "text": "return mean",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "farrow",
+                    "type": "line",
+                    "x": 430,
+                    "y": 300,
+                    "x2": 380,
+                    "y2": 300,
+                    "arrow": "end",
+                    "color": "muted",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fuse",
+                    "type": "text",
+                    "x": 230,
+                    "y": 300,
+                    "text": "result = average()",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "average() computes mean = 6 locally and returns it. The caller stores the returned value in result. What number is in result?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Value stored in result",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The return statement hands the local value back, so the caller receives 6 without any global name."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "The local name is discarded, but its value is returned first, so the caller does receive a number.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "Nothing doubles the value. The return statement passes the local value through unchanged.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Trace the arrow: what value leaves the function body, and where does it land?",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: a function sets n = 4 locally and returns n. What does the caller receive?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hfl",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 240,
+                    "height": 160,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hflt",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "function body",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hflv",
+                    "type": "text",
+                    "x": 560,
+                    "y": 200,
+                    "text": "n = 4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hfr",
+                    "type": "text",
+                    "x": 560,
+                    "y": 250,
+                    "text": "return n",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hfa",
+                    "type": "line",
+                    "x": 430,
+                    "y": 300,
+                    "x2": 380,
+                    "y2": 300,
+                    "arrow": "end",
+                    "color": "muted",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hfc",
+                    "type": "text",
+                    "x": 230,
+                    "y": 300,
+                    "text": "caller receives ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

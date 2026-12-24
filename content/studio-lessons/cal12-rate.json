@@ -1,0 +1,1676 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-rate",
+  "title": "Instantaneous rate of change",
+  "meta": {
+    "skillId": "cal12-rate",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-limits",
+      "fmp10-linear"
+    ],
+    "objectives": [
+      "Estimate an instantaneous rate of change as the limit of average rates over shrinking intervals, and compute it exactly from the derivative."
+    ],
+    "summary": "Average rate of change is a secant slope. Shrink the interval and the secants approach the tangent slope at a point. Students read secant slopes off a graph, then compute instantaneous rates from derivative rules.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "pick1": 1,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Instantaneous rate of change",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This is the position graph s of t equals 4.9 t squared for a falling ball, plotted from t = 0 to t = 3 seconds.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 45,
+                    "xStep": 1,
+                    "yStep": 15,
+                    "xLabel": "t (s)",
+                    "yLabel": "s (m)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        360
+                      ],
+                      [
+                        200,
+                        342.7
+                      ],
+                      [
+                        280,
+                        290.7
+                      ],
+                      [
+                        360,
+                        204
+                      ],
+                      [
+                        440,
+                        82.7
+                      ],
+                      [
+                        480,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fillOpacity": 0,
+                    "a11y": "Parabola s of t equals 4.9 t squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblA",
+                    "type": "text",
+                    "x": 200,
+                    "y": 400,
+                    "text": "A at t = 1",
+                    "size": 20,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblB",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "B at t = 2.5",
+                    "size": 20,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "curve",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The average rate of change from t = 1 to t = 2.5 is the slope of the secant through A and B.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pA",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 290.7,
+                    "r": 6,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point A at t equals 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pB",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 82.7,
+                    "r": 6,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point B at t equals 2.5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "secant",
+                    "type": "line",
+                    "x": 280,
+                    "y": 290.7,
+                    "x2": 440,
+                    "y2": 82.7,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "avgTxt",
+                    "type": "text",
+                    "x": 130,
+                    "y": 430,
+                    "text": "avg = 17.15 m/s",
+                    "size": 22,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "secant",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now slide B toward A. Each new secant is steeper, and its slope climbs toward the tangent slope at A.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pB2",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 204,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "a11y": "Point B moved to t equals 1.5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "secant2",
+                    "type": "line",
+                    "x": 280,
+                    "y": 290.7,
+                    "x2": 360,
+                    "y2": 204,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "avgTxt2",
+                    "type": "text",
+                    "x": 130,
+                    "y": 460,
+                    "text": "avg = 12.25 m/s",
+                    "size": 22,
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "move",
+                  "target": "pB",
+                  "to": {
+                    "x": 360,
+                    "y": 204
+                  },
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "secant2",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "In the limit the secant becomes the tangent at t = 1, whose slope is s prime of 1, that is 9.8 metres per second.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tangent",
+                    "type": "line",
+                    "x": 200,
+                    "y": 342.7,
+                    "x2": 360,
+                    "y2": 204,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tanTxt",
+                    "type": "text",
+                    "x": 430,
+                    "y": 430,
+                    "text": "s'(1) = 9.8 m/s",
+                    "size": 22,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tangent",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "At t = 2.5 the tangent is steeper: s prime of 2.5 equals 9.8 times 2.5, so 24.5 metres per second.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tangent25",
+                    "type": "line",
+                    "x": 400,
+                    "y": 138.7,
+                    "x2": 480,
+                    "y2": 60,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tanTxt25",
+                    "type": "text",
+                    "x": 430,
+                    "y": 460,
+                    "text": "s'(2.5) = 24.5 m/s",
+                    "size": 22,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tangent25",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the secant slope",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph shows f of x from 0 to 3, with four marked points on the curve. Find the average rate of change from x = 1 to x = 2, then tap both points that lie on that secant line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 9,
+                    "xStep": 1,
+                    "yStep": 3,
+                    "xLabel": "x",
+                    "yLabel": "f(x)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gcurve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        360
+                      ],
+                      [
+                        280,
+                        293.3
+                      ],
+                      [
+                        440,
+                        226.7
+                      ],
+                      [
+                        600,
+                        60
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fillOpacity": 0,
+                    "a11y": "Curve f of x equals x squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1p1",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 293.3,
+                    "r": 9,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1p2",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 226.7,
+                    "r": 9,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1p3",
+                    "type": "circle",
+                    "x": 600,
+                    "y": 60,
+                    "r": 9,
+                    "color": "muted",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1p4",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 360,
+                    "r": 9,
+                    "color": "muted",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1note",
+                    "type": "text",
+                    "x": 130,
+                    "y": 400,
+                    "text": "f(1)=1, f(2)=4",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two points joined by the secant from x = 1 to x = 2, and enter the average rate of change.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1p1",
+                "q1p2",
+                "q1p3",
+                "q1p4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Average rate of change",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1p1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1p2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The secant joins x = 1 and x = 2, and its slope is (4 - 1)/(2 - 1) = 3, the average rate of change on that interval."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The secant must join the two x-values named in the prompt, and its slope is the change in f divided by the change in x.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a similar curve, f goes from 2 to 10 while x goes from 1 to 3. The average rate is the rise 8 divided by the run 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 12,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "x",
+                    "yLabel": "g(x)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hseg",
+                    "type": "line",
+                    "x": 240,
+                    "y": 310,
+                    "x2": 360,
+                    "y2": 110,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hpt1",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 310,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hpt2",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 110,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htxt",
+                    "type": "text",
+                    "x": 130,
+                    "y": 400,
+                    "text": "rise 8, run 2",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: shrinking interval",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The curve f of x equals x squared is shown with the point at x = 2 fixed. Use the slider to move the second point closer to x = 2, then read the secant slope.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 9,
+                    "xStep": 1,
+                    "yStep": 3,
+                    "xLabel": "x",
+                    "yLabel": "f(x)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "scurve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        360
+                      ],
+                      [
+                        280,
+                        293.3
+                      ],
+                      [
+                        440,
+                        226.7
+                      ],
+                      [
+                        600,
+                        60
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fillOpacity": 0,
+                    "a11y": "Curve f of x equals x squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sfix",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 226.7,
+                    "r": 9,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Fixed point at x equals 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "smove",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 173.3,
+                    "r": 9,
+                    "color": "red",
+                    "fillOpacity": 1,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          440,
+                          {
+                            "op": "mul",
+                            "args": [
+                              160,
+                              {
+                                "var": "pick1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          360,
+                          {
+                            "op": "mul",
+                            "args": [
+                              33.3333,
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "add",
+                                    "args": [
+                                      2,
+                                      {
+                                        "var": "pick1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "add",
+                                    "args": [
+                                      2,
+                                      {
+                                        "var": "pick1"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Moving point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ssec",
+                    "type": "line",
+                    "x": 440,
+                    "y": 226.7,
+                    "x2": 520,
+                    "y2": 173.3,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "bind": {
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          440,
+                          {
+                            "op": "mul",
+                            "args": [
+                              160,
+                              {
+                                "var": "pick1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y2": {
+                        "op": "sub",
+                        "args": [
+                          360,
+                          {
+                            "op": "mul",
+                            "args": [
+                              33.3333,
+                              {
+                                "op": "mul",
+                                "args": [
+                                  {
+                                    "op": "add",
+                                    "args": [
+                                      2,
+                                      {
+                                        "var": "pick1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "op": "add",
+                                    "args": [
+                                      2,
+                                      {
+                                        "var": "pick1"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "snote",
+                    "type": "text",
+                    "x": 130,
+                    "y": 400,
+                    "text": "fixed point: x = 2",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Set the slider to the smallest gap h = 0.5, then enter the slope of that secant between x = 2 and x = 2 + h.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide1",
+              "variable": "pick1",
+              "min": 0.5,
+              "max": 1.5,
+              "step": 0.5,
+              "x": 400,
+              "y": 435,
+              "label": "Gap h from x = 2"
+            },
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Secant slope",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick1"
+                  },
+                  0.5,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4.5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. With h = 0.5 the secant joins (2, 4) and (2.5, 6.25), so its slope is 2.25/0.5 = 4.5. That is already close to the tangent slope 4."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The secant slope is the rise f(2 + h) - f(2) divided by the run h. Use the smallest gap the slider allows.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a similar curve, a secant from x = 3 to x = 3.5 has rise f(3.5) - f(3) and run 0.5. Divide the rise by the run.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 5,
+                    "yMin": 0,
+                    "yMax": 25,
+                    "xStep": 1,
+                    "yStep": 5,
+                    "xLabel": "x",
+                    "yLabel": "g(x)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhseg",
+                    "type": "line",
+                    "x": 408,
+                    "y": 228,
+                    "x2": 456,
+                    "y2": 193.5,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhp1",
+                    "type": "circle",
+                    "x": 408,
+                    "y": 228,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhp2",
+                    "type": "circle",
+                    "x": 456,
+                    "y": 193.5,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at x equals 3.5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhtxt",
+                    "type": "text",
+                    "x": 130,
+                    "y": 400,
+                    "text": "run = 0.5",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: exponential growth rate",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A population grows as P of t equals 100 e to the 0.2 t. The tangent at t = 0 is drawn on the graph.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 5,
+                    "yMin": 0,
+                    "yMax": 300,
+                    "xStep": 1,
+                    "yStep": 100,
+                    "xLabel": "t",
+                    "yLabel": "P(t)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ecurve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        260
+                      ],
+                      [
+                        216,
+                        223.5
+                      ],
+                      [
+                        312,
+                        178.5
+                      ],
+                      [
+                        408,
+                        124.5
+                      ],
+                      [
+                        504,
+                        60
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fillOpacity": 0,
+                    "a11y": "Exponential curve P of t"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "etan",
+                    "type": "line",
+                    "x": 120,
+                    "y": 260,
+                    "x2": 240,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ept",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 260,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at t equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "enote",
+                    "type": "text",
+                    "x": 130,
+                    "y": 400,
+                    "text": "P(0) = 100",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Differentiate P and enter the instantaneous growth rate at t = 0.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Instantaneous growth rate at t = 0",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              20,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. P prime of t equals 20 e to the 0.2 t, so P prime of 0 equals 20, matching the tangent slope at t = 0."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  100,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the starting population P(0), not a rate. Differentiate first, then substitute t = 0.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  120,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like P(1). The question asks for the rate at t = 0, so use the derivative at t = 0.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.2,
+                  1e-05
+                ]
+              },
+              "feedback": "0.2 is the growth constant in the exponent, not the rate. The derivative carries a factor of 100.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "The derivative of 100 e to the 0.2 t is 100 times 0.2 times e to the 0.2 t. Evaluate that at t = 0.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a similar model Q of t equals 50 e to the 0.3 t, the derivative is 50 times 0.3 times e to the 0.3 t. Evaluate it at t = 0.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 200,
+                    "xStep": 1,
+                    "yStep": 50,
+                    "xLabel": "t",
+                    "yLabel": "Q(t)",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqcurve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        285
+                      ],
+                      [
+                        240,
+                        240
+                      ],
+                      [
+                        360,
+                        183
+                      ],
+                      [
+                        480,
+                        111
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fillOpacity": 0,
+                    "a11y": "Exponential curve Q of t"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqtan",
+                    "type": "line",
+                    "x": 120,
+                    "y": 285,
+                    "x2": 240,
+                    "y2": 240,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqtxt",
+                    "type": "text",
+                    "x": 130,
+                    "y": 400,
+                    "text": "Q(0) = 50",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

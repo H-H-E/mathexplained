@@ -1,0 +1,1911 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-s12-summary",
+  "title": "Summary statistics and variation",
+  "meta": {
+    "skillId": "s12-summary",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "8-average",
+      "s12-graphs"
+    ],
+    "objectives": [
+      "Compute mean, median and sample standard deviation for a small data set and use them to compare the spread of two distributions with the same centre."
+    ],
+    "summary": "Read centre and spread together. Mean and median locate a data set; standard deviation measures how far values sit from the mean. Two classes with the same mean can differ sharply in variation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Summary statistics and variation",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are five quiz scores: 2, 5, 5, 8, 10. The mean is the balance point of the data.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 12,
+                    "yMin": 0,
+                    "yMax": 5,
+                    "xStep": 2,
+                    "yStep": 1,
+                    "xLabel": "score",
+                    "yLabel": "count",
+                    "color": "muted",
+                    "a11y": "Axes for quiz scores 0 to 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "circle",
+                    "x": 213,
+                    "y": 340,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "score 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5a",
+                    "type": "circle",
+                    "x": 353,
+                    "y": 340,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "score 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5b",
+                    "type": "circle",
+                    "x": 353,
+                    "y": 280,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "score 5 again"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d8",
+                    "type": "circle",
+                    "x": 493,
+                    "y": 340,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "score 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d10",
+                    "type": "circle",
+                    "x": 587,
+                    "y": 340,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "score 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "meanline",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 400,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "vertical line at the mean 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "meanlabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 78,
+                    "text": "mean 6",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "mean equals 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "meanline",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each score's distance from the mean is a deviation. Squaring the deviations keeps them positive and gives large gaps more weight.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dev2",
+                    "type": "line",
+                    "x": 213,
+                    "y": 340,
+                    "x2": 400,
+                    "y2": 340,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "deviation from 2 to 6 is 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dev10",
+                    "type": "line",
+                    "x": 587,
+                    "y": 340,
+                    "x2": 400,
+                    "y2": 340,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "deviation from 10 to 6 is 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dev8",
+                    "type": "line",
+                    "x": 493,
+                    "y": 320,
+                    "x2": 400,
+                    "y2": 320,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "deviation from 8 to 6 is 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dev5",
+                    "type": "line",
+                    "x": 353,
+                    "y": 300,
+                    "x2": 400,
+                    "y2": 300,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "deviation from 5 to 6 is 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dev2",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "dev10",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The squared deviations are 16, 1, 1, 4 and 16. They total 38. Divide by n minus one and you get 9.5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq2",
+                    "type": "text",
+                    "x": 213,
+                    "y": 400,
+                    "text": "4^2 = 16",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "squared deviation 16"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq5",
+                    "type": "text",
+                    "x": 353,
+                    "y": 400,
+                    "text": "1^2 = 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "squared deviation 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq8",
+                    "type": "text",
+                    "x": 493,
+                    "y": 400,
+                    "text": "2^2 = 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "squared deviation 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq10",
+                    "type": "text",
+                    "x": 587,
+                    "y": 400,
+                    "text": "4^2 = 16",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "squared deviation 16"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sq2",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "sq10",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The sample variance is 9.5, so the standard deviation is about 3.08. The median is 5, close to the mean, so the data is roughly symmetric.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "medline",
+                    "type": "line",
+                    "x": 353,
+                    "y": 90,
+                    "x2": 353,
+                    "y2": 370,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "vertical line at the median 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "medlabel",
+                    "type": "text",
+                    "x": 353,
+                    "y": 78,
+                    "text": "median 5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "median equals 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sdlabel",
+                    "type": "text",
+                    "x": 620,
+                    "y": 120,
+                    "text": "s = 3.08",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "standard deviation about 3.08"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "medline",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now compare two classes. Both average 70 percent, but one has standard deviation 4 and the other 14. Same centre, very different spread.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 40,
+                    "xMax": 100,
+                    "yMin": 0,
+                    "yMax": 3,
+                    "xStep": 10,
+                    "yStep": 1,
+                    "xLabel": "percent",
+                    "yLabel": "density",
+                    "color": "muted",
+                    "a11y": "Axes for percent scores 40 to 100"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tight",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        400,
+                        370
+                      ],
+                      [
+                        440,
+                        370
+                      ],
+                      [
+                        460,
+                        130
+                      ],
+                      [
+                        480,
+                        370
+                      ],
+                      [
+                        520,
+                        370
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "narrow curve for standard deviation 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wide",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        260,
+                        370
+                      ],
+                      [
+                        340,
+                        370
+                      ],
+                      [
+                        400,
+                        250
+                      ],
+                      [
+                        460,
+                        370
+                      ],
+                      [
+                        540,
+                        370
+                      ]
+                    ],
+                    "fill": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "wide flat curve for standard deviation 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlabel",
+                    "type": "text",
+                    "x": 460,
+                    "y": 110,
+                    "text": "s = 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "class with standard deviation 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wlabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "s = 14",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "class with standard deviation 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "wide",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This dot plot shows six waiting times in minutes. Pick the two dots farthest from the mean, then give the mean.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 14,
+                    "yMin": 0,
+                    "yMax": 3,
+                    "xStep": 2,
+                    "yStep": 1,
+                    "xLabel": "minutes",
+                    "yLabel": "count",
+                    "color": "muted",
+                    "a11y": "Axes for waiting times 0 to 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "waiting time 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "waiting time 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "waiting time 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "waiting time 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "waiting time 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "circle",
+                    "x": 600,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "waiting time 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gmean",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 400,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "vertical line at the mean 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two dots farthest from the mean line, then type the mean.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "g6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Mean (minutes)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The mean is 7, and 2 and 12 each sit 5 minutes away, the largest deviations in the set."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Measure each dot's distance to the dashed mean line before choosing.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With four values 1, 3, 5, 7 the mean is the middle value; the ends are farthest from it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 200,
+                    "length": 560,
+                    "min": 0,
+                    "max": 8,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "muted",
+                    "a11y": "number line 0 to 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "circle",
+                    "x": 190,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "circle",
+                    "x": 330,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "circle",
+                    "x": 470,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "circle",
+                    "x": 610,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmid",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 400,
+                    "y2": 250,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "centre line of the four values"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A second lab records five reaction times in seconds: 3, 4, 4, 5, 9. Work out the sample standard deviation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 12,
+                    "yMin": 0,
+                    "yMax": 3,
+                    "xStep": 2,
+                    "yStep": 1,
+                    "xLabel": "seconds",
+                    "yLabel": "count",
+                    "color": "muted",
+                    "a11y": "Axes for reaction times 0 to 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "circle",
+                    "x": 260,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "reaction time 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4a",
+                    "type": "circle",
+                    "x": 307,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "reaction time 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4b",
+                    "type": "circle",
+                    "x": 307,
+                    "y": 280,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "reaction time 4 again"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "circle",
+                    "x": 353,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "reaction time 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t9",
+                    "type": "circle",
+                    "x": 540,
+                    "y": 340,
+                    "r": 11,
+                    "fill": "teal",
+                    "a11y": "reaction time 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tmean",
+                    "type": "line",
+                    "x": 353,
+                    "y": 90,
+                    "x2": 353,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "vertical line at the mean 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Use the deviations from the mean line to find s, rounded to one decimal place.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Sample standard deviation (s)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              2.3,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Deviations are 2, 1, 1, 0 and 4; the squares total 22; dividing by 4 gives 5.5; the square root is about 2.3."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5.5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sample variance. The standard deviation is the square root of the variance, so take one more step.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4.4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the population variance: you divided the sum of squares by n. Sample variance divides by n minus one, and the standard deviation is its square root.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2.1,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided the sum of squares by n before taking the root. For a sample, divide by n minus one, which is 4 here.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "List each value's deviation from the mean, square it, then average with n minus one.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For the values 1, 2, 3 the deviations from the mean are 1, 0 and 1; square them before averaging.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2ax",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 200,
+                    "length": 560,
+                    "min": 0,
+                    "max": 6,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "muted",
+                    "a11y": "number line 0 to 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2a",
+                    "type": "circle",
+                    "x": 213,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2b",
+                    "type": "circle",
+                    "x": 307,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 200,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "value 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2mid",
+                    "type": "line",
+                    "x": 307,
+                    "y": 150,
+                    "x2": 307,
+                    "y2": 250,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "centre line at the mean"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two classes both average 70 percent. Class A has standard deviation 4 and Class B has standard deviation 14. Pick the class whose scores are more spread out, then give the gap between the two standard deviations.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 40,
+                    "xMax": 100,
+                    "yMin": 0,
+                    "yMax": 3,
+                    "xStep": 10,
+                    "yStep": 1,
+                    "xLabel": "percent",
+                    "yLabel": "density",
+                    "color": "muted",
+                    "a11y": "Axes for percent scores 40 to 100"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cA",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        400,
+                        370
+                      ],
+                      [
+                        440,
+                        370
+                      ],
+                      [
+                        460,
+                        130
+                      ],
+                      [
+                        480,
+                        370
+                      ],
+                      [
+                        520,
+                        370
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "narrow curve labelled class A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cB",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        260,
+                        370
+                      ],
+                      [
+                        340,
+                        370
+                      ],
+                      [
+                        400,
+                        250
+                      ],
+                      [
+                        460,
+                        370
+                      ],
+                      [
+                        540,
+                        370
+                      ]
+                    ],
+                    "fill": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "wide flat curve labelled class B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cAlabel",
+                    "type": "text",
+                    "x": 460,
+                    "y": 110,
+                    "text": "A: s = 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "class A standard deviation 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cBlabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "B: s = 14",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "class B standard deviation 14"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmean",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 400,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "shared mean line at 70 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the curve with the greater spread, then type how much larger its standard deviation is.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "cA",
+                "cB"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Difference in standard deviations",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "cB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Class B has the larger standard deviation, so its scores are more spread out, and 14 minus 4 is 10."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A larger standard deviation means the curve is lower and wider, not taller.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Compare two sets with the same mean but different spread: the flatter, wider one has the larger standard deviation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 3,
+                    "xStep": 2,
+                    "yStep": 1,
+                    "xLabel": "value",
+                    "yLabel": "density",
+                    "color": "muted",
+                    "a11y": "Axes for two small distributions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3narrow",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        300,
+                        370
+                      ],
+                      [
+                        340,
+                        370
+                      ],
+                      [
+                        360,
+                        150
+                      ],
+                      [
+                        380,
+                        370
+                      ],
+                      [
+                        420,
+                        370
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "tall narrow curve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3wide",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        180,
+                        370
+                      ],
+                      [
+                        260,
+                        370
+                      ],
+                      [
+                        320,
+                        270
+                      ],
+                      [
+                        380,
+                        370
+                      ],
+                      [
+                        460,
+                        370
+                      ]
+                    ],
+                    "fill": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "low wide curve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3mid",
+                    "type": "line",
+                    "x": 320,
+                    "y": 90,
+                    "x2": 320,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "shared centre line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

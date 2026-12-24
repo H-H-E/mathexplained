@@ -1,0 +1,1596 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-pythagoras",
+  "title": "Pythagorean theorem: finding a missing side",
+  "meta": {
+    "skillId": "8-pythagoras",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "8-roots",
+      "6-triangles"
+    ],
+    "objectives": [
+      "Use a^2 + b^2 = c^2 to find a hypotenuse or a leg of a right triangle, and identify the hypotenuse as the side opposite the right angle."
+    ],
+    "summary": "Draw the right triangle, square each leg, add or subtract, then take the square root. You label the hypotenuse, solve for a hypotenuse, then solve for a missing leg.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Pythagorean theorem: finding a missing side",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The square corner marks a right triangle. The side across from it is the hypotenuse. The two legs here are nine and twelve centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 430,
+                    "y": 350,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        240,
+                        0
+                      ],
+                      [
+                        0,
+                        -180
+                      ]
+                    ],
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "right triangle with legs 240 and 180 pixels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 324,
+                    "width": 26,
+                    "height": 26,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker inside the triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "9 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB",
+                    "type": "text",
+                    "x": 550,
+                    "y": 378,
+                    "text": "12 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labC",
+                    "type": "text",
+                    "x": 570,
+                    "y": 235,
+                    "text": "hypotenuse c",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "labC",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The theorem says the two legs squared and added give the hypotenuse squared. Nine squared is eighty-one. Twelve squared is one hundred forty-four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 210,
+                    "y": 85,
+                    "text": "a^2 + b^2 = c^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 210,
+                    "y": 125,
+                    "text": "9^2 + 12^2 = c^2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Eighty-one plus one hundred forty-four is two hundred twenty-five. So the hypotenuse squared is two hundred twenty-five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq3",
+                    "type": "text",
+                    "x": 210,
+                    "y": 170,
+                    "text": "81 + 144 = 225",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq4",
+                    "type": "text",
+                    "x": 210,
+                    "y": 210,
+                    "text": "c^2 = 225",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Taking the square root undoes the squaring. The square root of two hundred twenty-five is fifteen, so the hypotenuse is fifteen centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq5",
+                    "type": "text",
+                    "x": 210,
+                    "y": 255,
+                    "text": "c = sqrt(225) = 15 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq5",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "If you know the hypotenuse and one leg, subtract to find the other leg. Fifteen squared minus twelve squared is eighty-one, and the square root of eighty-one is nine.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq6",
+                    "type": "text",
+                    "x": 210,
+                    "y": 300,
+                    "text": "15^2 - 12^2 = 81",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq7",
+                    "type": "text",
+                    "x": 210,
+                    "y": 340,
+                    "text": "leg = sqrt(81) = 9 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq7",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a right triangle with legs five and twelve. Tap the two legs, then work out the hypotenuse.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_legA",
+                    "type": "line",
+                    "x": 260,
+                    "y": 340,
+                    "x2": 500,
+                    "y2": 340,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "a11y": "bottom leg, 12 units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_legB",
+                    "type": "line",
+                    "x": 260,
+                    "y": 340,
+                    "x2": 260,
+                    "y2": 240,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "a11y": "left leg, 5 units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_hyp",
+                    "type": "line",
+                    "x": 500,
+                    "y": 340,
+                    "x2": 260,
+                    "y2": 240,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "a11y": "hypotenuse, unknown length"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_sq",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 320,
+                    "width": 20,
+                    "height": 20,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_labA",
+                    "type": "text",
+                    "x": 380,
+                    "y": 368,
+                    "text": "12",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_labB",
+                    "type": "text",
+                    "x": 232,
+                    "y": 290,
+                    "text": "5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_labC",
+                    "type": "text",
+                    "x": 400,
+                    "y": 268,
+                    "text": "c = ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two legs, then type the hypotenuse length.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_legA",
+                "g_legB",
+                "g_hyp"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Hypotenuse (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_legA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_legB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  13,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The legs meet at the right angle: 5 and 12. Their squares add to 25 + 144 = 169, and the square root of 169 is 13. The hypotenuse is 13 units."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "You picked the hypotenuse. It sits across from the right angle, so it is not a leg. Choose the two sides that form the square corner.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller triangle: legs 3 and 4. Square each leg, add the two squares, then take the square root of the total.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_tri",
+                    "type": "polygon",
+                    "x": 280,
+                    "y": 320,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        0,
+                        -90
+                      ]
+                    ],
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "small right triangle with legs 4 and 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_sq",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 300,
+                    "width": 20,
+                    "height": 20,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_labA",
+                    "type": "text",
+                    "x": 340,
+                    "y": 346,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_labB",
+                    "type": "text",
+                    "x": 252,
+                    "y": 272,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_note",
+                    "type": "text",
+                    "x": 430,
+                    "y": 150,
+                    "text": "square, add, root",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A right triangle has legs eight centimetres and fifteen centimetres. Find the hypotenuse.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_tri",
+                    "type": "polygon",
+                    "x": 240,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        240,
+                        0
+                      ],
+                      [
+                        0,
+                        -128
+                      ]
+                    ],
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "right triangle with legs 240 and 128 pixels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_sq",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 316,
+                    "width": 24,
+                    "height": 24,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_labA",
+                    "type": "text",
+                    "x": 360,
+                    "y": 368,
+                    "text": "15 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_labB",
+                    "type": "text",
+                    "x": 205,
+                    "y": 276,
+                    "text": "8 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_labC",
+                    "type": "text",
+                    "x": 420,
+                    "y": 255,
+                    "text": "c = ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the hypotenuse in centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Hypotenuse (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              17,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "8 squared is 64 and 15 squared is 225. Their sum is 289, and the square root of 289 is 17. The hypotenuse is 17 cm."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  23,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the legs: 8 + 15. Square each leg first, then add the squares.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  289,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the hypotenuse squared, not the hypotenuse. Take the square root of it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  7,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted the sides: 15 - 8. For a hypotenuse, add the leg squares instead.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Square each leg, add the two squares, then take the square root of that total.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try legs 6 and 8. Square each one, add the squares, then take the square root of the sum.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_tri",
+                    "type": "polygon",
+                    "x": 260,
+                    "y": 320,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        160,
+                        0
+                      ],
+                      [
+                        0,
+                        -120
+                      ]
+                    ],
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "right triangle with legs 8 and 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_sq",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 300,
+                    "width": 20,
+                    "height": 20,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_labA",
+                    "type": "text",
+                    "x": 340,
+                    "y": 346,
+                    "text": "8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_labB",
+                    "type": "text",
+                    "x": 236,
+                    "y": 260,
+                    "text": "6",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_note",
+                    "type": "text",
+                    "x": 480,
+                    "y": 160,
+                    "text": "a^2 + b^2 = c^2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A thirteen metre ladder leans on a wall with its base five metres from the wall. How high up the wall does it reach?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_wall",
+                    "type": "line",
+                    "x": 300,
+                    "y": 340,
+                    "x2": 300,
+                    "y2": 100,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "a11y": "vertical wall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_ground",
+                    "type": "line",
+                    "x": 300,
+                    "y": 340,
+                    "x2": 520,
+                    "y2": 340,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "a11y": "ground line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_ra",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 320,
+                    "width": 20,
+                    "height": 20,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle between wall and ground"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_base",
+                    "type": "line",
+                    "x": 300,
+                    "y": 340,
+                    "x2": 400,
+                    "y2": 340,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "a11y": "base of ladder, 5 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_height",
+                    "type": "line",
+                    "x": 300,
+                    "y": 340,
+                    "x2": 300,
+                    "y2": 100,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "a11y": "height on the wall, unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_ladder",
+                    "type": "line",
+                    "x": 400,
+                    "y": 340,
+                    "x2": 300,
+                    "y2": 100,
+                    "color": "orange",
+                    "strokeWidth": 6,
+                    "a11y": "ladder, 13 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_labBase",
+                    "type": "text",
+                    "x": 350,
+                    "y": 368,
+                    "text": "5 m",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_labLad",
+                    "type": "text",
+                    "x": 420,
+                    "y": 250,
+                    "text": "13 m",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_labH",
+                    "type": "text",
+                    "x": 262,
+                    "y": 220,
+                    "text": "h = ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Calculate how high up the wall the ladder reaches, in metres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Height on wall (m)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              12,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The ladder is the hypotenuse, so 13 squared minus 5 squared is 169 - 25 = 144. The square root of 144 is 12. The ladder reaches 12 m up the wall."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the sides: 13 + 5. The ladder is the hypotenuse, so subtract the base square from the ladder square.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  144,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the height squared, not the height. Take the square root of that value.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted the sides: 13 - 5. Subtract the squares, not the side lengths.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "The ladder is the longest side, so it is the hypotenuse. Subtract the base square from the ladder square, then take the square root.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a ladder of 10 m with its base 6 m out. Square both, subtract the smaller square from the larger, then take the square root.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_wall",
+                    "type": "line",
+                    "x": 320,
+                    "y": 340,
+                    "x2": 320,
+                    "y2": 180,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "a11y": "vertical wall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_ground",
+                    "type": "line",
+                    "x": 320,
+                    "y": 340,
+                    "x2": 500,
+                    "y2": 340,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "a11y": "ground line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_ra",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 320,
+                    "width": 20,
+                    "height": 20,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "right angle between wall and ground"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_base",
+                    "type": "line",
+                    "x": 320,
+                    "y": 340,
+                    "x2": 440,
+                    "y2": 340,
+                    "color": "teal",
+                    "strokeWidth": 8,
+                    "a11y": "base 6 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_ladder",
+                    "type": "line",
+                    "x": 440,
+                    "y": 340,
+                    "x2": 320,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 6,
+                    "a11y": "ladder 10 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_labBase",
+                    "type": "text",
+                    "x": 380,
+                    "y": 368,
+                    "text": "6 m",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_labLad",
+                    "type": "text",
+                    "x": 410,
+                    "y": 250,
+                    "text": "10 m",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_note",
+                    "type": "text",
+                    "x": 560,
+                    "y": 160,
+                    "text": "c^2 - a^2 = b^2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

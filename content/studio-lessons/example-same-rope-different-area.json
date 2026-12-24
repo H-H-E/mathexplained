@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": 1,
+  "id": "same-rope-different-area",
+  "title": "Same rope, different area",
+  "meta": {
+    "skillId": "measurement.perimeter-vs-area.fixed-perimeter",
+    "gradeBand": "Grades 4–6",
+    "prerequisites": [
+      "measurement.perimeter.rectangle",
+      "measurement.area.rectangle-unit-squares",
+      "multiplication.facts-to-10"
+    ],
+    "objectives": [
+      "Tell perimeter (distance around, in metres) from area (space inside, in square metres).",
+      "Show that rectangles with the same perimeter can have different areas.",
+      "Find a missing side and the area of a rectangle from its perimeter."
+    ],
+    "summary": "A 14 m rope fences a 4 by 3 pen. Predict, then reshape it to 5 by 2 and 6 by 1: the perimeter stays, the area changes. Then a new 20 m rope on your own.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "w": 4
+  },
+  "derived": [
+    {
+      "name": "h",
+      "value": {
+        "op": "sub",
+        "args": [
+          7,
+          {
+            "var": "w"
+          }
+        ]
+      }
+    },
+    {
+      "name": "perimeter",
+      "value": {
+        "op": "mul",
+        "args": [
+          2,
+          {
+            "op": "add",
+            "args": [
+              {
+                "var": "w"
+              },
+              {
+                "var": "h"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "startingScene": "rope",
+  "scenes": [
+    {
+      "id": "rope",
+      "title": "A 14 metre rope",
+      "kind": "main",
+      "next": "reshape",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "fence",
+          "narration": "A farmer has 14 metres of rope to fence a rectangular pen for her goats.",
+          "cues": [
+            {
+              "at": 0.3,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pen",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 150,
+                    "width": 240,
+                    "height": 180,
+                    "color": "ink",
+                    "strokeWidth": 5,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "w"
+                          },
+                          60
+                        ]
+                      },
+                      "height": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "h"
+                          },
+                          60
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 2.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "sides",
+          "narration": "This pen is 4 metres wide and 3 metres deep.",
+          "cues": [
+            {
+              "atText": "4 metres",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblW",
+                    "type": "text",
+                    "x": 0,
+                    "y": 0,
+                    "text": "",
+                    "size": 28,
+                    "color": "ink",
+                    "attach": {
+                      "to": "pen",
+                      "side": "top",
+                      "gap": 12
+                    },
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "w"
+                              }
+                            ]
+                          },
+                          " m"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "3 metres",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblH",
+                    "type": "text",
+                    "x": 0,
+                    "y": 0,
+                    "text": "",
+                    "size": 28,
+                    "color": "ink",
+                    "attach": {
+                      "to": "pen",
+                      "side": "left",
+                      "gap": 14
+                    },
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "h"
+                              }
+                            ]
+                          },
+                          " m"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "perimeter",
+          "narration": "Walk all the way around: 4 plus 3 plus 4 plus 3. The rope is 14 metres long. That distance around the edge is the perimeter.",
+          "cues": [
+            {
+              "atText": "Walk",
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pen",
+                  "color": "orange"
+                }
+              ]
+            },
+            {
+              "atText": "The rope",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "perimTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 50,
+                    "text": "",
+                    "size": 26,
+                    "color": "orange",
+                    "bind": {
+                      "text": {
+                        "op": "concat",
+                        "args": [
+                          "Perimeter = ",
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "w"
+                              }
+                            ]
+                          },
+                          " + ",
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "h"
+                              }
+                            ]
+                          },
+                          " + ",
+                          {
+                            "op": "format",
+                            "args": [
+                              {
+                                "var": "w"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "concat",
+                            "args": [
+                              " + ",
+                              {
+                                "op": "format",
+                                "args": [
+                                  {
+                                    "var": "h"
+                                  }
+                                ]
+                              },
+                              " = ",
+                              {
+                                "op": "format",
+                                "args": [
+                                  {
+                                    "var": "perimeter"
+                                  }
+                                ]
+                              },
+                              " m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "That distance",
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pen",
+                  "off": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "area",
+          "narration": "Now look inside the fence and count the square metres. 3 rows of 4 make 12 square metres. That space inside is the area.",
+          "cues": [
+            {
+              "atText": "count the square",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "squares",
+                    "type": "grid",
+                    "x": 220,
+                    "y": 150,
+                    "cols": 4,
+                    "rows": 3,
+                    "cell": 60,
+                    "color": "teal",
+                    "bind": {
+                      "cols": {
+                        "var": "w"
+                      },
+                      "rows": {
+                        "var": "h"
+                      }
+                    }
+                  },
+                  "animate": "fade",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "style",
+                  "target": "pen",
+                  "fill": "teal",
+                  "fillOpacity": 0.1
+                }
+              ]
+            },
+            {
+              "atText": "12 square",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "areaTxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 92,
+                    "text": "Area = 4 × 3 = 12 m²",
+                    "size": 26,
+                    "color": "teal"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reshape",
+      "title": "Reshape the pen",
+      "kind": "main",
+      "next": "transfer",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "pull",
+          "narration": "Now pull one corner. The rope cannot stretch, so when the pen gets wider it must get less deep.",
+          "cues": [
+            {
+              "atText": "pull one corner",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "corner",
+                    "type": "circle",
+                    "x": 460,
+                    "y": 330,
+                    "r": 15,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Corner of the pen",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          220,
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "var": "w"
+                              },
+                              60
+                            ]
+                          }
+                        ]
+                      },
+                      "y": {
+                        "op": "add",
+                        "args": [
+                          150,
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "var": "h"
+                              },
+                              60
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "cmd": "write",
+                  "target": "areaTxt",
+                  "text": "Area = ?"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rec1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 560,
+                    "text": "4 m × 3 m → 12 m²",
+                    "size": 22,
+                    "color": "muted"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-predict",
+          "graded": false,
+          "prompt": "Predict first. The same rope will fence a pen 5 metres wide. How many square metres do you think will be inside?",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "predict",
+              "variable": "predAns",
+              "kind": "number",
+              "x": 400,
+              "y": 440,
+              "label": "My prediction",
+              "unit": "m²"
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 520,
+            "label": "Save prediction"
+          },
+          "pass": {
+            "op": "gt",
+            "args": [
+              {
+                "var": "predAns"
+              },
+              0
+            ]
+          },
+          "onPass": {
+            "feedback": "Prediction saved. Now pull the corner and find out.",
+            "do": [
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "predTxt",
+                  "type": "text",
+                  "x": 400,
+                  "y": 525,
+                  "text": "",
+                  "size": 20,
+                  "color": "muted",
+                  "bind": {
+                    "text": {
+                      "op": "concat",
+                      "args": [
+                        "You predicted ",
+                        {
+                          "var": "predAns"
+                        },
+                        " m²"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A prediction is a best guess. Type a number bigger than zero."
+          }
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-drag",
+          "prompt": "Drag the orange corner until the pen is 5 metres wide.",
+          "interactions": [
+            {
+              "type": "drag",
+              "id": "drag-corner",
+              "targets": [
+                "corner"
+              ],
+              "axis": "x",
+              "snap": 60,
+              "bounds": {
+                "minX": 280,
+                "maxX": 580
+              },
+              "sets": {
+                "variable": "w",
+                "axis": "x",
+                "origin": 220,
+                "unit": 60
+              }
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 470
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "var": "w"
+              },
+              5
+            ]
+          },
+          "onPass": {
+            "feedback": "5 metres wide and 2 metres deep. Check the rope: it is still 14 metres."
+          },
+          "wrong": [
+            {
+              "id": "narrower",
+              "when": {
+                "op": "lt",
+                "args": [
+                  {
+                    "var": "w"
+                  },
+                  4
+                ]
+              },
+              "feedback": "That made the pen narrower. Pull the corner to the right to widen it."
+            }
+          ],
+          "fallback": {
+            "feedback": "Watch the label on top of the pen. It should read 5 m."
+          }
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-area",
+          "prompt": "The rope is the same length. How many square metres are inside the pen now?",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "area",
+              "variable": "areaAns",
+              "kind": "number",
+              "x": 400,
+              "y": 390,
+              "label": "Area of the pen",
+              "unit": "m²"
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 470
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "var": "areaAns"
+              },
+              10
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes, 10 square metres. The same rope now holds less space inside. Compare that with your prediction.",
+            "do": [
+              {
+                "cmd": "write",
+                "target": "areaTxt",
+                "text": "Area = 5 × 2 = 10 m²"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "rec2",
+                  "type": "text",
+                  "x": 400,
+                  "y": 560,
+                  "text": "5 m × 2 m → 10 m²",
+                  "size": 22,
+                  "color": "muted"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "same-area",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "areaAns"
+                  },
+                  12
+                ]
+              },
+              "misconception": "Same perimeter means same area",
+              "feedback": "12 was the area of the first pen. The rope is the same, but the space inside has changed.",
+              "goto": "hint-rows"
+            },
+            {
+              "id": "perimeter-for-area",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "areaAns"
+                  },
+                  14
+                ]
+              },
+              "misconception": "Gives the perimeter when asked for the area",
+              "feedback": "14 metres is the rope around the edge. Area is the space inside.",
+              "goto": "hint-inside"
+            },
+            {
+              "id": "adds-sides",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "areaAns"
+                  },
+                  7
+                ]
+              },
+              "misconception": "Adds the side lengths instead of counting squares",
+              "feedback": "5 plus 2 measures along two sides. Area counts whole squares inside.",
+              "goto": "hint-rows"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the squares inside the pen, one row at a time.",
+            "goto": "hint-rows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint-rows",
+      "title": "Hint: rows of squares",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "one-row",
+          "narration": "Look at one row of squares inside the pen.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowHL",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 150,
+                    "width": 0,
+                    "height": 60,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "w"
+                          },
+                          60
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "rows",
+          "narration": "Then count how many rows like it fit inside. Rows times squares in a row gives the area.",
+          "cues": [
+            {
+              "at": 0.3,
+              "do": [
+                {
+                  "cmd": "move",
+                  "target": "rowHL",
+                  "by": {
+                    "dx": 0,
+                    "dy": 60
+                  },
+                  "duration": 0.9
+                },
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "lblW",
+                    "lblH"
+                  ],
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hint-inside",
+      "title": "Hint: edge or inside?",
+      "kind": "prerequisite",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "edge",
+          "narration": "The rope is the edge of the pen. Its length is the perimeter, measured in metres.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "pen",
+                    "perimTxt"
+                  ],
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "inside",
+          "narration": "Area is the space inside the edge, measured in square metres. Count the squares.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "pen",
+                    "perimTxt"
+                  ],
+                  "off": true
+                },
+                {
+                  "cmd": "style",
+                  "target": "pen",
+                  "fillOpacity": 0.4
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "areaTxt",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "On your own: 6 by 1",
+      "kind": "main",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "stretch",
+          "narration": "One more pen from the same rope, long and thin this time.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "remove",
+                  "target": "corner"
+                },
+                {
+                  "cmd": "hide",
+                  "target": "perimTxt"
+                },
+                {
+                  "cmd": "write",
+                  "target": "areaTxt",
+                  "text": "Area = ?"
+                },
+                {
+                  "cmd": "set",
+                  "variable": "w",
+                  "value": 6,
+                  "duration": 1.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-transfer",
+          "transfer": true,
+          "prompt": "This pen is 6 metres wide and 1 metre deep. Type its perimeter and its area.",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "p",
+              "variable": "pAns",
+              "kind": "number",
+              "x": 280,
+              "y": 340,
+              "label": "Perimeter",
+              "unit": "m"
+            },
+            {
+              "type": "entry",
+              "id": "a",
+              "variable": "aAns",
+              "kind": "number",
+              "x": 520,
+              "y": 340,
+              "label": "Area",
+              "unit": "m²"
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 440
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "pAns"
+                  },
+                  14
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "aAns"
+                  },
+                  6
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Perimeter 14 metres, area 6 square metres.",
+            "do": [
+              {
+                "cmd": "reveal",
+                "target": "perimTxt"
+              },
+              {
+                "cmd": "write",
+                "target": "areaTxt",
+                "text": "Area = 6 × 1 = 6 m²"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "rec3",
+                  "type": "text",
+                  "x": 600,
+                  "y": 560,
+                  "text": "6 m × 1 m → 6 m²",
+                  "size": 22,
+                  "color": "muted"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "rope-changed",
+              "when": {
+                "op": "neq",
+                "args": [
+                  {
+                    "var": "pAns"
+                  },
+                  14
+                ]
+              },
+              "misconception": "Thinks reshaping changes the perimeter",
+              "feedback": "The rope was not cut or stretched. Add up all four sides of this pen again."
+            },
+            {
+              "id": "old-area",
+              "when": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "aAns"
+                      },
+                      12
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "aAns"
+                      },
+                      10
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Same perimeter means same area",
+              "feedback": "That was the area of an earlier pen. Count the squares inside this one."
+            }
+          ],
+          "fallback": {
+            "feedback": "The perimeter is right. Now count the squares inside this pen."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "wrap",
+          "narration": "Three pens, one rope. The perimeter stayed at 14 metres, but the area went from 12 to 10 to 6 square metres. Perimeter does not decide area.",
+          "cues": [
+            {
+              "atText": "the area went",
+              "do": [
+                {
+                  "cmd": "style",
+                  "target": [
+                    "rec1",
+                    "rec2",
+                    "rec3"
+                  ],
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "new-rope"
+    },
+    {
+      "id": "new-rope",
+      "title": "On your own: a 20 metre rope",
+      "kind": "main",
+      "enter": {
+        "board": "clear",
+        "transition": "fade"
+      },
+      "objects": [
+        {
+          "id": "pen2",
+          "type": "rect",
+          "x": 220,
+          "y": 140,
+          "width": 300,
+          "height": 200,
+          "color": "ink",
+          "strokeWidth": 5
+        },
+        {
+          "id": "p2W",
+          "type": "text",
+          "x": 370,
+          "y": 112,
+          "text": "6 m",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "id": "p2H",
+          "type": "text",
+          "x": 180,
+          "y": 240,
+          "text": "? m",
+          "size": 28,
+          "color": "orange"
+        },
+        {
+          "id": "p2Rope",
+          "type": "text",
+          "x": 370,
+          "y": 50,
+          "text": "Rope: 20 m, all of it used",
+          "size": 26,
+          "color": "orange"
+        }
+      ],
+      "steps": [
+        {
+          "type": "beat",
+          "id": "longer",
+          "narration": "A new farmer has a longer rope: 20 metres. She uses all of it to fence a pen 6 metres wide. No squares are drawn this time."
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-new-rope",
+          "transfer": true,
+          "prompt": "How deep is this pen, and what is its area?",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "depth",
+              "variable": "dAns",
+              "kind": "number",
+              "x": 280,
+              "y": 420,
+              "label": "Depth",
+              "unit": "m"
+            },
+            {
+              "type": "entry",
+              "id": "area2",
+              "variable": "a2Ans",
+              "kind": "number",
+              "x": 520,
+              "y": 420,
+              "label": "Area",
+              "unit": "m²"
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 510
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "dAns"
+                  },
+                  4
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "a2Ans"
+                  },
+                  24
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. 6 plus 4 plus 6 plus 4 uses the whole 20 metres, and 4 rows of 6 squares make 24 square metres.",
+            "do": [
+              {
+                "cmd": "write",
+                "target": "p2H",
+                "text": "4 m"
+              },
+              {
+                "cmd": "style",
+                "target": "pen2",
+                "fill": "teal",
+                "fillOpacity": 0.1
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "sq2",
+                  "type": "grid",
+                  "x": 220,
+                  "y": 140,
+                  "cols": 6,
+                  "rows": 4,
+                  "cell": 50,
+                  "color": "teal"
+                },
+                "animate": "fade",
+                "duration": 0.8
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "a2Txt",
+                  "type": "text",
+                  "x": 370,
+                  "y": 560,
+                  "text": "Perimeter 20 m   Area = 6 × 4 = 24 m²",
+                  "size": 24,
+                  "color": "teal"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "one-side",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "dAns"
+                  },
+                  14
+                ]
+              },
+              "misconception": "Subtracts one width from the perimeter and stops",
+              "feedback": "The rope goes along two wide sides, not one. And what is left has to make two equal sides."
+            },
+            {
+              "id": "half-not-shared",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "dAns"
+                  },
+                  8
+                ]
+              },
+              "misconception": "Finds the rope left for both deep sides but does not halve it",
+              "feedback": "That is the rope left for both deep sides together. One side gets half of it."
+            },
+            {
+              "id": "perimeter-for-area",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "dAns"
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "a2Ans"
+                      },
+                      20
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Gives the perimeter when asked for the area",
+              "feedback": "The depth is right. But that number is the rope around the edge, in metres. Area is the space inside."
+            },
+            {
+              "id": "adds-sides",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "dAns"
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "a2Ans"
+                      },
+                      10
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Adds the side lengths instead of multiplying",
+              "feedback": "The depth is right. Adding two sides measures along the edge. Area counts rows of squares inside."
+            },
+            {
+              "id": "depth-wrong",
+              "when": {
+                "op": "neq",
+                "args": [
+                  {
+                    "var": "dAns"
+                  },
+                  4
+                ]
+              },
+              "feedback": "Check the depth first. All four sides together must use up exactly 20 metres of rope."
+            }
+          ],
+          "fallback": {
+            "feedback": "The depth is right. Picture the square metres inside: how many in one row, and how many rows?"
+          }
+        },
+        {
+          "type": "beat",
+          "id": "close",
+          "narration": "The perimeter tells you how much rope goes around the edge. The area tells you how much space is inside. They are different measurements."
+        }
+      ]
+    }
+  ]
+}

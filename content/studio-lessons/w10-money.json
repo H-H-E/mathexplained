@@ -1,0 +1,1606 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w10-money",
+  "title": "Gross and net pay",
+  "meta": {
+    "skillId": "w10-money",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "9-money",
+      "7-money"
+    ],
+    "objectives": [
+      "Compute gross pay from regular and overtime hours at 1.5 times the base rate",
+      "Compute net pay by subtracting total deductions from gross pay",
+      "Identify which pay slip amounts are earnings and which are deductions"
+    ],
+    "summary": "Gross pay comes from hours times rate, with overtime paid at time-and-a-half. Subtract income tax, CPP, EI and union dues to get net pay. Learners label pay-slip parts, then compute gross and net pay for new wage and deduction sets.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Gross and net pay",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A pay slip starts with hours and an hourly rate. Here the rate is nineteen dollars fifty an hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slip",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 60,
+                    "width": 680,
+                    "height": 320,
+                    "rx": 14,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Pay slip outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tRate",
+                    "type": "text",
+                    "x": 100,
+                    "y": 110,
+                    "text": "Rate: $19.50/h",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Hourly rate nineteen dollars fifty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tReg",
+                    "type": "text",
+                    "x": 100,
+                    "y": 170,
+                    "text": "Regular: 40 h",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Regular hours forty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tOt",
+                    "type": "text",
+                    "x": 100,
+                    "y": 230,
+                    "text": "Overtime: 4 h",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Overtime hours four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tRate",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Regular pay is forty hours times nineteen fifty. That is seven hundred eighty dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tRegPay",
+                    "type": "text",
+                    "x": 420,
+                    "y": 170,
+                    "text": "40 x 19.50 = $780.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Regular pay seven hundred eighty dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tRegPay",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Overtime pays one and a half times the rate, which is twenty nine dollars twenty five an hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tOtRate",
+                    "type": "text",
+                    "x": 100,
+                    "y": 290,
+                    "text": "OT rate: 1.5 x 19.50 = $29.25",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Overtime rate twenty nine dollars twenty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tOtRate",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Four overtime hours add one hundred seventeen dollars. Gross pay is eight hundred ninety seven dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tGross",
+                    "type": "text",
+                    "x": 100,
+                    "y": 340,
+                    "text": "Gross = 780 + 117 = $897.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Gross pay eight hundred ninety seven dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tGross",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Deductions come off gross pay. Take away tax, CPP, EI and dues to get net pay.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tDed",
+                    "type": "text",
+                    "x": 100,
+                    "y": 420,
+                    "text": "Net = Gross - deductions",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "red",
+                    "a11y": "Net pay equals gross minus deductions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tDed",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This pay slip shows gross pay and four amounts taken off. Tap only the amounts that are deductions, then find the total taken off.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slip2",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 60,
+                    "width": 680,
+                    "height": 320,
+                    "rx": 14,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Pay slip outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grossBox",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Gross pay box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grossTxt",
+                    "type": "text",
+                    "x": 110,
+                    "y": 128,
+                    "text": "Gross pay $1240.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Gross pay one thousand two hundred forty dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 170,
+                    "width": 300,
+                    "height": 50,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Income tax one hundred forty five dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1t",
+                    "type": "text",
+                    "x": 110,
+                    "y": 202,
+                    "text": "Income tax $145.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Income tax label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 230,
+                    "width": 300,
+                    "height": 50,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "CPP sixty five dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2t",
+                    "type": "text",
+                    "x": 110,
+                    "y": 262,
+                    "text": "CPP $65.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "CPP label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 290,
+                    "width": 300,
+                    "height": 50,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "EI twenty dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3t",
+                    "type": "text",
+                    "x": 110,
+                    "y": 322,
+                    "text": "EI $20.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "EI label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 350,
+                    "width": 300,
+                    "height": 20,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Union dues eighteen dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4t",
+                    "type": "text",
+                    "x": 420,
+                    "y": 200,
+                    "text": "Union dues $18.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Union dues label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 420,
+                    "y": 260,
+                    "text": "Tap the 4 deductions",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Tap the four deductions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the four deduction boxes, not gross pay. Then enter the total deductions in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "grossBox",
+                "d1",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Total deductions ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "d1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "d2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "d3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "d4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  248,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 145 + 65 + 20 + 18 = 248, so $248.00 comes off the $1240.00 gross pay."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Gross pay is what you earn before anything is taken off, so it is not a deduction.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a smaller slip, tax $30 and dues $10 come off a $200 gross. Which of those three amounts is the earnings figure?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSlip",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 90,
+                    "width": 520,
+                    "height": 240,
+                    "rx": 12,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Small pay slip"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hG",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 120,
+                    "width": 220,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Gross pay box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hGt",
+                    "type": "text",
+                    "x": 165,
+                    "y": 152,
+                    "text": "Gross $200",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Gross two hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 190,
+                    "width": 220,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Tax thirty dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTt",
+                    "type": "text",
+                    "x": 165,
+                    "y": 222,
+                    "text": "Tax $30",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Tax thirty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hD",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 260,
+                    "width": 220,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Dues ten dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDt",
+                    "type": "text",
+                    "x": 165,
+                    "y": 292,
+                    "text": "Dues $10",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Dues ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 420,
+                    "y": 160,
+                    "text": "Earnings vs amounts taken off",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Earnings versus amounts taken off"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a different job. Thirty two regular hours at sixteen dollars an hour, plus six overtime hours at time and a half. Find the gross pay.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nSlip",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 60,
+                    "width": 680,
+                    "height": 320,
+                    "rx": 14,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "New pay slip"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nRate",
+                    "type": "text",
+                    "x": 100,
+                    "y": 120,
+                    "text": "Rate: $16.00/h",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Rate sixteen dollars per hour"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nReg",
+                    "type": "text",
+                    "x": 100,
+                    "y": 180,
+                    "text": "Regular: 32 h",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Regular thirty two hours"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nOt",
+                    "type": "text",
+                    "x": 100,
+                    "y": 240,
+                    "text": "Overtime: 6 h at 1.5x",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Overtime six hours at one and a half times"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBar",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 300,
+                    "width": 600,
+                    "height": 40,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "Gross pay bar to fill"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nLbl",
+                    "type": "text",
+                    "x": 100,
+                    "y": 370,
+                    "text": "Gross pay = ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Gross pay unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the gross pay in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Gross pay ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              656,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 32 x 16 = 512 and 6 x 24 = 144, so gross pay is $656.00."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  608,
+                  1e-05
+                ]
+              },
+              "feedback": "You used the base rate for the overtime hours. Overtime hours are paid at 1.5 times the rate.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  512,
+                  1e-05
+                ]
+              },
+              "feedback": "That is regular pay only. The six overtime hours still need to be added.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  800,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the overtime rate: 1.5 times 16 is 24, not 48.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Work out regular pay first, then the overtime rate, then the overtime pay.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: 10 regular hours at $20 gives $200. If the overtime rate is 1.5 times $20, what does one overtime hour pay?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2a",
+                    "type": "text",
+                    "x": 100,
+                    "y": 120,
+                    "text": "10 h at $20.00/h",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Ten hours at twenty dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2b",
+                    "type": "text",
+                    "x": 100,
+                    "y": 190,
+                    "text": "Regular pay = 10 x 20",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Regular pay ten times twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "text",
+                    "x": 100,
+                    "y": 260,
+                    "text": "OT rate = 1.5 x 20",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Overtime rate one and a half times twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2d",
+                    "type": "text",
+                    "x": 100,
+                    "y": 330,
+                    "text": "Add both parts for gross",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Add both parts for gross"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This slip shows gross pay of nine hundred sixty dollars with three deductions. Find the net pay.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 60,
+                    "width": 680,
+                    "height": 320,
+                    "rx": 14,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Pay slip outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3g",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 320,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Gross pay nine hundred sixty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3gt",
+                    "type": "text",
+                    "x": 110,
+                    "y": 128,
+                    "text": "Gross pay $960.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Gross pay nine hundred sixty dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3a",
+                    "type": "text",
+                    "x": 90,
+                    "y": 200,
+                    "text": "Income tax $132.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Income tax one hundred thirty two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3b",
+                    "type": "text",
+                    "x": 90,
+                    "y": 260,
+                    "text": "CPP $48.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "CPP forty eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3c",
+                    "type": "text",
+                    "x": 90,
+                    "y": 320,
+                    "text": "EI $16.00",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "EI sixteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3n",
+                    "type": "text",
+                    "x": 470,
+                    "y": 200,
+                    "text": "Net pay = ?",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Net pay unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3bar",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 240,
+                    "width": 240,
+                    "height": 40,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "Net pay bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the net pay in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Net pay ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              764,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: deductions total 132 + 48 + 16 = 196, and 960 - 196 = $764.00."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  828,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted only the income tax. CPP and EI also come off gross pay.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1156,
+                  1e-05
+                ]
+              },
+              "feedback": "Deductions are taken away from gross pay, not added to it.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  196,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total of the deductions, not what the worker keeps.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add the three deductions first, then subtract that total from gross pay.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller slip: gross $300, tax $40, dues $10. Add the amounts taken off, then take that total away from gross.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3a",
+                    "type": "text",
+                    "x": 100,
+                    "y": 120,
+                    "text": "Gross $300",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Gross three hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b",
+                    "type": "text",
+                    "x": 100,
+                    "y": 190,
+                    "text": "Tax $40",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Tax forty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3c",
+                    "type": "text",
+                    "x": 100,
+                    "y": 260,
+                    "text": "Dues $10",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Dues ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3d",
+                    "type": "text",
+                    "x": 100,
+                    "y": 330,
+                    "text": "Total off, then subtract",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Total taken off then subtract"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

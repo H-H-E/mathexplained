@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-s12-inference",
+  "title": "Confidence intervals and hypothesis tests",
+  "meta": {
+    "skillId": "s12-inference",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "s12-studies",
+      "s12-probability"
+    ],
+    "objectives": [
+      "Interpret an estimate with a margin of error as an interval and judge whether a claimed value lies inside it",
+      "Decide reject or fail to reject a null hypothesis by comparing a p-value with a significance level, and state the conclusion as evidence rather than proof"
+    ],
+    "summary": "Estimate plus or minus the margin of error gives an interval. If the claimed value sits inside that interval, the claim stays plausible. A p-value below alpha is evidence against the null, not proof, and not a cause.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Confidence intervals and hypothesis tests",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A poll of 400 people gives 52 percent support, with a margin of error of 5 percent. The estimate is a single number. The margin of error says how far off it could plausibly be.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Estimate 52%, margin 5%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "Margin of error: 5%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 240,
+                    "length": 620,
+                    "min": 0,
+                    "max": 100,
+                    "step": 10,
+                    "labelEvery": 20
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Subtract and add the margin of error. 52 minus 5 is 47. 52 plus 5 is 57. The plausible range runs from 47 percent to 57 percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4",
+                    "type": "line",
+                    "x": 412.40000000000003,
+                    "y": 200,
+                    "x2": 412.40000000000003,
+                    "y2": 280,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5",
+                    "type": "text",
+                    "x": 412.40000000000003,
+                    "y": 180,
+                    "text": "52%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d6",
+                    "type": "line",
+                    "x": 381,
+                    "y": 240,
+                    "x2": 443,
+                    "y2": 240,
+                    "color": "teal",
+                    "strokeWidth": 10,
+                    "opacity": 0.5
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d7",
+                    "type": "text",
+                    "x": 381,
+                    "y": 300,
+                    "text": "47%",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d8",
+                    "type": "text",
+                    "x": 443,
+                    "y": 300,
+                    "text": "57%",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d6",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now test the claim that a majority supports the proposal, meaning more than 50 percent. The value 50 sits inside the interval from 47 to 57.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d9",
+                    "type": "line",
+                    "x": 400,
+                    "y": 240,
+                    "x2": 400,
+                    "y2": 300,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d10",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "50%",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d10",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Because 50 is inside the interval, a true majority is still plausible. The poll does not establish majority support, even though the sample showed 52 percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d11",
+                    "type": "text",
+                    "x": 400,
+                    "y": 375,
+                    "text": "50% inside: not established",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Hypothesis tests compare a p-value with a significance level. A p-value of 0.03 is smaller than 0.05, so a result this extreme would be unlikely if the null hypothesis were true. We reject the null. That is evidence, not proof, and it says nothing about cause.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d12",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "p-value 0.03 vs alpha 0.05",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d13",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 140,
+                    "width": 400,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d14",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 140,
+                    "width": 240,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 0
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d15",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "0.03 is left of 0.05",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d16",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Reject the null hypothesis",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d17",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Evidence, not proof or cause",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "remove",
+                  "target": "d1"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d2"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d3"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d4"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d5"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d6"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d7"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d8"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d9"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d10"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "d11"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two intervals are drawn on the same percent line. One runs from 47 to 57, the other from 54 to 64. Tap the interval that contains 50 percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 200,
+                    "length": 620,
+                    "min": 0,
+                    "max": 100,
+                    "step": 10,
+                    "labelEvery": 20
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "line",
+                    "x": 381,
+                    "y": 200,
+                    "x2": 443,
+                    "y2": 200,
+                    "color": "teal",
+                    "strokeWidth": 12,
+                    "opacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "text",
+                    "x": 412,
+                    "y": 160,
+                    "text": "47 to 57",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "line",
+                    "x": 424,
+                    "y": 260,
+                    "x2": 486,
+                    "y2": 260,
+                    "color": "orange",
+                    "strokeWidth": 12,
+                    "opacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "text",
+                    "x": 455,
+                    "y": 300,
+                    "text": "54 to 64",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "line",
+                    "x": 400,
+                    "y": 200,
+                    "x2": 400,
+                    "y2": 260,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "50%",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the interval that contains 50 percent.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g2",
+                "g4"
+              ],
+              "max": 2
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "g2"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The interval 47 to 57 contains 50, so a true value of 50 percent is plausible. The interval 54 to 64 lies entirely above 50."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Select exactly one interval: the bar with the marked percentage between its ends.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An interval contains a value when the value lies between its two endpoints. Check which bar has the marker between its ends.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 0,
+                    "max": 100,
+                    "step": 10,
+                    "labelEvery": 20
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "line",
+                    "x": 300,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 12,
+                    "opacity": 0.55
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "line",
+                    "x": 350,
+                    "y": 220,
+                    "x2": 350,
+                    "y2": 280,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A different survey estimates 44 percent support with a margin of error of 3 percent. The interval is the estimate minus and plus the margin of error.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Estimate 44%, margin 3%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 0,
+                    "max": 100,
+                    "step": 10,
+                    "labelEvery": 20
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "line",
+                    "x": 344.20000000000005,
+                    "y": 220,
+                    "x2": 344.20000000000005,
+                    "y2": 270,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n4",
+                    "type": "text",
+                    "x": 344.20000000000005,
+                    "y": 312,
+                    "text": "lower end",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n5",
+                    "type": "line",
+                    "x": 362.8,
+                    "y": 220,
+                    "x2": 362.8,
+                    "y2": 270,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n6",
+                    "type": "text",
+                    "x": 362.8,
+                    "y": 160,
+                    "text": "44%",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n7",
+                    "type": "line",
+                    "x": 381.40000000000003,
+                    "y": 220,
+                    "x2": 381.40000000000003,
+                    "y2": 270,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n8",
+                    "type": "text",
+                    "x": 381.40000000000003,
+                    "y": 360,
+                    "text": "upper end",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The interval runs from 41 to the upper end. Enter the upper end in percent.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Upper end of interval (percent)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              47,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The upper end is the estimate plus the margin of error, so the interval is 41 to 47 percent."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  41,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted the margin of error, which gives the lower end. The upper end adds it instead.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  44,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the estimate itself, the centre of the interval. The upper end sits one margin of error above it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the margin of error, not a percent support value. Add it to the estimate to reach the upper end.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Move one margin of error to the right of the estimate, then enter its value.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An interval is the estimate plus or minus the margin of error. The upper end is the estimate shifted up by the margin.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn1",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 220,
+                    "length": 620,
+                    "min": 0,
+                    "max": 100,
+                    "step": 10,
+                    "labelEvery": 20
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 280,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn3",
+                    "type": "line",
+                    "x": 430,
+                    "y": 220,
+                    "x2": 430,
+                    "y2": 280,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A new test gives a p-value of 0.08 and a significance level of 0.05. Compare the two numbers and choose the decision.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "p-value 0.08, alpha 0.05",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 150,
+                    "width": 260,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "text",
+                    "x": 240,
+                    "y": 205,
+                    "text": "Reject H0",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 150,
+                    "width": 260,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p5",
+                    "type": "text",
+                    "x": 560,
+                    "y": 205,
+                    "text": "Fail to reject H0",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "Compare p with alpha",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the decision card that matches this p-value and significance level.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "p2",
+                "p4"
+              ],
+              "max": 2
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "p4"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Since 0.08 is greater than 0.05, we fail to reject the null. There is not enough evidence against it at this significance level. That does not prove the null true."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Select exactly one decision card after comparing the p-value and significance level.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Compare the probability of a result at least as extreme under the null with the prespecified significance level.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "small p: reject",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "large p: keep null",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1856 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-persistent",
+  "title": "Persistent memory: keeping data after the program stops",
+  "meta": {
+    "skillId": "c12-persistent",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c11-program",
+      "c11-data"
+    ],
+    "objectives": [
+      "Distinguish volatile RAM from persistent storage by tracing where a program's state lives",
+      "Compute the size of a record file from record count and record size",
+      "Predict what survives a restart and identify the risk of a partial write"
+    ],
+    "summary": "A program's variables live in RAM and vanish at shutdown. A file on disk keeps the data. Learners size a record file, then decide which items survive a restart and how many bytes a partial write leaves behind.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 100,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Persistent memory: keeping data after the program stops",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A running program keeps its variables in RAM. RAM is fast, but it needs power to hold anything.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ramBox",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 90,
+                    "width": 260,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ramLabel",
+                    "type": "text",
+                    "x": 210,
+                    "y": 70,
+                    "text": "RAM (volatile)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 120,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1t",
+                    "type": "text",
+                    "x": 210,
+                    "y": 146,
+                    "text": "score = 42",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 180,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2t",
+                    "type": "text",
+                    "x": 210,
+                    "y": 206,
+                    "text": "level = 3",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 240,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3t",
+                    "type": "text",
+                    "x": 210,
+                    "y": 266,
+                    "text": "name = \"Ada\"",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ramBox",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The program writes its state to a file on disk. Disk is slower, but it keeps the bytes without power.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "diskBox",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 90,
+                    "width": 260,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "diskLabel",
+                    "type": "text",
+                    "x": 590,
+                    "y": 70,
+                    "text": "Disk (persistent)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1",
+                    "type": "rect",
+                    "x": 490,
+                    "y": 120,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1t",
+                    "type": "text",
+                    "x": 590,
+                    "y": 146,
+                    "text": "score = 42",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2",
+                    "type": "rect",
+                    "x": 490,
+                    "y": 180,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2t",
+                    "type": "text",
+                    "x": 590,
+                    "y": 206,
+                    "text": "level = 3",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3",
+                    "type": "rect",
+                    "x": 490,
+                    "y": 240,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3t",
+                    "type": "text",
+                    "x": 590,
+                    "y": 266,
+                    "text": "name = \"Ada\"",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow1",
+                    "type": "line",
+                    "x": 345,
+                    "y": 190,
+                    "x2": 455,
+                    "y2": 190,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 172,
+                    "text": "save",
+                    "size": 16,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "diskBox",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now the power goes off. Every RAM cell empties, because nothing is holding the charge.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "powerOff",
+                    "type": "text",
+                    "x": 210,
+                    "y": 330,
+                    "text": "power off",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ramBox",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "v1",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "v2",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "v3",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The file is still there. Restart the program and it reads the three values back from disk.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "powerOn",
+                    "type": "text",
+                    "x": 590,
+                    "y": 330,
+                    "text": "restart: values reloaded",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "f2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "f3",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So persistence is a trade. Data survives shutdown, but a crash in the middle of a write can leave a half-written file.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riskBox",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 240,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riskT",
+                    "type": "text",
+                    "x": 590,
+                    "y": 266,
+                    "text": "partial write",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "riskBox",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: what survives a restart?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a program with two values in RAM and two files on disk. Tap the two items that still exist after the power is cut, then give the total bytes of the two files.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gRam",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 80,
+                    "width": 300,
+                    "height": 260,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gRamT",
+                    "type": "text",
+                    "x": 210,
+                    "y": 62,
+                    "text": "RAM",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gVar",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 240,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gVarT",
+                    "type": "text",
+                    "x": 210,
+                    "y": 148,
+                    "text": "lives = 3 (variable)",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gVar2",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 200,
+                    "width": 240,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gVar2T",
+                    "type": "text",
+                    "x": 210,
+                    "y": 238,
+                    "text": "coins = 120 (variable)",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDisk",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 80,
+                    "width": 300,
+                    "height": 260,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDiskT",
+                    "type": "text",
+                    "x": 590,
+                    "y": 62,
+                    "text": "Disk",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFileA",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 110,
+                    "width": 240,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFileAT",
+                    "type": "text",
+                    "x": 590,
+                    "y": 148,
+                    "text": "save.dat, 800 bytes",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFileB",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 200,
+                    "width": 240,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFileBT",
+                    "type": "text",
+                    "x": 590,
+                    "y": 238,
+                    "text": "log.txt, 400 bytes",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two items that survive the power cut, then enter the total bytes of those two files.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gVar",
+                "gVar2",
+                "gFileA",
+                "gFileB"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Total bytes on disk",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gFileA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gFileB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  1200,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: both files live on disk, so they persist, and 800 + 400 = 1200 bytes. The two variables were only in RAM and are gone."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Ask which container needs power to keep its contents, then add the sizes of the items in the other container.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a value is only in RAM, cutting power erases it. A file on disk keeps its bytes. Add the sizes of the two files.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRam",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 100,
+                    "width": 240,
+                    "height": 120,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRamT",
+                    "type": "text",
+                    "x": 220,
+                    "y": 84,
+                    "text": "RAM: erased",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRamX",
+                    "type": "text",
+                    "x": 220,
+                    "y": 170,
+                    "text": "x = 7  ->  gone",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDisk",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 100,
+                    "width": 240,
+                    "height": 120,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDiskT",
+                    "type": "text",
+                    "x": 580,
+                    "y": 84,
+                    "text": "Disk: kept",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDiskV",
+                    "type": "text",
+                    "x": 580,
+                    "y": 170,
+                    "text": "notes.txt, 250 bytes",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: size of a record file",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A program saves 250 records, and each record is 48 bytes. Nothing is added for headers or padding.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rRec",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rRecT",
+                    "type": "text",
+                    "x": 220,
+                    "y": 158,
+                    "text": "1 record",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rRecB",
+                    "type": "text",
+                    "x": 220,
+                    "y": 188,
+                    "text": "48 bytes",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rTimes",
+                    "type": "text",
+                    "x": 380,
+                    "y": 172,
+                    "text": "x 250",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rFile",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 120,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rFileT",
+                    "type": "text",
+                    "x": 590,
+                    "y": 158,
+                    "text": "records.dat",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rFileB",
+                    "type": "text",
+                    "x": 590,
+                    "y": 188,
+                    "text": "? bytes",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "file size = records x bytes per record",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the size of records.dat in bytes.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "File size (bytes)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              12000,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 250 x 48 = 12 000 bytes, about 12 KB. The file is written to disk, so it survives a restart."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  298,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds 250 and 48. Each of the 250 records carries 48 bytes, so the sizes multiply.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1200,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the place value: 250 x 48 is 250 x 50 minus 250 x 2, which is larger than 1200.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  48,
+                  1e-05
+                ]
+              },
+              "feedback": "48 bytes is one record only. The file holds all 250 records.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply the number of records by the bytes in one record.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: 10 records of 48 bytes is 480 bytes. Scale that reasoning to 250 records.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRec",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 140,
+                    "width": 180,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRecT",
+                    "type": "text",
+                    "x": 230,
+                    "y": 188,
+                    "text": "1 record = 48 B",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTimes",
+                    "type": "text",
+                    "x": 370,
+                    "y": 188,
+                    "text": "x 10",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFile",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 140,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFileT",
+                    "type": "text",
+                    "x": 550,
+                    "y": 188,
+                    "text": "10 records = ? B",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: a crash mid-write",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A program writes 400 records of 32 bytes each. The power fails after 150 records are safely written. Use the slider to set how many records were written, then give the bytes on disk.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cBar",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 150,
+                    "width": 600,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cFill",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 150,
+                    "width": 225,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          1.5,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cBarT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 132,
+                    "text": "records written (of 400)",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cCount",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "written = 150",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "bind": {
+                      "text": {
+                        "op": "add",
+                        "args": [
+                          "written = ",
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cSize",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "each record = 32 bytes",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Move the slider to 150 records written, then enter the number of bytes actually on disk.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 50,
+              "max": 400,
+              "step": 10,
+              "x": 400,
+              "y": 435,
+              "label": "Records written before the crash"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Bytes on disk",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4800,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 150 x 32 = 4800 bytes. Only the records written before the crash are on disk, so the file is incomplete but the written part persists."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12800,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 400 x 32, the full file. The crash stopped the write at 150 records.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              "feedback": "150 is the record count, not the byte count. Multiply by 32 bytes per record.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  182,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds 150 and 32. Each written record contributes 32 bytes, so multiply.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Set the slider to the number of records written, then multiply that count by the bytes in one record.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 10 records of 32 bytes: that is 320 bytes. Use the same multiplication for the number of records actually written.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 160,
+                    "width": 480,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFill",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 160,
+                    "width": 120,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBarT",
+                    "type": "text",
+                    "x": 360,
+                    "y": 142,
+                    "text": "written part only",
+                    "size": 18,
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hEq",
+                    "type": "text",
+                    "x": 360,
+                    "y": 260,
+                    "text": "bytes = records written x 32",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1677 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-limits",
+  "title": "Limits: Removable Holes and One-Sided Agreement",
+  "meta": {
+    "skillId": "cal12-limits",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-functions"
+    ],
+    "objectives": [
+      "Evaluate a limit at a removable discontinuity by factoring and cancelling",
+      "Decide whether a limit exists by comparing left-hand and right-hand behaviour at a jump",
+      "Read a limit from a graph by following the curve toward the target x-value"
+    ],
+    "summary": "A limit describes where a function heads as x approaches a value, not the value at that point. Factor and cancel to fill a hole. Compare the one-sided behaviour to decide whether a limit exists.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Limits: Removable Holes and One-Sided Agreement",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is f of x equals x squared minus 4 over x minus 2. At x equals 2 the denominator is zero, so the point is missing.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1hole",
+                    "type": "circle",
+                    "x": 253,
+                    "y": 270,
+                    "r": 7,
+                    "color": "red",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1lab",
+                    "type": "text",
+                    "x": 300,
+                    "y": 300,
+                    "text": "hole at x = 2",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1fx",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "f(x) = (x²-4)/(x-2)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d1hole",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Factor the top as x minus 2 times x plus 2. Cancel the common factor, and the graph is the line y equals x plus 2 with a hole.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2fact",
+                    "type": "text",
+                    "x": 560,
+                    "y": 170,
+                    "text": "(x-2)(x+2)/(x-2)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2simp",
+                    "type": "text",
+                    "x": 560,
+                    "y": 220,
+                    "text": "= x + 2,  x ≠ 2",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2mark",
+                    "type": "circle",
+                    "x": 253,
+                    "y": 270,
+                    "r": 14,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d2simp",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now slide x toward 2 from either side. The heights on the line approach 4, so the limit is 4, even though f of 2 is undefined.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3a",
+                    "type": "circle",
+                    "x": 203,
+                    "y": 320,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3b",
+                    "type": "circle",
+                    "x": 303,
+                    "y": 220,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3arrow",
+                    "type": "line",
+                    "x": 203,
+                    "y": 320,
+                    "x2": 303,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "arrow": "both"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3res",
+                    "type": "text",
+                    "x": 560,
+                    "y": 280,
+                    "text": "limit as x→2 is 4",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d3res",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A limit can also fail. This step function jumps at x equals 3. From the left the heights head to 2, and from the right they head to 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4left",
+                    "type": "line",
+                    "x": 120,
+                    "y": 270,
+                    "x2": 320,
+                    "y2": 270,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4right",
+                    "type": "line",
+                    "x": 320,
+                    "y": 120,
+                    "x2": 520,
+                    "y2": 120,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4open",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 270,
+                    "r": 6,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4dot",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 120,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 160,
+                    "text": "left → 2, right → 5",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d4left",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d4right",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The two sides disagree, so the two-sided limit at x equals 3 does not exist. Matching heights are the whole test.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5res",
+                    "type": "text",
+                    "x": 560,
+                    "y": 220,
+                    "text": "limit at x = 3: DNE",
+                    "size": 24,
+                    "color": "red",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d5res",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the hole",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This is the graph of g of x equals x squared minus 9 over x minus 3. It is the line y equals x plus 3 with a hole at x equals 3. Tap the hole, then work out the limit.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1hole",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 170,
+                    "r": 8,
+                    "color": "red",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "open hole at x equals 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1pt",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 270,
+                    "r": 8,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "solid point at x equals 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1pt2",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 70,
+                    "r": 8,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "solid point at x equals 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "g(x) = (x²-9)/(x-3)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the point where g is undefined, then enter the limit as x approaches 3.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1hole",
+                "g1pt",
+                "g1pt2"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Limit value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g1hole"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  6,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The hole sits at x equals 3. After you cancel the factor x minus 3, the graph is y equals x plus 3, so the heights approach 3 plus 3, which is 6."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for the open circle, the point the curve never actually reaches. Then use the line's rule to see what height it is heading toward.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try the same idea on h of x equals x squared minus 1 over x minus 1. Cancel to get x plus 1, then ask what height the line approaches at x equals 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 4,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1hole",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 270,
+                    "r": 8,
+                    "color": "red",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "h(x) = (x²-1)/(x-1)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1note",
+                    "type": "text",
+                    "x": 560,
+                    "y": 170,
+                    "text": "cancel, then follow",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: factor and cancel",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a new function: f of x equals x squared minus 25 over x minus 5. The top factors as x minus 5 times x plus 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1fx",
+                    "type": "text",
+                    "x": 120,
+                    "y": 120,
+                    "text": "f(x) = (x²-25)/(x-5)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1fact",
+                    "type": "text",
+                    "x": 120,
+                    "y": 180,
+                    "text": "(x-5)(x+5)/(x-5)",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 230,
+                    "width": 400,
+                    "height": 150,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 15,
+                    "xStep": 2,
+                    "yStep": 5,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 380,
+                    "x2": 520,
+                    "y2": 230,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1hole",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 305,
+                    "r": 7,
+                    "color": "red",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 300,
+                    "text": "hole at x = 5",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Evaluate the limit of f as x approaches 5.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Limit value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. Cancelling leaves y equals x plus 5. As x approaches 5 the height approaches 10, so the limit is 10, even though f of 5 is undefined."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "Zero would mean the heights shrink to the axis. Substitute into the simplified rule x plus 5, not into the cancelled factor.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the x-value being approached, not the height. Put x equals 5 into the simplified expression.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of the numerator alone. Cancel the common factor first, then substitute.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Cancel the shared factor x minus 5, then substitute the target x-value into what remains.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try f of x equals x squared minus 16 over x minus 4. Cancel to get x plus 4, then ask what height the line approaches as x approaches 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2hole",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 270,
+                    "r": 8,
+                    "color": "red",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "(x²-16)/(x-4)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2note",
+                    "type": "text",
+                    "x": 560,
+                    "y": 170,
+                    "text": "cancel, then follow",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: one-sided disagreement",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph jumps at x equals 2. To the left of 2 the curve sits at height 1, and to the right it sits at height 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2left",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 253,
+                    "y2": 320,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2right",
+                    "type": "line",
+                    "x": 253,
+                    "y": 170,
+                    "x2": 520,
+                    "y2": 170,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2open",
+                    "type": "circle",
+                    "x": 253,
+                    "y": 320,
+                    "r": 7,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2dot",
+                    "type": "circle",
+                    "x": 253,
+                    "y": 170,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2lab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "jump at x = 2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2lab2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 170,
+                    "text": "left height 1",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2lab3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 220,
+                    "text": "right height 4",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the two curve pieces that show the left and right behaviour at x equals 2, then enter the two-sided limit, using 0 if it does not exist.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "t2left",
+                "t2right",
+                "t2dot"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Limit value (0 if none)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "t2left"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "t2right"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The left piece approaches height 1 and the right piece approaches height 4. The one-sided values disagree, so the two-sided limit does not exist, and 0 is the right entry."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the height the curve reaches from the left with the height it reaches from the right. A two-sided limit needs those two heights to match.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a curve that rises to height 3 on the left of x equals 1 and drops to height 5 on the right. Ask yourself whether one single height is being approached.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3left",
+                    "type": "line",
+                    "x": 120,
+                    "y": 220,
+                    "x2": 220,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3right",
+                    "type": "line",
+                    "x": 220,
+                    "y": 120,
+                    "x2": 520,
+                    "y2": 120,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3open",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 220,
+                    "r": 7,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3dot",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 120,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3note",
+                    "type": "text",
+                    "x": 560,
+                    "y": 200,
+                    "text": "do the sides agree?",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

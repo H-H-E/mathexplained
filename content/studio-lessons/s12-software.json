@@ -1,0 +1,1392 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-s12-software",
+  "title": "Using software output to compute standard error",
+  "meta": {
+    "skillId": "s12-software",
+    "gradeBand": "Grade 12",
+    "prerequisites": [],
+    "objectives": [
+      "Read summary statistics from software output and compute the standard error s/√n to two decimal places",
+      "Explain which statistical tasks become feasible with technology on a large data set"
+    ],
+    "summary": "Students read mean, standard deviation and sample size from spreadsheet output, then use them to compute the standard error of the mean. They also judge which tasks require software rather than hand calculation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 100,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Using software output to compute standard error",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Software does the arithmetic on the raw data and reports three summary numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "panel",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 80,
+                    "width": 300,
+                    "height": 210,
+                    "rx": 10,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Spreadsheet summary output panel"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hdr",
+                    "type": "text",
+                    "x": 110,
+                    "y": 112,
+                    "text": "Summary output",
+                    "size": 22,
+                    "anchor": "start",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Heading summary output"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowN",
+                    "type": "text",
+                    "x": 110,
+                    "y": 160,
+                    "text": "n = 30",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample size 30"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowX",
+                    "type": "text",
+                    "x": 110,
+                    "y": 205,
+                    "text": "x-bar = 48.6",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample mean 48.6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowS",
+                    "type": "text",
+                    "x": 110,
+                    "y": 250,
+                    "text": "s = 7.2",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample standard deviation 7.2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rowS",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The standard error of the mean is s divided by the square root of n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "formula",
+                    "type": "fraction",
+                    "x": 520,
+                    "y": 150,
+                    "num": "s",
+                    "den": "√n",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Standard error formula s over square root of n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seLabel",
+                    "type": "text",
+                    "x": 520,
+                    "y": 235,
+                    "text": "SE",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Standard error label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "formula",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Substitute the software values: 7.2 over the square root of 30.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sub",
+                    "type": "fraction",
+                    "x": 520,
+                    "y": 320,
+                    "num": "7.2",
+                    "den": "√30",
+                    "size": 40,
+                    "color": "ink",
+                    "a11y": "Substitution 7.2 over square root of 30"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqrtNote",
+                    "type": "text",
+                    "x": 640,
+                    "y": 330,
+                    "text": "√30 ≈ 5.477",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Square root of 30 is about 5.477"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sub",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Dividing gives about 1.31, so a typical sample mean sits roughly 1.31 units from the true mean.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "result",
+                    "type": "text",
+                    "x": 520,
+                    "y": 400,
+                    "text": "SE ≈ 1.31",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Standard error approximately 1.31"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "numline",
+                    "type": "numberLine",
+                    "x": 90,
+                    "y": 400,
+                    "length": 340,
+                    "min": 44,
+                    "max": 54,
+                    "step": 1,
+                    "labelEvery": 2,
+                    "color": "ink",
+                    "a11y": "Number line from 44 to 54 showing spread of sample means"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spread",
+                    "type": "line",
+                    "x": 262,
+                    "y": 400,
+                    "x2": 288,
+                    "y2": 400,
+                    "color": "orange",
+                    "strokeWidth": 6,
+                    "a11y": "Segment of width about 1.31 centred at 48.6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "result",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "That matters because software repeats this on thousands of rows, and on resamples you could never do by hand.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bigN",
+                    "type": "text",
+                    "x": 400,
+                    "y": 500,
+                    "text": "n = 10 000 → 1000 resamples",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Ten thousand rows and one thousand resamples"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bigN",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This output gives n = 25, s = 10.0 and x-bar = 62.0. Tap the two numbers the standard error formula needs, then compute it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gpanel",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 80,
+                    "width": 320,
+                    "height": 220,
+                    "rx": 10,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Summary output panel"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gN",
+                    "type": "text",
+                    "x": 110,
+                    "y": 130,
+                    "text": "n = 25",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample size 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gX",
+                    "type": "text",
+                    "x": 110,
+                    "y": 185,
+                    "text": "x-bar = 62.0",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample mean 62.0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gS",
+                    "type": "text",
+                    "x": 110,
+                    "y": 240,
+                    "text": "s = 10.0",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample standard deviation 10.0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFormula",
+                    "type": "fraction",
+                    "x": 560,
+                    "y": 150,
+                    "num": "s",
+                    "den": "√n",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Standard error formula s over square root of n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHint",
+                    "type": "text",
+                    "x": 560,
+                    "y": 250,
+                    "text": "SE = ?",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Standard error unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two output values the formula uses, then type the standard error to 2 decimal places.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gN",
+                "gX",
+                "gS"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Standard error (2 d.p.)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gN"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gS"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the formula uses s and n only, so SE = 10.0/√25 = 10.0/5 = 2.00. The mean 62.0 is the centre of the estimate, not part of its spread."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look again at s/√n. Only two of the three numbers appear in it. Pick those two, then divide.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: if s = 6 and n = 9, then √9 = 3 and SE = 6/3 = 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 160,
+                    "num": "6",
+                    "den": "√9",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Six over square root of nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hEq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "√9 = 3",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Square root of nine equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRes",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "6 ÷ 3 = 2",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Six divided by three equals two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "New output: n = 64, s = 12.8, x-bar = 75.4. Use the same formula on these numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1panel",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 80,
+                    "width": 320,
+                    "height": 220,
+                    "rx": 10,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Summary output panel"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1N",
+                    "type": "text",
+                    "x": 110,
+                    "y": 130,
+                    "text": "n = 64",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample size 64"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1X",
+                    "type": "text",
+                    "x": 110,
+                    "y": 185,
+                    "text": "x-bar = 75.4",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample mean 75.4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1S",
+                    "type": "text",
+                    "x": 110,
+                    "y": 240,
+                    "text": "s = 12.8",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample standard deviation 12.8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Frac",
+                    "type": "fraction",
+                    "x": 560,
+                    "y": 150,
+                    "num": "12.8",
+                    "den": "√64",
+                    "size": 40,
+                    "color": "teal",
+                    "a11y": "Twelve point eight over square root of sixty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Q",
+                    "type": "text",
+                    "x": 560,
+                    "y": 250,
+                    "text": "SE = ?",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Standard error unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Compute the standard error of the mean from this output.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Standard error (2 d.p.)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              1.6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: √64 = 8, so SE = 12.8/8 = 1.60. Larger n shrinks the standard error because the denominator grows."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is s divided by n. The formula divides by the square root of n, not by n itself.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12.8,
+                  1e-05
+                ]
+              },
+              "feedback": "That is s unchanged. Dividing by √64 has to make the value smaller than s.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only √n. The standard error is s divided by that value.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find √64 first, then divide s by it.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller case: if s = 15 and n = 25, then √25 = 5 and SE = 15/5 = 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Frac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 160,
+                    "num": "15",
+                    "den": "√25",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Fifteen over square root of twenty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "√25 = 5",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Square root of twenty five equals five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Res",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "15 ÷ 5 = 3",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Fifteen divided by five equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Software reports n = 400 and s = 9.0 for a large survey. Drag the slider to set the sample size you are testing, then compute the standard error for that n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2panel",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 80,
+                    "width": 300,
+                    "height": 160,
+                    "rx": 10,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Summary output panel"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2N",
+                    "type": "text",
+                    "x": 110,
+                    "y": 130,
+                    "text": "n = 400",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample size 400"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2S",
+                    "type": "text",
+                    "x": 110,
+                    "y": 190,
+                    "text": "s = 9.0",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Sample standard deviation 9.0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Frac",
+                    "type": "fraction",
+                    "x": 560,
+                    "y": 140,
+                    "num": "9.0",
+                    "den": "√n",
+                    "size": 40,
+                    "color": "teal",
+                    "a11y": "Nine over square root of n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Bar",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 300,
+                    "width": 40,
+                    "height": 60,
+                    "rx": 4,
+                    "color": "orange",
+                    "fillOpacity": 0.8,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          0.3,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Bar whose width shows the chosen sample size"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2BarLabel",
+                    "type": "text",
+                    "x": 440,
+                    "y": 390,
+                    "text": "chosen n",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Label for chosen sample size bar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to the sample size reported in the output, then type the standard error to 2 decimal places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 100,
+              "max": 900,
+              "step": 100,
+              "x": 400,
+              "y": 435,
+              "label": "Sample size n"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Standard error (2 d.p.)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  400,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.45,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: with n = 400, √400 = 20, so SE = 9.0/20 = 0.45. Quadrupling n from 100 to 400 halves the standard error, because the denominator doubles."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.9,
+                  1e-05
+                ]
+              },
+              "feedback": "That is s divided by 10, which is √100. Check which sample size the output actually reports.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.0225,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided by n. The formula divides by the square root of n.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only √400. The standard error is s divided by that value.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Match the slider to the reported n, then take the square root of that n before dividing.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller case: if s = 8 and n = 16, then √16 = 4 and SE = 8/4 = 2. Going from n = 4 to n = 16 cuts the SE in half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Frac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 150,
+                    "num": "8",
+                    "den": "√16",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Eight over square root of sixteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "√16 = 4",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Square root of sixteen equals four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Res",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "8 ÷ 4 = 2",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Eight divided by four equals two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

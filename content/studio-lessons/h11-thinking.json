@@ -1,0 +1,1718 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-thinking",
+  "title": "Early algebraic thinking: false position and the 'aha' quantity",
+  "meta": {
+    "skillId": "h11-thinking",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Turn a word problem written the Egyptian way into a modern equation and solve it",
+      "Use false position: guess a trial quantity, then scale it to the real answer",
+      "See how reasoning about a 'quantity' before symbols led to modern algebra"
+    ],
+    "summary": "Students read the Rhind-style 'aha' problem, watch a trial quantity of 4 get scaled by false position, then solve two new quantity problems the same way.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 4,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Early algebraic thinking: false position and the 'aha' quantity",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Egyptian scribes wrote problems in words. They called the unknown 'aha', a quantity.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "aha + a quarter of aha = 15",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bar",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 200,
+                    "width": 480,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 236,
+                    "text": "the whole quantity",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 300,
+                    "width": 384,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Lbl",
+                    "type": "text",
+                    "x": 352,
+                    "y": 336,
+                    "text": "quantity",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "rect",
+                    "x": 544,
+                    "y": 300,
+                    "width": 96,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Lbl",
+                    "type": "text",
+                    "x": 592,
+                    "y": 336,
+                    "text": "quarter",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "q2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The scribe picks a convenient trial quantity, here four, and checks what it gives.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "trial: 4 + 1 = 5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 440,
+                    "text": "but we need 15",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "False position compares that trial result with the target and finds the scale factor.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 490,
+                    "text": "15 ÷ 5 = 3",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 530,
+                    "text": "scale the trial by 3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Four times three is twelve. Twelve plus its quarter is fifteen, so the check holds.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 570,
+                    "text": "4 × 3 = 12, and 12 + 3 = 15 ✓",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t6",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the diagram, then solve",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bar shows a quantity split into a whole part and a fractional part. Tap the two parts that make up the total, then work out the quantity.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "aha + a third of aha = 20",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gWhole",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 420,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gWholeLbl",
+                    "type": "text",
+                    "x": 330,
+                    "y": 192,
+                    "text": "the quantity",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gThird",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 150,
+                    "width": 140,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gThirdLbl",
+                    "type": "text",
+                    "x": 610,
+                    "y": 192,
+                    "text": "one third",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTotal",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 260,
+                    "width": 560,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTotalLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 302,
+                    "text": "total = 20",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDecoy",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 350,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDecoyLbl",
+                    "type": "text",
+                    "x": 220,
+                    "y": 376,
+                    "text": "unrelated length",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two parts that add to the total, then enter the quantity.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gWhole",
+                "gThird",
+                "gTotal",
+                "gDecoy"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "The quantity",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gWhole"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gThird"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  15,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The quantity and its third make the total, so four thirds of the quantity is 20 and the quantity is 15. Check: 15 + 5 = 20."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "You picked a piece on its own. Find the two pieces that together build the total of 20.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Suppose a quantity and its half totalled 9. The trial 2 would give 3, and 9 ÷ 3 = 3 scales 2 up to 6.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "quantity + half = 9",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBar",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 180,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBarLbl",
+                    "type": "text",
+                    "x": 350,
+                    "y": 218,
+                    "text": "quantity",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hHalf",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 180,
+                    "width": 150,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hHalfLbl",
+                    "type": "text",
+                    "x": 575,
+                    "y": 218,
+                    "text": "half",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTrial",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "trial 2 gives 2 + 1 = 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hScale",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "scale factor 9 ÷ 3 = 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: quantity and its half",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A Babylonian tablet states: a quantity and its half together make 18. Use false position with a trial quantity of 4 to find the quantity.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "quantity + half of quantity = 18",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBar",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 170,
+                    "width": 360,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBarLbl",
+                    "type": "text",
+                    "x": 320,
+                    "y": 212,
+                    "text": "quantity",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nHalf",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 170,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nHalfLbl",
+                    "type": "text",
+                    "x": 590,
+                    "y": 212,
+                    "text": "half",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nTrial",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "trial 4 gives 4 + 2 = 6",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nTarget",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "target total = 18",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Scale the trial result to the target, then enter the quantity.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "The quantity",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              12,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The trial 4 produced 6, and 18 ÷ 6 = 3, so the quantity is 4 × 3 = 12. Check: 12 + 6 = 18."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the trial result, not the scaled quantity. Compare 6 with the target 18 first.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the scale factor. Apply it to the trial quantity of 4.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "Halving the target ignores the trial. Use the ratio 18 ÷ 6 to scale 4.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find how many times the trial result fits into the target, then multiply the trial quantity by that number.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Suppose a quantity and its half totalled 12. The trial 2 would give 3, and 12 ÷ 3 = 4 scales 2 up to 8.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "quantity + half = 12",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnBar",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 190,
+                    "width": 240,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnBarLbl",
+                    "type": "text",
+                    "x": 340,
+                    "y": 228,
+                    "text": "quantity",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnHalf",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 190,
+                    "width": 120,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnHalfLbl",
+                    "type": "text",
+                    "x": 520,
+                    "y": 228,
+                    "text": "half",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnTrial",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "trial 2 gives 2 + 1 = 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnScale",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "scale factor 12 ÷ 3 = 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: quantity and its quarter, by slider",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An Egyptian problem reads: a quantity and its quarter total 25. Drag the slider to set the trial quantity, then compute the true quantity.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "quantity + quarter of quantity = 25",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 400,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBarLbl",
+                    "type": "text",
+                    "x": 320,
+                    "y": 192,
+                    "text": "trial quantity",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sQuarter",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 150,
+                    "width": 140,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sQuarterLbl",
+                    "type": "text",
+                    "x": 610,
+                    "y": 192,
+                    "text": "quarter",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTrialLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "trial quantity",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTrialVal",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "4",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold",
+                    "bind": {
+                      "text": {
+                        "var": "pick2"
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTrialSum",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "trial + quarter = 5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "bind": {
+                      "text": {
+                        "op": "add",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              0.25,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the trial quantity to 4, then enter the true quantity.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 2,
+              "max": 12,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Trial quantity"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "The quantity",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The trial 4 gives 4 + 1 = 5, and 25 ÷ 5 = 5, so the quantity is 4 × 5 = 20. Check: 20 + 5 = 25."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the trial total. Compare it with the target 25 before scaling.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the target total, not the quantity. Scale the trial quantity instead.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "Halving the target skips the trial. Use the ratio 25 ÷ 5 to scale 4.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the trial total from the board, divide the target by it, then multiply the trial quantity by that factor.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Suppose a quantity and its quarter totalled 10. The trial 4 would give 5, and 10 ÷ 5 = 2 scales 4 up to 8.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "quantity + quarter = 10",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsBar",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 190,
+                    "width": 320,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsBarLbl",
+                    "type": "text",
+                    "x": 360,
+                    "y": 228,
+                    "text": "quantity",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsQuarter",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 190,
+                    "width": 80,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsQuarterLbl",
+                    "type": "text",
+                    "x": 560,
+                    "y": 228,
+                    "text": "quarter",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsTrial",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "trial 4 gives 4 + 1 = 5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsScale",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "scale factor 10 ÷ 5 = 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3276 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c11-arrays",
+  "title": "Arrays, lists and searching",
+  "meta": {
+    "skillId": "c11-arrays",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "c11-data",
+      "c11-control"
+    ],
+    "objectives": [
+      "Index and update elements of a zero-indexed list by position",
+      "Trace a binary search on a sorted list, naming the compared values and the final index"
+    ],
+    "summary": "Students read and modify a zero-indexed list, then trace binary search step by step, comparing middle values and halving the search range.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Arrays, lists and searching",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A list stores values in numbered slots called indices. This list L holds four values. The first slot is index 0.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t0",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "L = [6, 9, 12, 15]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 195,
+                    "text": "6",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 195,
+                    "text": "9",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 195,
+                    "text": "12",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 195,
+                    "text": "15",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 275,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 275,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 275,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 275,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b0",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "To replace index 2, go straight to the third slot and overwrite 12 with 10. The other slots keep their values.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2b",
+                    "type": "text",
+                    "x": 420,
+                    "y": 195,
+                    "text": "10",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Appending adds a new slot at the end, at index 4. The list now holds five values.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "rect",
+                    "x": 640,
+                    "y": 150,
+                    "width": 100,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v4",
+                    "type": "text",
+                    "x": 690,
+                    "y": 195,
+                    "text": "18",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i4",
+                    "type": "text",
+                    "x": 690,
+                    "y": 275,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Searching works differently. Binary search needs a sorted list, so use S with seven values. Check the middle first, which is 19.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 330,
+                    "text": "S = [3, 8, 14, 19, 23, 31, 42]",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m3",
+                    "type": "rect",
+                    "x": 380,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m4",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m5",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m6",
+                    "type": "rect",
+                    "x": 680,
+                    "y": 370,
+                    "width": 60,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w0",
+                    "type": "text",
+                    "x": 125,
+                    "y": 410,
+                    "text": "3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w1",
+                    "type": "text",
+                    "x": 225,
+                    "y": 410,
+                    "text": "8",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w2",
+                    "type": "text",
+                    "x": 325,
+                    "y": 410,
+                    "text": "14",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w3",
+                    "type": "text",
+                    "x": 425,
+                    "y": 410,
+                    "text": "19",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w4",
+                    "type": "text",
+                    "x": 525,
+                    "y": 410,
+                    "text": "23",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w5",
+                    "type": "text",
+                    "x": 625,
+                    "y": 410,
+                    "text": "31",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w6",
+                    "type": "text",
+                    "x": 710,
+                    "y": 410,
+                    "text": "42",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "m3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "19 is too small, so the target must be to the right. Drop the left half and check the middle of what remains, which is 31. Then 31 is too big, so go left and find 23 at index 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 490,
+                    "text": "19 < 23: right half, then 31 > 23: left half",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m5b",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m4b",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 370,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "m5",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "m4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a zero-indexed list A with five values. Two slots are the ones you will touch: index 1 and index 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "A = [4, 7, 10, 13, 16]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 150,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "rect",
+                    "x": 640,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gv0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 195,
+                    "text": "4",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gv1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 195,
+                    "text": "7",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gv2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 195,
+                    "text": "10",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gv3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 195,
+                    "text": "13",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gv4",
+                    "type": "text",
+                    "x": 685,
+                    "y": 195,
+                    "text": "16",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 275,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 275,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 275,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 275,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi4",
+                    "type": "text",
+                    "x": 685,
+                    "y": 275,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gtask",
+                    "type": "text",
+                    "x": 90,
+                    "y": 340,
+                    "text": "Set A[1] = 5, A[3] = 14. New sum?",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the slots at index 1 and index 3, then enter the sum of the updated list.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q0",
+                "q1",
+                "q2",
+                "q3",
+                "q4"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Sum of the new list",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  49,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Index 1 becomes 5 and index 3 becomes 14, so A = [4, 5, 10, 14, 16] and the sum is 4 + 5 + 10 + 14 + 16 = 49."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count the slots from the left starting at 0. Only the two chosen values change.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a shorter list B = [2, 6, 9], index 1 holds 6. Changing B[1] to 4 gives [2, 4, 9], and the sum drops by 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 90,
+                    "y": 120,
+                    "text": "B = [2, 6, 9]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 170,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb1",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 170,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 170,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hv0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 215,
+                    "text": "2",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hv1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 215,
+                    "text": "6",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hv2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 215,
+                    "text": "9",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 295,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 295,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 295,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn",
+                    "type": "text",
+                    "x": 90,
+                    "y": 360,
+                    "text": "B[1] = 4 gives [2, 4, 9]",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a new list P with six values. Only the slot at index 2 changes. The rest of the list stays as it is.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "P = [5, 8, 11, 14, 17, 20]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 150,
+                    "width": 100,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 150,
+                    "width": 100,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 150,
+                    "width": 100,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 150,
+                    "width": 100,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 150,
+                    "width": 100,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p5",
+                    "type": "rect",
+                    "x": 680,
+                    "y": 150,
+                    "width": 60,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pv0",
+                    "type": "text",
+                    "x": 130,
+                    "y": 195,
+                    "text": "5",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pv1",
+                    "type": "text",
+                    "x": 250,
+                    "y": 195,
+                    "text": "8",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pv2",
+                    "type": "text",
+                    "x": 370,
+                    "y": 195,
+                    "text": "11",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pv3",
+                    "type": "text",
+                    "x": 490,
+                    "y": 195,
+                    "text": "14",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pv4",
+                    "type": "text",
+                    "x": 610,
+                    "y": 195,
+                    "text": "17",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pv5",
+                    "type": "text",
+                    "x": 710,
+                    "y": 195,
+                    "text": "20",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pi0",
+                    "type": "text",
+                    "x": 130,
+                    "y": 275,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pi1",
+                    "type": "text",
+                    "x": 250,
+                    "y": 275,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pi2",
+                    "type": "text",
+                    "x": 370,
+                    "y": 275,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pi3",
+                    "type": "text",
+                    "x": 490,
+                    "y": 275,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.53,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pi4",
+                    "type": "text",
+                    "x": 610,
+                    "y": 275,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.67,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pi5",
+                    "type": "text",
+                    "x": 710,
+                    "y": 275,
+                    "text": "5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.81,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptask",
+                    "type": "text",
+                    "x": 90,
+                    "y": 340,
+                    "text": "Set P[2] = 9. New sum?",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Replace the value at index 2 with 9, then enter the sum of the updated list P.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Sum of the new list",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              73,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. P becomes [5, 8, 9, 14, 17, 20], and 5 + 8 + 9 + 14 + 17 + 20 = 73."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  75,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sum of the original list, where index 2 still holds 11. The replacement lowers the total by 2.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  64,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the original total with 11 removed and nothing put back. A replacement keeps the slot, so add 9 in its place.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  62,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the original total minus 13, which subtracts the wrong amount. Only the value 11 leaves the list, and 9 takes its slot.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the six values in order with 9 in the third slot, then add them.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a shorter list C = [3, 6, 10], replacing index 1 with 4 gives [3, 4, 10], and the sum changes by the difference of the two values.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ct",
+                    "type": "text",
+                    "x": 90,
+                    "y": 120,
+                    "text": "C = [3, 6, 10]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cb0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 170,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cb1",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 170,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cb2",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 170,
+                    "width": 120,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cv0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 215,
+                    "text": "3",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cv1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 215,
+                    "text": "6",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cv2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 215,
+                    "text": "10",
+                    "size": 34,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ci0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 295,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ci1",
+                    "type": "text",
+                    "x": 280,
+                    "y": 295,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ci2",
+                    "type": "text",
+                    "x": 420,
+                    "y": 295,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cn",
+                    "type": "text",
+                    "x": 90,
+                    "y": 360,
+                    "text": "C[1] = 4 gives [3, 4, 10]",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This list is sorted, so binary search applies. Seven values, and each comparison uses the middle of the current range.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "T = [2, 5, 9, 12, 18, 25, 30]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "rect",
+                    "x": 380,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s5",
+                    "type": "rect",
+                    "x": 580,
+                    "y": 150,
+                    "width": 90,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s6",
+                    "type": "rect",
+                    "x": 680,
+                    "y": 150,
+                    "width": 60,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv0",
+                    "type": "text",
+                    "x": 125,
+                    "y": 195,
+                    "text": "2",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv1",
+                    "type": "text",
+                    "x": 225,
+                    "y": 195,
+                    "text": "5",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv2",
+                    "type": "text",
+                    "x": 325,
+                    "y": 195,
+                    "text": "9",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv3",
+                    "type": "text",
+                    "x": 425,
+                    "y": 195,
+                    "text": "12",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv4",
+                    "type": "text",
+                    "x": 525,
+                    "y": 195,
+                    "text": "18",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv5",
+                    "type": "text",
+                    "x": 625,
+                    "y": 195,
+                    "text": "25",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sv6",
+                    "type": "text",
+                    "x": 710,
+                    "y": 195,
+                    "text": "30",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si0",
+                    "type": "text",
+                    "x": 125,
+                    "y": 275,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si1",
+                    "type": "text",
+                    "x": 225,
+                    "y": 275,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.53,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si2",
+                    "type": "text",
+                    "x": 325,
+                    "y": 275,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.67,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si3",
+                    "type": "text",
+                    "x": 425,
+                    "y": 275,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.81,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si4",
+                    "type": "text",
+                    "x": 525,
+                    "y": 275,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.95,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si5",
+                    "type": "text",
+                    "x": 625,
+                    "y": 275,
+                    "text": "5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 3.09,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "si6",
+                    "type": "text",
+                    "x": 710,
+                    "y": 275,
+                    "text": "6",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 3.23,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "stask",
+                    "type": "text",
+                    "x": 90,
+                    "y": 340,
+                    "text": "Search for 25. Lower middle if even.",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Trace binary search for the target 25 in T and enter the index where it is found.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Index where 25 is found",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The middle of 0 to 6 is index 3, holding 12, which is too small. The range becomes 4 to 6, whose lower middle is index 5, holding 25. So 25 is found at index 5."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "Index 6 holds 30. That is the last slot, not the position of 25.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "Index 4 holds 18. After comparing 12 you move right, but the middle of the remaining range is further along.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "Index 3 holds 12, which is only the first value compared. The search continues because 12 is smaller than 25.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Compare with the middle value first, then keep only the half that can still contain 25.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In the shorter sorted list [1, 4, 7, 10, 13], the middle is index 2 holding 7. A target larger than 7 must lie in the right half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ut",
+                    "type": "text",
+                    "x": 90,
+                    "y": 120,
+                    "text": "U = [1, 4, 7, 10, 13]",
+                    "size": 30,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ub0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 170,
+                    "width": 110,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ub1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 170,
+                    "width": 110,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ub2",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 170,
+                    "width": 110,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ub3",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 170,
+                    "width": 110,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ub4",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 170,
+                    "width": 110,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "uv0",
+                    "type": "text",
+                    "x": 135,
+                    "y": 215,
+                    "text": "1",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "uv1",
+                    "type": "text",
+                    "x": 255,
+                    "y": 215,
+                    "text": "4",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "uv2",
+                    "type": "text",
+                    "x": 375,
+                    "y": 215,
+                    "text": "7",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "uv3",
+                    "type": "text",
+                    "x": 495,
+                    "y": 215,
+                    "text": "10",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "uv4",
+                    "type": "text",
+                    "x": 615,
+                    "y": 215,
+                    "text": "13",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ui0",
+                    "type": "text",
+                    "x": 135,
+                    "y": 295,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ui1",
+                    "type": "text",
+                    "x": 255,
+                    "y": 295,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ui2",
+                    "type": "text",
+                    "x": 375,
+                    "y": 295,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ui3",
+                    "type": "text",
+                    "x": 495,
+                    "y": 295,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ui4",
+                    "type": "text",
+                    "x": 615,
+                    "y": 295,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "un",
+                    "type": "text",
+                    "x": 90,
+                    "y": 360,
+                    "text": "Middle is index 2. Larger goes right.",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-onesided",
+  "title": "Left and right limits",
+  "meta": {
+    "skillId": "cal12-onesided",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-functions"
+    ],
+    "objectives": [
+      "Evaluate one-sided limits from a graph or piecewise rule and decide whether the two-sided limit exists."
+    ],
+    "summary": "Read left and right limits off a graph, compute them from a piecewise rule, and conclude when a two-sided limit fails to exist.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Left and right limits",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the graph of f(x) = |x|/x. To the left of zero the graph sits at height negative one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "leftRay",
+                    "type": "line",
+                    "x": 120,
+                    "y": 220,
+                    "x2": 320,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightRay",
+                    "type": "line",
+                    "x": 320,
+                    "y": 220,
+                    "x2": 520,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "holeL",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 6,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "holeR",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labL",
+                    "type": "text",
+                    "x": 150,
+                    "y": 200,
+                    "text": "y = -1",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labR",
+                    "type": "text",
+                    "x": 430,
+                    "y": 200,
+                    "text": "y = 1",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labZero",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "x = 0",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "leftRay",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Approaching zero from the left, the heights stay at negative one, so the left limit is negative one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrowL",
+                    "type": "line",
+                    "x": 180,
+                    "y": 250,
+                    "x2": 300,
+                    "y2": 250,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "noteL",
+                    "type": "text",
+                    "x": 150,
+                    "y": 285,
+                    "text": "x to 0 from below",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "leftRay",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Approaching from the right, the heights stay at positive one, so the right limit is positive one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrowR",
+                    "type": "line",
+                    "x": 460,
+                    "y": 250,
+                    "x2": 340,
+                    "y2": 250,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "noteR",
+                    "type": "text",
+                    "x": 400,
+                    "y": 285,
+                    "text": "x to 0 from above",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rightRay",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The two one-sided limits disagree, so the two-sided limit at zero does not exist.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "verdict",
+                    "type": "text",
+                    "x": 400,
+                    "y": 470,
+                    "text": "-1 is not 1: no limit",
+                    "size": 24,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "holeL",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "holeR",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read both sides",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph jumps at x = 2. The left branch rises to height 3, and the right branch starts at height 3, then falls. Tap the two branch pieces that show the approach from each side, then give the left limit.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "branchL",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 253,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "branchR",
+                    "type": "line",
+                    "x": 253,
+                    "y": 220,
+                    "x2": 453,
+                    "y2": 320,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dotL",
+                    "type": "circle",
+                    "x": 253,
+                    "y": 220,
+                    "r": 6,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dotR",
+                    "type": "circle",
+                    "x": 253,
+                    "y": 220,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "markTwo",
+                    "type": "text",
+                    "x": 253,
+                    "y": 400,
+                    "text": "x = 2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "markThree",
+                    "type": "text",
+                    "x": 100,
+                    "y": 220,
+                    "text": "3",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the left branch and the right branch, then type the left limit value.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "branchL",
+                "branchR",
+                "dotL",
+                "dotR"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Left limit",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "branchL"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "branchR"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The left branch climbs to height 3 as x approaches 2 from below, so the left limit is 3. The right branch also starts at 3, so the two-sided limit here is 3 too."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "You need exactly the two branch segments, one on each side of x = 2. The small dots mark the shared height, not the approach.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a similar graph, a branch ending at height 4 as x nears 1 from below gives left limit 4. Read the height the left branch approaches.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 90,
+                    "width": 360,
+                    "height": 260,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbranch",
+                    "type": "line",
+                    "x": 140,
+                    "y": 350,
+                    "x2": 200,
+                    "y2": 177,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hdot",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 177,
+                    "r": 6,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmark",
+                    "type": "text",
+                    "x": 200,
+                    "y": 380,
+                    "text": "x = 1",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "left branch ends at 4",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: piecewise rule",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now work from the rule alone. For x below 2 the rule is x + 1, and for x at least 2 the rule is 5 - x. Use the branch that applies when x is just under 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ruleTop",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "f(x) = x + 1, x < 2",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ruleBot",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "f(x) = 5 - x, x >= 2",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax3",
+                    "type": "axes",
+                    "x": 160,
+                    "y": 200,
+                    "width": 320,
+                    "height": 180,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 4,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segL",
+                    "type": "line",
+                    "x": 160,
+                    "y": 380,
+                    "x2": 320,
+                    "y2": 290,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segR",
+                    "type": "line",
+                    "x": 320,
+                    "y": 290,
+                    "x2": 480,
+                    "y2": 380,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "markTwoB",
+                    "type": "text",
+                    "x": 320,
+                    "y": 405,
+                    "text": "x = 2",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the limit of f as x approaches 2 from the left.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Left limit",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              3,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. For x just below 2 the rule is x + 1, and x + 1 approaches 3, so the left limit is 3. The right branch 5 - x also approaches 3, so the two-sided limit exists and equals 3."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of 5 - x at x = 4, not the height approached near x = 2. Use the branch that applies just below 2.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "You used the x-value instead of the height. Substitute x near 2 into x + 1 and read the output.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the constant in 5 - x, not a limit. Evaluate the left branch x + 1 as x nears 2.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Decide which formula applies when x is slightly less than 2, then substitute a value just below 2.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a similar rule g(x) = x + 4 when x < 1, the left limit at 1 comes from substituting x just below 1 into x + 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hrule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "g(x) = x + 4, x < 1",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax2",
+                    "type": "axes",
+                    "x": 180,
+                    "y": 200,
+                    "width": 300,
+                    "height": 180,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hseg",
+                    "type": "line",
+                    "x": 180,
+                    "y": 380,
+                    "x2": 280,
+                    "y2": 320,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmark2",
+                    "type": "text",
+                    "x": 280,
+                    "y": 405,
+                    "text": "x = 1",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: does the limit exist?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph has a break at x = 1. The left branch ends at height 2 and the right branch begins at height 4. Compare the two one-sided heights.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax4",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 80,
+                    "width": 360,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "brL",
+                    "type": "line",
+                    "x": 140,
+                    "y": 360,
+                    "x2": 200,
+                    "y2": 267,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "brR",
+                    "type": "line",
+                    "x": 200,
+                    "y": 173,
+                    "x2": 500,
+                    "y2": 267,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "endL",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 267,
+                    "r": 6,
+                    "color": "teal",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "endR",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 173,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "markOne",
+                    "type": "text",
+                    "x": 200,
+                    "y": 390,
+                    "text": "x = 1",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labTwo",
+                    "type": "text",
+                    "x": 120,
+                    "y": 267,
+                    "text": "2",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labFour",
+                    "type": "text",
+                    "x": 120,
+                    "y": 173,
+                    "text": "4",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the limit of f as x approaches 1 from the left.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Left limit",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The left branch settles at height 2, so the left limit is 2. The right limit is 4, and since 2 is not 4, the two-sided limit at x = 1 does not exist."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the height the right branch approaches. Approaching from the left means following the teal branch.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the x-value where the break occurs, not a height. Read the y-value the left branch approaches.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "Averaging the two heights is not a limit. A limit records the single height approached from one side.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Follow the teal branch toward x = 1 and read the height it approaches, not the height of the other branch.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a similar graph, if the left branch approaches height 5 and the right branch approaches height 1, the left limit is 5 and the two-sided limit fails.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax3",
+                    "type": "axes",
+                    "x": 160,
+                    "y": 90,
+                    "width": 320,
+                    "height": 260,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbrL",
+                    "type": "line",
+                    "x": 160,
+                    "y": 350,
+                    "x2": 220,
+                    "y2": 133,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbrR",
+                    "type": "line",
+                    "x": 220,
+                    "y": 307,
+                    "x2": 480,
+                    "y2": 350,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "left: 5, right: 1",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

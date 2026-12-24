@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f11-inequalities",
+  "title": "Graph linear inequalities",
+  "meta": {
+    "skillId": "f11-inequalities",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "fmp10-linear",
+      "2-equality"
+    ],
+    "objectives": [
+      "Test a point in a linear inequality to choose the correct shaded half-plane, and use a budget inequality to compute a cost and a maximum count."
+    ],
+    "summary": "Test points against y > -2x + 4, read a dashed boundary with shading above, then apply 4x + 2y <= 40 to find a cost and a maximum number of pens.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Graph linear inequalities",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with the boundary line y equals -2x plus 4. It goes through (0,4) and (2,0).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Axes from 0 to 4 across and 0 to 6 up."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bnd",
+                    "type": "line",
+                    "x": 120,
+                    "y": 160,
+                    "x2": 320,
+                    "y2": 360,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed boundary line through (0,4) and (2,0)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p04",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 160,
+                    "r": 5,
+                    "color": "ink",
+                    "a11y": "Point (0,4) on the boundary."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p20",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 360,
+                    "r": 5,
+                    "color": "ink",
+                    "a11y": "Point (2,0) on the boundary."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l04",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "(0,4)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label (0,4)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l20",
+                    "type": "text",
+                    "x": 340,
+                    "y": 372,
+                    "text": "(2,0)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label (2,0)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bnd",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The inequality is y greater than -2x plus 4. There is no or equal, so the boundary stays dashed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "y > -2x + 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "The inequality y is greater than minus two x plus four."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 428,
+                    "text": "strict: dashed line",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Strict inequality means a dashed boundary."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bnd",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Test the point (1,4). Negative two times one plus four is two. Four is greater than two, so the point works.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 160,
+                    "r": 7,
+                    "color": "teal",
+                    "a11y": "Test point (1,4)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lpt",
+                    "type": "text",
+                    "x": 240,
+                    "y": 150,
+                    "text": "(1,4)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Label (1,4)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pt",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The test point works, so shade the whole half-plane above the dashed line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "reg",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 160,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -100
+                      ],
+                      [
+                        400,
+                        -100
+                      ],
+                      [
+                        400,
+                        200
+                      ],
+                      [
+                        200,
+                        200
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 0,
+                    "a11y": "Shaded region above the dashed boundary."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lreg",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "shade above",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label shade above."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "reg",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is y > -2x + 4 with its dashed boundary. Three points are marked. Tap the one point that satisfies the inequality.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Axes from 0 to 4 across and 0 to 6 up."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bnd",
+                    "type": "line",
+                    "x": 120,
+                    "y": 160,
+                    "x2": 320,
+                    "y2": 360,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed boundary line through (0,4) and (2,0)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gA",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 160,
+                    "r": 9,
+                    "color": "teal",
+                    "a11y": "Point A at (1,4)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 260,
+                    "r": 9,
+                    "color": "orange",
+                    "a11y": "Point B at (1,2)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gC",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 360,
+                    "r": 9,
+                    "color": "red",
+                    "a11y": "Point C at (1,0)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lA",
+                    "type": "text",
+                    "x": 240,
+                    "y": 150,
+                    "text": "A (1,4)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Label A at (1,4)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lB",
+                    "type": "text",
+                    "x": 240,
+                    "y": 250,
+                    "text": "B (1,2)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Label B at (1,2)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lC",
+                    "type": "text",
+                    "x": 240,
+                    "y": 350,
+                    "text": "C (1,0)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "red",
+                    "a11y": "Label C at (1,0)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the one labeled point that satisfies y > -2x + 4.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gA",
+                "gB",
+                "gC"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "gA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. At (1,4) the right side is 2, and 4 is greater than 2, so the point sits in the shaded half-plane above the dashed line."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Put the point's coordinates into the right side and compare with its y-value. A point on the dashed line does not count, because the inequality is strict.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Pick the point that sits clearly above the dashed line, then check that its y-value is bigger than the value the expression gives.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "line",
+                    "x": 220,
+                    "y": 100,
+                    "x2": 520,
+                    "y2": 350,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hup",
+                    "type": "text",
+                    "x": 460,
+                    "y": 120,
+                    "text": "above the line",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hdown",
+                    "type": "text",
+                    "x": 200,
+                    "y": 350,
+                    "text": "below the line",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Budget cost",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A club buys notebooks at four dollars each and pens at two dollars each, spending at most forty dollars. The rule is 4x + 2y is at most 40.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "4x + 2y <= 40",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Four x plus two y is at most forty."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hx",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "x = notebooks, $4 each",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "x is notebooks at four dollars each."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hy",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "y = pens, $2 each",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "y is pens at two dollars each."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "x = 4 notebooks, y = 7 pens",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Four notebooks and seven pens."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ask2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "total cost in dollars?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Find the total cost in dollars."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Substitute x = 4 and y = 7 into 4x + 2y and enter the total cost in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Total cost ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              30,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Four notebooks cost sixteen dollars and seven pens cost fourteen dollars. The total is thirty dollars, within the forty-dollar limit."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  56,
+                  1e-05
+                ]
+              },
+              "feedback": "That charges the pens at the notebook price. Each pen costs two dollars, not four, so multiply the pen count by two.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  28,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses the old forty-dollar budget numbers. Here the counts are four notebooks and seven pens, so substitute those values.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  11,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds the counts instead of the costs. Multiply each count by its own price first, then add.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Work out the notebook cost and the pen cost separately, then add the two amounts.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Handle the two item types one at a time. Price times count for notebooks, then price times count for pens, then combine.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "notebooks: price x count",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Notebook cost is price times count."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "pens: price x count",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Pen cost is price times count."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "then add the two costs",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Then add the two costs."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Most pens",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same club, same rule 4x + 2y is at most 40. This time they buy six notebooks. The shaded triangle shows every affordable pair.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 20,
+                    "xStep": 2,
+                    "yStep": 4,
+                    "xLabel": "notebooks",
+                    "yLabel": "pens",
+                    "color": "muted",
+                    "a11y": "Axes: notebooks 0 to 10 across, pens 0 to 20 up."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 360,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        400,
+                        0
+                      ],
+                      [
+                        0,
+                        -300
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 0,
+                    "a11y": "Shaded feasible triangle on or below the solid boundary."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bnd",
+                    "type": "line",
+                    "x": 120,
+                    "y": 60,
+                    "x2": 520,
+                    "y2": 360,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Solid boundary line through (10,0) and (0,20)."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p6",
+                    "type": "line",
+                    "x": 360,
+                    "y": 60,
+                    "x2": 360,
+                    "y2": 360,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical guide at six notebooks."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l6",
+                    "type": "text",
+                    "x": 360,
+                    "y": 385,
+                    "text": "6 notebooks",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Label six notebooks."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lrule",
+                    "type": "text",
+                    "x": 680,
+                    "y": 40,
+                    "text": "4x + 2y <= 40",
+                    "size": 22,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "Four x plus two y is at most forty."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "With x = 6 notebooks, find the largest whole number of pens y that keeps 4x + 2y at most 40. Enter that number of pens.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Most pens",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Six notebooks cost twenty-four dollars, leaving sixteen dollars. Sixteen dollars buys eight pens, which lands exactly on the solid boundary."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the pen intercept when no notebooks are bought. The notebooks already use part of the budget, so fewer pens fit.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That splits the budget evenly. The notebooks are already paid for, so the leftover money alone decides the pens.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  16,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the money left over in dollars. Each pen costs two dollars, so divide that remainder by the pen price.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Subtract the notebook cost from the budget, then see how many pens the remainder can buy.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Find the money the notebooks use up first, then ask how many pens the leftover money can cover at the pen price.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "budget minus notebook cost",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Budget minus notebook cost."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "leftover divided by pen price",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Leftover money divided by pen price."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "keep the whole number",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Keep the whole number of pens."
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

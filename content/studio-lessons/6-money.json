@@ -1,0 +1,1834 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-6-money",
+  "title": "Budgeting and consumer math: plan a $50 budget and compare unit prices",
+  "meta": {
+    "skillId": "6-money",
+    "gradeBand": "Grade 6",
+    "prerequisites": [
+      "5-money"
+    ],
+    "objectives": [
+      "Subtract planned expenses from a total budget to find the amount left for savings",
+      "Compare two package prices by computing cost per item and choose the better buy"
+    ],
+    "summary": "Students plan a $50 budget by subtracting three expenses, then compare two pencil packs by cost per pencil. Guided work uses a bar model; transfer tasks use a slider budget and a new unit-price comparison.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "pick1": 2,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Budgeting and consumer math: plan a $50 budget and compare unit prices",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a $50 budget drawn as one long bar. The whole bar is the money you have.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barTotal",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 620,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "Total budget bar of 50 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barTotalLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "Total: $50",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Total budget 50 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "barTotal",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "First, set aside $18 for a book. That piece comes off the left end of the bar.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segBook",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 223,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Book segment 18 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segBookLabel",
+                    "type": "text",
+                    "x": 201,
+                    "y": 150,
+                    "text": "Book $18",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Book 18 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segBook",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Next, $12 for lunch sits right beside the book.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segLunch",
+                    "type": "rect",
+                    "x": 313,
+                    "y": 110,
+                    "width": 149,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Lunch segment 12 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segLunchLabel",
+                    "type": "text",
+                    "x": 387,
+                    "y": 150,
+                    "text": "Lunch $12",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Lunch 12 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segLunch",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Then $8 for transit. That uses up three pieces.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segTransit",
+                    "type": "rect",
+                    "x": 462,
+                    "y": 110,
+                    "width": 99,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Transit segment 8 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segTransitLabel",
+                    "type": "text",
+                    "x": 511,
+                    "y": 150,
+                    "text": "Transit $8",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Transit 8 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segTransit",
+                  "color": "muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The empty piece on the right is what is left. Eighteen plus twelve plus eight is thirty-eight. Fifty minus thirty-eight leaves twelve dollars for savings.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segSave",
+                    "type": "rect",
+                    "x": 561,
+                    "y": 110,
+                    "width": 149,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Savings segment 12 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segSaveLabel",
+                    "type": "text",
+                    "x": 635,
+                    "y": 150,
+                    "text": "Savings $12",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Savings 12 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqLine",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "50 - 18 - 12 - 8 = 12",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Fifty minus eighteen minus twelve minus eight equals twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segSave",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: which pieces are spending?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This bar is a $60 budget. Two solid pieces are money already spent. The dashed piece is what is left. Tap the two spent pieces, then type how many dollars are left for savings.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBar",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 100,
+                    "width": 620,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3,
+                    "a11y": "Total budget bar of 60 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBarLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Budget: $60",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Budget 60 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSnack",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 100,
+                    "width": 207,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Snack segment 20 dollars, money spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSnackLabel",
+                    "type": "text",
+                    "x": 193,
+                    "y": 145,
+                    "text": "Snack $20",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Snack 20 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTicket",
+                    "type": "rect",
+                    "x": 297,
+                    "y": 100,
+                    "width": 155,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Ticket segment 15 dollars, money spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTicketLabel",
+                    "type": "text",
+                    "x": 374,
+                    "y": 145,
+                    "text": "Ticket $15",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Ticket 15 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSave",
+                    "type": "rect",
+                    "x": 452,
+                    "y": 100,
+                    "width": 258,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Empty dashed savings segment, not yet spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSaveLabel",
+                    "type": "text",
+                    "x": 581,
+                    "y": 145,
+                    "text": "Savings ?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "muted",
+                    "a11y": "Savings unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gKey",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "solid = spent, dashed = left",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Solid pieces are spent, dashed piece is left over"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two solid pieces that are money already spent, then type how many dollars are left for savings.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gSnack",
+                "gTicket",
+                "gSave"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Left for savings ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gSnack"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gTicket"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  25,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes, the snack and the ticket are the spent pieces. 60 - 20 - 15 = 25, so $25 is left for savings."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "You picked a piece that is not spent. Choose the two solid pieces that are already used up, not the empty dashed piece, then subtract their total from 60.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a $40 budget, a $10 snack and a $5 ticket are spent. Add those two first, then take the total away from 40.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 480,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3,
+                    "a11y": "Hint budget bar of 40 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBarLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 130,
+                    "text": "Budget: $40",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Budget 40 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSnack",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 120,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Hint snack 10 dollars, spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSnackLabel",
+                    "type": "text",
+                    "x": 180,
+                    "y": 180,
+                    "text": "Snack $10",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Snack 10 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTicket",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 140,
+                    "width": 60,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Hint ticket 5 dollars, spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTicketLabel",
+                    "type": "text",
+                    "x": 270,
+                    "y": 180,
+                    "text": "$5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Ticket 5 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRest",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 140,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Hint remaining piece, dashed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRestLabel",
+                    "type": "text",
+                    "x": 450,
+                    "y": 180,
+                    "text": "Left over",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "muted",
+                    "a11y": "Left over piece"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer 1: slide the savings bar",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "You have $48. A game costs $16 and a snack costs $9. The spent pieces are already drawn. Slide the savings bar so its right edge lands on the end of the budget bar, then type the dollars saved.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Bar",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 620,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3,
+                    "a11y": "Budget bar of 48 dollars, 620 pixels wide"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1BarLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Budget: $48",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Budget 48 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Game",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 110,
+                    "width": 207,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Game segment 16 dollars, spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1GameLabel",
+                    "type": "text",
+                    "x": 193,
+                    "y": 155,
+                    "text": "Game $16",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Game 16 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Snack",
+                    "type": "rect",
+                    "x": 297,
+                    "y": 110,
+                    "width": 116,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Snack segment 9 dollars, spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1SnackLabel",
+                    "type": "text",
+                    "x": 355,
+                    "y": 155,
+                    "text": "Snack $9",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Snack 9 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Save",
+                    "type": "rect",
+                    "x": 413,
+                    "y": 110,
+                    "width": 13,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "Savings bar controlled by slider, 13 pixels per dollar",
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          13,
+                          {
+                            "var": "pick1"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1SaveLabel",
+                    "type": "text",
+                    "x": 419,
+                    "y": 155,
+                    "text": "Save",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Savings label",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          413,
+                          {
+                            "op": "mul",
+                            "args": [
+                              6.5,
+                              {
+                                "var": "pick1"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Scale",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Bar scale: 13 px = $1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "The bar scale is thirteen pixels per dollar"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Slide the savings bar until its right edge reaches the end of the $48 bar, then type the number of dollars saved.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide1",
+              "variable": "pick1",
+              "min": 1,
+              "max": 30,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Dollars saved"
+            },
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Dollars saved",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick1"
+                  },
+                  23,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  23,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 16 + 9 = 25 spent, and 48 - 25 = 23. So $23 can be saved, and the bar fills the gap exactly."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the amount spent, not the amount saved. Take the spending away from the whole budget.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  32,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted only one expense. Both the game and the snack come out of the budget.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  48,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the whole budget. Savings is only the part left after both purchases.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add the two prices first, then subtract that total from the whole budget. Check that the red bar reaches the end of the budget bar.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With a $30 budget and a $12 item, first find the total spent, then take it away from 30. Use the same two steps here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Bar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 480,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3,
+                    "a11y": "Hint budget bar of 30 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2BarLabel",
+                    "type": "text",
+                    "x": 360,
+                    "y": 130,
+                    "text": "Budget: $30",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Budget 30 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Item",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 192,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 4,
+                    "a11y": "Hint item 12 dollars, spent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2ItemLabel",
+                    "type": "text",
+                    "x": 216,
+                    "y": 180,
+                    "text": "Item $12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Item 12 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Rest",
+                    "type": "rect",
+                    "x": 312,
+                    "y": 140,
+                    "width": 288,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Hint remaining piece, dashed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2RestLabel",
+                    "type": "text",
+                    "x": 456,
+                    "y": 180,
+                    "text": "Left over",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "muted",
+                    "a11y": "Left over piece"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer 2: better buy per pencil",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Pack A has 4 pencils for $2.00. Pack B has 10 pencils for $4.00. Work out the cost of one pencil in each pack, then type the cost per pencil of the cheaper pack in cents.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packA",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 110,
+                    "width": 240,
+                    "height": 150,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Pack A box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packALabel",
+                    "type": "text",
+                    "x": 230,
+                    "y": 95,
+                    "text": "Pack A",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Pack A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packAText",
+                    "type": "text",
+                    "x": 230,
+                    "y": 175,
+                    "text": "4 pencils",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Four pencils"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packAPrice",
+                    "type": "text",
+                    "x": 230,
+                    "y": 220,
+                    "text": "$2.00",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Two dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packB",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 110,
+                    "width": 240,
+                    "height": 150,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Pack B box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packBLabel",
+                    "type": "text",
+                    "x": 570,
+                    "y": 95,
+                    "text": "Pack B",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Pack B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packBText",
+                    "type": "text",
+                    "x": 570,
+                    "y": 175,
+                    "text": "10 pencils",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Ten pencils"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "packBPrice",
+                    "type": "text",
+                    "x": 570,
+                    "y": 220,
+                    "text": "$4.00",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Four dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "unitHint",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "cost per pencil = price / pencils",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Cost per pencil equals price divided by number of pencils"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the cost of one pencil in each pack, then type the cost per pencil of the cheaper pack in cents.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Cost per pencil of the cheaper pack (cents)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              40,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: Pack A is 200 / 4 = 50 cents each, and Pack B is 400 / 10 = 40 cents each. Pack B is the better buy at 40 cents."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "That is Pack A's unit price. Work out Pack B's unit price too before you choose the cheaper pack.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  400,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the whole price of Pack B, not the price of one pencil. Divide by the number of pencils.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the number of pencils in Pack B, not a price. Divide the price in cents by the pencil count.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Divide each pack's price in cents by its number of pencils, then compare the two results.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a pack of 5 pencils for $1.50. Divide 150 cents by 5 to get the price of one pencil, then do the same for both packs here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Box",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 130,
+                    "width": 400,
+                    "height": 140,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Hint pack box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Label",
+                    "type": "text",
+                    "x": 400,
+                    "y": 115,
+                    "text": "Hint pack",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Hint pack"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Count",
+                    "type": "text",
+                    "x": 400,
+                    "y": 185,
+                    "text": "5 pencils",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Five pencils"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Price",
+                    "type": "text",
+                    "x": 400,
+                    "y": 235,
+                    "text": "$1.50",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "One dollar fifty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "price / pencils",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Price divided by pencils"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

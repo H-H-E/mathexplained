@@ -1,0 +1,1827 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f12-money",
+  "title": "Financial planning: compounding, budget shares, and savings targets",
+  "meta": {
+    "skillId": "f12-money",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "f11-money"
+    ],
+    "objectives": [
+      "Compute the amount owed on a loan under annual compound interest",
+      "Express a budget line item as a percent of take-home pay",
+      "Find the deposit that grows to a savings target at a given rate"
+    ],
+    "summary": "Compound growth A = P(1+i)^n, budget shares as percents of take-home pay, and solving backwards for the deposit that grows to a savings target.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 4000,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Financial planning: compounding, budget shares, and savings targets",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A loan of 25000 dollars at 6 percent compounded annually grows by a factor of 1.06 each year.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Loan: $25 000 at 6%/yr",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_bar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 110,
+                    "width": 680,
+                    "height": 24,
+                    "rx": 6,
+                    "fill": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y0",
+                    "type": "text",
+                    "x": 60,
+                    "y": 170,
+                    "text": "Year 0: $25 000.00",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y1",
+                    "type": "text",
+                    "x": 60,
+                    "y": 215,
+                    "text": "Year 1: $26 500.00",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 260,
+                    "text": "Year 2: $28 090.00",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_factor",
+                    "type": "text",
+                    "x": 430,
+                    "y": 170,
+                    "text": "Each year x 1.06",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_y1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Interest is charged on interest, so the balance is 25000 times 1.06 to the fourth power.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y3",
+                    "type": "text",
+                    "x": 60,
+                    "y": 305,
+                    "text": "Year 3: $29 775.40",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_y4",
+                    "type": "text",
+                    "x": 60,
+                    "y": 350,
+                    "text": "Year 4: $31 561.92",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_formula",
+                    "type": "text",
+                    "x": 430,
+                    "y": 215,
+                    "text": "A = P(1+i)^n",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_y4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a budget. Take-home pay is 3200 dollars and rent is 1150 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_pay",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 680,
+                    "height": 40,
+                    "rx": 6,
+                    "fill": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_rent",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 244,
+                    "height": 40,
+                    "rx": 6,
+                    "fill": "teal",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_paylab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 195,
+                    "text": "Take-home: $3200",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_rentlab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 245,
+                    "text": "Rent: $1150",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_rent",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Rent is 1150 divided by 3200, about 35.9 percent of pay.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_share",
+                    "type": "text",
+                    "x": 60,
+                    "y": 305,
+                    "text": "1150 / 3200 = 35.9%",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_rule",
+                    "type": "text",
+                    "x": 60,
+                    "y": 350,
+                    "text": "Share = part / whole",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_share",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Planning runs the same math backwards. A target, a rate, and a time give the deposit.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_goal",
+                    "type": "text",
+                    "x": 60,
+                    "y": 120,
+                    "text": "Target $6000 in 2 years",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_rate",
+                    "type": "text",
+                    "x": 60,
+                    "y": 170,
+                    "text": "Rate 3% per year",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dep",
+                    "type": "text",
+                    "x": 60,
+                    "y": 220,
+                    "text": "Deposit = target / (1.03)^2",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dep2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 270,
+                    "text": "= 6000 / 1.0609",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dep3",
+                    "type": "text",
+                    "x": 60,
+                    "y": 320,
+                    "text": "= $5655.58",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_dep3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: pick the compound balances",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Three balances are shown for a 2000 dollar deposit at 5 percent per year. Tap exactly the two cards that show compound growth, then enter the year 3 balance.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Deposit $2000 at 5%/yr",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_a",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.9,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_at",
+                    "type": "text",
+                    "x": 80,
+                    "y": 150,
+                    "text": "Year 1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_av",
+                    "type": "text",
+                    "x": 80,
+                    "y": 185,
+                    "text": "$2100.00",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_b",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 120,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.9,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_bt",
+                    "type": "text",
+                    "x": 320,
+                    "y": 150,
+                    "text": "Year 2",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_bv",
+                    "type": "text",
+                    "x": 320,
+                    "y": 185,
+                    "text": "$2205.00",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 120,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "fill": "paper",
+                    "fillOpacity": 0.9,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ct",
+                    "type": "text",
+                    "x": 560,
+                    "y": 150,
+                    "text": "Year 2 (simple)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_cv",
+                    "type": "text",
+                    "x": 560,
+                    "y": 185,
+                    "text": "$2200.00",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 260,
+                    "text": "Growth factor 1.05",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 305,
+                    "text": "Year 3 = 2000(1.05)^3",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly two cards: the ones that use compound growth. Then enter the year 3 balance in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_a",
+                "g_b",
+                "g_c"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Year 3 balance ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2315.25,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 2000(1.05) = 2100 and 2100(1.05) = 2205 compound, while 2200 adds only 100 each year. Year 3 is 2000(1.05)^3 = 2315.25."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compound growth multiplies the previous balance by 1.05, so interest is earned on earlier interest too. Select exactly two cards, then enter the year 3 balance.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a 1000 dollar deposit at 10 percent, year 1 is 1100 and year 2 is 1210, not 1200.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "$1000 at 10% per year",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_1",
+                    "type": "text",
+                    "x": 60,
+                    "y": 150,
+                    "text": "Year 1: 1000 x 1.10",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 200,
+                    "text": "Year 2: 1100 x 1.10",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_3",
+                    "type": "text",
+                    "x": 60,
+                    "y": 250,
+                    "text": "Simple: 1000 + 100 + 100",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_4",
+                    "type": "text",
+                    "x": 60,
+                    "y": 320,
+                    "text": "Compare the two year 2 values",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: rent share of pay",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Monthly take-home pay is 2800 dollars and rent is 980 dollars. The bar shows pay as the whole.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Pay $2800, rent $980",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_bar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 680,
+                    "height": 50,
+                    "rx": 8,
+                    "fill": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_rent",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 238,
+                    "height": 50,
+                    "rx": 8,
+                    "fill": "teal",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_lab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 210,
+                    "text": "Rent share = 980 / 2800",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_lab2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 260,
+                    "text": "Answer as a percent",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter rent as a percent of take-home pay.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Rent as % of pay",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              35,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "980 / 2800 = 0.35, so rent takes 35 percent of pay, leaving 65 percent for everything else."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  28.57,
+                  1e-05
+                ]
+              },
+              "feedback": "That divides pay by rent. The share of pay is part divided by whole: rent over pay.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2.86,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the decimal place: 980 out of 2800 is a bit more than a third, not a few percent.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the rent over the pay, divide, then multiply by 100.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If pay were 2000 and rent 500, the share would be 500 over 2000, which is one quarter.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_bar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 680,
+                    "height": 50,
+                    "rx": 8,
+                    "fill": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_part",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 170,
+                    "height": 50,
+                    "rx": 8,
+                    "fill": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_t",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Pay $2000, rent $500",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_l",
+                    "type": "text",
+                    "x": 60,
+                    "y": 210,
+                    "text": "Share = 500 / 2000",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_l2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 260,
+                    "text": "Then convert to percent",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: deposit needed for a target",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A savings goal of 5000 dollars is needed in 2 years at 4 percent per year. The slider sets the deposit amount on the scale, and the goal marker shows where the target sits.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Goal $5000 in 2 years at 4%",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_axis",
+                    "type": "line",
+                    "x": 60,
+                    "y": 200,
+                    "x2": 740,
+                    "y2": 200,
+                    "color": "muted",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_tick0",
+                    "type": "line",
+                    "x": 60,
+                    "y": 190,
+                    "x2": 60,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_tick0lab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 225,
+                    "text": "$0",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_tick5",
+                    "type": "line",
+                    "x": 700,
+                    "y": 190,
+                    "x2": 700,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_tick5lab",
+                    "type": "text",
+                    "x": 660,
+                    "y": 225,
+                    "text": "$5000",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_goal",
+                    "type": "line",
+                    "x": 700,
+                    "y": 150,
+                    "x2": 700,
+                    "y2": 250,
+                    "color": "orange",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_goallab",
+                    "type": "text",
+                    "x": 600,
+                    "y": 135,
+                    "text": "Goal $5000",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_dep",
+                    "type": "line",
+                    "x": 60,
+                    "y": 150,
+                    "x2": 60,
+                    "y2": 250,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          60,
+                          {
+                            "op": "mul",
+                            "args": [
+                              0.128,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          60,
+                          {
+                            "op": "mul",
+                            "args": [
+                              0.128,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_deplab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 285,
+                    "text": "Teal marker = deposit",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_scale",
+                    "type": "text",
+                    "x": 60,
+                    "y": 330,
+                    "text": "Scale: $0 to $5300",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the teal deposit marker to the amount that grows to the goal, then enter that deposit in whole dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 4000,
+              "max": 5300,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Deposit ($)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Deposit ($)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  4623,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4623,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "5000 / (1.04)^2 = 5000 / 1.0816 = 4622.78, so about 4623 dollars grows to the goal in two years."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4800,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts 4 percent twice. Growth multiplies, so divide by 1.04 squared.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5000,
+                  1e-05
+                ]
+              },
+              "feedback": "Depositing the goal itself ignores the interest it earns over two years.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Undo the growth: divide the goal by the two-year growth factor.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a 1210 dollar goal in 2 years at 10 percent, divide by 1.10 twice, not subtract 20 percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_t",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Goal $1210 in 2 years at 10%",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_1",
+                    "type": "text",
+                    "x": 60,
+                    "y": 150,
+                    "text": "Growth factor 1.10 per year",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_2",
+                    "type": "text",
+                    "x": 60,
+                    "y": 200,
+                    "text": "Two years: divide twice",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_3",
+                    "type": "text",
+                    "x": 60,
+                    "y": 250,
+                    "text": "Deposit = goal / (1.10)^2",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_4",
+                    "type": "text",
+                    "x": 60,
+                    "y": 320,
+                    "text": "Check by multiplying back up",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

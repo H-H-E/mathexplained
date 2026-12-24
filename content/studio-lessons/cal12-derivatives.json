@@ -1,0 +1,1743 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-derivatives",
+  "title": "Differentiation: from difference quotient to derivative",
+  "meta": {
+    "skillId": "cal12-derivatives",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-limits",
+      "fmp10-linear"
+    ],
+    "objectives": [
+      "Use the limit definition of the derivative to differentiate a polynomial",
+      "Read a secant slope on a graph and explain how it approaches the tangent slope",
+      "Apply the power rule to evaluate a derivative at a given x-value"
+    ],
+    "summary": "Build the difference quotient from formula tiles. Watch a secant slope close in on the tangent slope on y = x squared. Then differentiate two polynomials with the power rule.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Differentiation: from difference quotient to derivative",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The derivative is a limit of slopes. Start with the difference quotient: f of x plus h, minus f of x, all over h.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dtitle",
+                    "type": "text",
+                    "x": 580,
+                    "y": 40,
+                    "text": "Difference quotient",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dnum",
+                    "type": "fraction",
+                    "x": 580,
+                    "y": 150,
+                    "num": "f(x+h)-f(x)",
+                    "den": "h",
+                    "size": 30,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dlim",
+                    "type": "text",
+                    "x": 580,
+                    "y": 250,
+                    "text": "limit as h goes to 0",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dnote",
+                    "type": "text",
+                    "x": 580,
+                    "y": 300,
+                    "text": "slope of a secant",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dnum",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Here is y equals x squared, on axes from zero to three across and zero to nine up. Point A sits at x equals one, y equals one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 9,
+                    "xStep": 1,
+                    "yStep": 3,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par0",
+                    "type": "line",
+                    "x": 120.0,
+                    "y": 360.0,
+                    "x2": 145.0,
+                    "y2": 357.9166666666667,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par1",
+                    "type": "line",
+                    "x": 145.0,
+                    "y": 357.9166666666667,
+                    "x2": 170.0,
+                    "y2": 351.6666666666667,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par2",
+                    "type": "line",
+                    "x": 170.0,
+                    "y": 351.6666666666667,
+                    "x2": 195.0,
+                    "y2": 341.25,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par3",
+                    "type": "line",
+                    "x": 195.0,
+                    "y": 341.25,
+                    "x2": 220.0,
+                    "y2": 326.6666666666667,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par4",
+                    "type": "line",
+                    "x": 220.0,
+                    "y": 326.6666666666667,
+                    "x2": 245.0,
+                    "y2": 307.91666666666663,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par5",
+                    "type": "line",
+                    "x": 245.0,
+                    "y": 307.91666666666663,
+                    "x2": 270.0,
+                    "y2": 285.0,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par6",
+                    "type": "line",
+                    "x": 270.0,
+                    "y": 285.0,
+                    "x2": 295.0,
+                    "y2": 257.91666666666663,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par7",
+                    "type": "line",
+                    "x": 295.0,
+                    "y": 257.91666666666663,
+                    "x2": 320.0,
+                    "y2": 226.66666666666666,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par8",
+                    "type": "line",
+                    "x": 320.0,
+                    "y": 226.66666666666666,
+                    "x2": 345.0,
+                    "y2": 191.25,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par9",
+                    "type": "line",
+                    "x": 345.0,
+                    "y": 191.25,
+                    "x2": 370.0,
+                    "y2": 151.66666666666663,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par10",
+                    "type": "line",
+                    "x": 370.0,
+                    "y": 151.66666666666663,
+                    "x2": 395.0,
+                    "y2": 107.91666666666666,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par11",
+                    "type": "line",
+                    "x": 395.0,
+                    "y": 107.91666666666666,
+                    "x2": 420.0,
+                    "y2": 60.0,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 326.7,
+                    "r": 6,
+                    "color": "orange",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAlab",
+                    "type": "text",
+                    "x": 200,
+                    "y": 345,
+                    "text": "A (1, 1)",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Move to x equals two, where y equals four. The secant through A and B rises three over a run of one, so its slope is three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dB",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 226.7,
+                    "r": 6,
+                    "color": "red",
+                    "fillOpacity": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBlab",
+                    "type": "text",
+                    "x": 330,
+                    "y": 245,
+                    "text": "B (2, 4)",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dsec",
+                    "type": "line",
+                    "x": 220,
+                    "y": 326.7,
+                    "x2": 320,
+                    "y2": 226.7,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "drun",
+                    "type": "line",
+                    "x": 220,
+                    "y": 326.7,
+                    "x2": 320,
+                    "y2": 326.7,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "drise",
+                    "type": "line",
+                    "x": 320,
+                    "y": 326.7,
+                    "x2": 320,
+                    "y2": 226.7,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dslope",
+                    "type": "text",
+                    "x": 580,
+                    "y": 340,
+                    "text": "secant slope = 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dsec",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "As the second point slides toward A, the secant turns toward the tangent. The tangent drawn here has slope two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dtan",
+                    "type": "line",
+                    "x": 170,
+                    "y": 360,
+                    "x2": 420,
+                    "y2": 193.33333333333331,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dtanlab",
+                    "type": "text",
+                    "x": 580,
+                    "y": 385,
+                    "text": "tangent slope = 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "move",
+                  "target": "dB",
+                  "to": {
+                    "x": 270,
+                    "y": 293.3
+                  },
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "move",
+                  "target": "dBlab",
+                  "to": {
+                    "x": 280,
+                    "y": 312
+                  },
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "dtan",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The algebra agrees. f of x plus h minus f of x is two x h plus h squared. Divide by h and you get two x plus h. Let h go to zero and the derivative is two x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dstep1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "f(x+h) - f(x) = 2xh + h^2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dstep2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "divide by h: 2x + h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dstep3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "h to 0 gives f'(x) = 2x",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dcheck",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "at x = 1: f'(1) = 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "remove",
+                  "target": "dtitle"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dnum"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dlim"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dnote"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dax"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par0"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par1"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par2"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par3"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par4"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par5"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par6"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par7"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par8"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par9"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par10"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "par11"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dA"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dAlab"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dB"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dBlab"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dsec"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "drun"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "drise"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dslope"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dtan"
+                },
+                {
+                  "cmd": "remove",
+                  "target": "dtanlab"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The difference quotient needs two pieces of the function. Tap the tile for f of x plus h, then the tile for f of x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q0title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 40,
+                    "text": "Which two tiles belong?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q0frac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 120,
+                    "num": "? - ?",
+                    "den": "h",
+                    "size": 28,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 200,
+                    "width": 180,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1t",
+                    "type": "text",
+                    "x": 180,
+                    "y": 235,
+                    "text": "f(x+h)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "rect",
+                    "x": 310,
+                    "y": 200,
+                    "width": 180,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 235,
+                    "text": "f(x)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "rect",
+                    "x": 530,
+                    "y": 200,
+                    "width": 180,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3t",
+                    "type": "text",
+                    "x": 620,
+                    "y": 235,
+                    "text": "f(x) + h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 290,
+                    "width": 180,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4t",
+                    "type": "text",
+                    "x": 290,
+                    "y": 325,
+                    "text": "h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q5",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 290,
+                    "width": 180,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q5t",
+                    "type": "text",
+                    "x": 510,
+                    "y": 325,
+                    "text": "f(x) - h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the tile for f(x+h) and the tile for f(x).",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1",
+                "q2",
+                "q3",
+                "q4",
+                "q5"
+              ],
+              "max": 5
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "q1"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "q2"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The numerator is f(x+h) minus f(x), the change in the function value. The h underneath is the change in x."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the numerator: it is a difference of two function values, one at x plus h and one at x.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The top of the quotient compares the function at a shifted input with the function at the original input.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h0a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "numerator = ? - ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h0b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "one input is shifted by h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h0c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "the other input is plain x",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Differentiate f of x equals x squared minus three x, then evaluate your derivative at x equals four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 40,
+                    "text": "f(x) = x^2 - 3x",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1s4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "evaluate f'(x) at x = 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Differentiate f(x)=x²−3x, then enter f'(4).",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "f'(4)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The power rule gives two x minus three. Put in four: eight minus three is five."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "You substituted into 2x and stopped there. The derivative also subtracts three, so finish the subtraction.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  11,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds three instead of subtracting it. The derivative of minus three x is minus three.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the input value, not the derivative. Substitute four into the derivative expression.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the derivative first, then replace x with four and simplify carefully.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take the derivative term by term. The x squared term becomes twice x. The linear term becomes its own coefficient, with the minus sign kept.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "differentiate each term",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "then substitute the input",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "keep the minus sign",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Another example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now differentiate f of x equals x cubed, then evaluate your derivative at x equals two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 40,
+                    "text": "f(x) = x^3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2s4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "evaluate f'(x) at x = 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Differentiate f(x)=x³, then enter f'(2).",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "f'(2)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              12,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Two squared is four, and three times four is twelve, the slope of the tangent at x equals two."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied the exponent by the input but never squared the input. The derivative contains x squared.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the function value at the input, not the derivative. Use the derivative expression instead.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "That squares three rather than the input. Square the input first, then multiply by three.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the derivative expression first, then substitute the input and square it before multiplying.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a power of x, the derivative multiplies by the old exponent and lowers that exponent by one. Then substitute the input.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "multiply by the exponent",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "reduce the exponent by one",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "square the input, then multiply",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

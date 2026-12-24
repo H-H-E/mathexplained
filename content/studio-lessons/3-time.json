@@ -1,0 +1,2223 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-3-time",
+  "title": "Elapsed minutes on a clock face and counting forward days on a week wheel",
+  "meta": {
+    "skillId": "3-time",
+    "gradeBand": "Grade 3",
+    "prerequisites": [],
+    "objectives": [
+      "Measure how many minutes pass between two times in the same hour by counting five-minute jumps of the long hand",
+      "Count forward whole days on a seven-day wheel, wrapping past Sunday, to name a future weekday"
+    ],
+    "summary": "Learners read a clock face to measure elapsed minutes, then count forward on a seven-day wheel. The demo shows both procedures. Two tasks then ask for an elapsed time and for a future weekday that needs a wrap-around.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Elapsed minutes on a clock face and counting forward days on a week wheel",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a clock face. The short hand shows the hour. The long hand shows the minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "clockA",
+                    "type": "circle",
+                    "x": 240,
+                    "y": 210,
+                    "r": 110,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tick12",
+                    "type": "text",
+                    "x": 240,
+                    "y": 108,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tick3",
+                    "type": "text",
+                    "x": 342,
+                    "y": 210,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tick6",
+                    "type": "text",
+                    "x": 240,
+                    "y": 312,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tick9",
+                    "type": "text",
+                    "x": 138,
+                    "y": 210,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hourA",
+                    "type": "line",
+                    "x": 240,
+                    "y": 210,
+                    "x2": 240,
+                    "y2": 150,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "Hour hand pointing at 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "minA",
+                    "type": "line",
+                    "x": 240,
+                    "y": 210,
+                    "x2": 240,
+                    "y2": 112,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Minute hand pointing at 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labelA",
+                    "type": "text",
+                    "x": 240,
+                    "y": 360,
+                    "text": "Start: 10:00",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "minA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The long hand goes all the way around in sixty minutes. That is one full hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arcA",
+                    "type": "sector",
+                    "x": 240,
+                    "y": 210,
+                    "r": 96,
+                    "start": 0,
+                    "end": 360,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Full turn of the minute hand equals sixty minutes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "noteA",
+                    "type": "text",
+                    "x": 470,
+                    "y": 190,
+                    "text": "1 full turn = 60 minutes",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "arcA",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now the long hand stops at the six. Halfway around the clock is thirty minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "halfA",
+                    "type": "sector",
+                    "x": 240,
+                    "y": 210,
+                    "r": 96,
+                    "start": 0,
+                    "end": 180,
+                    "color": "orange",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2,
+                    "a11y": "Half turn of the minute hand equals thirty minutes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "minB",
+                    "type": "line",
+                    "x": 240,
+                    "y": 210,
+                    "x2": 240,
+                    "y2": 306,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Minute hand pointing at 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labelB",
+                    "type": "text",
+                    "x": 240,
+                    "y": 360,
+                    "text": "End: 10:30",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "halfA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "From ten o'clock to half past ten, the long hand turned half a circle. So the activity lasted thirty minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqA",
+                    "type": "text",
+                    "x": 470,
+                    "y": 250,
+                    "text": "10:30 - 10:00 = 30 min",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eqA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Days work the same way. Seven days make one week, and then the names repeat. Count forward from Monday: Tuesday is one, Wednesday is two, Thursday is three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "weekRing",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Week wheel outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMon",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 90,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "Mon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTue",
+                    "type": "counter",
+                    "x": 484,
+                    "y": 130,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Tue"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dWed",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Wed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dThu",
+                    "type": "counter",
+                    "x": 484,
+                    "y": 290,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "Thu"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFri",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 330,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Fri"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dSat",
+                    "type": "counter",
+                    "x": 316,
+                    "y": 290,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Sat"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dSun",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Sun"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 484,
+                    "y2": 130,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "One day forward from Monday to Tuesday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step2",
+                    "type": "line",
+                    "x": 484,
+                    "y": 130,
+                    "x2": 520,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Second day forward to Wednesday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step3",
+                    "type": "line",
+                    "x": 520,
+                    "y": 210,
+                    "x2": 484,
+                    "y2": 290,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Third day forward to Thursday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "countNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "Monday + 3 days = Thursday",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dThu",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This clock shows a start time of 9:00. The long hand has moved to the three. Tap exactly the two hands, then type how many minutes have passed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gClock",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 210,
+                    "r": 110,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g12",
+                    "type": "text",
+                    "x": 300,
+                    "y": 108,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "text",
+                    "x": 402,
+                    "y": 210,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "text",
+                    "x": 300,
+                    "y": 312,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g9",
+                    "type": "text",
+                    "x": 198,
+                    "y": 210,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHour",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 198,
+                    "y2": 210,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "Hour hand pointing at 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gMin",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 396,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Minute hand pointing at 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gQuarter",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 210,
+                    "r": 96,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Quarter turn of the minute hand"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gStart",
+                    "type": "text",
+                    "x": 300,
+                    "y": 360,
+                    "text": "Start: 9:00",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHint",
+                    "type": "text",
+                    "x": 560,
+                    "y": 200,
+                    "text": "Each number = 5 min",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly the two clock hands, then type how many minutes have passed.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gHour",
+                "gMin"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Minutes passed",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gHour"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gMin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  15,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. The long hand moved from 12 to 3. That is three groups of five minutes, so fifteen minutes passed."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Tap only the two straight hands that start at the centre of the clock, then type the minutes.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a clock, moving from 12 to 1 is five minutes. Count the numbers the long hand passes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hClock",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 210,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Small clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h12",
+                    "type": "text",
+                    "x": 300,
+                    "y": 118,
+                    "text": "12",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 350,
+                    "y": 130,
+                    "text": "1",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 386,
+                    "y": 166,
+                    "text": "2",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "3",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hMin",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 300,
+                    "y2": 120,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Minute hand at 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hStep1",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 350,
+                    "y2": 130,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "One step to 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hStep2",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 386,
+                    "y2": 166,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Two steps to 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 300,
+                    "y": 360,
+                    "text": "12 to 1 is 5 minutes",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A library visit starts at 1:00 and ends at 1:45. The long hand goes from the twelve to the nine. Work out how many minutes the visit lasts.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nClock",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 210,
+                    "r": 110,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n12",
+                    "type": "text",
+                    "x": 300,
+                    "y": 108,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "text",
+                    "x": 402,
+                    "y": 210,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n6",
+                    "type": "text",
+                    "x": 300,
+                    "y": 312,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n9",
+                    "type": "text",
+                    "x": 198,
+                    "y": 210,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nHour",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 340,
+                    "y2": 180,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "Hour hand just past 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nMinStart",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 300,
+                    "y2": 112,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Minute hand at 12 at the start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nMinEnd",
+                    "type": "line",
+                    "x": 300,
+                    "y": 210,
+                    "x2": 204,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Minute hand at 9 at the end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nSweep",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 210,
+                    "r": 96,
+                    "start": 270,
+                    "end": 90,
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 2,
+                    "a11y": "Three-quarter sweep from 12 clockwise to 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nStart",
+                    "type": "text",
+                    "x": 300,
+                    "y": 360,
+                    "text": "Start 1:00",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nEnd",
+                    "type": "text",
+                    "x": 560,
+                    "y": 360,
+                    "text": "End 1:45",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many minutes does the library visit last?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Minutes",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              45,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. From 12 to 9 the long hand passes nine numbers. Nine groups of five minutes make forty-five minutes."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "Nine is the number of clock numbers passed, not minutes. Each number stands for five minutes.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "Thirty minutes would stop the long hand at the six, halfway around. This hand goes further, to the nine.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  145,
+                  1e-05
+                ]
+              },
+              "feedback": "That reads the end time as a number of minutes. Compare the two times instead of reading 1:45 as minutes.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the numbers the long hand passes from 12 to 9, then give each number five minutes.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case: from 12 to 3 the long hand passes three numbers, so that is fifteen minutes. Use the same counting idea here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnClock",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 210,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Small clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn12",
+                    "type": "text",
+                    "x": 300,
+                    "y": 118,
+                    "text": "12",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "3",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn6",
+                    "type": "text",
+                    "x": 300,
+                    "y": 302,
+                    "text": "6",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn9",
+                    "type": "text",
+                    "x": 200,
+                    "y": 210,
+                    "text": "9",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnSweep",
+                    "type": "sector",
+                    "x": 300,
+                    "y": 210,
+                    "r": 88,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "Quarter sweep from 12 to 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnNote",
+                    "type": "text",
+                    "x": 300,
+                    "y": 360,
+                    "text": "12 to 3 = 3 groups of 5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Today is Thursday. A concert is five days from today. Count forward on the wheel, past Sunday if you need to, then tap the one day.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wRing",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 120,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Week wheel outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wMon",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 90,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Mon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wTue",
+                    "type": "counter",
+                    "x": 484,
+                    "y": 130,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Tue"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wWed",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Wed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wThu",
+                    "type": "counter",
+                    "x": 484,
+                    "y": 290,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "Thu"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wFri",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 330,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Fri"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wSat",
+                    "type": "counter",
+                    "x": 316,
+                    "y": 290,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Sat"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wSun",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 210,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Sun"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wToday",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "Today: Thursday",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wArrow",
+                    "type": "line",
+                    "x": 484,
+                    "y": 290,
+                    "x2": 400,
+                    "y2": 330,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Counting forward goes from Thursday toward Friday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the one day that is five days after Thursday.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "wMon",
+                "wTue",
+                "wWed",
+                "wThu",
+                "wFri",
+                "wSat",
+                "wSun"
+              ],
+              "max": 7
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "wTue"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. Counting forward from Thursday: Friday is one, Saturday is two, Sunday is three, Monday is four, Tuesday is five."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Start at Thursday and move one day at a time in the forward direction. When you pass Sunday, the next day is Monday again.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try three days from Friday: Saturday is one, Sunday is two, Monday is three, because the week starts over after Sunday. Count the same way, one day per step.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwRing",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 110,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Small week wheel outline"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwMon",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 100,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Mon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwTue",
+                    "type": "counter",
+                    "x": 478,
+                    "y": 138,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Tue"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwWed",
+                    "type": "counter",
+                    "x": 510,
+                    "y": 210,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Wed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwThu",
+                    "type": "counter",
+                    "x": 478,
+                    "y": 282,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Thu"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwFri",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 320,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "Fri"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwSat",
+                    "type": "counter",
+                    "x": 322,
+                    "y": 282,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Sat"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwSun",
+                    "type": "counter",
+                    "x": 290,
+                    "y": 210,
+                    "size": 30,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Sun"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwStep1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 320,
+                    "x2": 322,
+                    "y2": 282,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "One day forward to Saturday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwStep2",
+                    "type": "line",
+                    "x": 322,
+                    "y": 282,
+                    "x2": 290,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Second day forward to Sunday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwStep3",
+                    "type": "line",
+                    "x": 290,
+                    "y": 210,
+                    "x2": 400,
+                    "y2": 100,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Third day forward wraps from Sunday to Monday"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hwNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "Friday + 3 days",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

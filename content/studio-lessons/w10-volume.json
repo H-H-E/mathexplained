@@ -1,0 +1,1602 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w10-volume",
+  "title": "Surface area and volume of prisms and cylinders",
+  "meta": {
+    "skillId": "w10-volume",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "8-volume"
+    ],
+    "objectives": [
+      "Compute the total surface area of a rectangular prism from its three edge lengths.",
+      "Compute the volume of a cylinder from its radius and height and round sensibly.",
+      "Choose the correct measurement (area or volume) for a real workplace situation."
+    ],
+    "summary": "Unfold a box to see three pairs of faces, then wrap a cylinder with two circles and a rectangle. Practise total surface area of a prism, volume of a cylinder, and deciding whether a job needs area or volume.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 1,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Surface area and volume of prisms and cylinders",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A closed box has six faces. Opposite faces match, so you only need three different rectangles.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxFront",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 220,
+                    "height": 140,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "front face 40 by 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxTop",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        90,
+                        -60
+                      ],
+                      [
+                        310,
+                        -60
+                      ],
+                      [
+                        220,
+                        0
+                      ]
+                    ],
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "top face 40 by 30"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxSide",
+                    "type": "polygon",
+                    "x": 340,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        90,
+                        -60
+                      ],
+                      [
+                        90,
+                        80
+                      ],
+                      [
+                        0,
+                        140
+                      ]
+                    ],
+                    "color": "ink",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "side face 30 by 25"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblFront",
+                    "type": "text",
+                    "x": 230,
+                    "y": 230,
+                    "text": "40 x 25",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "front face forty by twenty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblTop",
+                    "type": "text",
+                    "x": 215,
+                    "y": 115,
+                    "text": "40 x 30",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top face forty by thirty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblSide",
+                    "type": "text",
+                    "x": 430,
+                    "y": 200,
+                    "text": "30 x 25",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "side face thirty by twenty five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "boxFront",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each pair of faces gets counted twice. Front and back give two times forty times twenty five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "2(40x25) = 2000",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "two times forty times twenty five equals two thousand"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "boxFront",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Top and bottom give two times forty times thirty. Left and right give two times thirty times twenty five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "2(40x30) = 2400",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "two times forty times thirty equals two thousand four hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 410,
+                    "text": "2(30x25) = 1500",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "two times thirty times twenty five equals one thousand five hundred"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "boxTop",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "boxSide",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Add the three pairs and you get five thousand nine hundred square centimetres. Surface area is always in square units.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 470,
+                    "text": "2000+2400+1500 = 5900 cm2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "total surface area five thousand nine hundred square centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq4",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A cylinder works differently. Its volume is the area of the circular base times the height, so pi r squared times h.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylBody",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 150,
+                    "width": 120,
+                    "height": 160,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylTop",
+                    "type": "circle",
+                    "x": 620,
+                    "y": 150,
+                    "r": 60,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "circular base radius 0.6 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylR",
+                    "type": "line",
+                    "x": 620,
+                    "y": 150,
+                    "x2": 680,
+                    "y2": 150,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "radius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblR",
+                    "type": "text",
+                    "x": 650,
+                    "y": 135,
+                    "text": "r = 0.6 m",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "radius zero point six metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblH",
+                    "type": "text",
+                    "x": 700,
+                    "y": 235,
+                    "text": "h = 1.5 m",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "height one point five metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqV",
+                    "type": "text",
+                    "x": 620,
+                    "y": 350,
+                    "text": "V = pi(0.6)^2(1.5) = 0.54pi",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "volume equals pi times zero point six squared times one point five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cylTop",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: faces of a tray",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This tray has no lid. It has a base and four sides. Tap the four side faces, then work out the total surface area of the tray.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "trayBase",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 200,
+                    "width": 240,
+                    "height": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "base 30 by 15"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideA",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 160,
+                    "width": 240,
+                    "height": 40,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "long side 30 by 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideB",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 320,
+                    "width": 240,
+                    "height": 40,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "long side 30 by 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideC",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 200,
+                    "width": 40,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "short side 15 by 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideD",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 200,
+                    "width": 40,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "short side 15 by 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblBase",
+                    "type": "text",
+                    "x": 320,
+                    "y": 265,
+                    "text": "30 x 15",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "base thirty by fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblH",
+                    "type": "text",
+                    "x": 320,
+                    "y": 145,
+                    "text": "height 5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "height five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the four side faces, then enter the total surface area of the tray in square centimetres.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "trayBase",
+                "sideA",
+                "sideB",
+                "sideC",
+                "sideD"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Total surface area (cm2)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sideA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sideB"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sideC"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sideD"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  900,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The base is 30 times 15, which is 450. The four sides total 2(30x5) plus 2(15x5), which is another 450. So the surface area is 900 square centimetres."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check which faces you selected, and check whether you added the base as well as the four sides.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller tray: base 10 by 4 and height 2. The base is 40. The four sides are 2(10x2) plus 2(4x2).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBase",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 180,
+                    "width": 200,
+                    "height": 80,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "small base 10 by 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTop",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 140,
+                    "width": 200,
+                    "height": 40,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "long side 10 by 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBot",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 260,
+                    "width": 200,
+                    "height": 40,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "long side 10 by 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hL",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 180,
+                    "width": 40,
+                    "height": 80,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "short side 4 by 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hR",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 180,
+                    "width": 40,
+                    "height": 80,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "short side 4 by 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLbl",
+                    "type": "text",
+                    "x": 360,
+                    "y": 330,
+                    "text": "base 10 x 4, height 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "base ten by four, height two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: cylindrical tank",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A cylindrical water tank has inside radius 0.5 metres and inside height 2 metres. Work out how much water it holds.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tankBody",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 120,
+                    "width": 160,
+                    "height": 200,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "tank side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tankTop",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 120,
+                    "r": 80,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "tank base radius 0.5 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tankR",
+                    "type": "line",
+                    "x": 380,
+                    "y": 120,
+                    "x2": 460,
+                    "y2": 120,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "radius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tankLblR",
+                    "type": "text",
+                    "x": 420,
+                    "y": 100,
+                    "text": "r = 0.5 m",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "radius zero point five metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tankLblH",
+                    "type": "text",
+                    "x": 520,
+                    "y": 220,
+                    "text": "h = 2 m",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "height two metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tankH",
+                    "type": "line",
+                    "x": 470,
+                    "y": 120,
+                    "x2": 470,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "height marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the volume of water the tank can hold, in cubic metres, rounded to two decimal places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Volume (cubic metres, 2 dp)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              1.57,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The base area is pi times 0.5 squared, about 0.785 square metres. Multiply by the 2 metre height and you get about 1.57 cubic metres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3.14,
+                  1e-05
+                ]
+              },
+              "feedback": "That is pi times the radius squared times 4, which doubles the height. Use the height of 2 metres.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6.28,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like 2 pi r h, which is a surface area formula. Volume needs the area of the circular base times the height.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.79,
+                  1e-05
+                ]
+              },
+              "feedback": "You found the area of the circular base only. Multiply that base area by the height of the tank.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Volume of a cylinder is the base area, pi r squared, multiplied by the height.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a can with radius 1 metre and height 3 metres. Its base area is pi times 1 squared. Then multiply by the height.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "canBody",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 120,
+                    "height": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "can side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "canTop",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 140,
+                    "r": 60,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "can base radius 1 metre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "canR",
+                    "type": "line",
+                    "x": 380,
+                    "y": 140,
+                    "x2": 440,
+                    "y2": 140,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "a11y": "radius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "canLbl",
+                    "type": "text",
+                    "x": 380,
+                    "y": 360,
+                    "text": "r = 1 m, h = 3 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "radius one metre, height three metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: paint or fill",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A worker has to decide which measurement each job needs. Use the slider to choose the job, then enter the matching measurement.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wall",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 260,
+                    "height": 160,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "wall 8 by 3 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wallLbl",
+                    "type": "text",
+                    "x": 250,
+                    "y": 225,
+                    "text": "wall 8 m x 3 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "wall eight metres by three metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "trough",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 160,
+                    "width": 200,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "trough 4 by 2 by 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "troughLbl",
+                    "type": "text",
+                    "x": 580,
+                    "y": 225,
+                    "text": "trough 4 x 2 x 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "trough four by two by one metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pickMark",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 330,
+                    "r": 14,
+                    "color": "red",
+                    "fillOpacity": 0.9,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          250,
+                          {
+                            "op": "mul",
+                            "args": [
+                              330,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "var": "pick2"
+                                  },
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "job marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pickMarkLbl",
+                    "type": "text",
+                    "x": 250,
+                    "y": 375,
+                    "text": "job 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "job number"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Move the slider to job 2, the trough, then enter the volume of the trough in cubic metres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 2,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Job: 1 = paint the wall, 2 = fill the trough"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Measurement for job 2 (cubic metres)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The trough is a prism, so volume is 4 times 2 times 1, which is 8 cubic metres. Painting the wall would need area in square metres instead."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the surface area of the trough. Filling it needs the space inside, which is length times width times height.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8.5,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the multiplication of the three edge lengths of the trough.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Filling a container needs volume, so multiply the three edge lengths of the trough.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a small box 3 metres by 2 metres by 1 metre. Filling it means multiplying all three lengths together.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBox",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 160,
+                    "width": 180,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "box 3 by 2 by 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBoxLbl",
+                    "type": "text",
+                    "x": 390,
+                    "y": 320,
+                    "text": "3 m x 2 m x 1 m",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "three metres by two metres by one metre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

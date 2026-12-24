@@ -1,0 +1,1604 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-p12-transform",
+  "title": "Transform functions and relations",
+  "meta": {
+    "skillId": "p12-transform",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "p11-quadratic",
+      "fmp10-functions"
+    ],
+    "objectives": [
+      "Read a transformation y = a·f(b(x − h)) + k and state each effect on the graph in the correct order",
+      "Map a specific point of y = f(x) onto the graph of a transformed function",
+      "Choose stretch/reflection parameters that produce a given image point"
+    ],
+    "summary": "Unpack a·f(b(x−h))+k in order: reflections, stretches, then translations. Track how a single point moves under each transformation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 5,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Transform functions and relations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with the parent graph y = f(x). Mark the anchor point (4, 2) on it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 10,
+                    "yMin": -4,
+                    "yMax": 6,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curve1",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        160,
+                        360
+                      ],
+                      [
+                        200,
+                        300
+                      ],
+                      [
+                        240,
+                        250
+                      ],
+                      [
+                        280,
+                        215
+                      ],
+                      [
+                        320,
+                        195
+                      ],
+                      [
+                        360,
+                        180
+                      ],
+                      [
+                        400,
+                        180
+                      ],
+                      [
+                        440,
+                        195
+                      ],
+                      [
+                        480,
+                        215
+                      ],
+                      [
+                        520,
+                        245
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "parent curve y equals f of x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 180,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "anchor point four comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl1",
+                    "type": "text",
+                    "x": 380,
+                    "y": 165,
+                    "text": "(4, 2)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The factor 2 outside stretches the graph vertically, so the y-coordinate doubles to 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 120,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "point four comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl2",
+                    "type": "text",
+                    "x": 380,
+                    "y": 105,
+                    "text": "(4, 4)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow1",
+                    "type": "line",
+                    "x": 368,
+                    "y": 173,
+                    "x2": 368,
+                    "y2": 130,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The minus sign reflects that result in the x-axis, so the point drops to (4, −4).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 360,
+                    "r": 8,
+                    "fill": "red",
+                    "a11y": "point four comma negative four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl3",
+                    "type": "text",
+                    "x": 380,
+                    "y": 375,
+                    "text": "(4, -4)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow2",
+                    "type": "line",
+                    "x": 368,
+                    "y": 127,
+                    "x2": 368,
+                    "y2": 350,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p3",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Inside the bracket, x minus 3 shifts the graph right 3, so the x-coordinate becomes 7.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 360,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "point seven comma negative four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl4",
+                    "type": "text",
+                    "x": 500,
+                    "y": 375,
+                    "text": "(7, -4)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow3",
+                    "type": "line",
+                    "x": 370,
+                    "y": 360,
+                    "x2": 470,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Finally the plus 1 lifts everything up 1, giving the image point (7, −3).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p5",
+                    "type": "circle",
+                    "x": 480,
+                    "y": 330,
+                    "r": 8,
+                    "fill": "ink",
+                    "a11y": "image point seven comma negative three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl5",
+                    "type": "text",
+                    "x": 500,
+                    "y": 325,
+                    "text": "(7, -3)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow4",
+                    "type": "line",
+                    "x": 488,
+                    "y": 353,
+                    "x2": 488,
+                    "y2": 340,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p5",
+                  "color": "ink"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is y = f(x) with the marked point (4, 2). The image graph is y = f(2x) + 5. Tap the two statements that correctly describe the effect of this transformation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axg",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 10,
+                    "yMin": -4,
+                    "yMax": 6,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curveg",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        160,
+                        360
+                      ],
+                      [
+                        200,
+                        300
+                      ],
+                      [
+                        240,
+                        250
+                      ],
+                      [
+                        280,
+                        215
+                      ],
+                      [
+                        320,
+                        195
+                      ],
+                      [
+                        360,
+                        180
+                      ],
+                      [
+                        400,
+                        180
+                      ],
+                      [
+                        440,
+                        195
+                      ],
+                      [
+                        480,
+                        215
+                      ],
+                      [
+                        520,
+                        245
+                      ]
+                    ],
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "parent curve y equals f of x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pg",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 180,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "marked point four comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblg",
+                    "type": "text",
+                    "x": 380,
+                    "y": 165,
+                    "text": "(4, 2)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 300,
+                    "width": 300,
+                    "height": 56,
+                    "rx": 8,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink",
+                    "a11y": "statement A horizontal compression by factor one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 210,
+                    "y": 328,
+                    "text": "Compress horizontally x1/2",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 300,
+                    "width": 300,
+                    "height": 56,
+                    "rx": 8,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink",
+                    "a11y": "statement B shift up five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 550,
+                    "y": 328,
+                    "text": "Shift up 5",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 60,
+                    "width": 300,
+                    "height": 56,
+                    "rx": 8,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink",
+                    "a11y": "statement C shift right five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 210,
+                    "y": 88,
+                    "text": "Shift right 5",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 60,
+                    "width": 300,
+                    "height": 56,
+                    "rx": 8,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink",
+                    "a11y": "statement D vertical stretch by factor two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 550,
+                    "y": 88,
+                    "text": "Stretch vertically x2",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two true statements, then type the y-coordinate of the image of (4, 2).",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "s1",
+                "s2",
+                "s3",
+                "s4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "y-coordinate of image point",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "s1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "s2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The 2 inside compresses horizontally by 1/2, so x goes 4 to 2, and the +5 outside lifts y from 2 to 7, giving the image (2, 7)."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at where each number sits: inside the bracket affects x, outside affects y. Then apply the point rule to (4, 2).",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "A simpler example",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y = f(3x) - 1, the inside 3 divides the x-coordinate and the outside -1 is added to the y-coordinate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "y = f(3x) - 1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "inside: x divided by 3",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "outside: y plus the constant",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The point (6, 4) lies on y = f(x). Use the same point-mapping rules on the new function y = -f(x) + 7.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axq",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 10,
+                    "yMin": -4,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pq",
+                    "type": "circle",
+                    "x": 440,
+                    "y": 160,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "given point six comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblq",
+                    "type": "text",
+                    "x": 460,
+                    "y": 148,
+                    "text": "(6, 4)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "y = -f(x) + 7",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The x-coordinate stays 6. Type the y-coordinate of the image point.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "y-coordinate of image point",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              3,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right: the reflection sends 4 to -4, then the +7 gives 3, so the image is (6, 3)."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  11,
+                  1e-05
+                ]
+              },
+              "feedback": "You added 7 before reflecting. The reflection acts on f(x) first, so negate 4 before adding.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -3,
+                  1e-05
+                ]
+              },
+              "feedback": "You negated the 7 as well. Only the f(x) value is reflected; the +7 is added afterwards.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the original y-value. Apply the reflection and then the vertical shift.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Work in order: reflect the y-value, then add the outside number.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Two steps only",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y = -f(x) + 2 with the point (5, 3), the new y is the negative of 3 plus 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "y = -f(x) + 2",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "point (5, 3) on f",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "negate y, then add 2",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Another example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the stretch is inside the bracket. The point (8, 5) lies on y = f(x), and the image graph is y = f(4x) - 1. Drag the slider to set the x-coordinate of the image point, then type its y-coordinate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axs",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 10,
+                    "yMin": -4,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ps",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 135,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "given point eight comma five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbls",
+                    "type": "text",
+                    "x": 540,
+                    "y": 122,
+                    "text": "(8, 5)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "marker",
+                    "type": "line",
+                    "x": 200,
+                    "y": 60,
+                    "x2": 200,
+                    "y2": 360,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          200,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          200,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "vertical guide at chosen x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqs",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "y = f(4x) - 1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the guide to the image x-coordinate, then type the image y-coordinate.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 0,
+              "max": 8,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "x-coordinate of image"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "y-coordinate of image point",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the inside 4 divides the x-coordinate (8 to 2) and the outside -1 takes 5 to 4, so the image is (2, 4)."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted 1 from the x-coordinate. The -1 is outside the bracket, so it changes y, not x.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the original y-value. The outside -1 still has to be applied.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied by 4. A factor inside the bracket divides the x-coordinate.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Inside the bracket the factor divides x; outside the bracket the number is added to y.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Start with x",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y = f(2x) + 3 with the point (6, 1), the new x is 6 divided by 2, and the new y is 1 plus 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "y = f(2x) + 3",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "point (6, 1) on f",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "divide x by 2, add 3 to y",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

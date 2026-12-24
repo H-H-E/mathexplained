@@ -1,0 +1,2035 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-g12-bisector",
+  "title": "Perpendicular bisectors: equidistance and equations",
+  "meta": {
+    "skillId": "g12-bisector",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "g12-circles"
+    ],
+    "objectives": [
+      "Construct the perpendicular bisector of a segment from its midpoint and negative-reciprocal slope",
+      "Use the equidistance property of the perpendicular bisector to find unknown lengths",
+      "Write the equation of a perpendicular bisector from two endpoints"
+    ],
+    "summary": "Find the midpoint, take the perpendicular slope, then use equidistance to get lengths and write the bisector equation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Perpendicular bisectors: equidistance and equations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Segment AB has A at minus two, one and B at six, five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 8,
+                    "yMin": -1,
+                    "yMax": 7,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus four to eight and y minus one to seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segAB",
+                    "type": "line",
+                    "x": 200,
+                    "y": 295,
+                    "x2": 520,
+                    "y2": 145,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment from A at minus two one to B at six five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptA",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 295,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptB",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 145,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA",
+                    "type": "text",
+                    "x": 178,
+                    "y": 320,
+                    "text": "A(-2,1)",
+                    "size": 20,
+                    "color": "ink",
+                    "a11y": "Label A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB",
+                    "type": "text",
+                    "x": 532,
+                    "y": 138,
+                    "text": "B(6,5)",
+                    "size": 20,
+                    "color": "ink",
+                    "a11y": "Label B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segAB",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Average the coordinates and you get the midpoint, two, three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptM",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 220,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Midpoint M at two three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labM",
+                    "type": "text",
+                    "x": 372,
+                    "y": 212,
+                    "text": "M(2,3)",
+                    "size": 20,
+                    "color": "orange",
+                    "a11y": "Label M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ptM",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "AB goes up four and across eight, so its slope is one half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riseRun",
+                    "type": "line",
+                    "x": 200,
+                    "y": 295,
+                    "x2": 520,
+                    "y2": 295,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Horizontal run of eight units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riseRun2",
+                    "type": "line",
+                    "x": 520,
+                    "y": 295,
+                    "x2": 520,
+                    "y2": 145,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Vertical rise of four units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slopeLab",
+                    "type": "text",
+                    "x": 300,
+                    "y": 320,
+                    "text": "slope AB = 1/2",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "Slope of AB is one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "riseRun",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Flip that and change the sign. The perpendicular slope is minus two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bisector",
+                    "type": "line",
+                    "x": 260,
+                    "y": 420,
+                    "x2": 460,
+                    "y2": 20,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Perpendicular bisector through M with slope minus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightAngle",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 220,
+                    "width": 22,
+                    "height": 22,
+                    "rx": 2,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "orange",
+                    "a11y": "Right angle mark at M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "perpLab",
+                    "type": "text",
+                    "x": 470,
+                    "y": 60,
+                    "text": "slope = -2",
+                    "size": 22,
+                    "color": "orange",
+                    "a11y": "Perpendicular slope is minus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bisector",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Through two, three with slope minus two, the line is y equals minus two x plus seven.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqLab",
+                    "type": "text",
+                    "x": 150,
+                    "y": 400,
+                    "text": "y = -2x + 7",
+                    "size": 25,
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "Equation y equals minus two x plus seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptP",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 340,
+                    "r": 6,
+                    "fill": "teal",
+                    "a11y": "Point P on the bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP",
+                    "type": "text",
+                    "x": 312,
+                    "y": 352,
+                    "text": "P",
+                    "size": 20,
+                    "color": "teal",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eqLab",
+                  "color": "ink"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: equidistance on the bisector",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Line m is the perpendicular bisector of AB. Point P is on m, and PA is seven centimetres. Tap the two segments that must be equal, then give PB.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segAB2",
+                    "type": "line",
+                    "x": 200,
+                    "y": 300,
+                    "x2": 560,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment AB horizontal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptA2",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptB2",
+                    "type": "circle",
+                    "x": 560,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA2",
+                    "type": "text",
+                    "x": 182,
+                    "y": 326,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "Label A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB2",
+                    "type": "text",
+                    "x": 566,
+                    "y": 326,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "Label B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bisM",
+                    "type": "line",
+                    "x": 380,
+                    "y": 90,
+                    "x2": 380,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Perpendicular bisector line m"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labM2",
+                    "type": "text",
+                    "x": 392,
+                    "y": 100,
+                    "text": "m",
+                    "size": 22,
+                    "color": "orange",
+                    "a11y": "Label m"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptP2",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 150,
+                    "r": 7,
+                    "fill": "teal",
+                    "a11y": "Point P on line m"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP2",
+                    "type": "text",
+                    "x": 392,
+                    "y": 142,
+                    "text": "P",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segPA",
+                    "type": "line",
+                    "x": 380,
+                    "y": 150,
+                    "x2": 200,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment PA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segPB",
+                    "type": "line",
+                    "x": 380,
+                    "y": 150,
+                    "x2": 560,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment PB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segPM",
+                    "type": "line",
+                    "x": 380,
+                    "y": 150,
+                    "x2": 380,
+                    "y2": 300,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Segment PM"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labPA",
+                    "type": "text",
+                    "x": 250,
+                    "y": 200,
+                    "text": "PA = 7 cm",
+                    "size": 20,
+                    "color": "teal",
+                    "a11y": "PA is seven centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two segments that must be equal, then enter PB in centimetres.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "segPA",
+                "segPB",
+                "segPM",
+                "segAB2"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "PB (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "segPA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "segPB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Any point on the perpendicular bisector is the same distance from A and from B. So PB equals PA, seven centimetres."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Which two segments run from P to the endpoints of AB?",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take a point Q on the bisector of a segment of length ten. Triangles QMA and QMB are right triangles with a shared leg, and AM equals MB, so QA equals QB.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hseg",
+                    "type": "line",
+                    "x": 200,
+                    "y": 300,
+                    "x2": 560,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hptA",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hptB",
+                    "type": "circle",
+                    "x": 560,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hptM",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 300,
+                    "r": 6,
+                    "fill": "orange",
+                    "a11y": "Midpoint M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbis",
+                    "type": "line",
+                    "x": 380,
+                    "y": 100,
+                    "x2": 380,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Perpendicular bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hptQ",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 160,
+                    "r": 7,
+                    "fill": "teal",
+                    "a11y": "Point Q on the bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsegQA",
+                    "type": "line",
+                    "x": 380,
+                    "y": 160,
+                    "x2": 200,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment QA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsegQB",
+                    "type": "line",
+                    "x": 380,
+                    "y": 160,
+                    "x2": 560,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment QB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsegQM",
+                    "type": "line",
+                    "x": 380,
+                    "y": 160,
+                    "x2": 380,
+                    "y2": 300,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Segment QM"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab",
+                    "type": "text",
+                    "x": 150,
+                    "y": 120,
+                    "text": "AM = MB, QM shared",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "AM equals MB and QM is shared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: equation of a bisector",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Segment CD runs from C at zero, zero to D at eight, four. What is the slope of the perpendicular bisector of CD?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -2,
+                    "xMax": 10,
+                    "yMin": -2,
+                    "yMax": 8,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus two to ten and y minus two to eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2seg",
+                    "type": "line",
+                    "x": 200,
+                    "y": 310,
+                    "x2": 520,
+                    "y2": 190,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment from C at zero zero to D at eight four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2ptC",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 310,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2ptD",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 190,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2labC",
+                    "type": "text",
+                    "x": 168,
+                    "y": 336,
+                    "text": "C(0,0)",
+                    "size": 20,
+                    "color": "ink",
+                    "a11y": "Label C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2labD",
+                    "type": "text",
+                    "x": 532,
+                    "y": 182,
+                    "text": "D(8,4)",
+                    "size": 20,
+                    "color": "ink",
+                    "a11y": "Label D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2run",
+                    "type": "line",
+                    "x": 200,
+                    "y": 310,
+                    "x2": 520,
+                    "y2": 310,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Horizontal run of eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2rise",
+                    "type": "line",
+                    "x": 520,
+                    "y": 310,
+                    "x2": 520,
+                    "y2": 190,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Vertical rise of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the slope of the perpendicular bisector of CD.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Slope of bisector",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              -2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "CD has slope four over eight, which is one half. The perpendicular slope is the negative reciprocal, minus two."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.5,
+                  1e-05
+                ]
+              },
+              "feedback": "One half is the slope of CD itself. The bisector is perpendicular to CD, so take the negative reciprocal.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "You flipped the slope but dropped the sign. Perpendicular slopes multiply to minus one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -0.5,
+                  1e-05
+                ]
+              },
+              "feedback": "Changing the sign alone is not enough. You also flip the fraction.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the slope of CD first, then apply the perpendicular rule.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a segment from zero, zero to six, two, the rise over run is two over six. The perpendicular slope is the negative reciprocal of that fraction.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 80,
+                    "width": 440,
+                    "height": 280,
+                    "xMin": -2,
+                    "xMax": 8,
+                    "yMin": -2,
+                    "yMax": 6,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid for the hint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2seg",
+                    "type": "line",
+                    "x": 220,
+                    "y": 300,
+                    "x2": 460,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment from zero zero to six two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2run",
+                    "type": "line",
+                    "x": 220,
+                    "y": 300,
+                    "x2": 460,
+                    "y2": 300,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Run of six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2rise",
+                    "type": "line",
+                    "x": 460,
+                    "y": 300,
+                    "x2": 460,
+                    "y2": 220,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Rise of two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2lab",
+                    "type": "text",
+                    "x": 200,
+                    "y": 120,
+                    "text": "rise 2, run 6",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "Rise two and run six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: distance to an endpoint",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Line n is the perpendicular bisector of EF. Point R is on n, and RE is nine centimetres. Find RF.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3seg",
+                    "type": "line",
+                    "x": 180,
+                    "y": 320,
+                    "x2": 620,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment EF horizontal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3ptE",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 320,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point E"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3ptF",
+                    "type": "circle",
+                    "x": 620,
+                    "y": 320,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point F"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3labE",
+                    "type": "text",
+                    "x": 158,
+                    "y": 346,
+                    "text": "E",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "Label E"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3labF",
+                    "type": "text",
+                    "x": 628,
+                    "y": 346,
+                    "text": "F",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "Label F"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3bis",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 400,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Perpendicular bisector line n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3labN",
+                    "type": "text",
+                    "x": 412,
+                    "y": 100,
+                    "text": "n",
+                    "size": 22,
+                    "color": "orange",
+                    "a11y": "Label n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3ptR",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 170,
+                    "r": 7,
+                    "fill": "teal",
+                    "a11y": "Point R on line n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3labR",
+                    "type": "text",
+                    "x": 412,
+                    "y": 162,
+                    "text": "R",
+                    "size": 22,
+                    "color": "teal",
+                    "a11y": "Label R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3segRE",
+                    "type": "line",
+                    "x": 400,
+                    "y": 170,
+                    "x2": 180,
+                    "y2": 320,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment RE"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3segRF",
+                    "type": "line",
+                    "x": 400,
+                    "y": 170,
+                    "x2": 620,
+                    "y2": 320,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment RF"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3labRE",
+                    "type": "text",
+                    "x": 240,
+                    "y": 220,
+                    "text": "RE = 9 cm",
+                    "size": 20,
+                    "color": "teal",
+                    "a11y": "RE is nine centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter RF in centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "RF (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              9,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "R is on the perpendicular bisector, so it is the same distance from E and F. RF equals RE, nine centimetres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4.5,
+                  1e-05
+                ]
+              },
+              "feedback": "That halves the length. Equidistant means the two distances are equal, not halved.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "That doubles the length. The bisector makes RE and RF equal, not one twice the other.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "What does the perpendicular bisector guarantee about distances to the endpoints?",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a segment GH with bisector k and a point S on k, the right triangles formed with the midpoint are congruent, so SG equals SH no matter how long SG is.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3seg",
+                    "type": "line",
+                    "x": 200,
+                    "y": 320,
+                    "x2": 600,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment GH"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ptG",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 320,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point G"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ptH",
+                    "type": "circle",
+                    "x": 600,
+                    "y": 320,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "Point H"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ptM",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 320,
+                    "r": 6,
+                    "fill": "orange",
+                    "a11y": "Midpoint of GH"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3bis",
+                    "type": "line",
+                    "x": 400,
+                    "y": 100,
+                    "x2": 400,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Bisector line k"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ptS",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 180,
+                    "r": 7,
+                    "fill": "teal",
+                    "a11y": "Point S on k"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3segSG",
+                    "type": "line",
+                    "x": 400,
+                    "y": 180,
+                    "x2": 200,
+                    "y2": 320,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment SG"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3segSH",
+                    "type": "line",
+                    "x": 400,
+                    "y": 180,
+                    "x2": 600,
+                    "y2": 320,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Segment SH"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3segSM",
+                    "type": "line",
+                    "x": 400,
+                    "y": 180,
+                    "x2": 400,
+                    "y2": 320,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2,
+                    "a11y": "Segment SM"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3lab",
+                    "type": "text",
+                    "x": 170,
+                    "y": 130,
+                    "text": "GM = MH, SM shared",
+                    "size": 22,
+                    "color": "ink",
+                    "a11y": "GM equals MH and SM is shared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
