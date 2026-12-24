@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-games",
+  "title": "Games involving probability: dice wagers and dividing the stakes",
+  "meta": {
+    "skillId": "h11-games",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Count equally likely ordered dice outcomes to price a wager, and divide a stopped-game pot in proportion to each player's remaining chance of winning."
+    ],
+    "summary": "Count ordered dice outcomes to price a wager, then split a stopped-game pot by each player's remaining chance of winning.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Games involving probability: dice wagers and dividing the stakes",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A historical dice wager pays when two fair dice total seven. Each die has six faces, so there are thirty-six equally likely ordered outcomes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 14,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 90,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 14,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl1",
+                    "type": "text",
+                    "x": 150,
+                    "y": 160,
+                    "text": "die 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 160,
+                    "text": "die 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tot",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "6 x 6 = 36 outcomes",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "List the ordered pairs that total seven: one-six, six-one, two-five, five-two, three-four, four-three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 250,
+                    "text": "(1,6)  (6,1)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 290,
+                    "text": "(2,5)  (5,2)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 330,
+                    "text": "(3,4)  (4,3)",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fav",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "6 favourable pairs",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fav",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Six winning pairs out of thirty-six equally likely pairs. The win probability is one sixth.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 300,
+                    "num": "6",
+                    "den": "36",
+                    "size": 40,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "P(win) = 1/6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "frac",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a stopped game. Two equal players race to three wins, and play halts with A ahead two games to one. B has to win both remaining games.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 120,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a2",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 120,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pot",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "pot = 40 coins",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "need",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "B needs 2 wins in a row",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "B wins both games with probability one quarter. So B takes one quarter of forty coins, and A takes the rest.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pb",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "P(B wins) = 1/4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pa",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "P(A wins) = 3/4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "split",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "A: 30 coins   B: 10 coins",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "split",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A wager pays when two fair dice total eleven. Tap every ordered pair that totals eleven, then give the win probability.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Tap every pair totalling 11",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "(5,6)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "(6,5)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "(4,6)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "(6,4)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c5",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 280,
+                    "size": 40,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "(5,5)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c6",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 280,
+                    "size": 40,
+                    "shape": "box",
+                    "color": "teal",
+                    "label": "(3,6)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap every ordered pair that totals eleven, then enter the win probability as a decimal to four places.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Win probability (decimal, 4 places)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  0.0556,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Only (5,6) and (6,5) total eleven, so the chance is 2/36 = 1/18, about 0.0556."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Add the two faces in each box. A pair counts only if the sum is eleven, and swapping the dice gives a different pair.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A total of eleven needs both faces to be large. Add the two faces in each box, and remember that (a,b) and (b,a) are two different outcomes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "Total = face + face",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "Order matters: (a,b) and (b,a)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "All pairs: 6 x 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A wager pays when two fair dice total four. Work out the win probability as a decimal to four places.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Total of 4 on two fair dice",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "Count the ordered pairs",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "All outcomes: 36",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Give P(win) as a decimal",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the probability of totalling four as a decimal to four places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Win probability (decimal, 4 places)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0.0833,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The pairs (1,3), (3,1) and (2,2) give 3/36 = 1/12, about 0.0833."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.1667,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the chance for a total of seven. A total of four has fewer ordered pairs.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.0556,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the chance for a total of eleven. Recount the pairs that sum to four.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.0278,
+                  1e-05
+                ]
+              },
+              "feedback": "You counted only one ordered pair. Remember that (1,3) and (3,1) are different outcomes.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "List every ordered pair of faces that adds to four, then divide that count by thirty-six.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Write out the ordered pairs of faces that add to the target total. Swapping the two dice gives a different outcome, except when both faces match.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "Small totals have few pairs",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "Divide pairs by all outcomes",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two equal players race to three wins. Play stops with A on two wins and B on one. Divide the pot of sixty coins by each player's chance of winning.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "counter",
+                    "x": 150,
+                    "y": 120,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "counter",
+                    "x": 210,
+                    "y": 120,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "counter",
+                    "x": 150,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "pot = 60 coins",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "B must win both remaining games",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "Enter B's share of the pot",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the number of coins B should receive.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "B's share (coins)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              15,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "B wins only by taking both remaining games, a chance of one quarter. So B gets a quarter of sixty, which is fifteen coins."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "That splits the pot evenly, but B's chance of winning is smaller than A's.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That treats B's chance as one third. B has to win two games in a row, so the chance is smaller than one third.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  45,
+                  1e-05
+                ]
+              },
+              "feedback": "That is A's share. The question asks for B's share.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find B's chance of winning from the remaining games, then apply that fraction to the pot.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Count how many games B still needs and how many A still needs. Multiply the chance of each needed B win together, then apply that fraction to the pot.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "B needs every remaining game",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "Multiply the chances together",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h8",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "Then take that fraction of the pot",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

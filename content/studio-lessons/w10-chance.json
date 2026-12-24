@@ -1,0 +1,1907 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w10-chance",
+  "title": "Experimental probability from real trial data",
+  "meta": {
+    "skillId": "w10-chance",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "7-chance",
+      "8-chance"
+    ],
+    "objectives": [
+      "Compute experimental probability as favourable outcomes divided by total trials, and use it to predict counts in a new number of trials."
+    ],
+    "summary": "Experimental probability comes from data you actually collected. Count the favourable outcomes, divide by the total number of trials, then scale that ratio to predict a new number of trials.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Experimental probability from real trial data",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Experimental probability is built from data you actually collected, not from theory. Here a quality checker tested 150 light bulbs and found 9 defective.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Bulb quality check",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 150,
+                    "width": 600,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dGood",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 150,
+                    "width": 564,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBad",
+                    "type": "rect",
+                    "x": 664,
+                    "y": 150,
+                    "width": 36,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dGoodLab",
+                    "type": "text",
+                    "x": 380,
+                    "y": 195,
+                    "text": "141 good",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBadLab",
+                    "type": "text",
+                    "x": 682,
+                    "y": 250,
+                    "text": "9 bad",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTotalLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "150 bulbs tested",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dBad",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The experimental probability of a defective bulb is the number of defectives divided by the number of trials. That is 9 over 150.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 350,
+                    "num": "9",
+                    "den": "150",
+                    "size": 40,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFracLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "defective / trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dFrac",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Nine divided by 150 is 0.06, which is 6 percent. So about 6 out of every 100 bulbs would be defective.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dDec",
+                    "type": "text",
+                    "x": 400,
+                    "y": 480,
+                    "text": "9 / 150 = 0.06 = 6%",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dDec",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now scale it. In 400 bulbs, multiply 400 by 0.06 to predict 24 defective bulbs. The ratio stays the same. Only the number of trials changes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dScale",
+                    "type": "text",
+                    "x": 400,
+                    "y": 540,
+                    "text": "400 x 0.06 = 24 predicted",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dScale",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A spinner landed on blue 42 times in 120 spins. Tap the two numbers you divide, then type the experimental probability as a percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Spinner results",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBlue",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 140,
+                    "width": 200,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBlueLab",
+                    "type": "text",
+                    "x": 190,
+                    "y": 185,
+                    "text": "blue: 42",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBlueSub",
+                    "type": "text",
+                    "x": 190,
+                    "y": 220,
+                    "text": "landings",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gOther",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 200,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gOtherLab",
+                    "type": "text",
+                    "x": 420,
+                    "y": 185,
+                    "text": "other: 78",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gOtherSub",
+                    "type": "text",
+                    "x": 420,
+                    "y": 220,
+                    "text": "landings",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTotal",
+                    "type": "rect",
+                    "x": 550,
+                    "y": 140,
+                    "width": 160,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTotalLab",
+                    "type": "text",
+                    "x": 630,
+                    "y": 185,
+                    "text": "trials: 120",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTotalSub",
+                    "type": "text",
+                    "x": 630,
+                    "y": 220,
+                    "text": "all spins",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHintLine",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "P(blue) = ? / ?",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the favourable count and the total trials, then enter the experimental probability as a percent.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gBlue",
+                "gOther",
+                "gTotal"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Experimental probability (%)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gBlue"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gTotal"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  35,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "42 blue landings out of 120 spins gives 42/120 = 0.35, so 35%. The favourable count goes on top and the total trials on the bottom."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "One of your taps is not part of the ratio. Experimental probability compares the favourable outcomes with all the trials, not with the other outcomes.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a smaller test, a spinner landed on red 6 times in 20 spins. Which two numbers form the ratio, and what percent is that?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "Smaller test",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRed",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 170,
+                    "width": 220,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRedLab",
+                    "type": "text",
+                    "x": 250,
+                    "y": 215,
+                    "text": "red: 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRedSub",
+                    "type": "text",
+                    "x": 250,
+                    "y": 250,
+                    "text": "landings",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAll",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 170,
+                    "width": 220,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAllLab",
+                    "type": "text",
+                    "x": 530,
+                    "y": 215,
+                    "text": "trials: 20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAllSub",
+                    "type": "text",
+                    "x": 530,
+                    "y": 250,
+                    "text": "all spins",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "favourable / total",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A factory checks 250 parts and finds 15 faulty. Use that data to predict how many faulty parts appear in a run of 800.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Factory parts check",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBar",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 150,
+                    "width": 600,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nGood",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 150,
+                    "width": 564,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBad",
+                    "type": "rect",
+                    "x": 664,
+                    "y": 150,
+                    "width": 36,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nGoodLab",
+                    "type": "text",
+                    "x": 380,
+                    "y": 195,
+                    "text": "235 pass",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nBadLab",
+                    "type": "text",
+                    "x": 682,
+                    "y": 250,
+                    "text": "15 faulty",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nTotalLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "250 parts checked",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nAsk",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Predict faulty in 800",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the experimental probability of a faulty part, then predict the number of faulty parts in 800.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Predicted faulty parts",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              48,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "15/250 = 0.06, and 800 x 0.06 = 48. You take the experimental probability from the sample and apply it to the larger run."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the faulty count in the sample, not a prediction for 800. Scale the ratio up to the new number of trials.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the probability as a percent, not a count of parts. Multiply the new number of trials by the decimal probability.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  800,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the whole run, not the faulty part of it. Only a fraction of the parts are faulty.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "First write faulty over total trials as a decimal, then multiply by 800.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a small check, 4 of 50 parts were faulty. Write 4/50 as a decimal, then multiply by 300 to predict faulty parts in a bigger run.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "Small check",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 170,
+                    "width": 560,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnGood",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 170,
+                    "width": 515,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnBad",
+                    "type": "rect",
+                    "x": 635,
+                    "y": 170,
+                    "width": 45,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnBadLab",
+                    "type": "text",
+                    "x": 657,
+                    "y": 270,
+                    "text": "4 faulty",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnTotalLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "50 parts checked",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "decimal x new trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A delivery driver records 36 late deliveries out of 300. Drag the slider to set the number of deliveries in a new month, then predict how many of them will be late.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Late deliveries",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLate",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 140,
+                    "width": 200,
+                    "height": 100,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLateLab",
+                    "type": "text",
+                    "x": 190,
+                    "y": 180,
+                    "text": "late: 36",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLateSub",
+                    "type": "text",
+                    "x": 190,
+                    "y": 215,
+                    "text": "deliveries",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAll",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 200,
+                    "height": 100,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAllLab",
+                    "type": "text",
+                    "x": 420,
+                    "y": 180,
+                    "text": "trials: 300",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAllSub",
+                    "type": "text",
+                    "x": 420,
+                    "y": 215,
+                    "text": "deliveries",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sNewBox",
+                    "type": "rect",
+                    "x": 550,
+                    "y": 140,
+                    "width": 160,
+                    "height": 100,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sNewLab",
+                    "type": "text",
+                    "x": 630,
+                    "y": 180,
+                    "text": "new month",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sNewVal",
+                    "type": "text",
+                    "x": 630,
+                    "y": 215,
+                    "text": "200",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "bind": {
+                      "text": {
+                        "op": "mul",
+                        "args": [
+                          100,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 280,
+                    "width": 560,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBarFill",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 280,
+                    "width": 112,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "red",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          112,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBarLab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "late share of the run",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to 4 hundred deliveries, then enter the predicted number of late deliveries for that run.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Hundreds of deliveries"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Predicted late deliveries",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  48,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "36/300 = 0.12, and 400 x 0.12 = 48. The slider sets the new number of trials, and the experimental probability scales the prediction."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  36,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the late count in the original 300 deliveries. The new run has a different number of trials.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the probability as a percent, not a count. Multiply the new number of trials by the decimal probability.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  400,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the whole new run. Only a fraction of deliveries are late.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write late over total as a decimal, then multiply by the number of deliveries the slider shows.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a small week, 5 of 40 deliveries were late. Write 5/40 as a decimal, then multiply by 200 to predict late deliveries in a bigger week.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "Small week",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsLate",
+                    "type": "rect",
+                    "x": 140,
+                    "y": 170,
+                    "width": 220,
+                    "height": 100,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsLateLab",
+                    "type": "text",
+                    "x": 250,
+                    "y": 210,
+                    "text": "late: 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsLateSub",
+                    "type": "text",
+                    "x": 250,
+                    "y": 245,
+                    "text": "deliveries",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsAll",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 170,
+                    "width": 220,
+                    "height": 100,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsAllLab",
+                    "type": "text",
+                    "x": 530,
+                    "y": 210,
+                    "text": "trials: 40",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsAllSub",
+                    "type": "text",
+                    "x": 530,
+                    "y": 245,
+                    "text": "deliveries",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "decimal x new trials",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

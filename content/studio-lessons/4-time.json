@@ -1,0 +1,1398 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-4-time",
+  "title": "Reading analog and digital clocks in 12- and 24-hour time",
+  "meta": {
+    "skillId": "4-time",
+    "gradeBand": "Grade 4",
+    "prerequisites": [
+      "3-time"
+    ],
+    "objectives": [
+      "Read the hour and minute hands on an analog clock and write the time in digital 12-hour form with a.m. or p.m.",
+      "Convert a 24-hour digital time to 12-hour time by subtracting 12 from the hour and keeping the minutes."
+    ],
+    "summary": "Students read hour and minute hands on an analog clock face, then convert between 12-hour and 24-hour digital notation, including afternoon times.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Reading analog and digital clocks in 12- and 24-hour time",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This clock face is a circle with twelve hour marks. The short hand is the hour hand. The long hand is the minute hand.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "face",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 150,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h12",
+                    "type": "text",
+                    "x": 400,
+                    "y": 92,
+                    "text": "12",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 528,
+                    "y": 228,
+                    "text": "3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 364,
+                    "text": "6",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h9",
+                    "type": "text",
+                    "x": 272,
+                    "y": 228,
+                    "text": "9",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hub",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "clock centre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The minute hand points straight at the six. Each number on the face counts five minutes, so the six means thirty minutes past the hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "minHand",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 350,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "a11y": "minute hand pointing to 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "h6",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The hour hand sits halfway between the three and the four. Halfway means half the hour has gone by, so the hour is still three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hourHand",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 491.8,
+                    "y2": 244.6,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "a11y": "hour hand halfway between 3 and 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "h3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The time is three thirty. In the afternoon we write it as 3:30 p.m. The p.m. tells us it is after noon.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "digital",
+                    "type": "text",
+                    "x": 400,
+                    "y": 470,
+                    "text": "3:30 p.m.",
+                    "size": 40,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Afternoon hours also have a 24-hour form. Add twelve to the hour. Three plus twelve is fifteen, so 3:30 p.m. is 15:30.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "digital24",
+                    "type": "text",
+                    "x": 400,
+                    "y": 530,
+                    "text": "15:30",
+                    "size": 40,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "digital",
+                  "color": "muted"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is another clock. The minute hand points at the nine, and the hour hand is between the seven and the eight. It is evening.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gface",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g12",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "text",
+                    "x": 520,
+                    "y": 218,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 344,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g9",
+                    "type": "text",
+                    "x": 280,
+                    "y": 218,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ghub",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "clock centre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gmin",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 280,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "a11y": "minute hand pointing to 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ghour",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 330.2,
+                    "y2": 263.6,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "a11y": "hour hand between 7 and 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the minute hand and the hour hand. Then type how many minutes past the hour it is.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gmin",
+                "ghour",
+                "gface",
+                "ghub"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Minutes past the hour",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gmin"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "ghour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  45,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The minute hand at 9 means nine groups of five, which is 45 minutes. The hour hand is past 7 but not yet at 8, so the time is 7:45 p.m."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Find the long hand first. Then count the minute marks from 12 up to it.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a clock, the 3 means 15 minutes, the 6 means 30 minutes, and the 9 means 45 minutes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hface",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h12",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 520,
+                    "y": 218,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 344,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h9",
+                    "type": "text",
+                    "x": 280,
+                    "y": 218,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmin",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 280,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "a11y": "minute hand pointing to 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "9 → 45 minutes",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A digital clock in 24-hour time shows 18:45. The hour is bigger than 12, so this is an afternoon time.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d24",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "18:45",
+                    "size": 64,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "24-hour time",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Subtract 12 from the hour. Type the 12-hour hour number.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Hour in 12-hour time",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "18 minus 12 is 6, so 18:45 is 6:45 p.m. The minutes stay the same."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted 12 from the whole time. Take 12 off the hour only. The minutes do not change.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 18 minus 10. Take 12 off the hour to change 24-hour time into 12-hour time.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "18 is the 24-hour hour. Afternoon hours need 12 taken away.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Take 12 away from 18 and keep the 45 minutes as they are.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller one: 13:20 becomes 1:20 p.m. because 13 minus 12 is 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd",
+                    "type": "text",
+                    "x": 400,
+                    "y": 170,
+                    "text": "13:20",
+                    "size": 56,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "13 − 12 = 1",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "1:20 p.m.",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This clock is analog. The minute hand points at the two, and the hour hand is just past the eleven. It is morning.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sface",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s12",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "text",
+                    "x": 520,
+                    "y": 218,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s6",
+                    "type": "text",
+                    "x": 400,
+                    "y": 344,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s9",
+                    "type": "text",
+                    "x": 280,
+                    "y": 218,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "shub",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "clock centre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "smin",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 503.9,
+                    "y2": 150,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "a11y": "minute hand pointing to 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "shour",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 362.8,
+                    "y2": 130.2,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "a11y": "hour hand just past 11"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "The minute hand is on the 2. Type how many minutes past the hour it is.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Minutes past the hour",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The 2 is two groups of five, so it is 10 minutes past 11. The time is 11:10 a.m."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "2 is the number on the face, not the minutes. Each number stands for five minutes.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That counts the marks past the 2. Count from 12 up to the 2: two groups of five.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "20 minutes would put the hand on the 4. The hand is on the 2.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count in fives from 12 until you reach the number the long hand points at.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If the long hand pointed at the 3, that would be 15 minutes. Use the same fives to find the 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hface2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "clock face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h12b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "12",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b",
+                    "type": "text",
+                    "x": 520,
+                    "y": 218,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 344,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h9b",
+                    "type": "text",
+                    "x": 280,
+                    "y": 218,
+                    "text": "9",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hminb",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 520,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "a11y": "minute hand pointing to 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnoteb",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "3 → 15 minutes",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

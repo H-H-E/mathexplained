@@ -1,0 +1,1544 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-plane",
+  "title": "The Cartesian plane: turning curves into equations",
+  "meta": {
+    "skillId": "h11-plane",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Explain how coordinates let a geometric curve be written as an equation, and locate a crossing point of two lines both algebraically and on a Cartesian plane."
+    ],
+    "summary": "A history-of-mathematics lesson: Descartes and Fermat give every point two numbers, so a curve becomes an equation. Learners test points against a line, solve a crossing algebraically, then slide a point on the plane and read its coordinates.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 1,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "The Cartesian plane: turning curves into equations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Before the 1600s, geometry and algebra were separate crafts. Descartes and Fermat joined them with one idea: give every point two numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 8 across and 0 to 6 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pA",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 270,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "point at two comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblA",
+                    "type": "text",
+                    "x": 236,
+                    "y": 266,
+                    "text": "(2, 2)",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pA",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The point two comma two sits two units right and two units up. Those two numbers are its address on the plane.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pB",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 170,
+                    "r": 7,
+                    "fill": "teal",
+                    "a11y": "point at six comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblB",
+                    "type": "text",
+                    "x": 436,
+                    "y": 166,
+                    "text": "(6, 4)",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pB",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Here is what that buys you. The line y equals two x plus one is the set of all points whose height is twice their width plus one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "line1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 370,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals two x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblL1",
+                    "type": "text",
+                    "x": 380,
+                    "y": 76,
+                    "text": "y = 2x + 1",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "line1",
+                  "color": "ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A second line, y equals seven minus x, is another set of points. Where the two lines cross, both equations hold at once.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "line2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 70,
+                    "x2": 620,
+                    "y2": 320,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals seven minus x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblL2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 300,
+                    "text": "y = 7 - x",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "line2",
+                  "color": "muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Solve two x plus one equals seven minus x and you get x equals two, then y equals five. The crossing point is two comma five: found by algebra, seen on the plane.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pX",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 120,
+                    "r": 9,
+                    "fill": "red",
+                    "a11y": "intersection point at two comma five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblX",
+                    "type": "text",
+                    "x": 236,
+                    "y": 114,
+                    "text": "(2, 5)",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pX",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the plane with the line y equals two x plus one drawn on it. Three points are marked. Exactly two of them lie on that line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axG",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 8 across and 0 to 6 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineG",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 370,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals two x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 270,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "point at one comma three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1t",
+                    "type": "text",
+                    "x": 170,
+                    "y": 246,
+                    "text": "(1, 3)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "circle",
+                    "x": 270,
+                    "y": 170,
+                    "r": 9,
+                    "fill": "orange",
+                    "a11y": "point at three comma seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2t",
+                    "type": "text",
+                    "x": 270,
+                    "y": 146,
+                    "text": "(3, 7)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 270,
+                    "r": 9,
+                    "fill": "red",
+                    "a11y": "point at six comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3t",
+                    "type": "text",
+                    "x": 420,
+                    "y": 246,
+                    "text": "(6, 2)",
+                    "size": 18,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two points that lie on the line y = 2x + 1, then enter the y-value of the line when x = 1.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "y-value of the line when x = 1",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. At x = 1 the line gives y = 2(1) + 1 = 3, so (1, 3) is on it. At x = 3 it gives y = 7, so (3, 7) is on it too. At x = 6 it gives y = 13, so (6, 2) is off the line."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Put each x into y = 2x + 1 and compare the result with the point's y-value before you tap.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with the easiest x. Put x = 0 into y = 2x + 1 and the line passes through (0, 1). Now test (1, 3): is 3 equal to 2(1) + 1?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axH",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 8 across and 0 to 6 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineH",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 370,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals two x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h0",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 320,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "point at zero comma one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h0t",
+                    "type": "text",
+                    "x": 120,
+                    "y": 296,
+                    "text": "(0, 1)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 270,
+                    "r": 8,
+                    "fill": "muted",
+                    "a11y": "point at one comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "text",
+                    "x": 170,
+                    "y": 246,
+                    "text": "(1, 2)",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A new pair of lines: y equals x plus one and y equals nine minus x. Use algebra to find where they cross.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axN",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 8 across and 0 to 10 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineN1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 340,
+                    "x2": 420,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblN1",
+                    "type": "text",
+                    "x": 430,
+                    "y": 76,
+                    "text": "y = x + 1",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineN2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 70,
+                    "x2": 620,
+                    "y2": 320,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals nine minus x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblN2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 300,
+                    "text": "y = 9 - x",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Set the two expressions equal and solve for x. Enter the x-coordinate where the lines cross.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "x-coordinate of the crossing point",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              4,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. x + 1 = 9 - x gives 2x = 8, so x = 4, and then y = 5. The crossing point is (4, 5), which is where the two drawn lines meet."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the y-coordinate of the crossing point. The question asks for x, so solve x + 1 = 9 - x for x itself.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "You stopped at 2x = 8. Divide both sides by 2 to finish isolating x.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sum of the two constants. Set the two expressions equal first, then collect the x-terms on one side.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write x + 1 = 9 - x, move the x-terms to one side, then divide.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler pair: y = x and y = 6 - x. Setting x = 6 - x gives 2x = 6. Use the same two steps on the real pair.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axHN",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 6 across and 0 to 6 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineS1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineS2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 70,
+                    "x2": 520,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "a11y": "line y equals six minus x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblS1",
+                    "type": "text",
+                    "x": 530,
+                    "y": 76,
+                    "text": "y = x",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblS2",
+                    "type": "text",
+                    "x": 530,
+                    "y": 366,
+                    "text": "y = 6 - x",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the plane itself. The slider moves a point along the vertical line x equals three. Watch its coordinates change.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axS",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 8 across and 0 to 6 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vline",
+                    "type": "line",
+                    "x": 270,
+                    "y": 70,
+                    "x2": 270,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "vertical line x equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vlabel",
+                    "type": "text",
+                    "x": 270,
+                    "y": 392,
+                    "text": "x = 3",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pt",
+                    "type": "circle",
+                    "x": 270,
+                    "y": 320,
+                    "r": 9,
+                    "fill": "orange",
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          370,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "movable point on the line x equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ptlbl",
+                    "type": "text",
+                    "x": 286,
+                    "y": 316,
+                    "text": "(3, 1)",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start",
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          366,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "coordinate label of the movable point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the point until its y-coordinate is 4, then enter the x-coordinate of that point.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 5,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "y-coordinate of the point"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "x-coordinate of the point",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The point stays on the vertical line x = 3, so its x-coordinate is 3 no matter how high it moves. At height 4 the point is (3, 4): the first number fixes the horizontal position, the second fixes the height."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the y-coordinate you were told to reach. The x-coordinate is fixed by the vertical line the point slides along.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  7,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like a sum of the two coordinates. Read the x-value straight off the vertical line the point travels on.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Look at the dashed vertical line. Every point on it shares the same first coordinate.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a plane, the first number is how far right and the second is how far up. A point sliding up and down a vertical line keeps its first number unchanged.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axHS",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Cartesian axes from 0 to 8 across and 0 to 6 up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vlineH",
+                    "type": "line",
+                    "x": 420,
+                    "y": 70,
+                    "x2": 420,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "vertical line x equals six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vlabelH",
+                    "type": "text",
+                    "x": 420,
+                    "y": 392,
+                    "text": "x = 6",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hA",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 320,
+                    "r": 8,
+                    "fill": "teal",
+                    "a11y": "point at six comma one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAt",
+                    "type": "text",
+                    "x": 436,
+                    "y": 316,
+                    "text": "(6, 1)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 170,
+                    "r": 8,
+                    "fill": "orange",
+                    "a11y": "point at six comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBt",
+                    "type": "text",
+                    "x": 436,
+                    "y": 166,
+                    "text": "(6, 4)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

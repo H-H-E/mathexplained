@@ -1,0 +1,2024 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-construct",
+  "title": "Compass-and-Straightedge Constructions",
+  "meta": {
+    "skillId": "h11-construct",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Explain why two equal-radius circles give AB = AC = BC, why their intersections fix the perpendicular bisector, and use that bisector with the Pythagorean relation to find a distance."
+    ],
+    "summary": "Students see why two equal-radius circles force AB = AC = BC, why the two circle intersections determine the perpendicular bisector, and then use that bisector with the Pythagorean relation to find distances from a point on it to the endpoints of a segment.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Compass-and-Straightedge Constructions",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Euclid allowed two tools: a compass and an unmarked straightedge. Start with segment AB.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "A",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "A",
+                    "a11y": "Point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "B",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "B",
+                    "a11y": "Point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segAB",
+                    "type": "line",
+                    "x": 300,
+                    "y": 300,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenAB",
+                    "type": "text",
+                    "x": 400,
+                    "y": 336,
+                    "text": "AB",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Length AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segAB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Set the compass to length AB and draw a circle centred at A. Every point on that circle is exactly AB from A.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circA",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 300,
+                    "r": 200,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.06,
+                    "a11y": "Circle centred at A with radius AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rA",
+                    "type": "text",
+                    "x": 300,
+                    "y": 74,
+                    "text": "radius = AB",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Radius equals AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "circA",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Keep the same compass opening and draw a circle centred at B. The two circles cross at two points.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circB",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 300,
+                    "r": 200,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "fill": "orange",
+                    "fillOpacity": 0.06,
+                    "a11y": "Circle centred at B with radius AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "C",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 127,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "C",
+                    "a11y": "Upper intersection point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "D",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 473,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "D",
+                    "a11y": "Lower intersection point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "C",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Join C to A and to B. C lies on both circles, so CA equals AB and CB equals AB. All three sides match.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segCA",
+                    "type": "line",
+                    "x": 400,
+                    "y": 127,
+                    "x2": 300,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment CA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segCB",
+                    "type": "line",
+                    "x": 400,
+                    "y": 127,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment CB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 300,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        200,
+                        0
+                      ],
+                      [
+                        100,
+                        -173
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Equilateral triangle ABC"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eqText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "AB = AC = BC",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold",
+                    "a11y": "All three sides equal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tri",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now join the two intersections C and D. That line meets AB at a right angle and cuts it exactly in half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bisector",
+                    "type": "line",
+                    "x": 400,
+                    "y": 127,
+                    "x2": 400,
+                    "y2": 473,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Perpendicular bisector through C and D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "M",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 300,
+                    "size": 22,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "M",
+                    "a11y": "Midpoint M of AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightAngle",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 278,
+                    "width": 22,
+                    "height": 22,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle mark at M between CD and AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bisText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 520,
+                    "text": "AM = MB, angle 90",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "M is the midpoint and the angle is right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bisector",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the finished construction. Two circles of radius AB meet at C and D, and the line CD crosses AB at M. Pick the two segments that must be equal to AB, then give the length of CA.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "A",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "A",
+                    "a11y": "Point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "B",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "B",
+                    "a11y": "Point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "C",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 127,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "C",
+                    "a11y": "Intersection C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circA",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 300,
+                    "r": 200,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.05,
+                    "a11y": "Circle centred at A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "circB",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 300,
+                    "r": 200,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "fill": "orange",
+                    "fillOpacity": 0.05,
+                    "a11y": "Circle centred at B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segAB",
+                    "type": "line",
+                    "x": 300,
+                    "y": 300,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment AB, the reference length"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segCA",
+                    "type": "line",
+                    "x": 400,
+                    "y": 127,
+                    "x2": 300,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment CA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segCB",
+                    "type": "line",
+                    "x": 400,
+                    "y": 127,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment CB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenAB",
+                    "type": "text",
+                    "x": 400,
+                    "y": 336,
+                    "text": "AB = 6 cm",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "AB is 6 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two segments that must equal AB, then type the length of CA in centimetres.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "segAB",
+                "segCA",
+                "segCB"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Length of CA (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "segCA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "segCB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  6,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. C sits on the circle centred at A, so CA = AB = 6 cm. It also sits on the circle centred at B, so CB = AB = 6 cm. That makes triangle ABC equilateral."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "3 cm is half of AB, which is what the bisector does to AB. CA is a radius of the circle centred at A, so it matches the full length AB.",
+              "goto": "hint0"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "12 cm doubles AB. The circle centred at A was drawn with the compass opening AB, so its radius equals AB exactly, not twice AB.",
+              "goto": "hint0"
+            }
+          ],
+          "fallback": {
+            "feedback": "Check which circle each segment is a radius of. A radius of the circle centred at A has length AB.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a smaller picture with AB = 4 cm, the circle at A has radius 4 cm. Any segment from A to a point on that circle measures 4 cm.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hA",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 300,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "A",
+                    "a11y": "Point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 300,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "B",
+                    "a11y": "Point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hCirc",
+                    "type": "circle",
+                    "x": 300,
+                    "y": 300,
+                    "r": 200,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "fill": "teal",
+                    "fillOpacity": 0.06,
+                    "a11y": "Circle centred at A with radius 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSeg",
+                    "type": "line",
+                    "x": 300,
+                    "y": 300,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment AB of length 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 336,
+                    "text": "AB = 4 cm",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "AB is 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A surveyor has two posts P and Q, 10 m apart, and a point T on the perpendicular bisector of PQ, 12 m from the midpoint M. Find the distance from T to P.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "P",
+                    "type": "counter",
+                    "x": 240,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "P",
+                    "a11y": "Post P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "Q",
+                    "type": "counter",
+                    "x": 560,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Q",
+                    "a11y": "Post Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segPQ",
+                    "type": "line",
+                    "x": 240,
+                    "y": 300,
+                    "x2": 560,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment PQ"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bis",
+                    "type": "line",
+                    "x": 400,
+                    "y": 80,
+                    "x2": 400,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Perpendicular bisector of PQ"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "M",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 300,
+                    "size": 20,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "M",
+                    "a11y": "Midpoint M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "T",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 120,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "T",
+                    "a11y": "Point T on the bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segTP",
+                    "type": "line",
+                    "x": 400,
+                    "y": 120,
+                    "x2": 240,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Segment TP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segTQ",
+                    "type": "line",
+                    "x": 400,
+                    "y": 120,
+                    "x2": 560,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Segment TQ"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightAngle",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 278,
+                    "width": 22,
+                    "height": 22,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at M between TM and PQ"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenPQ",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "PQ = 10 m",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "PQ is 10 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenTM",
+                    "type": "text",
+                    "x": 430,
+                    "y": 200,
+                    "text": "TM = 12 m",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "TM is 12 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the distance from T to P, in metres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Distance from T to P (m)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              13,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The bisector meets PQ at its midpoint M, so PM = 5 m, and TM is perpendicular to PQ. Triangle TMP is right-angled with legs PM = 5 and TM = 12, so TP = sqrt(25 + 144) = sqrt(169) = 13 m. The same calculation on the other side gives TQ = 13 m. That is why every point on the bisector is equidistant from P and Q."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  17,
+                  1e-05
+                ]
+              },
+              "feedback": "17 is 5 + 12, the sum of the two legs. TP is the hypotenuse of the right triangle TMP, so it is shorter than the sum of the legs.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "5 m is PM, half of PQ along the ground. TP runs from T down to P, so it is the hypotenuse and must be longer than PM.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "12 m is TM, the distance to the midpoint. TP is the hypotenuse of triangle TMP, so it is longer than the leg TM.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Mark the right angle at M, write the two legs of triangle TMP, and decide which side of that triangle TP is.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If two posts are 8 m apart and a point on the bisector is 3 m from the midpoint, the half-segment is 4 m and the right triangle has legs 3 and 4. Apply the Pythagorean relation to those legs to get the slanted distance.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 300,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "P",
+                    "a11y": "Post P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hQ",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 300,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "Q",
+                    "a11y": "Post Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSeg",
+                    "type": "line",
+                    "x": 260,
+                    "y": 300,
+                    "x2": 540,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment PQ of length 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBis",
+                    "type": "line",
+                    "x": 400,
+                    "y": 120,
+                    "x2": 400,
+                    "y2": 360,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Perpendicular bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hM",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 300,
+                    "size": 20,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "M",
+                    "a11y": "Midpoint M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 240,
+                    "size": 22,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "T",
+                    "a11y": "Point T on the bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTP",
+                    "type": "line",
+                    "x": 400,
+                    "y": 240,
+                    "x2": 260,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Segment TP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRight",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 278,
+                    "width": 22,
+                    "height": 22,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "PQ = 8 m, TM = 3 m",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "PQ is 8 metres and TM is 3 metres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Another example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two towns R and S are 14 km apart. A radio mast W sits on the perpendicular bisector of RS, 24 km from the midpoint M. Find the distance from the mast to town R.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "R",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "R",
+                    "a11y": "Town R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "S",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 300,
+                    "size": 26,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "S",
+                    "a11y": "Town S"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segRS",
+                    "type": "line",
+                    "x": 260,
+                    "y": 300,
+                    "x2": 540,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment RS"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bis",
+                    "type": "line",
+                    "x": 400,
+                    "y": 300,
+                    "x2": 400,
+                    "y2": 90,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Perpendicular bisector of RS"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "M",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 300,
+                    "size": 20,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "M",
+                    "a11y": "Midpoint M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mast",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 90,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "W",
+                    "a11y": "Mast W on the bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segWR",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 260,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Segment WR"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightAngle",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 278,
+                    "width": 22,
+                    "height": 22,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at M between WM and RS"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenRS",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "RS = 14 km",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "RS is 14 kilometres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenWM",
+                    "type": "text",
+                    "x": 430,
+                    "y": 195,
+                    "text": "WM = 24 km",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "WM is 24 kilometres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the distance from the mast W to town R, in kilometres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Distance from W to R (km)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              25,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. M is the midpoint of RS, so RM = 14 / 2 = 7 km, and WM is perpendicular to RS. Triangle WMR is right-angled at M with legs RM = 7 and WM = 24, so WR = sqrt(49 + 576) = sqrt(625) = 25 km. The same calculation on the other side gives WS = 25 km. That is why every point on the perpendicular bisector is equidistant from R and S."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  31,
+                  1e-05
+                ]
+              },
+              "feedback": "31 is 24 + 7, the sum of the two legs. WR is the hypotenuse of triangle WMR, so it is shorter than the sum of the legs.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  14,
+                  1e-05
+                ]
+              },
+              "feedback": "14 km is the whole distance RS. The bisector halves RS, so RM is only 7 km of it, and WR is the slanted hypotenuse.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "24 km is WM, the distance to the midpoint. WR is the hypotenuse of triangle WMR, so it must be longer than the leg WM.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Mark the right angle at M, write the two legs of triangle WMR, and decide which side of that triangle WR is.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If RS = 6 km and WM = 4 km, then RM = 3 km, so the right triangle has legs 3 and 4. The Pythagorean relation gives the slanted side as sqrt(9 + 16) = sqrt(25) = 5 km.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hR",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 300,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "R",
+                    "a11y": "Town R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hS",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 300,
+                    "size": 24,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "S",
+                    "a11y": "Town S"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSeg",
+                    "type": "line",
+                    "x": 280,
+                    "y": 300,
+                    "x2": 520,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Segment RS of length 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBis",
+                    "type": "line",
+                    "x": 400,
+                    "y": 300,
+                    "x2": 400,
+                    "y2": 140,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Perpendicular bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hM",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 300,
+                    "size": 20,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "M",
+                    "a11y": "Midpoint M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hW",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 140,
+                    "size": 22,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "W",
+                    "a11y": "Mast W"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hWR",
+                    "type": "line",
+                    "x": 400,
+                    "y": 140,
+                    "x2": 280,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Segment WR"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRight",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 278,
+                    "width": 22,
+                    "height": 22,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle at M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "RS = 6 km, WM = 4 km",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "RS is 6 kilometres and WM is 4 kilometres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

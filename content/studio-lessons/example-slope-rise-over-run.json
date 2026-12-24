@@ -1,0 +1,1492 @@
+{
+  "schemaVersion": 1,
+  "id": "slope-rise-over-run",
+  "title": "Slope: rise over run",
+  "meta": {
+    "skillId": "algebra.linear-functions.slope-from-graph",
+    "gradeBand": "Grades 9–10",
+    "prerequisites": [
+      "coordinate-plane.plot-points",
+      "ratios.equivalent-ratios",
+      "algebra.linear-equations.two-step"
+    ],
+    "objectives": [
+      "Read the slope of a line from a slope triangle as rise divided by run.",
+      "Explain why every slope triangle on one line gives the same slope.",
+      "Find the slope of a line through two given points when it does not start at the origin.",
+      "Tell positive, zero and negative slope apart from the direction of the line."
+    ],
+    "summary": "Grow a slope triangle along a line, turn a line to hit a point, see it go flat and fall, then alone find the slope through two points on a rising line and on a falling line.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "m": 0.5
+  },
+  "startingScene": "triangle",
+  "scenes": [
+    {
+      "id": "triangle",
+      "title": "A slope triangle",
+      "kind": "main",
+      "next": "steeper",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "grid",
+          "narration": "Here is a coordinate grid.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grid",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 100,
+                    "cols": 8,
+                    "rows": 8,
+                    "cell": 50,
+                    "color": "muted",
+                    "opacity": 0.45,
+                    "strokeWidth": 1
+                  },
+                  "animate": "fade",
+                  "duration": 0.6
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 100,
+                    "width": 400,
+                    "height": 400,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "fade",
+                  "duration": 0.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "line",
+          "narration": "This line goes through the points (0, 1) and (4, 3).",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ln",
+                    "type": "line",
+                    "x": 120,
+                    "y": 450,
+                    "x2": 520,
+                    "y2": 250,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 1.4
+                }
+              ]
+            },
+            {
+              "atText": "(0, 1)",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 450,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1lbl",
+                    "type": "text",
+                    "x": 60,
+                    "y": 450,
+                    "text": "(0, 1)",
+                    "size": 20,
+                    "style": "math"
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "(4, 3)",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 350,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2lbl",
+                    "type": "text",
+                    "x": 310,
+                    "y": 328,
+                    "text": "(4, 3)",
+                    "size": 20,
+                    "style": "math",
+                    "anchor": "end"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "tri",
+          "narration": "To measure how steep it is, draw a slope triangle. Go 2 to the right, the run, then 1 up, the rise.",
+          "cues": [
+            {
+              "atText": "draw a slope",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 450,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        100,
+                        -50
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 1.2
+                }
+              ]
+            },
+            {
+              "atText": "the run",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "runLbl",
+                    "type": "text",
+                    "x": 170,
+                    "y": 472,
+                    "text": "run 2",
+                    "size": 20,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "the rise",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "riseLbl",
+                    "type": "text",
+                    "x": 228,
+                    "y": 425,
+                    "text": "rise 1",
+                    "size": 20,
+                    "color": "orange",
+                    "weight": "bold",
+                    "anchor": "start"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slopeDef",
+                    "type": "text",
+                    "x": 670,
+                    "y": 150,
+                    "text": "slope = rise ÷ run",
+                    "size": 24,
+                    "color": "ink"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slopeA",
+                    "type": "text",
+                    "x": 670,
+                    "y": 195,
+                    "text": "1 ÷ 2 = 0.5",
+                    "size": 24,
+                    "style": "math",
+                    "color": "orange"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "grow",
+          "narration": "A bigger triangle on the same line is just as steep. Run 4, rise 2. And 2 divided by 4 is still one half.",
+          "cues": [
+            {
+              "at": 0.3,
+              "do": [
+                {
+                  "cmd": "transform",
+                  "target": "tri",
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      200,
+                      0
+                    ],
+                    [
+                      200,
+                      -100
+                    ]
+                  ],
+                  "duration": 1.4
+                },
+                {
+                  "cmd": "move",
+                  "target": "runLbl",
+                  "to": {
+                    "x": 220,
+                    "y": 472
+                  },
+                  "duration": 1.4
+                },
+                {
+                  "cmd": "write",
+                  "target": "runLbl",
+                  "text": "run 4"
+                },
+                {
+                  "cmd": "move",
+                  "target": "riseLbl",
+                  "to": {
+                    "x": 328,
+                    "y": 400
+                  },
+                  "duration": 1.4
+                },
+                {
+                  "cmd": "write",
+                  "target": "riseLbl",
+                  "text": "rise 2"
+                }
+              ]
+            },
+            {
+              "atText": "is still",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slopeB",
+                    "type": "text",
+                    "x": 670,
+                    "y": 235,
+                    "text": "2 ÷ 4 = 0.5",
+                    "size": 24,
+                    "style": "math",
+                    "color": "orange"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-rise",
+          "prompt": "The triangle now runs 6 to the right along the same line. How far does it rise?",
+          "enter": [
+            {
+              "cmd": "transform",
+              "target": "tri",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  300,
+                  0
+                ],
+                [
+                  300,
+                  -150
+                ]
+              ],
+              "duration": 1.2
+            },
+            {
+              "cmd": "move",
+              "target": "runLbl",
+              "to": {
+                "x": 270,
+                "y": 472
+              },
+              "duration": 1.2
+            },
+            {
+              "cmd": "write",
+              "target": "runLbl",
+              "text": "run 6"
+            },
+            {
+              "cmd": "move",
+              "target": "riseLbl",
+              "to": {
+                "x": 428,
+                "y": 375
+              },
+              "duration": 1.2
+            },
+            {
+              "cmd": "write",
+              "target": "riseLbl",
+              "text": "rise ?"
+            }
+          ],
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "rise",
+              "variable": "riseAns",
+              "kind": "number",
+              "x": 670,
+              "y": 330,
+              "label": "rise"
+            }
+          ],
+          "submit": {
+            "x": 670,
+            "y": 410
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "var": "riseAns"
+              },
+              3
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. Run 6, rise 3, and 3 divided by 6 is one half again.",
+            "do": [
+              {
+                "cmd": "write",
+                "target": "riseLbl",
+                "text": "rise 3"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "slopeC",
+                  "type": "text",
+                  "x": 670,
+                  "y": 275,
+                  "text": "3 ÷ 6 = 0.5",
+                  "size": 24,
+                  "style": "math",
+                  "color": "orange"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "rise-equals-run",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "riseAns"
+                  },
+                  6
+                ]
+              },
+              "misconception": "Assumes the rise equals the run",
+              "feedback": "That would be a line that climbs 1 for every 1 across. This line is less steep.",
+              "goto": "hint-ratio"
+            },
+            {
+              "id": "doubled",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "riseAns"
+                  },
+                  12
+                ]
+              },
+              "misconception": "Doubles the run instead of halving it",
+              "feedback": "On this line the rise is smaller than the run, not larger.",
+              "goto": "hint-ratio"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the squares up the right-hand side of the triangle.",
+            "goto": "hint-count"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint-ratio",
+      "title": "Hint: the same ratio",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "same",
+          "narration": "Every triangle on this line has the same ratio. The rise is always half of the run.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "slopeA",
+                    "slopeB"
+                  ],
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "apply",
+          "narration": "So compare the rise with the new run in the same way."
+        }
+      ]
+    },
+    {
+      "id": "hint-count",
+      "title": "Hint: count the squares",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "count",
+          "narration": "Follow the right-hand side of the triangle, and count the squares from the bottom up to the line.",
+          "cues": [
+            {
+              "at": 0.3,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cnt",
+                    "type": "line",
+                    "x": 420,
+                    "y": 450,
+                    "x2": 420,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 1.6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steeper",
+      "title": "Turn the line",
+      "kind": "main",
+      "next": "transfer",
+      "enter": {
+        "board": "clear",
+        "transition": "fade"
+      },
+      "objects": [
+        {
+          "id": "grid2",
+          "type": "grid",
+          "x": 120,
+          "y": 100,
+          "cols": 8,
+          "rows": 8,
+          "cell": 50,
+          "color": "muted",
+          "opacity": 0.45,
+          "strokeWidth": 1
+        },
+        {
+          "id": "axes2",
+          "type": "axes",
+          "x": 120,
+          "y": 100,
+          "width": 400,
+          "height": 400,
+          "xMin": 0,
+          "xMax": 8,
+          "yMin": 0,
+          "yMax": 8,
+          "xStep": 1,
+          "yStep": 1,
+          "xLabel": "x",
+          "yLabel": "y",
+          "color": "ink",
+          "strokeWidth": 3
+        },
+        {
+          "id": "ln2",
+          "type": "line",
+          "x": 120,
+          "y": 450,
+          "x2": 320,
+          "y2": 350,
+          "color": "ink",
+          "strokeWidth": 4,
+          "bind": {
+            "y2": {
+              "op": "sub",
+              "args": [
+                450,
+                {
+                  "op": "mul",
+                  "args": [
+                    200,
+                    {
+                      "var": "m"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "start",
+          "type": "circle",
+          "x": 120,
+          "y": 450,
+          "r": 7,
+          "color": "ink",
+          "fill": "ink",
+          "fillOpacity": 1
+        },
+        {
+          "id": "startLbl",
+          "type": "text",
+          "x": 60,
+          "y": 450,
+          "text": "(0, 1)",
+          "size": 20,
+          "style": "math"
+        },
+        {
+          "id": "eqTxt",
+          "type": "text",
+          "x": 670,
+          "y": 150,
+          "text": "",
+          "size": 28,
+          "style": "math",
+          "color": "ink",
+          "bind": {
+            "text": {
+              "op": "concat",
+              "args": [
+                "y = ",
+                {
+                  "op": "format",
+                  "args": [
+                    {
+                      "var": "m"
+                    },
+                    2
+                  ]
+                },
+                "x + 1"
+              ]
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "type": "beat",
+          "id": "turn",
+          "narration": "Now the line can turn. It always starts at (0, 1), but its slope can change.",
+          "cues": [
+            {
+              "at": 0.8,
+              "do": [
+                {
+                  "cmd": "set",
+                  "variable": "m",
+                  "value": 1.25,
+                  "duration": 1.0
+                }
+              ]
+            },
+            {
+              "at": 2.4,
+              "do": [
+                {
+                  "cmd": "set",
+                  "variable": "m",
+                  "value": 0.25,
+                  "duration": 1.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "meaning",
+          "narration": "A larger slope makes the line steeper. A slope of zero makes it flat.",
+          "cues": [
+            {
+              "atText": "A larger",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "goal",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 150,
+                    "r": 9,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "goalLbl",
+                    "type": "text",
+                    "x": 336,
+                    "y": 150,
+                    "text": "(4, 7)",
+                    "size": 20,
+                    "style": "math",
+                    "color": "orange",
+                    "anchor": "start"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-slope",
+          "prompt": "Use the slider to set the slope so the line passes through the orange point (4, 7).",
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slope",
+              "variable": "m",
+              "min": 0,
+              "max": 1.75,
+              "step": 0.25,
+              "x": 670,
+              "y": 300,
+              "label": "slope"
+            }
+          ],
+          "submit": {
+            "x": 670,
+            "y": 400
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "var": "m"
+              },
+              1.5
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. From (0, 1) to (4, 7) the rise is 6 and the run is 4, so the slope is 1.5.",
+            "do": [
+              {
+                "cmd": "highlight",
+                "target": "eqTxt",
+                "color": "teal"
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "ignores-intercept",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "m"
+                  },
+                  1.75
+                ]
+              },
+              "misconception": "Divides y by x and ignores where the line starts",
+              "feedback": "7 divided by 4 forgets that the line starts at height 1, not at 0.",
+              "goto": "hint-rise"
+            },
+            {
+              "id": "too-flat",
+              "when": {
+                "op": "lt",
+                "args": [
+                  {
+                    "var": "m"
+                  },
+                  1.5
+                ]
+              },
+              "feedback": "The line passes below the orange point. Make it steeper."
+            }
+          ],
+          "fallback": {
+            "feedback": "The line passes above the orange point. Make it less steep."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "sign",
+          "narration": "Now turn the line down. At slope zero it is flat: no rise at all. Below zero the line falls as you move right. The rise is negative, so the slope is negative.",
+          "cues": [
+            {
+              "atText": "At slope zero",
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "goal",
+                  "off": true
+                },
+                {
+                  "cmd": "set",
+                  "variable": "m",
+                  "value": 0,
+                  "duration": 1.2
+                }
+              ]
+            },
+            {
+              "atText": "Below zero",
+              "do": [
+                {
+                  "cmd": "set",
+                  "variable": "m",
+                  "value": -0.25,
+                  "duration": 1.2
+                }
+              ]
+            },
+            {
+              "atText": "The rise is negative",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "signNote",
+                    "type": "text",
+                    "x": 670,
+                    "y": 230,
+                    "text": "falls → slope < 0",
+                    "size": 22,
+                    "color": "orange"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hint-rise",
+      "title": "Hint: where the rise starts",
+      "kind": "prerequisite",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "measure",
+          "narration": "From the start of the line to the orange point, the run is 4. The rise goes from height 1 up to height 7.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri2",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 450,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        200,
+                        0
+                      ],
+                      [
+                        200,
+                        -300
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "dash": true
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run2",
+                    "type": "text",
+                    "x": 220,
+                    "y": 472,
+                    "text": "run 4",
+                    "size": 20,
+                    "color": "teal",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "The rise goes",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rise2",
+                    "type": "text",
+                    "x": 332,
+                    "y": 300,
+                    "text": "rise = 7 − 1",
+                    "size": 20,
+                    "color": "teal",
+                    "weight": "bold",
+                    "anchor": "start"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "divide",
+          "narration": "Divide that rise by the run."
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "On your own: two points, twice",
+      "kind": "main",
+      "enter": {
+        "board": "clear",
+        "transition": "fade"
+      },
+      "objects": [
+        {
+          "id": "grid3",
+          "type": "grid",
+          "x": 120,
+          "y": 100,
+          "cols": 8,
+          "rows": 8,
+          "cell": 50,
+          "color": "muted",
+          "opacity": 0.45,
+          "strokeWidth": 1
+        },
+        {
+          "id": "axes3",
+          "type": "axes",
+          "x": 120,
+          "y": 100,
+          "width": 400,
+          "height": 400,
+          "xMin": 0,
+          "xMax": 8,
+          "yMin": 0,
+          "yMax": 8,
+          "xStep": 1,
+          "yStep": 1,
+          "xLabel": "x",
+          "yLabel": "y",
+          "color": "ink",
+          "strokeWidth": 3
+        },
+        {
+          "id": "ln3",
+          "type": "line",
+          "x": 153.3,
+          "y": 500,
+          "x2": 520,
+          "y2": 225.0,
+          "color": "ink",
+          "strokeWidth": 4
+        },
+        {
+          "id": "a",
+          "type": "circle",
+          "x": 220,
+          "y": 450,
+          "r": 7,
+          "color": "ink",
+          "fill": "ink",
+          "fillOpacity": 1
+        },
+        {
+          "id": "albl",
+          "type": "text",
+          "x": 234,
+          "y": 470,
+          "text": "(2, 1)",
+          "size": 20,
+          "style": "math",
+          "anchor": "start"
+        },
+        {
+          "id": "b",
+          "type": "circle",
+          "x": 420,
+          "y": 300,
+          "r": 7,
+          "color": "ink",
+          "fill": "ink",
+          "fillOpacity": 1
+        },
+        {
+          "id": "blbl",
+          "type": "text",
+          "x": 408,
+          "y": 278,
+          "text": "(6, 4)",
+          "size": 20,
+          "style": "math",
+          "anchor": "end"
+        }
+      ],
+      "steps": [
+        {
+          "type": "beat",
+          "id": "new-line",
+          "narration": "Two lines for you to work out alone. The first passes through (2, 1) and (6, 4)."
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-transfer",
+          "transfer": true,
+          "prompt": "What is the slope of this line? Type it as a decimal.",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "slope-entry",
+              "variable": "slopeAns",
+              "kind": "number",
+              "x": 670,
+              "y": 300,
+              "label": "slope ="
+            }
+          ],
+          "submit": {
+            "x": 670,
+            "y": 380
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "slopeAns"
+              },
+              0.75,
+              0.005
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. The rise is 3 and the run is 4, so the slope is 0.75.",
+            "do": [
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "tri3",
+                  "type": "polygon",
+                  "x": 220,
+                  "y": 450,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      200,
+                      0
+                    ],
+                    [
+                      200,
+                      -150
+                    ]
+                  ],
+                  "color": "orange",
+                  "fill": "orange",
+                  "fillOpacity": 0.18,
+                  "strokeWidth": 4
+                },
+                "animate": "draw",
+                "duration": 1.0
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "res",
+                  "type": "text",
+                  "x": 670,
+                  "y": 200,
+                  "text": "3 ÷ 4 = 0.75",
+                  "size": 26,
+                  "style": "math",
+                  "color": "orange"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "inverted",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "slopeAns"
+                  },
+                  1.333,
+                  0.02
+                ]
+              },
+              "misconception": "Divides run by rise",
+              "feedback": "That is the run divided by the rise. Slope is the other way round."
+            },
+            {
+              "id": "rise-only",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "slopeAns"
+                  },
+                  3
+                ]
+              },
+              "misconception": "Gives the rise without dividing",
+              "feedback": "That is the rise on its own. Slope compares the rise with the run."
+            },
+            {
+              "id": "one-point",
+              "when": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "slopeAns"
+                      },
+                      0.5
+                    ]
+                  },
+                  {
+                    "op": "approx",
+                    "args": [
+                      {
+                        "var": "slopeAns"
+                      },
+                      0.667,
+                      0.01
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Divides the coordinates of a single point",
+              "feedback": "That divides the coordinates of one point. Use the change from one point to the other."
+            }
+          ],
+          "fallback": {
+            "feedback": "Picture the slope triangle between the two points. How far across does it go, and how far up?"
+          }
+        },
+        {
+          "type": "beat",
+          "id": "second-line",
+          "narration": "The second line passes through (0, 5) and (6, 2).",
+          "cues": [
+            {
+              "at": 0.1,
+              "do": [
+                {
+                  "cmd": "clear"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grid4",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 100,
+                    "cols": 8,
+                    "rows": 8,
+                    "cell": 50,
+                    "color": "muted",
+                    "opacity": 0.45,
+                    "strokeWidth": 1
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "axes4",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 100,
+                    "width": 400,
+                    "height": 400,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 8,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "strokeWidth": 3
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ln4",
+                    "type": "line",
+                    "x": 120,
+                    "y": 250,
+                    "x2": 520,
+                    "y2": 450,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 1.0
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 250,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "clbl",
+                    "type": "text",
+                    "x": 134,
+                    "y": 228,
+                    "text": "(0, 5)",
+                    "size": 20,
+                    "style": "math",
+                    "anchor": "start"
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "e",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 400,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "elbl",
+                    "type": "text",
+                    "x": 430,
+                    "y": 378,
+                    "text": "(6, 2)",
+                    "size": 20,
+                    "style": "math",
+                    "anchor": "start"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-falling",
+          "transfer": true,
+          "prompt": "What is the slope of this line? Type it as a decimal.",
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "slope-entry2",
+              "variable": "slope2Ans",
+              "kind": "number",
+              "x": 670,
+              "y": 300,
+              "label": "slope ="
+            }
+          ],
+          "submit": {
+            "x": 670,
+            "y": 380
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "slope2Ans"
+              },
+              -0.5,
+              0.005
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. From left to right the line falls 3 while it runs 6, so the slope is negative: −0.5.",
+            "do": [
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "tri4",
+                  "type": "polygon",
+                  "x": 120,
+                  "y": 250,
+                  "points": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      300,
+                      150
+                    ],
+                    [
+                      0,
+                      150
+                    ]
+                  ],
+                  "color": "orange",
+                  "fill": "orange",
+                  "fillOpacity": 0.18,
+                  "strokeWidth": 4
+                },
+                "animate": "draw",
+                "duration": 1.0
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "res4",
+                  "type": "text",
+                  "x": 670,
+                  "y": 200,
+                  "text": "−3 ÷ 6 = −0.5",
+                  "size": 26,
+                  "style": "math",
+                  "color": "orange"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "sign-dropped",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "slope2Ans"
+                  },
+                  {
+                    "op": "neg",
+                    "args": [
+                      -0.5
+                    ]
+                  },
+                  0.005
+                ]
+              },
+              "misconception": "Ignores the direction of the line and gives a positive slope",
+              "feedback": "The steepness is right. Now follow the line from left to right. Does it climb or fall, and what does that make the rise?"
+            },
+            {
+              "id": "inverted",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "op": "abs",
+                    "args": [
+                      {
+                        "var": "slope2Ans"
+                      }
+                    ]
+                  },
+                  2,
+                  0.02
+                ]
+              },
+              "misconception": "Divides run by rise",
+              "feedback": "That is the run divided by the rise. Slope is the other way round."
+            },
+            {
+              "id": "rise-only",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "abs",
+                    "args": [
+                      {
+                        "var": "slope2Ans"
+                      }
+                    ]
+                  },
+                  3
+                ]
+              },
+              "misconception": "Gives the rise without dividing",
+              "feedback": "That is the change in height on its own. Slope compares it with the run."
+            },
+            {
+              "id": "one-point",
+              "when": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "approx",
+                    "args": [
+                      {
+                        "var": "slope2Ans"
+                      },
+                      0.333,
+                      0.01
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "slope2Ans"
+                      },
+                      5
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Uses the coordinates of a single point",
+              "feedback": "That uses the coordinates of one point. Use the change from one point to the other."
+            }
+          ],
+          "fallback": {
+            "feedback": "Picture the slope triangle between the two points. How far across does it go, and how far up or down?"
+          }
+        },
+        {
+          "type": "beat",
+          "id": "wrap",
+          "narration": "Slope is rise divided by run. Any triangle drawn on the same line gives the same number. A rising line has a positive slope, a flat line has slope zero, and a falling line has a negative slope."
+        }
+      ]
+    }
+  ]
+}

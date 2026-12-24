@@ -1,0 +1,1400 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-5-perimeter",
+  "title": "Relate Area and Perimeter",
+  "meta": {
+    "skillId": "5-perimeter",
+    "gradeBand": "Grade 5",
+    "prerequisites": [
+      "5-area",
+      "4-perimeter"
+    ],
+    "objectives": [
+      "Decide whether two rectangles with equal area must have equal perimeter, and justify the comparison with computed values.",
+      "Find a rectangle with a given perimeter that has the greatest area, and explain why the square wins."
+    ],
+    "summary": "Same area does not mean same perimeter, and same perimeter does not mean same area. Compute both, then compare. For a fixed perimeter, the square gives the greatest area.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Relate Area and Perimeter",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are two rectangles. The first one is 3 centimetres by 8 centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 240,
+                    "height": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 3 by 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1w",
+                    "type": "text",
+                    "x": 240,
+                    "y": 240,
+                    "text": "8 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1h",
+                    "type": "text",
+                    "x": 96,
+                    "y": 165,
+                    "text": "3 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1a",
+                    "type": "text",
+                    "x": 240,
+                    "y": 172,
+                    "text": "Area 24 cm²",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The second is 4 centimetres by 6 centimetres. Its area is also 24 square centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 120,
+                    "width": 180,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 4 by 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2w",
+                    "type": "text",
+                    "x": 550,
+                    "y": 270,
+                    "text": "6 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2h",
+                    "type": "text",
+                    "x": 436,
+                    "y": 180,
+                    "text": "4 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2a",
+                    "type": "text",
+                    "x": 550,
+                    "y": 180,
+                    "text": "Area 24 cm²",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Same area. Now add the sides. Three plus eight is eleven, and double that is 22 centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "text",
+                    "x": 240,
+                    "y": 300,
+                    "text": "2 × (3 + 8) = 22 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "r1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Four plus six is ten, and double that is 20 centimetres. The perimeters are different.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "text",
+                    "x": 550,
+                    "y": 300,
+                    "text": "2 × (4 + 6) = 20 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "r2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So equal area does not force equal perimeter. The longer, thinner rectangle needs more fence for the same space.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Same area, different perimeter",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This rectangle is 2 centimetres by 9 centimetres. Tap the two sides that are 9 centimetres long, then work out the perimeter.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 110,
+                    "width": 360,
+                    "height": 80,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 2 by 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "top",
+                    "type": "line",
+                    "x": 200,
+                    "y": 110,
+                    "x2": 560,
+                    "y2": 110,
+                    "color": "ink",
+                    "strokeWidth": 8,
+                    "a11y": "Top side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bottom",
+                    "type": "line",
+                    "x": 200,
+                    "y": 190,
+                    "x2": 560,
+                    "y2": 190,
+                    "color": "ink",
+                    "strokeWidth": 8,
+                    "a11y": "Bottom side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "left",
+                    "type": "line",
+                    "x": 200,
+                    "y": 110,
+                    "x2": 200,
+                    "y2": 190,
+                    "color": "ink",
+                    "strokeWidth": 8,
+                    "a11y": "Left side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "right",
+                    "type": "line",
+                    "x": 560,
+                    "y": 110,
+                    "x2": 560,
+                    "y2": 190,
+                    "color": "ink",
+                    "strokeWidth": 8,
+                    "a11y": "Right side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gl",
+                    "type": "text",
+                    "x": 380,
+                    "y": 240,
+                    "text": "9 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gh",
+                    "type": "text",
+                    "x": 170,
+                    "y": 150,
+                    "text": "2 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two 9 cm sides, then type the perimeter in centimetres.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "top",
+                "bottom",
+                "left",
+                "right"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Perimeter (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "top"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "bottom"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  22,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. The two long sides are 9 cm each, so 2 × (2 + 9) = 22 cm. The 2 cm sides are the short pair."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the labels. The 9 cm label sits under the long side, so the long pair is the top and bottom.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a 1 cm by 4 cm rectangle. Its long sides are the top and bottom, and its perimeter is 2 × (1 + 4).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 130,
+                    "width": 320,
+                    "height": 80,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 1 by 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "line",
+                    "x": 240,
+                    "y": 130,
+                    "x2": 560,
+                    "y2": 130,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "a11y": "Top long side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1b",
+                    "type": "line",
+                    "x": 240,
+                    "y": 210,
+                    "x2": 560,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 8,
+                    "a11y": "Bottom long side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1l",
+                    "type": "line",
+                    "x": 240,
+                    "y": 130,
+                    "x2": 240,
+                    "y2": 210,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "Left short side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1r",
+                    "type": "line",
+                    "x": 560,
+                    "y": 130,
+                    "x2": 560,
+                    "y2": 210,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "Right short side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1w",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "4 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1h",
+                    "type": "text",
+                    "x": 210,
+                    "y": 170,
+                    "text": "1 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A rectangle is 5 centimetres by 7 centimetres. Work out its perimeter.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 110,
+                    "width": 280,
+                    "height": 200,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 5 by 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1w",
+                    "type": "text",
+                    "x": 360,
+                    "y": 340,
+                    "text": "7 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1h",
+                    "type": "text",
+                    "x": 190,
+                    "y": 210,
+                    "text": "5 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Type the perimeter of the 5 cm by 7 cm rectangle.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Perimeter (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              24,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 2 × (5 + 7) = 2 × 12 = 24 cm. You added one length and one width, then doubled."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  35,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the area, length times width. Perimeter adds the four side lengths, so add one length and one width first, then double.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only one length plus one width. A rectangle has two of each, so double that sum.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  17,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds only three sides. All four sides go around the rectangle.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Walk around the rectangle: length, width, length, width. Add those four numbers.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a 2 cm by 3 cm rectangle. Add one length and one width, then double the sum.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 140,
+                    "width": 180,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 2 by 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2w",
+                    "type": "text",
+                    "x": 370,
+                    "y": 290,
+                    "text": "3 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2h",
+                    "type": "text",
+                    "x": 250,
+                    "y": 200,
+                    "text": "2 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2n",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Add length and width, then double",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A square has sides of 6 centimetres. A rectangle is 4 centimetres by 8 centimetres. Both have the same perimeter. Which one has the greater area?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 120,
+                    "width": 180,
+                    "height": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Square with side 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1l",
+                    "type": "text",
+                    "x": 220,
+                    "y": 330,
+                    "text": "6 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1p",
+                    "type": "text",
+                    "x": 220,
+                    "y": 90,
+                    "text": "Same perimeter",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 150,
+                    "width": 240,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Rectangle 4 by 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2w",
+                    "type": "text",
+                    "x": 540,
+                    "y": 300,
+                    "text": "8 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2h",
+                    "type": "text",
+                    "x": 390,
+                    "y": 210,
+                    "text": "4 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2p",
+                    "type": "text",
+                    "x": 540,
+                    "y": 120,
+                    "text": "Same perimeter",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the shape with the greater area, then type that area in square centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "s1",
+                "s2"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Area of the greater shape (cm²)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "s1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  36,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The square has area 6 × 6 = 36 cm², and the rectangle has 4 × 8 = 32 cm². With the same perimeter, the squarer shape holds more area."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Multiply each shape's two side lengths. The larger product belongs to the greater area.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Compare a long thin rectangle with a square of the same perimeter. Multiply the sides of each to see which product is larger.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 150,
+                    "width": 250,
+                    "height": 50,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Long thin rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3w",
+                    "type": "text",
+                    "x": 275,
+                    "y": 230,
+                    "text": "long side",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3h",
+                    "type": "text",
+                    "x": 120,
+                    "y": 175,
+                    "text": "short side",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 130,
+                    "width": 150,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Square with equal sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4l",
+                    "type": "text",
+                    "x": 555,
+                    "y": 310,
+                    "text": "equal sides",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4n",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Both have the same perimeter",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

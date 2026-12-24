@@ -1,0 +1,1433 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w11-chance",
+  "title": "Probability and statistics in context",
+  "meta": {
+    "skillId": "w11-chance",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "w10-chance",
+      "w10-average"
+    ],
+    "objectives": [
+      "Use a sample proportion to estimate a population count and explain why the estimate is not a guarantee",
+      "Identify a sampling bias in a survey and choose a sampling method that reduces it"
+    ],
+    "summary": "Scale a sample proportion up to a whole shipment, then judge whether a survey's sample represents the population it claims to describe.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Probability and statistics in context",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A factory inspects 400 bulbs and finds 12 defective. That is a sample, not the whole shipment.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Sample: 400 bulbs inspected",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dGrid",
+                    "type": "grid",
+                    "x": 180,
+                    "y": 120,
+                    "cols": 20,
+                    "rows": 20,
+                    "cell": 11,
+                    "color": "muted",
+                    "fillOpacity": 0.15
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dDef",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "12 defective of 400",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dDef",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The sample proportion is 12 out of 400. That is 0.03, or 3 percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 250,
+                    "num": "12",
+                    "den": "400",
+                    "size": 40,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPct",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "= 0.03 = 3%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dFrac",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "A shipment holds 2000 bulbs. Multiply the proportion by 2000 to estimate how many are defective.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dShip",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 150,
+                    "width": 400,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.08
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dShipT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Shipment: 2000 bulbs",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCalc",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "0.03 x 2000 = 60",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dCalc",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "So our estimate is about 60 bulbs. A different sample could give a different count, so 60 is not a guarantee.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dEst",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 330,
+                    "size": 70,
+                    "shape": "disc",
+                    "label": "~60",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dWarn",
+                    "type": "text",
+                    "x": 520,
+                    "y": 330,
+                    "text": "estimate, not a guarantee",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dWarn",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: scale a sample proportion",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A quality check finds 9 defective parts in a sample of 300. The shipment has 1500 parts. Tap the two numbers you multiply to make the estimate, then type the estimated count.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "9 defective in a sample of 300",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 140,
+                    "width": 150,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAt",
+                    "type": "text",
+                    "x": 165,
+                    "y": 185,
+                    "text": "9",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 140,
+                    "width": 150,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBt",
+                    "type": "text",
+                    "x": 345,
+                    "y": 185,
+                    "text": "300",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gC",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 140,
+                    "width": 150,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gCt",
+                    "type": "text",
+                    "x": 525,
+                    "y": 185,
+                    "text": "1500",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gD",
+                    "type": "rect",
+                    "x": 630,
+                    "y": 140,
+                    "width": 110,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDt",
+                    "type": "text",
+                    "x": 685,
+                    "y": 185,
+                    "text": "12",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Estimate = (defective / sample) x shipment",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the defective count and the sample size, then enter the estimated number of defective parts in 1500.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gA",
+                "gB",
+                "gC",
+                "gD"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Estimated defective parts",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  45,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 9/300 = 0.03, and 0.03 x 1500 = 45. The sample proportion carries you from the sample to the shipment."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Those two numbers should describe the sample itself. The shipment size and unrelated counts do not belong in the fraction.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a sample of 200 held 10 defective, the proportion would be 10/200 = 0.05. Which two numbers form that fraction?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Sample of 200 holds 10 defective",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hF",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 220,
+                    "num": "10",
+                    "den": "200",
+                    "size": 40,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "proportion = 0.05",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: estimate from a new sample",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A bakery checks 250 loaves and finds 15 underweight. Tomorrow it bakes 1000 loaves. Use the sample proportion to estimate how many will be underweight.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "15 underweight in 250 loaves",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tBar",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 150,
+                    "width": 500,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.08
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tBarT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 195,
+                    "text": "Tomorrow: 1000 loaves",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 300,
+                    "num": "15",
+                    "den": "250",
+                    "size": 40,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Estimate the number of underweight loaves in tomorrow's 1000.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Estimated underweight loaves",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              60,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "15/250 = 0.06, and 0.06 x 1000 = 60. Scaling the sample proportion to the larger batch gives the estimate."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the count in the sample. The batch is four times larger, so the estimate must scale up.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  250,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sample size, not an estimated count of underweight loaves.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "You found the proportion 0.06 but stopped there. Multiply it by the 1000 loaves.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the sample as a fraction first, then multiply that decimal by the batch size.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If 20 of 400 items were faulty, the proportion would be 20/400 = 0.05. Use the same two steps on the bakery numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2T",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "20 faulty in 400 items",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2F",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 230,
+                    "num": "20",
+                    "den": "400",
+                    "size": 40,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2T2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "proportion = 0.05",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: spot the biased sample",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A gym surveys only people in its 6 a.m. spin class and reports that 85 percent of the town prefers early workouts. Three of these groups would sample the whole town better.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Claim: 85% of town prefers early workouts",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sA",
+                    "type": "rect",
+                    "x": 70,
+                    "y": 150,
+                    "width": 200,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAt",
+                    "type": "text",
+                    "x": 170,
+                    "y": 190,
+                    "text": "6 a.m. spin class",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAt2",
+                    "type": "text",
+                    "x": 170,
+                    "y": 230,
+                    "text": "(the sample used)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sB",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 150,
+                    "width": 200,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "Random town",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBt2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 230,
+                    "text": "residents",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sC",
+                    "type": "rect",
+                    "x": 530,
+                    "y": 150,
+                    "width": 200,
+                    "height": 110,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sCt",
+                    "type": "text",
+                    "x": 630,
+                    "y": 190,
+                    "text": "Random names",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sCt2",
+                    "type": "text",
+                    "x": 630,
+                    "y": 230,
+                    "text": "from town list",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sD",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 290,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sDt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 335,
+                    "text": "Random shoppers",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the three groups that would give a fair sample of the whole town.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "sA",
+                "sB",
+                "sC",
+                "sD"
+              ],
+              "max": 4
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  3
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "sB"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "sC"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "sD"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Random residents, a random draw from the town list, and random shoppers all reach beyond one early-morning fitness class. The 85 percent claim is not supported."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for groups that include people who are not already at the gym before sunrise.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A fair sample has to be able to include people who never attend that class. Which groups could include them?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3T",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "Who is left out of a 6 a.m. class?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3A",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 180,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3At",
+                    "type": "text",
+                    "x": 240,
+                    "y": 230,
+                    "text": "evening workers",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3B",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 180,
+                    "width": 240,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Bt",
+                    "type": "text",
+                    "x": 540,
+                    "y": 230,
+                    "text": "people who dislike gyms",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

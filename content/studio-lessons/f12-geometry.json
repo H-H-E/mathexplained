@@ -1,0 +1,2049 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f12-geometry",
+  "title": "Geometrical investigations: regular polygons",
+  "meta": {
+    "skillId": "f12-geometry",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "f11-angles",
+      "9-scale"
+    ],
+    "objectives": [
+      "Use A = (3√3/2)s² to compute the area of a regular hexagon from its side length",
+      "Use the interior-angle formula of a regular n-gon to compute a single interior angle",
+      "Recognise that the exterior angle of a regular n-gon is 360°/n and is supplementary to the interior angle"
+    ],
+    "summary": "Investigate regular polygons: split a hexagon into six equilateral triangles to justify its area formula, then apply the interior and exterior angle formulas to new polygons. Learners select diagram parts and enter computed values.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Geometrical investigations: regular polygons",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A regular hexagon has six equal sides and six equal interior angles. Mark its centre and join it to each vertex.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hex",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        -120,
+                        0
+                      ],
+                      [
+                        -60,
+                        -104
+                      ],
+                      [
+                        60,
+                        -104
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        60,
+                        104
+                      ],
+                      [
+                        -60,
+                        104
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "regular hexagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c0",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 5,
+                    "color": "orange",
+                    "a11y": "centre point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spoke1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 280,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "radius to left vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spoke2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 340,
+                    "y2": 116,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "radius to upper left vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spoke3",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 460,
+                    "y2": 116,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "radius to upper right vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spoke4",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 520,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "radius to right vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spoke5",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 460,
+                    "y2": 324,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "radius to lower right vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spoke6",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 340,
+                    "y2": 324,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "radius to lower left vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblS",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "side s",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "side length label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "hex",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Those six spokes cut the hexagon into six congruent equilateral triangles, each with side s.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri1",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -120,
+                        0
+                      ],
+                      [
+                        -60,
+                        -104
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "one of six equilateral triangles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri2",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -60,
+                        -104
+                      ],
+                      [
+                        60,
+                        -104
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "second equilateral triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "6 equilateral triangles",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "six equilateral triangles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tri1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "tri2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "One equilateral triangle of side s has area root three over four times s squared. Six of them give three root three over two times s squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1",
+                    "type": "fraction",
+                    "x": 250,
+                    "y": 120,
+                    "num": "√3",
+                    "den": "4",
+                    "size": 26,
+                    "color": "ink",
+                    "a11y": "root three over four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2",
+                    "type": "fraction",
+                    "x": 250,
+                    "y": 230,
+                    "num": "3√3",
+                    "den": "2",
+                    "size": 26,
+                    "color": "orange",
+                    "a11y": "three root three over two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 300,
+                    "y": 120,
+                    "text": "s² per triangle",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "per triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 300,
+                    "y": 230,
+                    "text": "s² for hexagon",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "for the hexagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Take s equal to six centimetres. Then s squared is thirty-six, and three root three over two times thirty-six is fifty-four root three, about ninety-three point five square centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "s = 6, s² = 36",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "s equals six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "A = 54√3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "area is fifty four root three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "≈ 93.5 cm²",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "about ninety three point five square centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Angles follow the same pattern. The interior angles of an n-gon add up to n minus two times one hundred eighty degrees, so each one is that total divided by n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ang1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "(n − 2)·180°",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "total interior angle sum"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ang2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "each = (n − 2)·180° / n",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "each interior angle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ang3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "exterior = 360° / n",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "exterior angle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ang2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: hexagon area",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This regular hexagon has side four centimetres. Tap the two triangles that share the top side of the hexagon, then enter the hexagon's area.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ghex",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        -100,
+                        0
+                      ],
+                      [
+                        -50,
+                        -87
+                      ],
+                      [
+                        50,
+                        -87
+                      ],
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        50,
+                        87
+                      ],
+                      [
+                        -50,
+                        87
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "regular hexagon side four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 5,
+                    "color": "orange",
+                    "a11y": "centre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 300,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "spoke"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 350,
+                    "y2": 123,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "spoke"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs3",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 450,
+                    "y2": 123,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "spoke"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs4",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 500,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "spoke"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs5",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 450,
+                    "y2": 297,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "spoke"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gs6",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 350,
+                    "y2": 297,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "spoke"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt1",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -100,
+                        0
+                      ],
+                      [
+                        -50,
+                        -87
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "triangle on the upper left"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt2",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -50,
+                        -87
+                      ],
+                      [
+                        50,
+                        -87
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "triangle on the top, left half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt3",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        50,
+                        -87
+                      ],
+                      [
+                        100,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "triangle on the top, right half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt4",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        50,
+                        87
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "triangle on the lower right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt5",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        50,
+                        87
+                      ],
+                      [
+                        -50,
+                        87
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "triangle on the bottom"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt6",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -50,
+                        87
+                      ],
+                      [
+                        -100,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "triangle on the lower left"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gside",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "s = 4 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "side length four centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two triangles that share the hexagon's top side, then enter the hexagon's area in cm², rounded to the nearest whole number.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gt1",
+                "gt2",
+                "gt3",
+                "gt4",
+                "gt5",
+                "gt6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Area (cm², nearest whole)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gt2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gt3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  42,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The top side of the hexagon is the shared base of exactly two of the six triangles, so those two show how the split works. Each equilateral triangle has area (√3/4)·4² = 4√3, so the hexagon is 6·4√3 = 24√3 ≈ 41.6 cm², which rounds to 42."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check both parts. The two triangles must share the whole top side of the hexagon, and the area uses s = 4 in A = (3√3/2)s².",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a hexagon of side 2 cm, one triangle has area (√3/4)·4 = √3, so six triangles give 6√3. Use the same six-triangle structure with your side length.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhex",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 200,
+                    "points": [
+                      [
+                        -60,
+                        0
+                      ],
+                      [
+                        -30,
+                        -52
+                      ],
+                      [
+                        30,
+                        -52
+                      ],
+                      [
+                        60,
+                        0
+                      ],
+                      [
+                        30,
+                        52
+                      ],
+                      [
+                        -30,
+                        52
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "small hexagon side two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 200,
+                    "r": 4,
+                    "color": "orange",
+                    "a11y": "centre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht1",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -60,
+                        0
+                      ],
+                      [
+                        -30,
+                        -52
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "one triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -30,
+                        -52
+                      ],
+                      [
+                        30,
+                        -52
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "neighbouring triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "side 2 cm: six triangles",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "side two centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: interior angle of a 12-gon",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a regular twelve-sided polygon. All its interior angles are equal. Work out the size of one interior angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dodec",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        -130
+                      ],
+                      [
+                        65,
+                        -112.6
+                      ],
+                      [
+                        112.6,
+                        -65
+                      ],
+                      [
+                        130,
+                        0
+                      ],
+                      [
+                        112.6,
+                        65
+                      ],
+                      [
+                        65,
+                        112.6
+                      ],
+                      [
+                        0,
+                        130
+                      ],
+                      [
+                        -65,
+                        112.6
+                      ],
+                      [
+                        -112.6,
+                        65
+                      ],
+                      [
+                        -130,
+                        0
+                      ],
+                      [
+                        -112.6,
+                        -65
+                      ],
+                      [
+                        -65,
+                        -112.6
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "regular dodecagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vtx",
+                    "type": "circle",
+                    "x": 530,
+                    "y": 210,
+                    "r": 6,
+                    "color": "orange",
+                    "a11y": "one vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arc",
+                    "type": "sector",
+                    "x": 530,
+                    "y": 210,
+                    "r": 46,
+                    "start": 90,
+                    "end": 240,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "a11y": "interior angle at the vertex, one hundred fifty degrees"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ntxt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "n = 12",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "twelve sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the size of one interior angle of the regular 12-gon, in degrees.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "One interior angle (°)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              150,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The interior angles total (12 − 2)·180° = 1800°, and 1800° ÷ 12 = 150°. You can also go the other way: the exterior angle is 360° ÷ 12 = 30°, and 180° − 30° = 150°. The shaded wedge at the marked vertex spans that full 150°."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1800,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total of all twelve interior angles, not one of them. Divide by the number of sides.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the exterior angle. The interior angle is supplementary to it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  165,
+                  1e-05
+                ]
+              },
+              "feedback": "That comes from using n − 1 instead of n − 2 in the angle sum. A polygon's angle sum uses (n − 2)·180°.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the total interior angle sum first, then share it equally among the twelve vertices.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a regular octagon, the angles total (8 − 2)·180° = 1080°, so each is 1080° ÷ 8 = 135°. Apply the same two steps to your polygon.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "oct",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        -110
+                      ],
+                      [
+                        78,
+                        -78
+                      ],
+                      [
+                        110,
+                        0
+                      ],
+                      [
+                        78,
+                        78
+                      ],
+                      [
+                        0,
+                        110
+                      ],
+                      [
+                        -78,
+                        78
+                      ],
+                      [
+                        -110,
+                        0
+                      ],
+                      [
+                        -78,
+                        -78
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "regular octagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "octT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "octagon: 1080° ÷ 8",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "octagon angle sum divided by eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: exterior angle of a 15-gon",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This regular fifteen-sided polygon has one side extended past a vertex. The exterior angle is the same at every vertex. Find its size.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pent",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 210,
+                    "points": [
+                      [
+                        0,
+                        -130
+                      ],
+                      [
+                        50.2,
+                        -120.4
+                      ],
+                      [
+                        91.9,
+                        -91.9
+                      ],
+                      [
+                        120.4,
+                        -50.2
+                      ],
+                      [
+                        130,
+                        0
+                      ],
+                      [
+                        120.4,
+                        50.2
+                      ],
+                      [
+                        91.9,
+                        91.9
+                      ],
+                      [
+                        50.2,
+                        120.4
+                      ],
+                      [
+                        0,
+                        130
+                      ],
+                      [
+                        -50.2,
+                        120.4
+                      ],
+                      [
+                        -91.9,
+                        91.9
+                      ],
+                      [
+                        -120.4,
+                        50.2
+                      ],
+                      [
+                        -130,
+                        0
+                      ],
+                      [
+                        -120.4,
+                        -50.2
+                      ],
+                      [
+                        -91.9,
+                        -91.9
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "regular fifteen-sided polygon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ext",
+                    "type": "line",
+                    "x": 530,
+                    "y": 210,
+                    "x2": 640,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "side extended past the vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "extArc",
+                    "type": "sector",
+                    "x": 530,
+                    "y": 210,
+                    "r": 40,
+                    "start": 180,
+                    "end": 204,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "a11y": "exterior angle between the extended side and the next side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ntxt2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "n = 15",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "fifteen sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the size of one exterior angle of the regular 15-gon, in degrees.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Exterior angle (°)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              24,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Walking once around the polygon turns through 360° in total, shared equally by 15 vertices, so each exterior angle is 360° ÷ 15 = 24°. That is the small wedge between the extended side and the next side. The matching interior angle is 180° − 24° = 156°."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  156,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the interior angle. The exterior angle is the turn at the vertex, supplementary to the interior angle.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  360,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total turn for the whole polygon, not the turn at one vertex. Share it among all the vertices.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the number of sides, not an angle. Divide the full turn by that count.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "One full turn around any convex polygon is 360°, and a regular polygon splits that turn equally among its vertices.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a regular decagon the full turn of 360° is shared by 10 vertices, giving 36° at each. Use the same sharing idea with your polygon's vertex count.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dec",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        -110
+                      ],
+                      [
+                        64.7,
+                        -89
+                      ],
+                      [
+                        104.6,
+                        -34
+                      ],
+                      [
+                        104.6,
+                        34
+                      ],
+                      [
+                        64.7,
+                        89
+                      ],
+                      [
+                        0,
+                        110
+                      ],
+                      [
+                        -64.7,
+                        89
+                      ],
+                      [
+                        -104.6,
+                        34
+                      ],
+                      [
+                        -104.6,
+                        -34
+                      ],
+                      [
+                        -64.7,
+                        -89
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "regular decagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "decT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "decagon: 360° ÷ 10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "full turn divided by ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

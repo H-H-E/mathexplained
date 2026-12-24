@@ -1,0 +1,1655 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-coordinates",
+  "title": "Plotting and reading Cartesian coordinates",
+  "meta": {
+    "skillId": "7-coordinates",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "6-transform",
+      "7-integers"
+    ],
+    "objectives": [
+      "Read and plot ordered pairs (x, y) on a four-quadrant grid, naming the quadrant of each point",
+      "Use matching x- or y-coordinates to complete an axis-aligned rectangle from three given vertices"
+    ],
+    "summary": "Students read a four-quadrant grid, plot ordered pairs from signed directions, name quadrants, and complete an axis-aligned rectangle from three vertices.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Plotting and reading Cartesian coordinates",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The axes cross at the origin, which is the point zero comma zero.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Four quadrant grid with x from negative five to five and y from negative three to three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 5,
+                    "fill": "orange",
+                    "a11y": "Origin at zero comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "olab",
+                    "type": "text",
+                    "x": 412,
+                    "y": 240,
+                    "text": "(0, 0)",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Origin label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "o",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The first number is the x-coordinate, so it moves you left or right. The second number is the y-coordinate, so it moves you up or down.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 512,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Horizontal move of two units right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rise",
+                    "type": "line",
+                    "x": 512,
+                    "y": 220,
+                    "x2": 512,
+                    "y2": 120,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Vertical move of two units up"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 512,
+                    "y": 120,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at two comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1lab",
+                    "type": "text",
+                    "x": 524,
+                    "y": 112,
+                    "text": "(2, 2)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Label two comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Negative x sends you left of the origin. Negative y sends you down.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "run2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 288,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Horizontal move of two units left"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rise2",
+                    "type": "line",
+                    "x": 288,
+                    "y": 220,
+                    "x2": 288,
+                    "y2": 320,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Vertical move of two units down"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 288,
+                    "y": 320,
+                    "r": 7,
+                    "fill": "teal",
+                    "a11y": "Point at negative two comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2lab",
+                    "type": "text",
+                    "x": 300,
+                    "y": 340,
+                    "text": "(-2, -2)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Label negative two comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The two axes cut the plane into four quadrants. Quadrant one is top right, and the numbering runs counterclockwise from there.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 100,
+                    "text": "I",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Quadrant one label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "text",
+                    "x": 240,
+                    "y": 100,
+                    "text": "II",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Quadrant two label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "text",
+                    "x": 240,
+                    "y": 350,
+                    "text": "III",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Quadrant three label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "text",
+                    "x": 560,
+                    "y": 350,
+                    "text": "IV",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Quadrant four label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "q2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So the point negative four comma three is four left and three up. That puts it in Quadrant two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "circle",
+                    "x": 176,
+                    "y": 70,
+                    "r": 7,
+                    "fill": "red",
+                    "a11y": "Point at negative four comma three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3lab",
+                    "type": "text",
+                    "x": 190,
+                    "y": 62,
+                    "text": "(-4, 3)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "red",
+                    "a11y": "Label negative four comma three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p3",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a fresh grid with four labelled points. Two of them sit in Quadrant three, where both coordinates are negative.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Four quadrant grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a",
+                    "type": "circle",
+                    "x": 288,
+                    "y": 120,
+                    "r": 12,
+                    "fill": "teal",
+                    "a11y": "Point A at negative two comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "alab",
+                    "type": "text",
+                    "x": 288,
+                    "y": 96,
+                    "text": "A",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b",
+                    "type": "circle",
+                    "x": 288,
+                    "y": 320,
+                    "r": 12,
+                    "fill": "orange",
+                    "a11y": "Point B at negative two comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "blab",
+                    "type": "text",
+                    "x": 288,
+                    "y": 352,
+                    "text": "B",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c",
+                    "type": "circle",
+                    "x": 512,
+                    "y": 320,
+                    "r": 12,
+                    "fill": "red",
+                    "a11y": "Point C at two comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "clab",
+                    "type": "text",
+                    "x": 512,
+                    "y": 352,
+                    "text": "C",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d",
+                    "type": "circle",
+                    "x": 176,
+                    "y": 320,
+                    "r": 12,
+                    "fill": "muted",
+                    "a11y": "Point D at negative four comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dlab",
+                    "type": "text",
+                    "x": 176,
+                    "y": 352,
+                    "text": "D",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Label D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two points in Quadrant III, then enter how many points you tapped.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Number of points in Quadrant III",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "d"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. B is at (-2, -2) and D is at (-4, -2). Both coordinates are negative, so both points are in Quadrant III, and you counted 2."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check the two signs on each point. Quadrant III needs a negative x and a negative y.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a smaller grid, the point (-1, -1) is one left and one down from the origin, so it is in Quadrant III. Which of A, B, C, D are left of the y-axis and below the x-axis?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 90,
+                    "width": 400,
+                    "height": 260,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -2,
+                    "yMax": 2,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Small grid from negative three to three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp",
+                    "type": "circle",
+                    "x": 266,
+                    "y": 220,
+                    "r": 10,
+                    "fill": "orange",
+                    "a11y": "Point at negative one comma negative one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hplab",
+                    "type": "text",
+                    "x": 266,
+                    "y": 250,
+                    "text": "(-1, -1)",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label negative one comma negative one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Three corners of an axis-aligned rectangle are given. The fourth corner shares an x-coordinate with one vertex and a y-coordinate with another.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Four quadrant grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "circle",
+                    "x": 232,
+                    "y": 320,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "Vertex P at negative three comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1lab",
+                    "type": "text",
+                    "x": 232,
+                    "y": 352,
+                    "text": "P(-3, -2)",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2",
+                    "type": "circle",
+                    "x": 512,
+                    "y": 320,
+                    "r": 10,
+                    "fill": "orange",
+                    "a11y": "Vertex Q at two comma negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2lab",
+                    "type": "text",
+                    "x": 512,
+                    "y": 352,
+                    "text": "Q(2, -2)",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3",
+                    "type": "circle",
+                    "x": 512,
+                    "y": 170,
+                    "r": 10,
+                    "fill": "red",
+                    "a11y": "Vertex R at two comma one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3lab",
+                    "type": "text",
+                    "x": 512,
+                    "y": 148,
+                    "text": "R(2, 1)",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "side1",
+                    "type": "line",
+                    "x": 232,
+                    "y": 320,
+                    "x2": 512,
+                    "y2": 320,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Bottom side from P to Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "side2",
+                    "type": "line",
+                    "x": 512,
+                    "y": 320,
+                    "x2": 512,
+                    "y2": 170,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Right side from Q to R"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The fourth vertex S is directly above P. Enter the y-coordinate of S.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "y-coordinate of the fourth vertex",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. S is above P, so it keeps P's x-coordinate of -3. It also lines up with R, so its y-coordinate is 1. The fourth vertex is S(-3, 1)."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is P's y-coordinate. S lines up horizontally with R, not with P.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the x-coordinate of S. The question asks for the y-coordinate.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is Q's x-coordinate. Compare S with R, which sits at height 1.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the vertex on the same horizontal line as S, then read its height.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller rectangle: corners at (0, 0), (3, 0) and (3, 2). The missing corner is straight above (0, 0) and level with (3, 2), so its height matches the height of (3, 2).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax2",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 90,
+                    "width": 400,
+                    "height": 260,
+                    "xMin": -1,
+                    "xMax": 4,
+                    "yMin": -1,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Small grid from negative one to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 285,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "Corner at zero comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 285,
+                    "r": 9,
+                    "fill": "orange",
+                    "a11y": "Corner at three comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 155,
+                    "r": 9,
+                    "fill": "red",
+                    "a11y": "Corner at three comma two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 155,
+                    "r": 9,
+                    "fill": "muted",
+                    "a11y": "Missing corner above zero comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now use the slider to move a point along a vertical line. Watch the x-coordinate stay fixed while the y-coordinate changes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Four quadrant grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "track",
+                    "type": "line",
+                    "x": 176,
+                    "y": 70,
+                    "x2": 176,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical line at x equals negative four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mover",
+                    "type": "circle",
+                    "x": 176,
+                    "y": 170,
+                    "r": 11,
+                    "fill": "orange",
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          220,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Movable point on the line x equals negative four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mlab",
+                    "type": "text",
+                    "x": 196,
+                    "y": 170,
+                    "text": "M",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange",
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          220,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Label M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide M so its y-coordinate is 1, then enter M's x-coordinate.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": -2,
+              "max": 2,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "y-coordinate of M"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "x-coordinate of M",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -4,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. M sits on the vertical line four units left of the origin, so its x-coordinate is -4 at any height. At height 1 the point is M(-4, 1), in Quadrant II."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "The line is to the left of the origin, so the x-coordinate is negative.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the y-coordinate you set with the slider. The question asks for the x-coordinate.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -1,
+                  1e-05
+                ]
+              },
+              "feedback": "Count the grid squares from the origin to the dashed line again.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the dashed line's position on the x-axis, not the point's height.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a smaller grid, a point on the vertical line two units right of the origin always has x-coordinate 2, whether it is high or low. Here the dashed line is left of the origin, so its x-coordinate is negative.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax3",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 90,
+                    "width": 400,
+                    "height": 260,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -2,
+                    "yMax": 2,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "ink",
+                    "a11y": "Small grid from negative three to three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htrack",
+                    "type": "line",
+                    "x": 466,
+                    "y": 90,
+                    "x2": 466,
+                    "y2": 350,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical line at x equals two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp1",
+                    "type": "circle",
+                    "x": 466,
+                    "y": 155,
+                    "r": 9,
+                    "fill": "teal",
+                    "a11y": "Point on the line at height one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp2",
+                    "type": "circle",
+                    "x": 466,
+                    "y": 285,
+                    "r": 9,
+                    "fill": "orange",
+                    "a11y": "Point on the line at height negative one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

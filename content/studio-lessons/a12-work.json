@@ -1,0 +1,1830 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-a12-work",
+  "title": "Mathematics in the Workplace: Quotes and Tolerances",
+  "meta": {
+    "skillId": "a12-work",
+    "gradeBand": "Grade 12",
+    "prerequisites": [],
+    "objectives": [
+      "Build a workplace quote by combining labour hours, hourly rate, and marked-up materials",
+      "Decide whether a measured part lies inside an inclusive tolerance interval",
+      "Use a slider to find the labour hours that make a quote hit a target total"
+    ],
+    "summary": "Two workplace habits: pricing a job from labour plus marked-up materials, and checking machined parts against a tolerance band. You judge five shafts against an inclusive spec, compute a quote, and solve for hours with a slider.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Mathematics in the Workplace: Quotes and Tolerances",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A plumbing quote has two parts: labour and materials. Here the labour is 6.5 hours at 92 dollars an hour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Quote = labour + materials",
+                    "size": 26,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLabBar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 110,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLabTxt",
+                    "type": "text",
+                    "x": 80,
+                    "y": 148,
+                    "text": "Labour: 6.5 h x $92/h",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMatBar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 190,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMatTxt",
+                    "type": "text",
+                    "x": 80,
+                    "y": 228,
+                    "text": "Materials: $385",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dLabBar",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Labour costs 6.5 times 92, which is 598 dollars. Materials get a 20 percent markup, so 385 times 1.20 is 462 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLabVal",
+                    "type": "text",
+                    "x": 400,
+                    "y": 148,
+                    "text": "6.5(92) = $598.00",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMatVal",
+                    "type": "text",
+                    "x": 400,
+                    "y": 228,
+                    "text": "385(1.20) = $462.00",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dMatBar",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Add the two lines and the quote before tax is 1060 dollars. The markup applies to materials only, never to labour.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTotal",
+                    "type": "text",
+                    "x": 60,
+                    "y": 300,
+                    "text": "598 + 462 = $1,060.00",
+                    "size": 28,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNote",
+                    "type": "text",
+                    "x": 60,
+                    "y": 345,
+                    "text": "Markup on materials only",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dTotal",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a machinist's part: diameter 25.00 with a tolerance of plus or minus 0.05 millimetres. That allows anything from 24.95 up to 25.05, and both ends count.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBand",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 150,
+                    "width": 480,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLo",
+                    "type": "text",
+                    "x": 160,
+                    "y": 250,
+                    "text": "24.95",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dHi",
+                    "type": "text",
+                    "x": 640,
+                    "y": 250,
+                    "text": "25.05",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNom",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "25.00",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBandLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "Acceptable diameters (mm)",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dBand",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Three shafts measure 24.94, 25.03 and 25.06. Only 25.03 sits inside the band, so only that one passes inspection.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS1",
+                    "type": "circle",
+                    "x": 100,
+                    "y": 185,
+                    "r": 16,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS1t",
+                    "type": "text",
+                    "x": 100,
+                    "y": 185,
+                    "text": "24.94",
+                    "size": 14,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 185,
+                    "r": 16,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 185,
+                    "text": "25.03",
+                    "size": 14,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS3",
+                    "type": "circle",
+                    "x": 700,
+                    "y": 185,
+                    "r": 16,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS3t",
+                    "type": "text",
+                    "x": 700,
+                    "y": 185,
+                    "text": "25.06",
+                    "size": 14,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dS2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: pass inspection",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The spec is 25.00 plus or minus 0.05 millimetres, so the limits are 24.95 and 25.05. Each disc is one measured shaft. The discs are not drawn to scale, so read the numbers. Tap every shaft that meets the spec, then enter how many pass.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLbl",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Spec: 25.00 +/- 0.05 mm (inclusive)",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLim",
+                    "type": "text",
+                    "x": 60,
+                    "y": 118,
+                    "text": "Limits: 24.95 <= d <= 25.05",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gA",
+                    "type": "circle",
+                    "x": 110,
+                    "y": 230,
+                    "r": 34,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "shaft 24.94 mm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAt",
+                    "type": "text",
+                    "x": 110,
+                    "y": 230,
+                    "text": "24.94",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB",
+                    "type": "circle",
+                    "x": 260,
+                    "y": 230,
+                    "r": 34,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "shaft 24.96 mm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBt",
+                    "type": "text",
+                    "x": 260,
+                    "y": 230,
+                    "text": "24.96",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gC",
+                    "type": "circle",
+                    "x": 410,
+                    "y": 230,
+                    "r": 34,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "shaft 25.00 mm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gCt",
+                    "type": "text",
+                    "x": 410,
+                    "y": 230,
+                    "text": "25.00",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gD",
+                    "type": "circle",
+                    "x": 560,
+                    "y": 230,
+                    "r": 34,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "shaft 25.05 mm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gDt",
+                    "type": "text",
+                    "x": 560,
+                    "y": 230,
+                    "text": "25.05",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gE",
+                    "type": "circle",
+                    "x": 710,
+                    "y": 230,
+                    "r": 34,
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "shaft 25.08 mm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gEt",
+                    "type": "text",
+                    "x": 710,
+                    "y": 230,
+                    "text": "25.08",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gNote",
+                    "type": "text",
+                    "x": 60,
+                    "y": 330,
+                    "text": "Discs are not drawn to scale: compare the numbers.",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap every shaft whose diameter lies between 24.95 and 25.05 mm inclusive, then enter how many shafts pass.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gA",
+                "gB",
+                "gC",
+                "gD",
+                "gE"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Shafts that pass",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gB"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gC"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gD"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "24.96, 25.00 and 25.05 all lie between 24.95 and 25.05. The endpoints count because the tolerance is inclusive. 24.94 is below the lower limit and 25.08 is above the upper limit, so exactly three shafts pass."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check each diameter against both limits before you tap. A shaft passes only when it is at least the lower limit and at most the upper limit.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler band: 10.0 plus or minus 0.2 allows 9.8 to 10.2. A part at 10.2 passes because the endpoint is allowed. A part at 10.3 does not.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBand",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 160,
+                    "width": 400,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLo",
+                    "type": "text",
+                    "x": 200,
+                    "y": 250,
+                    "text": "9.8",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hHi",
+                    "type": "text",
+                    "x": 600,
+                    "y": 250,
+                    "text": "10.2",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "Simpler band: 10.0 +/- 0.2",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP1",
+                    "type": "circle",
+                    "x": 600,
+                    "y": 190,
+                    "r": 16,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP1t",
+                    "type": "text",
+                    "x": 600,
+                    "y": 190,
+                    "text": "10.2",
+                    "size": 14,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP2",
+                    "type": "circle",
+                    "x": 700,
+                    "y": 190,
+                    "r": 16,
+                    "color": "red",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hP2t",
+                    "type": "text",
+                    "x": 700,
+                    "y": 190,
+                    "text": "10.3",
+                    "size": 14,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: electrical quote",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An electrician charges 4.5 hours at 88 dollars an hour. Materials cost 240 dollars and get a 25 percent markup. Work out the quote before tax.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Electrician's quote",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Lab",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 320,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1LabT",
+                    "type": "text",
+                    "x": 80,
+                    "y": 158,
+                    "text": "Labour: 4.5 h x $88/h",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Mat",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 200,
+                    "width": 320,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1MatT",
+                    "type": "text",
+                    "x": 80,
+                    "y": 238,
+                    "text": "Materials: $240 + 25% markup",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Q",
+                    "type": "text",
+                    "x": 60,
+                    "y": 320,
+                    "text": "Quote before tax = ?",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the total quote before tax, in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Quote before tax ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              696,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Labour is 4.5 times 88, which is 396 dollars. Materials with markup are 240 times 1.25, which is 300 dollars. The quote is 396 plus 300, so 696 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  636,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 396 plus 240, so you billed the materials at cost with no markup. Materials must be billed at 125 percent of cost.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  540,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 300 plus 240, so the materials got counted twice: once marked up and once at cost. Materials appear in the quote exactly once.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  936,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 396 plus 300 plus 240, so the materials were added twice. Add labour once and marked-up materials once.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the labour cost first, then the marked-up materials cost, then add the two amounts.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller case: 2 hours at 50 dollars is 100 dollars. Materials of 80 dollars with a 25 percent markup become 80 times 1.25, which is 100 dollars. The quote is 200 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Lab",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2LabT",
+                    "type": "text",
+                    "x": 80,
+                    "y": 158,
+                    "text": "2 h x $50/h = $100",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Mat",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 200,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2MatT",
+                    "type": "text",
+                    "x": 80,
+                    "y": 238,
+                    "text": "$80 x 1.25 = $100",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Tot",
+                    "type": "text",
+                    "x": 60,
+                    "y": 320,
+                    "text": "100 + 100 = $200",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: hours to hit the target",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A cabinetmaker quotes 320 dollars of materials with a 15 percent markup and wants a total of 1000 dollars before tax. Labour is billed at 60 dollars an hour. Move the slider to set the labour hours, then enter the hours that hit the target.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Target quote: $1,000.00",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Mat",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 320,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2MatT",
+                    "type": "text",
+                    "x": 80,
+                    "y": 158,
+                    "text": "Materials: $320 + 15% markup",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Rate",
+                    "type": "text",
+                    "x": 60,
+                    "y": 215,
+                    "text": "Labour rate: $60 per hour",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Bar",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 250,
+                    "width": 120,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          20,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2BarT",
+                    "type": "text",
+                    "x": 60,
+                    "y": 330,
+                    "text": "Bar length = labour cost at $60/h",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Q",
+                    "type": "text",
+                    "x": 60,
+                    "y": 370,
+                    "text": "Hours needed = ?",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Move the slider to the whole number of labour hours whose labour cost plus marked-up materials comes closest to the 1000 dollar target without going under it. Then enter that number of hours.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Labour hours"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Labour hours",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  11,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  11,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Materials with markup are 320 times 1.15, which is 368 dollars. The labour budget is 1000 minus 368, so 632 dollars, and 632 divided by 60 is about 10.53 hours. Ten hours gives 600 dollars of labour and a total of 968 dollars, which falls short. The smallest whole number of hours that covers the target is 11, giving 660 plus 368, or 1028 dollars."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Find the marked-up materials cost, subtract it from 1000, then divide the remainder by 60 and round up to a whole hour.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller case: materials of 100 dollars with a 20 percent markup are 120 dollars. For a 420 dollar target, labour must cover 300 dollars, and at 50 dollars an hour that is exactly 6 hours.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Mat",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 120,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.22,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3MatT",
+                    "type": "text",
+                    "x": 80,
+                    "y": 158,
+                    "text": "$100 x 1.20 = $120",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Tgt",
+                    "type": "text",
+                    "x": 60,
+                    "y": 215,
+                    "text": "Target $420, rate $50/h",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Rem",
+                    "type": "text",
+                    "x": 60,
+                    "y": 265,
+                    "text": "420 - 120 = $300 for labour",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Div",
+                    "type": "text",
+                    "x": 60,
+                    "y": 315,
+                    "text": "300 / 50 = 6 hours",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

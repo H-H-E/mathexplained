@@ -1,0 +1,2192 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-5-data",
+  "title": "Double bar graphs: one-to-one and many-to-one scales",
+  "meta": {
+    "skillId": "5-data",
+    "gradeBand": "Grade 5",
+    "prerequisites": [
+      "4-data"
+    ],
+    "objectives": [
+      "Read paired bars on a double bar graph and turn bar heights into data values using the stated scale",
+      "Subtract two bars in the same category to find a difference",
+      "Add two bars in the same category to find a total, and set a bar height to match a target value"
+    ],
+    "summary": "Students read a double bar graph where each grid line is 1 book, then a graph where each line stands for 5 votes. They compare bars, add bars, and drag a slider to build a bar that matches a target value.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 1,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Double bar graphs: one-to-one and many-to-one scales",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A double bar graph puts two groups side by side for each category. Class A is teal. Class B is orange.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "Month",
+                    "yLabel": "Books read"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_keyA",
+                    "type": "text",
+                    "x": 630,
+                    "y": 120,
+                    "text": "Class A",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_keyB",
+                    "type": "text",
+                    "x": 630,
+                    "y": 150,
+                    "text": "Class B",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_labMay",
+                    "type": "text",
+                    "x": 228,
+                    "y": 395,
+                    "text": "May",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_labJun",
+                    "type": "text",
+                    "x": 368,
+                    "y": 395,
+                    "text": "June",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_labJul",
+                    "type": "text",
+                    "x": 508,
+                    "y": 395,
+                    "text": "July",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_keyA",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d_keyB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each grid line up is one book. In May, Class A reaches 8 and Class B reaches 6.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_mayA",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 130,
+                    "width": 34,
+                    "height": 240,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_mayB",
+                    "type": "rect",
+                    "x": 232,
+                    "y": 190,
+                    "width": 34,
+                    "height": 180,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_mayA_t",
+                    "type": "text",
+                    "x": 207,
+                    "y": 118,
+                    "text": "8",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_mayB_t",
+                    "type": "text",
+                    "x": 249,
+                    "y": 178,
+                    "text": "6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_mayA",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d_mayB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "To compare, subtract the shorter bar from the taller one. Eight minus six is two, so Class A read 2 more books in May.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_junA",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 160,
+                    "width": 34,
+                    "height": 210,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_junB",
+                    "type": "rect",
+                    "x": 372,
+                    "y": 220,
+                    "width": 34,
+                    "height": 150,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_junA_t",
+                    "type": "text",
+                    "x": 347,
+                    "y": 148,
+                    "text": "7",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_junB_t",
+                    "type": "text",
+                    "x": 389,
+                    "y": 208,
+                    "text": "5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_diff",
+                    "type": "text",
+                    "x": 470,
+                    "y": 300,
+                    "text": "8 - 6 = 2",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_diff",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now the scale changes. Each grid line up stands for 5 votes, not 1. A bar that reaches 4 lines means 4 times 5, which is 20 votes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_axes2",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 25,
+                    "xStep": 1,
+                    "yStep": 5,
+                    "xLabel": "Pet",
+                    "yLabel": "Votes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dogA",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 130,
+                    "width": 40,
+                    "height": 240,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dogB",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 190,
+                    "width": 40,
+                    "height": 180,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dogA_t",
+                    "type": "text",
+                    "x": 240,
+                    "y": 118,
+                    "text": "20",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dogB_t",
+                    "type": "text",
+                    "x": 290,
+                    "y": 178,
+                    "text": "15",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_dog_lab",
+                    "type": "text",
+                    "x": 265,
+                    "y": 395,
+                    "text": "Dogs",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_scale",
+                    "type": "text",
+                    "x": 600,
+                    "y": 200,
+                    "text": "1 line = 5 votes",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_scale",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "For a total, add the two bars. Twenty plus fifteen is 35 dog votes altogether.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_catA",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 250,
+                    "width": 40,
+                    "height": 120,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_catB",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 310,
+                    "width": 40,
+                    "height": 60,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_catA_t",
+                    "type": "text",
+                    "x": 440,
+                    "y": 238,
+                    "text": "10",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_catB_t",
+                    "type": "text",
+                    "x": 490,
+                    "y": 298,
+                    "text": "5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_cat_lab",
+                    "type": "text",
+                    "x": 465,
+                    "y": 395,
+                    "text": "Cats",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sum",
+                    "type": "text",
+                    "x": 560,
+                    "y": 300,
+                    "text": "20 + 15 = 35",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_sum",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: compare two bars",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This graph shows books read in May, June and July. Each grid line up is one book. Class A is teal. Class B is orange. Tap the two May bars, then type how many more books Class A read than Class B.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "Month",
+                    "yLabel": "Books read"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_mayA",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 130,
+                    "width": 34,
+                    "height": 240,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_mayB",
+                    "type": "rect",
+                    "x": 232,
+                    "y": 190,
+                    "width": 34,
+                    "height": 180,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_junA",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 160,
+                    "width": 34,
+                    "height": 210,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_junB",
+                    "type": "rect",
+                    "x": 372,
+                    "y": 250,
+                    "width": 34,
+                    "height": 120,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_julA",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 220,
+                    "width": 34,
+                    "height": 150,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_julB",
+                    "type": "rect",
+                    "x": 512,
+                    "y": 280,
+                    "width": 34,
+                    "height": 90,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_labMay",
+                    "type": "text",
+                    "x": 228,
+                    "y": 395,
+                    "text": "May",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_labJun",
+                    "type": "text",
+                    "x": 368,
+                    "y": 395,
+                    "text": "June",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_labJul",
+                    "type": "text",
+                    "x": 508,
+                    "y": 395,
+                    "text": "July",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_keyA",
+                    "type": "text",
+                    "x": 630,
+                    "y": 120,
+                    "text": "Class A",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_keyB",
+                    "type": "text",
+                    "x": 630,
+                    "y": 150,
+                    "text": "Class B",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two May bars, then enter how many more books Class A read than Class B.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_mayA",
+                "g_mayB",
+                "g_junA",
+                "g_junB",
+                "g_julA",
+                "g_julB"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "More books (Class A)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_mayA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_mayB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "You picked the two May bars. Class A reaches 8 and Class B reaches 6, and 8 - 6 = 2, so Class A read 2 more books."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Two things have to be right. Tap only the pair of bars above the word May. Then read the top of each bar against the grid lines and subtract the shorter value from the taller one.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Find the pair of bars above the month you want. Read the top of each bar against the grid lines. Then subtract the smaller reading from the larger one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "Week",
+                    "yLabel": "Goals"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_w1a",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 182,
+                    "width": 34,
+                    "height": 168,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_w1b",
+                    "type": "rect",
+                    "x": 242,
+                    "y": 266,
+                    "width": 34,
+                    "height": 84,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_w2a",
+                    "type": "rect",
+                    "x": 360,
+                    "y": 238,
+                    "width": 34,
+                    "height": 112,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_w2b",
+                    "type": "rect",
+                    "x": 402,
+                    "y": 294,
+                    "width": 34,
+                    "height": 56,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_lab1",
+                    "type": "text",
+                    "x": 238,
+                    "y": 375,
+                    "text": "Week 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_lab2",
+                    "type": "text",
+                    "x": 398,
+                    "y": 375,
+                    "text": "Week 2",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_note",
+                    "type": "text",
+                    "x": 570,
+                    "y": 200,
+                    "text": "1 line = 1 goal",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: many-to-one scale total",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here each grid line up stands for 5 votes. The dog bars reach 4 lines for Class A and 3 lines for Class B. Work out the total dog votes for both classes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 25,
+                    "xStep": 1,
+                    "yStep": 5,
+                    "xLabel": "Pet",
+                    "yLabel": "Votes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_dogA",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 130,
+                    "width": 40,
+                    "height": 240,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_dogB",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 190,
+                    "width": 40,
+                    "height": 180,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_catA",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 250,
+                    "width": 40,
+                    "height": 120,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_catB",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 310,
+                    "width": 40,
+                    "height": 60,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_dog_lab",
+                    "type": "text",
+                    "x": 265,
+                    "y": 395,
+                    "text": "Dogs",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_cat_lab",
+                    "type": "text",
+                    "x": 465,
+                    "y": 395,
+                    "text": "Cats",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_keyA",
+                    "type": "text",
+                    "x": 630,
+                    "y": 120,
+                    "text": "Class A",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_keyB",
+                    "type": "text",
+                    "x": 630,
+                    "y": 150,
+                    "text": "Class B",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_scale",
+                    "type": "text",
+                    "x": 600,
+                    "y": 200,
+                    "text": "1 line = 5 votes",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many dog votes did the two classes get altogether?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Total dog votes",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              35,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Class A has 4 lines, so 4 x 5 = 20 votes. Class B has 3 lines, so 3 x 5 = 15 votes. Together, 20 + 15 = 35 votes."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  7,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the number of grid lines. Each line is worth 5 votes, so multiply each bar's lines by 5 before you add.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  23,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied only one bar by 5. Both bars need converting with the scale before you add them.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  19,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied only one bar by 5. Convert each bar's lines to votes first, then add the two vote amounts.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count how many grid lines each dog bar reaches. Then use the scale note to turn lines into votes.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a smaller graph, one line stands for 4 points. A teal bar reaches 2 lines and an orange bar reaches 1 line. Turn each bar into points with the scale, then add the two point amounts.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 20,
+                    "xStep": 1,
+                    "yStep": 4,
+                    "xLabel": "Team",
+                    "yLabel": "Points"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_a",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 238,
+                    "width": 34,
+                    "height": 112,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_b",
+                    "type": "rect",
+                    "x": 242,
+                    "y": 294,
+                    "width": 34,
+                    "height": 56,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_lab",
+                    "type": "text",
+                    "x": 238,
+                    "y": 375,
+                    "text": "Team 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_note",
+                    "type": "text",
+                    "x": 570,
+                    "y": 200,
+                    "text": "1 line = 4 points",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: build a bar with the slider",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Each grid line up stands for 2 books. Class B read 6 books in June. Move the slider so the orange June bar shows 6 books. Then type how many grid lines your bar reaches.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 12,
+                    "xStep": 1,
+                    "yStep": 2,
+                    "xLabel": "Month",
+                    "yLabel": "Books read"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_junA",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 170,
+                    "width": 40,
+                    "height": 200,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_junB",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 320,
+                    "width": 40,
+                    "height": 50,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3,
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          370,
+                          {
+                            "op": "mul",
+                            "args": [
+                              25,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "height": {
+                        "op": "mul",
+                        "args": [
+                          25,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_julA",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 220,
+                    "width": 40,
+                    "height": 150,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_julB",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 270,
+                    "width": 40,
+                    "height": 100,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_jun_lab",
+                    "type": "text",
+                    "x": 265,
+                    "y": 395,
+                    "text": "June",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_jul_lab",
+                    "type": "text",
+                    "x": 465,
+                    "y": 395,
+                    "text": "July",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_keyA",
+                    "type": "text",
+                    "x": 630,
+                    "y": 120,
+                    "text": "Class A",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_keyB",
+                    "type": "text",
+                    "x": 630,
+                    "y": 150,
+                    "text": "Class B",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_scale",
+                    "type": "text",
+                    "x": 600,
+                    "y": 200,
+                    "text": "1 line = 2 books",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the orange June bar so it shows 6 books, then enter how many grid lines it reaches.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 6,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Grid lines for June (Class B)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Grid lines reached",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Each line is 2 books, so 6 books needs 6 divided by 2, which is 3 lines. Your bar reaches 3 lines and shows 6 books."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the number of books, not the number of grid lines. Divide the books by the value of one line.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the top of the graph, not the top of your bar. Count the lines from the bottom up to your bar.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Use the scale note: one line stands for 2 books. Count lines until the bar height matches 6 books.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a smaller graph, one line stands for 3 goals. A bar reaching 2 lines shows 2 x 3 goals. Use the same idea with the scale here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_axes",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 70,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 2,
+                    "yMin": 0,
+                    "yMax": 15,
+                    "xStep": 1,
+                    "yStep": 3,
+                    "xLabel": "Team",
+                    "yLabel": "Goals"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_a",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 182,
+                    "width": 34,
+                    "height": 168,
+                    "fill": "teal",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_b",
+                    "type": "rect",
+                    "x": 242,
+                    "y": 238,
+                    "width": 34,
+                    "height": 112,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_lab",
+                    "type": "text",
+                    "x": 238,
+                    "y": 375,
+                    "text": "Team 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_note",
+                    "type": "text",
+                    "x": 570,
+                    "y": 200,
+                    "text": "1 line = 3 goals",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

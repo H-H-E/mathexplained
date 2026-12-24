@@ -1,0 +1,1612 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-p12-trig",
+  "title": "Trigonometric functions and identities",
+  "meta": {
+    "skillId": "p12-trig",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "p11-trig",
+      "p12-transform"
+    ],
+    "objectives": [
+      "Read sin θ as the height of a point on the unit circle and collect both solutions of a sine equation in one period",
+      "Verify a quotient identity by replacing 1 − cos²θ with sin²θ",
+      "Decide how many solutions a sine equation has by comparing a horizontal line with the unit circle"
+    ],
+    "summary": "Sine is the height on the unit circle. Students find both solutions of 2sinθ = 1, verify (1 − cos²θ)/sinθ = sinθ, then solve 2sinθ = −1 and count the solutions at a chosen height.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "pick1": 0,
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Trigonometric functions and identities",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On the unit circle, a point at angle theta has height sin theta.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle coordinate axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle of radius one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_pt",
+                    "type": "circle",
+                    "x": 407,
+                    "y": 170,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at angle pi over six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_rad",
+                    "type": "line",
+                    "x": 320,
+                    "y": 220,
+                    "x2": 407,
+                    "y2": 170,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Radius to the point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_h",
+                    "type": "line",
+                    "x": 407,
+                    "y": 220,
+                    "x2": 407,
+                    "y2": 170,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Height equals sine theta"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lab",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "sin θ = height",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "start",
+                    "a11y": "Sine is the height"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_h",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The line y equals one half cuts the circle twice in one full turn.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_half",
+                    "type": "line",
+                    "x": 220,
+                    "y": 170,
+                    "x2": 420,
+                    "y2": 170,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Horizontal line at y equals one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p2",
+                    "type": "circle",
+                    "x": 233,
+                    "y": 170,
+                    "r": 7,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "Second intersection at five pi over six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t1",
+                    "type": "text",
+                    "x": 430,
+                    "y": 165,
+                    "text": "θ = π/6",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "First solution pi over six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t2",
+                    "type": "text",
+                    "x": 150,
+                    "y": 165,
+                    "text": "θ = 5π/6",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "end",
+                    "a11y": "Second solution five pi over six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_pt",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d_p2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Both points sit at the same height, so both satisfy the equation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_eq",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "2 sin θ = 1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation two sine theta equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sol",
+                    "type": "text",
+                    "x": 320,
+                    "y": 440,
+                    "text": "θ = π/6, 5π/6",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Solutions pi over six and five pi over six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_sol",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "For the identity, replace one minus cosine squared with sine squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_id1",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "1 − cos²θ = sin²θ",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Pythagorean identity rearranged"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_id2",
+                    "type": "text",
+                    "x": 320,
+                    "y": 440,
+                    "text": "sin²θ ÷ sinθ = sinθ",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Quotient simplifies to sine theta"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_id1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the unit circle with the line y equals one half. All five marked points look the same, so judge each one by its height.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_half",
+                    "type": "line",
+                    "x": 220,
+                    "y": 170,
+                    "x2": 420,
+                    "y2": 170,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Line y equals one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_a",
+                    "type": "circle",
+                    "x": 407,
+                    "y": 170,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point on the right at height one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_b",
+                    "type": "circle",
+                    "x": 233,
+                    "y": 170,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point on the left at height one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 320,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point at the bottom of the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_d",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 220,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point on the positive horizontal axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_e",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 120,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point at the top of the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly the two marked points that lie on the line y = 1/2, then enter how many solutions 2 sin θ = 1 has in one full turn.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_a",
+                "g_b",
+                "g_c",
+                "g_d",
+                "g_e"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Number of solutions",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Both tapped points sit at height one half, so sin θ = 1/2 at θ = π/6 and θ = 5π/6. That gives two solutions in one period."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check each marked point against the orange line. Only points sitting exactly on that line have height one half.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a circle of radius one, a point at a positive height below the top is reached once going up and once coming back down.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_line",
+                    "type": "line",
+                    "x": 220,
+                    "y": 145,
+                    "x2": 420,
+                    "y2": 145,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "A horizontal line above the axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_note",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "Height = sin θ",
+                    "size": 25,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Height equals sine theta"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now the equation is 2 sin θ = −1. Every marked point is drawn the same way, so decide by height alone.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_line",
+                    "type": "line",
+                    "x": 220,
+                    "y": 270,
+                    "x2": 420,
+                    "y2": 270,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "Line y equals minus one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_a",
+                    "type": "circle",
+                    "x": 407,
+                    "y": 270,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point on the right at height minus one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_b",
+                    "type": "circle",
+                    "x": 233,
+                    "y": 270,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point on the left at height minus one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_c",
+                    "type": "circle",
+                    "x": 407,
+                    "y": 170,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point at height plus one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_d",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 320,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point at the bottom of the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_e",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 220,
+                    "r": 9,
+                    "color": "ink",
+                    "fill": "ink",
+                    "fillOpacity": 1,
+                    "a11y": "Marked point on the positive horizontal axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_eq",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "2 sin θ = −1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation two sine theta equals minus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Tap exactly the two marked points that satisfy 2 sin θ = −1, then enter how many solutions lie in 0 ≤ θ < 2π.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select1",
+              "variable": "pick1",
+              "targets": [
+                "n_a",
+                "n_b",
+                "n_c",
+                "n_d",
+                "n_e"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Solutions in one turn",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick1"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "n_a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "n_b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Dividing by two gives sin θ = −1/2, so the height is minus one half at θ = 7π/6 and θ = 11π/6. That is exactly two solutions per turn."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Divide both sides by two first, then keep only the marked points sitting on the orange line.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A horizontal line between the centre and the bottom of the circle meets the circle twice, once on each side of the vertical axis.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn_line",
+                    "type": "line",
+                    "x": 220,
+                    "y": 295,
+                    "x2": 420,
+                    "y2": 295,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "a11y": "A horizontal line below the axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn_note",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "Count the crossings",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Count the crossings"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The slider moves the horizontal line. The axes run from minus one and a half to one and a half, so the top of the circle is at height one and the bottom at height minus one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_top",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 120,
+                    "r": 5,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "Top of the circle at height one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_bottom",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 320,
+                    "r": 5,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 1,
+                    "a11y": "Bottom of the circle at height minus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_line",
+                    "type": "line",
+                    "x": 220,
+                    "y": 220,
+                    "x2": 420,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "bind": {
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          220,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y2": {
+                        "op": "sub",
+                        "args": [
+                          220,
+                          {
+                            "op": "mul",
+                            "args": [
+                              50,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Horizontal line whose height is set by the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_note",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "Height = sin θ",
+                    "size": 25,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Height equals sine theta"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the line up to the very top of the circle, then enter how many solutions sin θ = that height has in one full turn.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": -1,
+              "max": 1,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Height of the line"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Number of solutions",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "At the top of the circle the line touches at exactly one point, θ = π/2, so the equation has one solution in one turn. A line lower down would cut the circle twice."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Watch the two crossings as the line rises. They slide together and meet at the top of the circle, where only one point remains.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A horizontal line that cuts through the circle meets it twice. A line that only grazes the circle meets it once.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -1.5,
+                    "xMax": 1.5,
+                    "yMin": -1.5,
+                    "yMax": 1.5,
+                    "xStep": 0.5,
+                    "yStep": 0.5,
+                    "xLabel": "cos",
+                    "yLabel": "sin",
+                    "color": "muted",
+                    "a11y": "Unit circle axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs_circle",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 220,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Unit circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs_low",
+                    "type": "line",
+                    "x": 220,
+                    "y": 195,
+                    "x2": 420,
+                    "y2": 195,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "A line inside the circle crossing it twice"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs_high",
+                    "type": "line",
+                    "x": 220,
+                    "y": 120,
+                    "x2": 420,
+                    "y2": 120,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "A line touching the top of the circle once"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs_note",
+                    "type": "text",
+                    "x": 320,
+                    "y": 400,
+                    "text": "Two crossings or one",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Two crossings or one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

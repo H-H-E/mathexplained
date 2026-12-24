@@ -1,0 +1,1910 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-6-patterns",
+  "title": "Patterns as functional relationships: expressions, tables, graphs",
+  "meta": {
+    "skillId": "6-patterns",
+    "gradeBand": "Grade 6",
+    "prerequisites": [
+      "5-patterns"
+    ],
+    "objectives": [
+      "Use a table of inputs and outputs to write an expression for the rule, and use that rule to predict a later output.",
+      "Read a plotted pattern on a graph and extend it to the next input."
+    ],
+    "summary": "Build a rule from a table (3n+2), predict the next output in a decreasing pattern, then read a plotted increasing pattern to find the output at input 4.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Patterns as functional relationships: expressions, tables, graphs",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A pattern is a rule that turns each input into exactly one output. Here the inputs are 0, 1, 2, 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dtitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Input to output",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Title: input to output"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hIn",
+                    "type": "text",
+                    "x": 250,
+                    "y": 140,
+                    "text": "Input n",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Column header input n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hOut",
+                    "type": "text",
+                    "x": 550,
+                    "y": 140,
+                    "text": "Output",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Column header output"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i0",
+                    "type": "text",
+                    "x": 250,
+                    "y": 190,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i1",
+                    "type": "text",
+                    "x": 250,
+                    "y": 240,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i2",
+                    "type": "text",
+                    "x": 250,
+                    "y": 290,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "i3",
+                    "type": "text",
+                    "x": 250,
+                    "y": 340,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o0",
+                    "type": "text",
+                    "x": 550,
+                    "y": 190,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o1",
+                    "type": "text",
+                    "x": 550,
+                    "y": 240,
+                    "text": "5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o2",
+                    "type": "text",
+                    "x": 550,
+                    "y": 290,
+                    "text": "8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o3",
+                    "type": "text",
+                    "x": 550,
+                    "y": 340,
+                    "text": "11",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "hIn",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "hOut",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each time the input goes up by one, the output goes up by three. That steady jump of three is the multiplier.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump1",
+                    "type": "text",
+                    "x": 660,
+                    "y": 215,
+                    "text": "+3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Jump of three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump2",
+                    "type": "text",
+                    "x": 660,
+                    "y": 265,
+                    "text": "+3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Jump of three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jump3",
+                    "type": "text",
+                    "x": 660,
+                    "y": 315,
+                    "text": "+3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Jump of three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "o0",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "o1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "o2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "o3",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "When the input is zero, the output is two. So the rule starts at two. Multiply the input by three, then add two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Output = 3n + 2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Rule: output equals three n plus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "o0",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Check it with input two: three times two is six, plus two is eight. The table agrees, so the rule works for every row.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "check",
+                    "type": "text",
+                    "x": 400,
+                    "y": 450,
+                    "text": "n = 2 gives 8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Check: input two gives output eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "i2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "o2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: tap the next output",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This table follows the same rule, three n plus two. One of the candidate outputs is right for input four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gtitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Rule: 3n + 2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Rule three n plus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ghIn",
+                    "type": "text",
+                    "x": 230,
+                    "y": 140,
+                    "text": "Input n",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Column header input n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ghOut",
+                    "type": "text",
+                    "x": 560,
+                    "y": 140,
+                    "text": "Output",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Column header output"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi1",
+                    "type": "text",
+                    "x": 230,
+                    "y": 190,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "go1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 190,
+                    "text": "5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi2",
+                    "type": "text",
+                    "x": 230,
+                    "y": 240,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "go2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 240,
+                    "text": "8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi3",
+                    "type": "text",
+                    "x": 230,
+                    "y": 290,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "go3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 290,
+                    "text": "11",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gi4",
+                    "type": "text",
+                    "x": 230,
+                    "y": 340,
+                    "text": "4",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "candA",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 322,
+                    "width": 120,
+                    "height": 36,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Candidate cell A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "candAtext",
+                    "type": "text",
+                    "x": 560,
+                    "y": 340,
+                    "text": "12",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Candidate twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "candB",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 372,
+                    "width": 120,
+                    "height": 36,
+                    "rx": 8,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Candidate cell B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "candBtext",
+                    "type": "text",
+                    "x": 560,
+                    "y": 390,
+                    "text": "14",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Candidate fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the candidate cell that gives the correct output for input 4.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "candA",
+                "candB"
+              ],
+              "max": 2
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "candB"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Multiply the input by three and add two, so input four gives fourteen. The outputs keep their jump of three."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the jump between neighbouring outputs in the table. Then apply that same jump once more from the last output you know.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Find the jump between two neighbouring outputs in the table. Then take the last output you know and add that jump once.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhIn",
+                    "type": "text",
+                    "x": 230,
+                    "y": 160,
+                    "text": "Input n",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Column header input n"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhOut",
+                    "type": "text",
+                    "x": 560,
+                    "y": 160,
+                    "text": "Output",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Column header output"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi1",
+                    "type": "text",
+                    "x": 230,
+                    "y": 220,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 220,
+                    "text": "5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi2",
+                    "type": "text",
+                    "x": 230,
+                    "y": 270,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 270,
+                    "text": "8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: decreasing pattern",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This pattern gets smaller each step. Use the table to find the output when the input is three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Decreasing pattern",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Title decreasing pattern"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2hIn",
+                    "type": "text",
+                    "x": 230,
+                    "y": 140,
+                    "text": "Input x",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Column header input x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2hOut",
+                    "type": "text",
+                    "x": 560,
+                    "y": 140,
+                    "text": "Output y",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Column header output y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2i0",
+                    "type": "text",
+                    "x": 230,
+                    "y": 190,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2o0",
+                    "type": "text",
+                    "x": 560,
+                    "y": 190,
+                    "text": "20",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2i1",
+                    "type": "text",
+                    "x": 230,
+                    "y": 240,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2o1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 240,
+                    "text": "16",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output sixteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2i2",
+                    "type": "text",
+                    "x": 230,
+                    "y": 290,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2o2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 290,
+                    "text": "12",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2i3",
+                    "type": "text",
+                    "x": 230,
+                    "y": 340,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2q",
+                    "type": "text",
+                    "x": 560,
+                    "y": 340,
+                    "text": "?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Unknown output for input three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2j1",
+                    "type": "text",
+                    "x": 660,
+                    "y": 215,
+                    "text": "-4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Change of minus four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2j2",
+                    "type": "text",
+                    "x": 660,
+                    "y": 265,
+                    "text": "-4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Change of minus four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The outputs drop by the same amount each step. Enter the output for input 3.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Output when input is 3",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Each step subtracts four, so from twelve the next output is eight. The rule is y = 20 - 4x."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted less than the table does. Compare two neighbouring outputs to see the real drop.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  16,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the output for the input before. The pattern keeps decreasing, so the output for input three must be smaller than twelve.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the change instead of subtracting it. This pattern decreases, so each output is smaller than the one before.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the difference between two neighbouring outputs. Then apply that same change once more from the last output you know.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Compare two neighbouring outputs in the table to see how much the pattern changes each step. Then apply that change once more from the last output shown.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2In",
+                    "type": "text",
+                    "x": 230,
+                    "y": 160,
+                    "text": "Input x",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Column header input x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2Out",
+                    "type": "text",
+                    "x": 560,
+                    "y": 160,
+                    "text": "Output y",
+                    "size": 22,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Column header output y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2i0",
+                    "type": "text",
+                    "x": 230,
+                    "y": 220,
+                    "text": "0",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2o0",
+                    "type": "text",
+                    "x": 560,
+                    "y": 220,
+                    "text": "20",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2i1",
+                    "type": "text",
+                    "x": 230,
+                    "y": 270,
+                    "text": "1",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Input one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2o1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 270,
+                    "text": "16",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Output sixteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: read the graph",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "These points follow one rule. Each step right moves the point up by the same amount.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 40,
+                    "text": "Plotted pattern",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Title plotted pattern"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 18,
+                    "xStep": 1,
+                    "yStep": 3,
+                    "xLabel": "input",
+                    "yLabel": "output",
+                    "color": "ink",
+                    "a11y": "Axes: input zero to six, output zero to eighteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 293.333,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at input one output four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 243.333,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at input two output seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "circle",
+                    "x": 270,
+                    "y": 193.333,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at input three output ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1lab",
+                    "type": "text",
+                    "x": 186,
+                    "y": 300,
+                    "text": "(1, 4)",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label one comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2lab",
+                    "type": "text",
+                    "x": 236,
+                    "y": 250,
+                    "text": "(2, 7)",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label two comma seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3lab",
+                    "type": "text",
+                    "x": 286,
+                    "y": 200,
+                    "text": "(3, 10)",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label three comma ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3q",
+                    "type": "text",
+                    "x": 400,
+                    "y": 385,
+                    "text": "Output at input 4?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Question: output at input four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "The points follow one rule. Enter the output when the input is 4.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Output at input 4",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              13,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Each step right raises the output by three, so from ten the next output is thirteen. That matches y = 3x + 1."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "You used a rise of two per step. Check the vertical gap between two neighbouring points on the grid.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  11,
+                  1e-05
+                ]
+              },
+              "feedback": "You used a rise of one per step. Measure the vertical gap between two neighbouring points to find the real rise.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  16,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the rise to the wrong starting value. Start from the output of the last plotted point and add one rise.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the vertical gap between two neighbouring points. Then add that same gap once more from the last plotted point.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Look at how far the points rise each time you move one step right. Then continue that same rise from the last plotted point.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 18,
+                    "xStep": 1,
+                    "yStep": 3,
+                    "xLabel": "input",
+                    "yLabel": "output",
+                    "color": "ink",
+                    "a11y": "Axes: input zero to six, output zero to eighteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp1",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 293.333,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at input one output four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp2",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 243.333,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Point at input two output seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

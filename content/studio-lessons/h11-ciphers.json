@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-ciphers",
+  "title": "Ciphers through history: Caesar and Vigenère shifts",
+  "meta": {
+    "skillId": "h11-ciphers",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Encrypt and decrypt short messages using a fixed Caesar shift and a repeating Vigenère keyword shift, and explain why the keyword version resists simple frequency analysis."
+    ],
+    "summary": "Students trace the alphabet as a number line mod 26, apply a fixed Caesar shift of 3 to encrypt and decrypt, then use a repeating keyword shift (Vigenère) and compare how the two ciphers hide letter patterns.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Ciphers through history: Caesar and Vigenère shifts",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A cipher turns plaintext into ciphertext using a rule. Decryption reverses that rule.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "al",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 120,
+                    "length": 680,
+                    "min": 0,
+                    "max": 25,
+                    "step": 1,
+                    "labelEvery": 5,
+                    "color": "ink",
+                    "a11y": "Number line from 0 to 25 representing letters A to Z"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tA",
+                    "type": "text",
+                    "x": 60,
+                    "y": 90,
+                    "text": "A = 0",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tZ",
+                    "type": "text",
+                    "x": 740,
+                    "y": 90,
+                    "text": "Z = 25",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tMod",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "letter number + shift, taken mod 26",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tMod",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Julius Caesar used one fixed shift. With a shift of 3, C becomes F, A becomes D, and T becomes W.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cC",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "C",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cF",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "F",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cA",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "A",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cD",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "D",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cT",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "T",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cW",
+                    "type": "counter",
+                    "x": 740,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "W",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tShift",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "shift = +3 for every letter",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cF",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "cD",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "cW",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Decryption subtracts the same 3. F goes back to C, D back to A, W back to T.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tBack",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "decrypt: shift = -3",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tBack",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A Vigenère cipher uses a keyword, so the shift changes from letter to letter. Keyword KEY gives shifts 10, 4, 24, then repeats.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kK",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "K=10",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kE",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "E=4",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kY",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "Y=24",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tRep",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "10, 4, 24, 10, 4, 24, ...",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tRep",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Because the shift keeps changing, the same plaintext letter encrypts differently each time. That flattens the letter frequencies.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tFlat",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "same letter, different ciphertext",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tFlat",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: Caesar shift of 3",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the alphabet as numbers 0 to 25. Tap the three ciphertext letters for CAT under a shift of +3. Then type the shift you would subtract to decrypt.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "al2",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 120,
+                    "length": 680,
+                    "min": 0,
+                    "max": 25,
+                    "step": 1,
+                    "labelEvery": 5,
+                    "color": "ink",
+                    "a11y": "Number line 0 to 25 for letters A to Z"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o1",
+                    "type": "counter",
+                    "x": 130,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "D",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o2",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "F",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o3",
+                    "type": "counter",
+                    "x": 370,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "G",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o4",
+                    "type": "counter",
+                    "x": 490,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "W",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o5",
+                    "type": "counter",
+                    "x": 610,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "X",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o6",
+                    "type": "counter",
+                    "x": 730,
+                    "y": 300,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "Z",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tTask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "CAT with shift +3",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three ciphertext letters for CAT, then enter the shift you subtract to decrypt.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "o1",
+                "o2",
+                "o3",
+                "o4",
+                "o5",
+                "o6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Decryption shift",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "o2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "o4"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "o5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "C is 2, so 2+3=5 gives F. A is 0, so 0+3=3 gives D. T is 19, so 19+3=22 gives W. Decryption subtracts the same 3."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Work one letter at a time. Find the letter's number, add 3, and read off the new letter. Then decide what operation undoes adding 3.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try the word AB with shift +2. A is 0, so it becomes C. B is 1, so it becomes D. Use the same add-then-wrap idea for CAT.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hA",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "A=0",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "C=2",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "B=1",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hD",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "D=3",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "shift +2: add 2 to each number",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: decrypt a Caesar message",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A message was encrypted with a Caesar shift of +4. Decrypt the single letter K, and give its letter number.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "al3",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 120,
+                    "length": 680,
+                    "min": 0,
+                    "max": 25,
+                    "step": 1,
+                    "labelEvery": 5,
+                    "color": "ink",
+                    "a11y": "Number line 0 to 25 for letters A to Z"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cK",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 280,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "K",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tQ",
+                    "type": "text",
+                    "x": 300,
+                    "y": 340,
+                    "text": "ciphertext letter",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tRule",
+                    "type": "text",
+                    "x": 560,
+                    "y": 280,
+                    "text": "encrypted with +4",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "K is 10. Subtract the shift of 4 and enter the plaintext letter's number.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Plaintext letter number",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "K is 10, and 10 - 4 = 6, which is G. Decryption subtracts the encryption shift."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  14,
+                  1e-05
+                ]
+              },
+              "feedback": "You added 4 instead of subtracting it. Decryption reverses the encryption shift, so subtract.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the ciphertext number. Apply the shift of 4 to it.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the shift itself, not the plaintext letter number. Start from K's number.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write K's number, then subtract the shift. Check that your result is between 0 and 25.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller case: ciphertext D with shift +2. D is 3, and 3 - 2 = 1, which is B. Do the same subtraction for K.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hD2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "D=3",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB2",
+                    "type": "counter",
+                    "x": 420,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "B=1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "shift +2: subtract 2 to decrypt",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: Vigenère keyword shift",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A Vigenère cipher uses keyword BAD, so the shifts are 1, 0, 3 and then repeat. Encrypt the plaintext letter D, which sits in the third position.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "al4",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 120,
+                    "length": 680,
+                    "min": 0,
+                    "max": 25,
+                    "step": 1,
+                    "labelEvery": 5,
+                    "color": "ink",
+                    "a11y": "Number line 0 to 25 for letters A to Z"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kB",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "B=1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kA",
+                    "type": "counter",
+                    "x": 360,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "A=0",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kD",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 270,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "D=3",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tPos",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "position 3 uses shift 3",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Use the shift for position 3, apply it to D, and enter the ciphertext letter's number.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Ciphertext letter number",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Position 3 uses the keyword letter D, shift 3. Plaintext D is 3, and 3 + 3 = 6, which is G."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "You used the first keyword shift of 1. Position 3 uses the third keyword letter.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the plaintext number. Add the shift for position 3.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "You added all three shifts. Only the shift for this position applies.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find which keyword letter lines up with position 3, convert it to a number, then add it to D's number.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Smaller case: keyword BAD, plaintext letter B in position 1. Shift is 1, B is 1, and 1 + 1 = 2, which is C. Use the same single-shift step for position 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB3",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "B=1",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hS3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "box",
+                    "label": "shift 1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC3",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "C=2",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "one position, one shift",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

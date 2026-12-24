@@ -1,0 +1,1683 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-average",
+  "title": "Mean, median and mode: choosing a typical value",
+  "meta": {
+    "skillId": "8-average",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "5-add",
+      "5-multiply",
+      "6-data"
+    ],
+    "objectives": [
+      "Compute the mean and median of a small data set and identify the mode",
+      "Explain how one extreme value shifts the mean more than the median",
+      "Choose the measure of central tendency that best represents a data set"
+    ],
+    "summary": "Order the data, find mean, median and mode, then judge which measure best represents a set when one value is an outlier.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Mean, median and mode: choosing a typical value",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are five quiz scores in order. The mean adds them all and shares the total equally.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 70,
+                    "text": "Quiz scores",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c5",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sumline",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "4+6+7+8+10 = 35",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "meanline",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "35 / 5 = 7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The median is the middle value once the data is in order. With five values that is the third one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mid",
+                    "type": "line",
+                    "x": 400,
+                    "y": 130,
+                    "x2": 400,
+                    "y2": 230,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "midlabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 255,
+                    "text": "median = 7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now one score is much larger. Watch what that single value does to the mean.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c6",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 300,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "18",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "newsum",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "4+6+7+8+18 = 43",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "newmean",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "43 / 5 = 8.6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c6",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The median stays at 7 because the middle value did not move. Only the mean was pulled upward.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "stay",
+                    "type": "text",
+                    "x": 400,
+                    "y": 490,
+                    "text": "median still 7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "midlabel",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So when a set has an outlier, the median describes a typical value better than the mean.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 540,
+                    "text": "Outlier? Use the median.",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: find the middle and the mode",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "These five values are already in order. Tap the value in the middle position, then tap the value that repeats.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gorder",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "2, 3, 3, 4, 18",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "18",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "median and mode",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two counters that show the repeated value, then type the median.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Median value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "With five ordered values the third one is the median, so the median is 3. The value 3 appears twice, so 3 is also the mode."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count how many values there are, then find the one in the middle position. For the mode, look for the value that appears more than once.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In the ordered list 5, 6, 6, 9, 12, which value sits in the middle position, and which value appears twice?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmid",
+                    "type": "line",
+                    "x": 380,
+                    "y": 150,
+                    "x2": 380,
+                    "y2": 250,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htext",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "middle position",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: mean of a new set",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a new set of five values. Add them, then split the total evenly five ways.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n4",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n5",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "14",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "mean of these five",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the mean of 5, 9, 10, 12, 14.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Mean",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The total is 50 and 50 divided by 5 is 10. The mean lands on the middle value because this set is symmetric."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  50,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total of all five values. The mean shares that total among the five values.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That is one value from the list, not the balance point of the set.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "That is also a value from the list. The mean is the total divided by how many values there are.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add all five values first, then divide by the number of values.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For the set 2, 4, 6, 8, 10, add the values and then divide by how many values you added.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn3",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn4",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn5",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hntext",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "total, then divide by 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: which measure represents the set",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This set has one value far from the rest. Look at the measure cards and decide which one still describes a typical value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 140,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 140,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o3",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 140,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o4",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 140,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o5",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 140,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "42",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "oset",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "6, 7, 7, 8, 42",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMean",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 260,
+                    "width": 160,
+                    "height": 70,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMeanT",
+                    "type": "text",
+                    "x": 210,
+                    "y": 295,
+                    "text": "Mean",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMed",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 260,
+                    "width": 160,
+                    "height": 70,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMedT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 295,
+                    "text": "Median",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mMode",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 260,
+                    "width": 160,
+                    "height": 70,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mModeT",
+                    "type": "text",
+                    "x": 590,
+                    "y": 295,
+                    "text": "Mode",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap that measure card, then type its value.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "mMean",
+                "mMed",
+                "mMode"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Typical value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "mMed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  7,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The value 42 is an outlier, so the mean is pulled up to 14. The median 7 stays inside the cluster, so the median is the better typical value."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the mean with the median. The far-away value drags one of them away from the rest of the data. Which one?",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In the set 3, 4, 4, 5, 30, compare the mean with the middle value. Which one still sits among the cluster?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho2",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho3",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho4",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho5",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "30",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hotext",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "one value is far away",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

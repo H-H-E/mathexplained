@@ -1,0 +1,1347 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-6-volume",
+  "title": "Volume and capacity of rectangular prisms",
+  "meta": {
+    "skillId": "6-volume",
+    "gradeBand": "Grade 6",
+    "prerequisites": [
+      "5-area",
+      "5-shapes"
+    ],
+    "objectives": [
+      "Compute the volume of a rectangular prism by multiplying length, width and height in cubic units",
+      "Convert an inside volume in cubic centimetres to capacity in litres using 1 cm³ = 1 mL and 1000 mL = 1 L"
+    ],
+    "summary": "Volume is layers of unit cubes: multiply length × width × height. Then convert cubic centimetres to millilitres, and millilitres to litres, to give capacity.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Volume and capacity of rectangular prisms",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Volume counts the unit cubes that fill a solid. This box is 4 cubes long, 3 cubes wide and 2 cubes high.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "base",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 240,
+                    "width": 240,
+                    "height": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Base of the box, 4 cubes by 3 cubes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gridbase",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 240,
+                    "cols": 4,
+                    "rows": 3,
+                    "cell": 60,
+                    "color": "muted",
+                    "strokeWidth": 1,
+                    "a11y": "Grid of 4 by 3 unit squares on the base"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenlab",
+                    "type": "text",
+                    "x": 320,
+                    "y": 445,
+                    "text": "length 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Length is 4 units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "widlab",
+                    "type": "text",
+                    "x": 165,
+                    "y": 330,
+                    "text": "width 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Width is 3 units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "gridbase",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "One layer holds 4 times 3, so 12 cubes. The box is 2 layers tall, so the volume is 12 times 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "layer2",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 180,
+                    "width": 240,
+                    "height": 180,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Second layer stacked above the first"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "heightlab",
+                    "type": "line",
+                    "x": 470,
+                    "y": 240,
+                    "x2": 470,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "Height of one layer"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab",
+                    "type": "text",
+                    "x": 500,
+                    "y": 210,
+                    "text": "height 2",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Height is 2 layers"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "layer2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Volume equals length times width times height. Four times three times two is 24 cubic units.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "4 x 3 x 2 = 24",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Four times three times two equals twenty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "unitlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "cubic units",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "The answer is in cubic units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Capacity is the volume a container holds inside. One cubic centimetre holds exactly one millilitre.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cube",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 220,
+                    "width": 80,
+                    "height": 80,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "A one centimetre cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubelab",
+                    "type": "text",
+                    "x": 340,
+                    "y": 330,
+                    "text": "1 cm3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "One cubic centimetre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mllab",
+                    "type": "text",
+                    "x": 560,
+                    "y": 260,
+                    "text": "= 1 mL",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Equals one millilitre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 260,
+                    "x2": 500,
+                    "y2": 260,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Arrow from cube to millilitre label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "mllab",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A thousand millilitres make one litre. So 2500 cubic centimetres is 2500 millilitres, and that is 2.5 litres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "conv",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "1000 mL = 1 L",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "One thousand millilitres equals one litre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "chain",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "2500 cm3 = 2500 mL",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Twenty five hundred cubic centimetres equals twenty five hundred millilitres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "chain2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "= 2.5 L",
+                    "size": 26,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Which equals two point five litres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "chain2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This prism is 5 cubes long, 2 cubes wide and 3 cubes high. Tap the length label and the height label, then work out the volume.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gbase",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 220,
+                    "width": 300,
+                    "height": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Base of the prism, 5 cubes by 2 cubes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ggrid",
+                    "type": "grid",
+                    "x": 180,
+                    "y": 220,
+                    "cols": 5,
+                    "rows": 2,
+                    "cell": 60,
+                    "color": "muted",
+                    "strokeWidth": 1,
+                    "a11y": "Grid of 5 by 2 unit squares"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gtop",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 160,
+                    "width": 300,
+                    "height": 120,
+                    "color": "orange",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Upper layer of the prism"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_len",
+                    "type": "text",
+                    "x": 330,
+                    "y": 375,
+                    "text": "length 5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label: length 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_wid",
+                    "type": "text",
+                    "x": 140,
+                    "y": 285,
+                    "text": "width 2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label: width 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_hei",
+                    "type": "text",
+                    "x": 520,
+                    "y": 190,
+                    "text": "height 3",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label: height 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t_vol",
+                    "type": "text",
+                    "x": 520,
+                    "y": 300,
+                    "text": "volume ?",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Label: volume unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the length label and the height label, then enter the volume in cubic units.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "t_len",
+                "t_wid",
+                "t_hei",
+                "t_vol"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Volume (cubic units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t_len"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t_hei"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  30,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Length 5 and height 3, with width 2. Five times two times three is 30 cubic units."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "You need exactly two labels: how long the prism is and how tall it is. Then multiply all three dimensions.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a box 3 long, 2 wide and 1 high. One layer of 3 times 2 cubes gives the volume of that flatter box.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hgrid",
+                    "type": "grid",
+                    "x": 250,
+                    "y": 200,
+                    "cols": 3,
+                    "rows": 2,
+                    "cell": 60,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Grid of 3 by 2 unit squares"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab",
+                    "type": "text",
+                    "x": 340,
+                    "y": 350,
+                    "text": "3 long, 2 wide, 1 high",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "A box 3 long, 2 wide and 1 high"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a prism 6 cm long, 4 cm wide and 2 cm high. Use the layer idea to find its volume.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nbase",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 230,
+                    "width": 240,
+                    "height": 160,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 3,
+                    "a11y": "Base of a prism 6 by 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ngrid",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 230,
+                    "cols": 6,
+                    "rows": 4,
+                    "cell": 40,
+                    "color": "muted",
+                    "strokeWidth": 1,
+                    "a11y": "Grid of 6 by 4 unit squares"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nlab1",
+                    "type": "text",
+                    "x": 320,
+                    "y": 415,
+                    "text": "6 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Length 6 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nlab2",
+                    "type": "text",
+                    "x": 160,
+                    "y": 310,
+                    "text": "4 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Width 4 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nlab3",
+                    "type": "text",
+                    "x": 470,
+                    "y": 310,
+                    "text": "2 cm",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Height 2 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the volume of the prism in cubic centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Volume (cm3)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              48,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "One layer is 6 times 4, so 24 cubes. Two layers give 48 cubic centimetres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the three dimensions instead of multiplying them. Volume is length times width times height.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "That is one layer only. The prism is 2 layers high, so multiply by the height too.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  52,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the multiplication: 6 times 4 is 24, and 24 times 2 is not 52.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the cubes in one layer first, then multiply by the number of layers.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a prism 3 cm long, 2 cm wide and 5 cm high. One layer holds 3 times 2 cubes, and there are 5 layers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hgrid2",
+                    "type": "grid",
+                    "x": 260,
+                    "y": 200,
+                    "cols": 3,
+                    "rows": 2,
+                    "cell": 60,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "Grid of 3 by 2 unit squares"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab2",
+                    "type": "text",
+                    "x": 350,
+                    "y": 350,
+                    "text": "3 long, 2 wide, 5 high",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "A prism 3 long, 2 wide and 5 high"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A juice box holds 1500 cubic centimetres inside. Convert that inside volume to capacity in litres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "box",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 150,
+                    "width": 160,
+                    "height": 220,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "A juice box container"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxlab",
+                    "type": "text",
+                    "x": 380,
+                    "y": 260,
+                    "text": "1500 cm3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Inside volume 1500 cubic centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "1 cm3 = 1 mL",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "One cubic centimetre equals one millilitre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "1000 mL = 1 L",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "One thousand millilitres equals one litre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the capacity of the box in litres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Capacity (L)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              1.5,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "1500 cubic centimetres is 1500 millilitres. Divide by 1000 and you get 1.5 litres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1500,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the volume in millilitres. For litres, divide by 1000.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided by 100 instead of 1000. One litre is 1000 millilitres.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the place value: 1500 millilitres is one and a half litres, not 150 litres.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Change cubic centimetres to millilitres first, then divide by 1000 to get litres.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A small bottle holds 2000 millilitres. Since 1000 millilitres make one litre, count how many thousands fit.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bottle",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 160,
+                    "width": 120,
+                    "height": 200,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "A bottle holding 2000 millilitres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "blab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "2000 mL",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Two thousand millilitres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "blab2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "1000 mL = 1 L",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "One thousand millilitres equals one litre"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

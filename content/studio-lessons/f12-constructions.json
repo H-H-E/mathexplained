@@ -1,0 +1,2174 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f12-constructions",
+  "title": "Compass and Straightedge Constructions",
+  "meta": {
+    "skillId": "f12-constructions",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "f11-angles",
+      "4-symmetry"
+    ],
+    "objectives": [
+      "Explain why the compass-and-straightedge construction of a 60° angle works using congruent radii and an equilateral triangle",
+      "Predict the length produced by repeated perpendicular bisection of a segment",
+      "Choose the compass radius that makes the two arcs meet at the apex of an equilateral triangle and justify the resulting angle"
+    ],
+    "summary": "Build a 60° angle from two arcs of equal radius and see why the triangle comes out equilateral. Then predict lengths after repeated bisection and pick the compass radius that makes an equilateral triangle.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Compass and Straightedge Constructions",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with a segment AB. Set the compass to the length of AB, so every arc you draw has that same radius.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "A",
+                    "type": "circle",
+                    "x": 260,
+                    "y": 300,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "B",
+                    "type": "circle",
+                    "x": 500,
+                    "y": 300,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segAB",
+                    "type": "line",
+                    "x": 260,
+                    "y": 300,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "segment AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA",
+                    "type": "text",
+                    "x": 260,
+                    "y": 330,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB",
+                    "type": "text",
+                    "x": 500,
+                    "y": 330,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labLen",
+                    "type": "text",
+                    "x": 380,
+                    "y": 275,
+                    "text": "AB = r",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segAB",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Keep that radius. Draw an arc from A, then an arc from B. The two arcs cross at a point C.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arcA",
+                    "type": "sector",
+                    "x": 260,
+                    "y": 300,
+                    "r": 240,
+                    "start": -50,
+                    "end": 50,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "arc centred at A with radius AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arcB",
+                    "type": "sector",
+                    "x": 500,
+                    "y": 300,
+                    "r": 240,
+                    "start": 130,
+                    "end": 230,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "arc centred at B with radius AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "C",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 92,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "orange",
+                    "a11y": "intersection point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labC",
+                    "type": "text",
+                    "x": 380,
+                    "y": 72,
+                    "text": "C",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "arcA",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "arcB",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Join A to C and B to C. AC equals AB and BC equals AB, because both came from the same compass setting.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segAC",
+                    "type": "line",
+                    "x": 260,
+                    "y": 300,
+                    "x2": 380,
+                    "y2": 92,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "segment AC"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segBC",
+                    "type": "line",
+                    "x": 500,
+                    "y": 300,
+                    "x2": 380,
+                    "y2": 92,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "segment BC"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tickAC",
+                    "type": "text",
+                    "x": 305,
+                    "y": 185,
+                    "text": "r",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tickBC",
+                    "type": "text",
+                    "x": 455,
+                    "y": 185,
+                    "text": "r",
+                    "size": 22,
+                    "color": "teal",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "segAC",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "segBC",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "All three sides are congruent, so triangle ABC is equilateral. Each angle of an equilateral triangle is 60 degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "angA",
+                    "type": "text",
+                    "x": 300,
+                    "y": 288,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "angB",
+                    "type": "text",
+                    "x": 460,
+                    "y": 288,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "angC",
+                    "type": "text",
+                    "x": 380,
+                    "y": 130,
+                    "text": "60°",
+                    "size": 22,
+                    "color": "red",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "angA",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "angC",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The same idea bisects a segment. Draw equal arcs from each endpoint so they meet on both sides, then draw the line through the two meeting points. That line cuts the segment in half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "segPQ",
+                    "type": "line",
+                    "x": 220,
+                    "y": 300,
+                    "x2": 580,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "segment PQ"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "P",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 300,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "Q",
+                    "type": "circle",
+                    "x": 580,
+                    "y": 300,
+                    "r": 6,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point Q"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP",
+                    "type": "text",
+                    "x": 220,
+                    "y": 330,
+                    "text": "P",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labQ",
+                    "type": "text",
+                    "x": 580,
+                    "y": 330,
+                    "text": "Q",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bisector",
+                    "type": "line",
+                    "x": 400,
+                    "y": 130,
+                    "x2": 400,
+                    "y2": 470,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "perpendicular bisector"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "M",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 300,
+                    "r": 6,
+                    "color": "orange",
+                    "fill": "orange",
+                    "a11y": "midpoint M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labM",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "M",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labPM",
+                    "type": "text",
+                    "x": 310,
+                    "y": 330,
+                    "text": "PM",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labMQ",
+                    "type": "text",
+                    "x": 490,
+                    "y": 330,
+                    "text": "MQ",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "bisector",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "M",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the finished construction. The compass was set to AB, so the arc from A and the arc from B both have radius AB. Tap the two sides that came from those arcs, then give the measure of angle A.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "A",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 330,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "B",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 330,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "C",
+                    "type": "circle",
+                    "x": 370,
+                    "y": 70,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA",
+                    "type": "text",
+                    "x": 220,
+                    "y": 360,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB",
+                    "type": "text",
+                    "x": 520,
+                    "y": 360,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labC",
+                    "type": "text",
+                    "x": 370,
+                    "y": 45,
+                    "text": "C",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAB",
+                    "type": "line",
+                    "x": 220,
+                    "y": 330,
+                    "x2": 520,
+                    "y2": 330,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "segment AB, the given base"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sAC",
+                    "type": "line",
+                    "x": 220,
+                    "y": 330,
+                    "x2": 370,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "segment AC, drawn from the arc at A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sBC",
+                    "type": "line",
+                    "x": 520,
+                    "y": 330,
+                    "x2": 370,
+                    "y2": 70,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "segment BC, drawn from the arc at B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sMid",
+                    "type": "line",
+                    "x": 370,
+                    "y": 330,
+                    "x2": 370,
+                    "y2": 70,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "dashed altitude from C to the midpoint of AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labAB",
+                    "type": "text",
+                    "x": 370,
+                    "y": 360,
+                    "text": "AB",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labAC",
+                    "type": "text",
+                    "x": 270,
+                    "y": 185,
+                    "text": "AC",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labBC",
+                    "type": "text",
+                    "x": 470,
+                    "y": 185,
+                    "text": "BC",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly the two sides produced by the two compass arcs, then type the measure of angle A in degrees.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "sAB",
+                "sAC",
+                "sBC",
+                "sMid"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Angle A (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sAC"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sBC"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  60,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The arc at A has radius AB, so AC = AB. The arc at B has radius AB, so BC = AB. All three sides are congruent, the triangle is equilateral, and each angle is 60 degrees."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Both arcs were drawn with the compass set to AB, so each one fixes a side equal to AB. One of the four segments is the given base, and one is a dashed helper line, not an arc.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a triangle built from three copies of one stick. If all three sticks are the same length, what kind of triangle is it? What is each angle?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "line",
+                    "x": 200,
+                    "y": 300,
+                    "x2": 300,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "first stick"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "line",
+                    "x": 300,
+                    "y": 300,
+                    "x2": 250,
+                    "y2": 213,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "second stick"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "line",
+                    "x": 250,
+                    "y": 213,
+                    "x2": 200,
+                    "y2": 300,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "third stick"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT",
+                    "type": "text",
+                    "x": 250,
+                    "y": 340,
+                    "text": "three equal sticks",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A segment of length 24 cm is bisected, and each half is bisected again. Find the length of one of the four pieces.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seg",
+                    "type": "line",
+                    "x": 100,
+                    "y": 200,
+                    "x2": 700,
+                    "y2": 200,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "segment of length 24 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tickL",
+                    "type": "line",
+                    "x": 100,
+                    "y": 180,
+                    "x2": 100,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "left endpoint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tickR",
+                    "type": "line",
+                    "x": 700,
+                    "y": 180,
+                    "x2": 700,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "right endpoint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 175,
+                    "x2": 400,
+                    "y2": 225,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "first bisection point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "line",
+                    "x": 250,
+                    "y": 185,
+                    "x2": 250,
+                    "y2": 215,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "second bisection point on the left half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m3",
+                    "type": "line",
+                    "x": 550,
+                    "y": 185,
+                    "x2": 550,
+                    "y2": 215,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "second bisection point on the right half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labTotal",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "24 cm",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP1",
+                    "type": "text",
+                    "x": 175,
+                    "y": 250,
+                    "text": "piece 1",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP2",
+                    "type": "text",
+                    "x": 325,
+                    "y": 250,
+                    "text": "piece 2",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP3",
+                    "type": "text",
+                    "x": 475,
+                    "y": 250,
+                    "text": "piece 3",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labP4",
+                    "type": "text",
+                    "x": 625,
+                    "y": 250,
+                    "text": "piece 4",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Each bisection halves the length. Find the length of one of the four equal pieces.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Length of one piece (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. One bisection gives two halves of 12 cm. Bisecting each half gives four pieces of 6 cm. Two bisections divide the length by 4."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the length after one bisection. The second bisection halves each of those halves again.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That would take three bisections, which gives eight pieces. Count how many pieces the picture shows.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  48,
+                  1e-05
+                ]
+              },
+              "feedback": "Bisecting makes pieces shorter, not longer. Each step divides the length by 2.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the equal pieces in the picture first. Then decide what operation turns the whole length into one piece.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a shorter segment. Cut it once, then cut each half once. How many equal pieces appear, and what fraction of the whole is each one?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs",
+                    "type": "line",
+                    "x": 150,
+                    "y": 200,
+                    "x2": 650,
+                    "y2": 200,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "shorter segment"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hm1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 175,
+                    "x2": 400,
+                    "y2": 225,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "first cut"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hm2",
+                    "type": "line",
+                    "x": 275,
+                    "y": 185,
+                    "x2": 275,
+                    "y2": 215,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "second cut left"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hm3",
+                    "type": "line",
+                    "x": 525,
+                    "y": 185,
+                    "x2": 525,
+                    "y2": 215,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "second cut right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "two cuts, four pieces",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The base AB is 5 cm long, drawn here as 300 pixels. The compass radius is given in centimetres, and each centimetre is drawn as 60 pixels. Slide the radius until the two arcs meet exactly at C, then give the measure of angle A.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "A",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 320,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "B",
+                    "type": "circle",
+                    "x": 550,
+                    "y": 320,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labA",
+                    "type": "text",
+                    "x": 250,
+                    "y": 350,
+                    "text": "A",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labB",
+                    "type": "text",
+                    "x": 550,
+                    "y": 350,
+                    "text": "B",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "base",
+                    "type": "line",
+                    "x": 250,
+                    "y": 320,
+                    "x2": 550,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "base AB of length 5 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labBase",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "AB = 5 cm",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arcA",
+                    "type": "sector",
+                    "x": 250,
+                    "y": 320,
+                    "r": 120,
+                    "start": -80,
+                    "end": 80,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "bind": {
+                      "r": {
+                        "op": "mul",
+                        "args": [
+                          60,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "arc centred at A with the chosen compass radius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arcB",
+                    "type": "sector",
+                    "x": 550,
+                    "y": 320,
+                    "r": 120,
+                    "start": 100,
+                    "end": 260,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "bind": {
+                      "r": {
+                        "op": "mul",
+                        "args": [
+                          60,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "arc centred at B with the chosen compass radius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "C",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 60,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange",
+                    "a11y": "point C where the two arcs meet"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labC",
+                    "type": "text",
+                    "x": 400,
+                    "y": 40,
+                    "text": "C",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideAC",
+                    "type": "line",
+                    "x": 250,
+                    "y": 320,
+                    "x2": 400,
+                    "y2": 60,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "segment AC"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideBC",
+                    "type": "line",
+                    "x": 550,
+                    "y": 320,
+                    "x2": 400,
+                    "y2": 60,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "segment BC"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the compass radius until the two arcs meet exactly at C, then type the measure of angle A in degrees.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 8,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Compass radius (cm)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Angle at A (degrees)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  60,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. A radius of 5 cm equals AB, so AC = BC = AB and triangle ABC is equilateral. Each angle is 60 degrees."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "The apex angle of an equilateral triangle is not 30 degrees. All three angles are equal and add to 180 degrees, so each one is one third of 180.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  90,
+                  1e-05
+                ]
+              },
+              "feedback": "A 90 degree angle would need a right triangle, but here all three sides are equal. Equal sides force equal angles, each one a third of 180 degrees.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  45,
+                  1e-05
+                ]
+              },
+              "feedback": "45 degrees belongs to an isosceles right triangle, not an equilateral one. With three congruent sides the three angles are equal, so divide 180 by 3.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Two things have to line up. The radius must equal the base so the arcs meet at C, and the angle at A follows from the triangle you built. Check both before submitting.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Think about the triangle you want: all three sides equal. The base is already fixed, so what must the compass opening match? Then ask what three equal angles add up to.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hA",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 300,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB",
+                    "type": "circle",
+                    "x": 550,
+                    "y": 300,
+                    "r": 7,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBase",
+                    "type": "line",
+                    "x": 250,
+                    "y": 300,
+                    "x2": 550,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "base AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hArcA",
+                    "type": "sector",
+                    "x": 250,
+                    "y": 300,
+                    "r": 200,
+                    "start": -60,
+                    "end": 60,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "arc from A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hArcB",
+                    "type": "sector",
+                    "x": 550,
+                    "y": 300,
+                    "r": 200,
+                    "start": 120,
+                    "end": 240,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "a11y": "arc from B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "match the base",
+                    "size": 22,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

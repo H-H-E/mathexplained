@@ -1,0 +1,1750 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-models",
+  "title": "Model mathematical problems",
+  "meta": {
+    "skillId": "c12-models",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c11-models",
+      "c12-algorithms"
+    ],
+    "objectives": [
+      "Translate a written mathematical relationship into a computational model (formula, loop or table) and read the model's output correctly."
+    ],
+    "summary": "Name the inputs, write the rule as code, then read the output. Compare a loop model of a series with a closed-form model of compound growth.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Model mathematical problems",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A model is a rule plus named inputs. Here the inputs are the principal, the rate and the number of years.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Model: A = P(1 + r)^t",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 150,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p_t",
+                    "type": "text",
+                    "x": 180,
+                    "y": 195,
+                    "text": "P = 1000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_r",
+                    "type": "rect",
+                    "x": 310,
+                    "y": 150,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_r_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 195,
+                    "text": "r = 0.05",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t",
+                    "type": "rect",
+                    "x": 530,
+                    "y": 150,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t_t",
+                    "type": "text",
+                    "x": 620,
+                    "y": 195,
+                    "text": "t = 10",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_p",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each year multiplies the balance by one point zero five. That repeated multiplication is exactly what a loop does.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_loop",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 260,
+                    "width": 500,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_loop_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "A = 1000; repeat 10: A = A * 1.05",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_loop_t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 335,
+                    "text": "loop model",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_loop",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Run the loop and the model prints about one thousand six hundred twenty-nine dollars. The closed form gives the same value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_out",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 150,
+                    "width": 300,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_out_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "A = 1628.89",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_out",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a different model: a series. Four times the alternating sum of odd reciprocals estimates pi, but it creeps toward the answer.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_ser",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "pi ~ 4(1 - 1/3 + 1/5 - 1/7 + ...)",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_f1",
+                    "type": "fraction",
+                    "x": 200,
+                    "y": 170,
+                    "num": "1",
+                    "den": "1",
+                    "size": 26,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_f2",
+                    "type": "fraction",
+                    "x": 330,
+                    "y": 170,
+                    "num": "1",
+                    "den": "3",
+                    "size": 26,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_f3",
+                    "type": "fraction",
+                    "x": 460,
+                    "y": 170,
+                    "num": "1",
+                    "den": "5",
+                    "size": 26,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_f4",
+                    "type": "fraction",
+                    "x": 590,
+                    "y": 170,
+                    "num": "1",
+                    "den": "7",
+                    "size": 26,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_ser_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "signs alternate: + - + -",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_f2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Three terms give four times one minus a third plus a fifth, which is three point four six six. Far from pi, so the model needs many terms.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_part",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 300,
+                    "width": 400,
+                    "height": 70,
+                    "rx": 12,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_part_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 345,
+                    "text": "3 terms -> 3.4667",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_pi",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "target pi = 3.14159",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_part",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the model",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This table is the loop model of compound growth. Tap the two rows where the balance has already grown past the starting principal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_h",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Balance after each year",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r0",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 110,
+                    "width": 500,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r0t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 145,
+                    "text": "year 0: 1000.00",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r1",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 175,
+                    "width": 500,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "year 1: 1050.00",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r2",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 240,
+                    "width": 500,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 275,
+                    "text": "year 2: 1102.50",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r3",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 305,
+                    "width": 500,
+                    "height": 55,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_r3t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "year 3: 1157.63",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap every row whose balance is greater than the starting principal.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_r1",
+                "g_r2",
+                "g_r3"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  3
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "g_r1"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "g_r2"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "g_r3"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Every year after year zero multiplies by 1.05, so each balance is larger than the one before it, and all three are above the starting principal."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare each balance with the year-zero balance. A row counts only if its number is larger than that starting value.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Multiplying by a factor bigger than one always increases the value, so look at which rows come after the untouched starting row.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "factor > 1 means growth",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_a",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 180,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_at",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "start",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_b",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 270,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_bt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "after one multiply",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: series model",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the same alternating series model with its first four terms. Work out what the model prints when it stops after those four terms.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "pi ~ 4(1 - 1/3 + 1/5 - 1/7)",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_f1",
+                    "type": "fraction",
+                    "x": 200,
+                    "y": 170,
+                    "num": "1",
+                    "den": "1",
+                    "size": 26,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_f2",
+                    "type": "fraction",
+                    "x": 330,
+                    "y": 170,
+                    "num": "1",
+                    "den": "3",
+                    "size": 26,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_f3",
+                    "type": "fraction",
+                    "x": 460,
+                    "y": 170,
+                    "num": "1",
+                    "den": "5",
+                    "size": 26,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_f4",
+                    "type": "fraction",
+                    "x": 590,
+                    "y": 170,
+                    "num": "1",
+                    "den": "7",
+                    "size": 26,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "signs: + - + -",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_note2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "model stops after 4 terms",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Add the four signed terms, then multiply the sum by 4. Enter the printed value to 4 decimal places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Printed value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              2.8952,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The signed sum is about 0.7238, and multiplying by 4 gives about 2.8952. That is below pi because the series alternates and converges slowly."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3.4667,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value after only three terms. The fourth term is subtracted, so the sum must be smaller.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  11.5808,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied by 4 before combining the signed terms. Add the alternating sum first, then scale.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.7238,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the signed sum inside the brackets. The model still multiplies that sum by 4.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Keep the signs attached to each fraction as you add, then apply the outer factor once at the end.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Write the four fractions over a common denominator, add them with their signs, then apply the multiplier outside the brackets.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "signs alternate: + - + -",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_a",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 180,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_at",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "add signed terms",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_b",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 270,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_bt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "then scale by the factor",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: growth model",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A savings model uses the same loop idea with different inputs. Read the inputs and work out what the model prints.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "A = P(1 + r)^t",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_p",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 130,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_pt",
+                    "type": "text",
+                    "x": 180,
+                    "y": 175,
+                    "text": "P = 2000",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_r",
+                    "type": "rect",
+                    "x": 310,
+                    "y": 130,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_rt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "r = 0.10",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_tt",
+                    "type": "rect",
+                    "x": 530,
+                    "y": 130,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "ink",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_ttt",
+                    "type": "text",
+                    "x": 620,
+                    "y": 175,
+                    "text": "t = 3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_loop",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 240,
+                    "width": 500,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_loopt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "A = 2000; repeat 3: A = A * 1.10",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Apply the growth factor once per year for the given number of years. Enter the printed balance in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Printed balance",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              2662,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Each of the three years multiplies the balance by 1.10, so the model prints 2662. That is the closed form 2000 times 1.10 cubed."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2600,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds the same interest amount each year. The model multiplies the whole balance, so later years earn interest on earlier interest.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2200,
+                  1e-05
+                ]
+              },
+              "feedback": "That applies the growth factor only once. The loop repeats the multiplication for every year.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  6000,
+                  1e-05
+                ]
+              },
+              "feedback": "That multiplies the rate by the years and adds it as a lump sum. The rate is a factor applied repeatedly, not a total.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Track the balance year by year, applying the factor to the newest balance rather than the original one.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Write the balance after the first year, then feed that result into the next multiplication, and keep going for the full number of years.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "each year: new = old * factor",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_a",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 180,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_at",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "start balance",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_b",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 270,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_bt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "multiply, then repeat",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

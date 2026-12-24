@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-g12-lines",
+  "title": "Parallel and perpendicular lines",
+  "meta": {
+    "skillId": "g12-lines",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "6-angles",
+      "4-symmetry"
+    ],
+    "objectives": [
+      "Use slopes to decide whether two lines are parallel or perpendicular, and build the perpendicular slope through a given point."
+    ],
+    "summary": "Slopes decide relationships: equal slopes give parallel lines, and slopes whose product is -1 give perpendicular lines. Use the negative reciprocal through a given point to write the perpendicular equation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Parallel and perpendicular lines",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two lines are parallel when they rise at the same rate, so their slopes are equal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from minus four to four horizontally and minus three to three vertically"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L1",
+                    "type": "line",
+                    "x": 170,
+                    "y": 320,
+                    "x2": 470,
+                    "y2": 170,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Line with slope one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L2",
+                    "type": "line",
+                    "x": 170,
+                    "y": 220,
+                    "x2": 470,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Second line with slope one half, above the first"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Both slopes = 1/2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Both slopes equal one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "L1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "L2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Perpendicular lines meet at a right angle, and their slopes multiply to negative one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L3",
+                    "type": "line",
+                    "x": 170,
+                    "y": 170,
+                    "x2": 470,
+                    "y2": 170,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Horizontal line through the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "L4",
+                    "type": "line",
+                    "x": 320,
+                    "y": 20,
+                    "x2": 320,
+                    "y2": 320,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Vertical line through the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 170,
+                    "width": 30,
+                    "height": 30,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker at the crossing"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Slopes 0 and undefined",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Slopes zero and undefined"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sq",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "For any slope, flip the fraction and change the sign. Slope two thirds becomes negative three halves.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1",
+                    "type": "fraction",
+                    "x": 250,
+                    "y": 150,
+                    "num": "2",
+                    "den": "3",
+                    "size": 40,
+                    "color": "teal",
+                    "a11y": "Fraction two thirds"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ar1",
+                    "type": "line",
+                    "x": 320,
+                    "y": 170,
+                    "x2": 400,
+                    "y2": 170,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Arrow pointing right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2",
+                    "type": "fraction",
+                    "x": 500,
+                    "y": 150,
+                    "num": "-3",
+                    "den": "2",
+                    "size": 40,
+                    "color": "orange",
+                    "a11y": "Fraction negative three halves"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Product = -1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "The product of the slopes is negative one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now find the perpendicular through the point one comma four to the line y equals two x minus one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from minus four to four horizontally and minus three to three vertically"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "G1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 520,
+                    "y2": 120,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Line of slope two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "P",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 170,
+                    "r": 7,
+                    "color": "red",
+                    "fill": "red",
+                    "a11y": "Point one comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Point (1, 4)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Point one comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "P",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The perpendicular slope is negative one half. Through one comma four the intercept is four and a half, so y equals negative one half x plus four and a half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "G2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 70,
+                    "x2": 520,
+                    "y2": 270,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Line of slope negative one half through the point one comma four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq2",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 170,
+                    "width": 26,
+                    "height": 26,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker at the point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "y = -1/2 x + 4.5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation y equals negative one half x plus four and a half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "G2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Three lines are drawn on the grid. Two of them are perpendicular. Tap those two lines.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax3",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from minus four to four horizontally and minus three to three vertically"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "A",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 520,
+                    "y2": 120,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Line A with slope two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "B",
+                    "type": "line",
+                    "x": 120,
+                    "y": 120,
+                    "x2": 520,
+                    "y2": 320,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Line B with slope negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "C",
+                    "type": "line",
+                    "x": 120,
+                    "y": 70,
+                    "x2": 520,
+                    "y2": 270,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Line C with slope negative one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lA",
+                    "type": "text",
+                    "x": 90,
+                    "y": 100,
+                    "text": "A",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lB",
+                    "type": "text",
+                    "x": 90,
+                    "y": 300,
+                    "text": "B",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lC",
+                    "type": "text",
+                    "x": 90,
+                    "y": 200,
+                    "text": "C",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Label C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly the two lines that are perpendicular to each other.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "A",
+                "B",
+                "C"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "A"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "C"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Line A has slope two and line C has slope negative one half. Their product is negative one, so they are perpendicular. Line B has slope negative two, which is not the negative reciprocal of two."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the slopes of the lines you tapped. Perpendicular slopes multiply to negative one, so one slope must be the negative reciprocal of the other.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Read each line's slope by counting rise over run. Then look for the pair whose slopes are negative reciprocals.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": -4,
+                    "xMax": 4,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid for a simpler pair of lines"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 320,
+                    "x2": 520,
+                    "y2": 120,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Line with slope two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 70,
+                    "x2": 520,
+                    "y2": 270,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Line with slope negative one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Rise over run, then flip",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Count rise over run, then flip the fraction and change the sign"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A line has slope three quarters. Find the slope of a line perpendicular to it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "fraction",
+                    "x": 300,
+                    "y": 150,
+                    "num": "3",
+                    "den": "4",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Fraction three quarters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Perpendicular slope = ?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Find the perpendicular slope"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1l",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Enter as a decimal",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Enter the slope as a decimal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Type the slope of a perpendicular line as a decimal, rounded to two decimal places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Perpendicular slope",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              -1.3333,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The negative reciprocal of three quarters is negative four thirds, which is about negative one point three three. The two slopes multiply to negative one."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1.3333,
+                  1e-05
+                ]
+              },
+              "feedback": "You flipped the fraction but kept the sign. Perpendicular slopes have opposite signs, so the answer must be negative.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  -0.75,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the negative of the original slope, not its reciprocal. Flip the fraction as well as changing the sign.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.75,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the original slope, which would give a parallel line. Perpendicular slopes are negative reciprocals.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Flip the fraction and change its sign. Then write the resulting fraction as a decimal.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take a slope written as a simple fraction. Invert it, change the sign, and check that the two slopes multiply to negative one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq1",
+                    "type": "fraction",
+                    "x": 300,
+                    "y": 150,
+                    "num": "5",
+                    "den": "2",
+                    "size": 44,
+                    "color": "teal",
+                    "a11y": "Fraction five halves"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Flip, then change sign",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Flip the fraction, then change the sign"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A line has slope negative two fifths. Find the slope of a line parallel to it, as a decimal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "fraction",
+                    "x": 300,
+                    "y": 150,
+                    "num": "-2",
+                    "den": "5",
+                    "size": 44,
+                    "color": "orange",
+                    "a11y": "Fraction negative two fifths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Parallel slope = ?",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Find the parallel slope"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2l",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Enter as a decimal",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Enter the slope as a decimal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Type the slope of a parallel line as a decimal.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Parallel slope",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              -0.4,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Parallel lines rise at the same rate, so the slope stays the same. Negative two fifths is negative zero point four."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2.5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the negative reciprocal, which describes a perpendicular line. Parallel lines keep the same slope.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.4,
+                  1e-05
+                ]
+              },
+              "feedback": "The sign changed. Parallel lines have exactly the same slope, sign included.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -2.5,
+                  1e-05
+                ]
+              },
+              "feedback": "You inverted the fraction. Parallel lines keep the same slope, so there is nothing to flip.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Ask whether parallel lines rise at the same rate or at opposite rates. Then write the fraction as a decimal.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Sketch two lines that never meet and compare their rises over the same run. Then write the given fraction as a decimal without changing its value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2",
+                    "type": "fraction",
+                    "x": 300,
+                    "y": 150,
+                    "num": "3",
+                    "den": "4",
+                    "size": 44,
+                    "color": "orange",
+                    "a11y": "Fraction three quarters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Same slope, same sign",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Parallel lines keep the same slope and the same sign"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

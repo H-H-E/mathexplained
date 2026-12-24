@@ -1,0 +1,1571 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-volume",
+  "title": "Volume of rectangular prisms and cylinders",
+  "meta": {
+    "skillId": "7-volume",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "6-volume",
+      "7-circles"
+    ],
+    "objectives": [
+      "Compute the volume of a rectangular prism with V = l x w x h and of a cylinder with V = pi r^2 h, finding the base area first."
+    ],
+    "summary": "Volume counts unit cubes filling a solid. For prisms, multiply length by width by height. For cylinders, the base is a circle, so multiply pi r squared by the height.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Volume of rectangular prisms and cylinders",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Volume measures how many unit cubes fill a solid. Start with a rectangular prism that is 8 centimetres long, 5 wide, and 3 high.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "prism",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 110,
+                    "width": 400,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "rectangular prism front face"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "prismTop",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 110,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        80,
+                        -50
+                      ],
+                      [
+                        480,
+                        -50
+                      ],
+                      [
+                        400,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "top face of prism"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenLabel",
+                    "type": "text",
+                    "x": 320,
+                    "y": 285,
+                    "text": "length 8 cm",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "length label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "widLabel",
+                    "type": "text",
+                    "x": 545,
+                    "y": 200,
+                    "text": "width 5 cm",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "width label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hgtLabel",
+                    "type": "text",
+                    "x": 112,
+                    "y": 180,
+                    "text": "height 3 cm",
+                    "size": 20,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "height label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "prism",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The bottom layer holds 8 times 5, which is 40 unit cubes. There are 3 such layers stacked up.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "baseNote",
+                    "type": "text",
+                    "x": 320,
+                    "y": 340,
+                    "text": "base layer = 8 x 5 = 40",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "base layer calculation"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "layerNote",
+                    "type": "text",
+                    "x": 320,
+                    "y": 375,
+                    "text": "3 layers of 40",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "layer count"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "prismTop",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "So the volume is 40 times 3, which is 120 cubic centimetres. In general, the volume of a prism is length times width times height.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "volNote",
+                    "type": "text",
+                    "x": 320,
+                    "y": 415,
+                    "text": "V = 8 x 5 x 3 = 120 cm3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "volume result"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "volNote",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a cylinder with radius 3 centimetres and height 10 centimetres. Its base is a circle, so the base area is pi times 3 squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylBody",
+                    "type": "rect",
+                    "x": 480,
+                    "y": 150,
+                    "width": 160,
+                    "height": 160,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder body"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylTop",
+                    "type": "circle",
+                    "x": 560,
+                    "y": 150,
+                    "r": 80,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder top circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylBottom",
+                    "type": "circle",
+                    "x": 560,
+                    "y": 310,
+                    "r": 80,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder bottom circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "radiusLine",
+                    "type": "line",
+                    "x": 560,
+                    "y": 150,
+                    "x2": 640,
+                    "y2": 150,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "radius line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rLabel",
+                    "type": "text",
+                    "x": 600,
+                    "y": 132,
+                    "text": "r = 3 cm",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLabel",
+                    "type": "text",
+                    "x": 648,
+                    "y": 235,
+                    "text": "h = 10 cm",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "cylinder height label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cylTop",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Pi times 9 is about 28.26 square centimetres. Multiply by the height of 10 and the volume is about 282.6 cubic centimetres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cylCalc",
+                    "type": "text",
+                    "x": 560,
+                    "y": 375,
+                    "text": "V = 3.14 x 9 x 10 = 282.6 cm3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold",
+                    "a11y": "cylinder volume result"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cylCalc",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This prism is 6 centimetres long, 4 wide and 5 high. Tap the two dimensions that form the base layer, then work out the volume.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gPrism",
+                    "type": "rect",
+                    "x": 180,
+                    "y": 120,
+                    "width": 300,
+                    "height": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "guided prism"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTop",
+                    "type": "polygon",
+                    "x": 180,
+                    "y": 120,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        70,
+                        -45
+                      ],
+                      [
+                        370,
+                        -45
+                      ],
+                      [
+                        300,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "guided prism top"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLen",
+                    "type": "text",
+                    "x": 330,
+                    "y": 325,
+                    "text": "6 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "length 6 cm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gWid",
+                    "type": "text",
+                    "x": 495,
+                    "y": 215,
+                    "text": "4 cm",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "width 4 cm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHgt",
+                    "type": "text",
+                    "x": 168,
+                    "y": 215,
+                    "text": "5 cm",
+                    "size": 24,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "height 5 cm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two dimensions that make the base layer, then enter the volume in cubic centimetres.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gLen",
+                "gWid",
+                "gHgt"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Volume (cm3)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gLen"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gWid"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  120,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The base layer is 6 by 4, so 24 cubes per layer. Five layers give 24 times 5, which is 120 cubic centimetres."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The base layer is the flat bottom of the prism. It uses the two dimensions that lie flat, not the one going up.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a box 2 cm by 3 cm by 4 cm. Its base layer is 2 by 3, so 6 cubes, and 4 layers give 24 cubes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hPrism",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 140,
+                    "width": 200,
+                    "height": 140,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "hint prism"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLen",
+                    "type": "text",
+                    "x": 320,
+                    "y": 305,
+                    "text": "3 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint length"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hWid",
+                    "type": "text",
+                    "x": 435,
+                    "y": 210,
+                    "text": "2 cm",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "hint width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hHgt",
+                    "type": "text",
+                    "x": 208,
+                    "y": 210,
+                    "text": "4 cm",
+                    "size": 24,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "hint height"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "base layer first, then layers",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "hint note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A rectangular prism is 9 centimetres long, 2 wide and 4 high. Work out its volume on your own.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Prism",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 130,
+                    "width": 360,
+                    "height": 120,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "transfer prism"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Top",
+                    "type": "polygon",
+                    "x": 200,
+                    "y": 130,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        60,
+                        -40
+                      ],
+                      [
+                        420,
+                        -40
+                      ],
+                      [
+                        360,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "transfer prism top"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Len",
+                    "type": "text",
+                    "x": 380,
+                    "y": 275,
+                    "text": "9 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "length 9 cm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Wid",
+                    "type": "text",
+                    "x": 575,
+                    "y": 190,
+                    "text": "2 cm",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "width 2 cm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Hgt",
+                    "type": "text",
+                    "x": 188,
+                    "y": 190,
+                    "text": "4 cm",
+                    "size": 24,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "height 4 cm"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the volume of this prism in cubic centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Volume (cm3)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              72,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "9 times 2 is 18 cubes in one layer, and 4 layers give 72 cubic centimetres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the three dimensions. Volume multiplies them, so start with the base layer.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  36,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only two layers. The prism is 4 centimetres high, so use all four layers.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "That is just the base layer. Multiply by the height to fill the whole prism.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the base layer first, then multiply by the number of layers.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a prism 3 cm by 2 cm by 5 cm. Its base layer is 3 by 2, and then you stack 5 layers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Prism",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 150,
+                    "width": 180,
+                    "height": 150,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "hint prism two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Len",
+                    "type": "text",
+                    "x": 330,
+                    "y": 325,
+                    "text": "3 cm",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint length two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Wid",
+                    "type": "text",
+                    "x": 435,
+                    "y": 225,
+                    "text": "2 cm",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "hint width two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Hgt",
+                    "type": "text",
+                    "x": 228,
+                    "y": 225,
+                    "text": "5 cm",
+                    "size": 24,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "hint height two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 420,
+                    "y": 370,
+                    "text": "base layer, then stack",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "hint note two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This cylinder has radius 2 centimetres and height 6 centimetres. Use pi about 3.14 and find the volume.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Body",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 150,
+                    "width": 120,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder body"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Top",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 150,
+                    "r": 60,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder top"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Bottom",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 300,
+                    "r": 60,
+                    "color": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "cylinder bottom"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Radius",
+                    "type": "line",
+                    "x": 360,
+                    "y": 150,
+                    "x2": 420,
+                    "y2": 150,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "radius line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2RLabel",
+                    "type": "text",
+                    "x": 390,
+                    "y": 132,
+                    "text": "r = 2 cm",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2HLabel",
+                    "type": "text",
+                    "x": 428,
+                    "y": 225,
+                    "text": "h = 6 cm",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "height label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Calculate the volume of this cylinder in cubic centimetres, using pi about 3.14.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Volume (cm3)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              75.36,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The base area is 3.14 times 4, which is 12.56 square centimetres. Times the height of 6 gives 75.36 cubic centimetres."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  37.68,
+                  1e-05
+                ]
+              },
+              "feedback": "You used pi times r times h, which is a surface idea. The base is a circle, so square the radius first.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied 4 by 6 without pi. The circular base area needs pi times r squared.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12.56,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the base area. Multiply by the height to fill the whole cylinder.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the area of the circular base first, then multiply by the height.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a cylinder with radius 1 cm and height 5 cm. Its base area is pi times 1 squared, then multiply by 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Body",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 160,
+                    "width": 60,
+                    "height": 140,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "hint cylinder body"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Top",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 160,
+                    "r": 30,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 3,
+                    "a11y": "hint cylinder top"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Bottom",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 300,
+                    "r": 30,
+                    "color": "orange",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "hint cylinder bottom"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Radius",
+                    "type": "line",
+                    "x": 360,
+                    "y": 160,
+                    "x2": 390,
+                    "y2": 160,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "hint radius line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3RLabel",
+                    "type": "text",
+                    "x": 375,
+                    "y": 142,
+                    "text": "r = 1 cm",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint radius label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3HLabel",
+                    "type": "text",
+                    "x": 398,
+                    "y": 230,
+                    "text": "h = 5 cm",
+                    "size": 20,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "hint height label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note",
+                    "type": "text",
+                    "x": 480,
+                    "y": 340,
+                    "text": "circle base, then height",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "hint note three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

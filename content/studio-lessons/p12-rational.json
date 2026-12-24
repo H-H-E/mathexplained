@@ -1,0 +1,1221 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-p12-rational",
+  "title": "Rational functions: asymptotes, intercepts and solving",
+  "meta": {
+    "skillId": "p12-rational",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "p11-rational",
+      "fmp10-functions"
+    ],
+    "objectives": [
+      "Identify vertical and horizontal asymptotes and both intercepts of a rational function from its equation and graph, and solve a rational equation by clearing denominators."
+    ],
+    "summary": "Read asymptotes and intercepts off y=(x-1)/(x+2), then solve 3/x + 1/2 = 5/x by clearing denominators. Learners then analyse a new rational function and solve a new rational equation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Rational functions: asymptotes, intercepts and solving",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A rational function is one polynomial divided by another. This one is y equals x minus one over x plus two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus six to six and y minus four to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq",
+                    "type": "text",
+                    "x": 620,
+                    "y": 90,
+                    "text": "y = (x-1)/(x+2)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals x minus one over x plus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The denominator is zero at x equals negative two. That gives a vertical asymptote.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "va",
+                    "type": "line",
+                    "x": 280,
+                    "y": 70,
+                    "x2": 280,
+                    "y2": 370,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed vertical asymptote at x equals negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vaLabel",
+                    "type": "text",
+                    "x": 280,
+                    "y": 390,
+                    "text": "x = -2",
+                    "size": 20,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Label x equals negative two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "va",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "For large x the quotient gets close to one, so the horizontal asymptote is y equals one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ha",
+                    "type": "line",
+                    "x": 120,
+                    "y": 145,
+                    "x2": 600,
+                    "y2": 145,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed horizontal asymptote at y equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "haLabel",
+                    "type": "text",
+                    "x": 640,
+                    "y": 145,
+                    "text": "y = 1",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label y equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ha",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The numerator is zero at x equals one, so the x-intercept is one. Set x equal to zero and you get a y-intercept of negative one half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "xint",
+                    "type": "circle",
+                    "x": 460,
+                    "y": 220,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at one comma zero, the x intercept"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "xintLabel",
+                    "type": "text",
+                    "x": 460,
+                    "y": 200,
+                    "text": "(1, 0)",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label one comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "yint",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 257,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at zero comma negative one half, the y intercept"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "yintLabel",
+                    "type": "text",
+                    "x": 330,
+                    "y": 285,
+                    "text": "(0, -1/2)",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label zero comma negative one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now solve three over x plus one half equals five over x. Multiply every term by two x. That gives six plus x equals ten, so x equals four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "3/x + 1/2 = 5/x",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation three over x plus one half equals five over x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 480,
+                    "text": "6 + x = 10",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "After multiplying by two x: six plus x equals ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 530,
+                    "text": "x = 4",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Solution x equals four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the graph",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This is y equals x minus three over x plus one. Two dashed lines are already drawn. Tap the two that are asymptotes, then type the x-intercept.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus six to six and y minus four to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gva",
+                    "type": "line",
+                    "x": 280,
+                    "y": 60,
+                    "x2": 280,
+                    "y2": 360,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed vertical line at x equals negative one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gha",
+                    "type": "line",
+                    "x": 120,
+                    "y": 135,
+                    "x2": 600,
+                    "y2": 135,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed horizontal line at y equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gdecoy",
+                    "type": "line",
+                    "x": 120,
+                    "y": 285,
+                    "x2": 600,
+                    "y2": 285,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Dashed horizontal line at y equals negative one, a decoy"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gpt",
+                    "type": "circle",
+                    "x": 460,
+                    "y": 210,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at three comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "geq",
+                    "type": "text",
+                    "x": 620,
+                    "y": 80,
+                    "text": "y = (x-3)/(x+1)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals x minus three over x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two asymptote lines, then enter the x-intercept value.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gva",
+                "gha",
+                "gdecoy"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "x-intercept",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gva"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gha"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The denominator x plus one is zero at x equals negative one, so that vertical line is the asymptote. The quotient tends to one, so y equals one is the horizontal asymptote. The numerator is zero at x equals three, so the x-intercept is three."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check each dashed line against the equation. A vertical asymptote comes from a zero denominator. A horizontal one comes from the end behaviour of the quotient.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y equals x minus two over x plus four, the denominator is zero at x equals negative four and the quotient tends to one. Use that pattern to decide which dashed lines here are asymptotes.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus six to six and y minus four to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hva",
+                    "type": "line",
+                    "x": 200,
+                    "y": 60,
+                    "x2": 200,
+                    "y2": 360,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed vertical line at x equals negative four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hha",
+                    "type": "line",
+                    "x": 120,
+                    "y": 135,
+                    "x2": 600,
+                    "y2": 135,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Dashed horizontal line at y equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "heq",
+                    "type": "text",
+                    "x": 620,
+                    "y": 80,
+                    "text": "y = (x-2)/(x+4)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals x minus two over x plus four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: analyse a rational function",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is y equals x plus two over x minus three. Find the vertical asymptote, the horizontal asymptote and the x-intercept. Then enter the x-intercept value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus six to six and y minus four to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "neq",
+                    "type": "text",
+                    "x": 620,
+                    "y": 80,
+                    "text": "y = (x+2)/(x-3)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals x plus two over x minus three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nnote",
+                    "type": "text",
+                    "x": 620,
+                    "y": 130,
+                    "text": "find asymptotes",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle",
+                    "a11y": "Note: find the asymptotes and the x intercept"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the x-intercept of y equals x plus two over x minus three.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "x-intercept",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              -2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The numerator x plus two is zero at x equals negative two, so the x-intercept is negative two. The denominator is zero at x equals three, which gives the vertical asymptote. The quotient tends to one, so the horizontal asymptote is y equals one."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "Three is where the denominator is zero, so it is the vertical asymptote, not an intercept. For an x-intercept the numerator has to be zero.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the sign. x plus two is zero when x equals negative two, not positive two.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "One is the horizontal asymptote value, and it comes from the end behaviour. The x-intercept comes from setting the numerator to zero.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Set the numerator equal to zero and solve for x. That value is the x-intercept.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y equals x minus five over x plus one, the numerator is zero at x equals five, so the x-intercept is five. Do the same step with your function.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 480,
+                    "height": 300,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 2,
+                    "yStep": 2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x minus six to six and y minus four to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2pt",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 210,
+                    "r": 7,
+                    "fill": "orange",
+                    "a11y": "Point at five comma zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2eq",
+                    "type": "text",
+                    "x": 620,
+                    "y": 80,
+                    "text": "y = (x-5)/(x+1)",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation y equals x minus five over x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: solve a rational equation",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now solve four over x plus one third equals seven over x. Clear the denominators, then enter the value of x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "seq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "4/x + 1/3 = 7/x",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation four over x plus one third equals seven over x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "snote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "clear denominators",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "middle",
+                    "a11y": "Note: clear the denominators first"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sbar",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 280,
+                    "width": 400,
+                    "height": 12,
+                    "rx": 6,
+                    "fill": "teal",
+                    "fillOpacity": 0.25,
+                    "a11y": "Decorative bar marking the working area"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Solve four over x plus one third equals seven over x and enter x.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "x",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              9,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Multiplying every term by three x gives twelve plus x equals twenty-one, so x equals nine. Check it: four ninths plus one third is seven ninths, which matches."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "Three is the denominator you cleared, not the solution. After multiplying by three x you still have a linear equation to solve.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  21,
+                  1e-05
+                ]
+              },
+              "feedback": "Twenty-one is the right-hand side after clearing denominators. You still need one more step to isolate x.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "Twelve is the left-hand term after clearing denominators. Get x on its own before you stop.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply every term by three x, then solve the linear equation that is left.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For two over x plus one quarter equals six over x, multiplying by four x gives eight plus x equals twenty-four. Solve that linear equation the same way.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "2/x + 1/4 = 6/x",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Equation two over x plus one quarter equals six over x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "8 + x = 24",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "After multiplying by four x: eight plus x equals twenty-four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

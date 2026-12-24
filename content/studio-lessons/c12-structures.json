@@ -1,0 +1,2968 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c12-structures",
+  "title": "Organize data structures in memory",
+  "meta": {
+    "skillId": "c12-structures",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "c11-arrays",
+      "c12-memory"
+    ],
+    "objectives": [
+      "Explain how arrays, linked lists, stacks and queues lay out data in memory, and predict the cost of an operation from that layout."
+    ],
+    "summary": "Memory layout decides cost. An array stores items in one contiguous block, so inserting at the front shifts every later item. A linked list stores nodes plus references, so inserting at the front repoints one link. Stacks and queues restrict where you add and remove.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Organize data structures in memory",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An array keeps its items in one contiguous block of memory, side by side with no gaps.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Array: one contiguous block",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 120,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA1",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 120,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 120,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA3",
+                    "type": "rect",
+                    "x": 410,
+                    "y": 120,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA0t",
+                    "type": "text",
+                    "x": 135,
+                    "y": 165,
+                    "text": "7",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA1t",
+                    "type": "text",
+                    "x": 245,
+                    "y": 165,
+                    "text": "4",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA2t",
+                    "type": "text",
+                    "x": 355,
+                    "y": 165,
+                    "text": "9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dA3t",
+                    "type": "text",
+                    "x": 465,
+                    "y": 165,
+                    "text": "2",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAddr",
+                    "type": "text",
+                    "x": 135,
+                    "y": 220,
+                    "text": "addr 100",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAddr2",
+                    "type": "text",
+                    "x": 245,
+                    "y": 220,
+                    "text": "104",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAddr3",
+                    "type": "text",
+                    "x": 355,
+                    "y": 220,
+                    "text": "108",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAddr4",
+                    "type": "text",
+                    "x": 465,
+                    "y": 220,
+                    "text": "112",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNote",
+                    "type": "text",
+                    "x": 80,
+                    "y": 280,
+                    "text": "Index i sits at addr + 4i",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dA0",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Inserting at the front means every later item shifts one slot right, so the cost grows with n.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dShift",
+                    "type": "line",
+                    "x": 135,
+                    "y": 100,
+                    "x2": 465,
+                    "y2": 100,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dShiftT",
+                    "type": "text",
+                    "x": 300,
+                    "y": 88,
+                    "text": "shift all n items",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBigO",
+                    "type": "text",
+                    "x": 80,
+                    "y": 330,
+                    "text": "front insert: O(n)",
+                    "size": 25,
+                    "color": "red",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "move",
+                  "target": "dA3",
+                  "to": {
+                    "x": 520,
+                    "y": 120
+                  },
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "move",
+                  "target": "dA3t",
+                  "to": {
+                    "x": 575,
+                    "y": 165
+                  },
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "move",
+                  "target": "dAddr4",
+                  "to": {
+                    "x": 575,
+                    "y": 220
+                  },
+                  "duration": 0.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "A linked list instead stores each item in its own node with a reference to the next node, so nodes can live anywhere.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 400,
+                    "text": "Linked list: nodes + references",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dN1",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 430,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dN2",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 430,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dN3",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 430,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dN1t",
+                    "type": "text",
+                    "x": 125,
+                    "y": 468,
+                    "text": "7",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dN2t",
+                    "type": "text",
+                    "x": 305,
+                    "y": 468,
+                    "text": "4",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dN3t",
+                    "type": "text",
+                    "x": 485,
+                    "y": 468,
+                    "text": "9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dL1",
+                    "type": "line",
+                    "x": 170,
+                    "y": 460,
+                    "x2": 260,
+                    "y2": 460,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dL2",
+                    "type": "line",
+                    "x": 350,
+                    "y": 460,
+                    "x2": 440,
+                    "y2": 460,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNull",
+                    "type": "text",
+                    "x": 545,
+                    "y": 468,
+                    "text": "null",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dL1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "To insert at the front, we repoint one reference. The work does not depend on how long the list is.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNew",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 520,
+                    "width": 90,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNewT",
+                    "type": "text",
+                    "x": 125,
+                    "y": 558,
+                    "text": "5",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNewL",
+                    "type": "line",
+                    "x": 170,
+                    "y": 550,
+                    "x2": 260,
+                    "y2": 490,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBigO2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 558,
+                    "text": "front insert: O(1)",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dNewL",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Stacks and queues use the same memory blocks with a rule attached: a stack removes the newest item, a queue removes the oldest.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dStk",
+                    "type": "text",
+                    "x": 60,
+                    "y": 60,
+                    "text": "Stack: LIFO",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS1",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 300,
+                    "width": 120,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS2",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 250,
+                    "width": 120,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS3",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 200,
+                    "width": 120,
+                    "height": 50,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS1t",
+                    "type": "text",
+                    "x": 120,
+                    "y": 333,
+                    "text": "1",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS2t",
+                    "type": "text",
+                    "x": 120,
+                    "y": 283,
+                    "text": "2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dS3t",
+                    "type": "text",
+                    "x": 120,
+                    "y": 233,
+                    "text": "3",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ",
+                    "type": "text",
+                    "x": 300,
+                    "y": 60,
+                    "text": "Queue: FIFO",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ1",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 120,
+                    "width": 100,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ2",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 120,
+                    "width": 100,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ3",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 120,
+                    "width": 100,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ1t",
+                    "type": "text",
+                    "x": 350,
+                    "y": 158,
+                    "text": "1",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ2t",
+                    "type": "text",
+                    "x": 450,
+                    "y": 158,
+                    "text": "2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQ3t",
+                    "type": "text",
+                    "x": 550,
+                    "y": 158,
+                    "text": "3",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dQOut",
+                    "type": "text",
+                    "x": 300,
+                    "y": 210,
+                    "text": "front leaves first",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dS3",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "dQ1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is an array of four items in contiguous memory. A new item, 5, goes into slot 0. Tap the boxes that must slide right, then enter how many items shift.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Insert 5 at the front",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB0",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB2",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gB3",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gT0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 190,
+                    "text": "7",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gT1",
+                    "type": "text",
+                    "x": 260,
+                    "y": 190,
+                    "text": "4",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gT2",
+                    "type": "text",
+                    "x": 380,
+                    "y": 190,
+                    "text": "9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gT3",
+                    "type": "text",
+                    "x": 500,
+                    "y": 190,
+                    "text": "2",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gL0",
+                    "type": "text",
+                    "x": 140,
+                    "y": 250,
+                    "text": "index 0",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gL1",
+                    "type": "text",
+                    "x": 260,
+                    "y": 250,
+                    "text": "index 1",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gL2",
+                    "type": "text",
+                    "x": 380,
+                    "y": 250,
+                    "text": "index 2",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gL3",
+                    "type": "text",
+                    "x": 500,
+                    "y": 250,
+                    "text": "index 3",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gArrow",
+                    "type": "line",
+                    "x": 380,
+                    "y": 320,
+                    "x2": 560,
+                    "y2": 320,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gArrowT",
+                    "type": "text",
+                    "x": 470,
+                    "y": 350,
+                    "text": "shift direction",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the boxes that must slide right, then enter how many items shift in total.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gB0",
+                "gB1",
+                "gB2",
+                "gB3"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Items that shift",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gB2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gB3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 5 takes slot 0, so 9 and 2 each move one slot right. Only the items to the right of the new slot shift, and that count grows with n, so front insertion is O(n)."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the new slot with each box: a box shifts only if it sits to the right of the new slot.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture three boxes holding 6, 1, 8. A new value goes into slot 0. Which boxes slide right, and how many is that?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Smaller case",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB0",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 140,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB1",
+                    "type": "rect",
+                    "x": 210,
+                    "y": 140,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB2",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 110,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT0",
+                    "type": "text",
+                    "x": 155,
+                    "y": 185,
+                    "text": "6",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT1",
+                    "type": "text",
+                    "x": 265,
+                    "y": 185,
+                    "text": "1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hT2",
+                    "type": "text",
+                    "x": 375,
+                    "y": 185,
+                    "text": "8",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hArrow",
+                    "type": "line",
+                    "x": 210,
+                    "y": 250,
+                    "x2": 430,
+                    "y2": 250,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 100,
+                    "y": 300,
+                    "text": "new slot is at the left",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A stack receives pushes 4, 6, 1, then two pops. What does the second pop return?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Stack after pushes 4, 6, 1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sB1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 300,
+                    "width": 140,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sB2",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 240,
+                    "width": 140,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sB3",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 180,
+                    "width": 140,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sT1",
+                    "type": "text",
+                    "x": 190,
+                    "y": 340,
+                    "text": "4",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sT2",
+                    "type": "text",
+                    "x": 190,
+                    "y": 280,
+                    "text": "6",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sT3",
+                    "type": "text",
+                    "x": 190,
+                    "y": 220,
+                    "text": "1",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTop",
+                    "type": "text",
+                    "x": 290,
+                    "y": 220,
+                    "text": "top",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sPop",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "pop 1",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sPop2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "pop 2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sRule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "LIFO: last in, first out",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the value the second pop returns.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Value returned by the second pop",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. The first pop removes 1, so the next pop removes 6, the new top of the stack."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "4 sits at the bottom of the stack. A stack removes from the top, not the bottom.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "The first pop already removed 1, so it cannot come back a second time.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "After each removal, ask which item is on top now.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a stack with pushes 2, 9, 5. The first pop takes the newest item. Which item is newest after that removal?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Smaller stack",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsB1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 280,
+                    "width": 140,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsB2",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 220,
+                    "width": 140,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsB3",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 160,
+                    "width": 140,
+                    "height": 60,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsT1",
+                    "type": "text",
+                    "x": 190,
+                    "y": 320,
+                    "text": "2",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsT2",
+                    "type": "text",
+                    "x": 190,
+                    "y": 260,
+                    "text": "9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsT3",
+                    "type": "text",
+                    "x": 190,
+                    "y": 200,
+                    "text": "5",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsTop",
+                    "type": "text",
+                    "x": 290,
+                    "y": 200,
+                    "text": "top",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsNote",
+                    "type": "text",
+                    "x": 120,
+                    "y": 380,
+                    "text": "remove from the top only",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This queue holds 3, 8, 5, 2 with the front on the left. Use the slider to choose how many items are removed, then enter the value at the front afterwards.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "Queue: front on the left",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qB1",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qB2",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qB3",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qB4",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qT1",
+                    "type": "text",
+                    "x": 140,
+                    "y": 190,
+                    "text": "3",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qT2",
+                    "type": "text",
+                    "x": 260,
+                    "y": 190,
+                    "text": "8",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qT3",
+                    "type": "text",
+                    "x": 380,
+                    "y": 190,
+                    "text": "5",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qT4",
+                    "type": "text",
+                    "x": 500,
+                    "y": 190,
+                    "text": "2",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qFront",
+                    "type": "text",
+                    "x": 140,
+                    "y": 250,
+                    "text": "front",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qBack",
+                    "type": "text",
+                    "x": 500,
+                    "y": 250,
+                    "text": "back",
+                    "size": 18,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qMarker",
+                    "type": "line",
+                    "x": 140,
+                    "y": 300,
+                    "x2": 140,
+                    "y2": 300,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "bind": {
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          140,
+                          {
+                            "op": "mul",
+                            "args": [
+                              120,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qMarkerT",
+                    "type": "text",
+                    "x": 140,
+                    "y": 340,
+                    "text": "removed so far",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qRule",
+                    "type": "text",
+                    "x": 80,
+                    "y": 380,
+                    "text": "FIFO: front leaves first",
+                    "size": 20,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to remove two items, then enter the value now at the front.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 0,
+              "max": 3,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Items removed from the front"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Value at the front afterwards",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Removing 3, then 8, leaves 5 at the front, because a queue always serves the oldest item first."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "3 was at the front before any removal. After two dequeues the front has moved two places along.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "The second dequeue removed 8, so it is no longer in the queue.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "2 sits at the back. A queue removes from the front, not the back.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Start counting at the left edge of the queue.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a queue holding 7, 4, 9, 6 with the front on the left. Remove items one at a time from the left and watch which value becomes the new front.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqTitle",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "Smaller queue",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqB1",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqB2",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqB3",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqB4",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 140,
+                    "width": 120,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqT1",
+                    "type": "text",
+                    "x": 140,
+                    "y": 190,
+                    "text": "7",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqT2",
+                    "type": "text",
+                    "x": 260,
+                    "y": 190,
+                    "text": "4",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqT3",
+                    "type": "text",
+                    "x": 380,
+                    "y": 190,
+                    "text": "9",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqT4",
+                    "type": "text",
+                    "x": 500,
+                    "y": 190,
+                    "text": "6",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqFront",
+                    "type": "text",
+                    "x": 140,
+                    "y": 250,
+                    "text": "front",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqArrow",
+                    "type": "line",
+                    "x": 140,
+                    "y": 300,
+                    "x2": 60,
+                    "y2": 300,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hqNote",
+                    "type": "text",
+                    "x": 80,
+                    "y": 350,
+                    "text": "items leave here",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

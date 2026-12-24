@@ -1,0 +1,1583 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-w10-trig",
+  "title": "Right-triangle trigonometry: tangent in real situations",
+  "meta": {
+    "skillId": "w10-trig",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "8-pythagoras",
+      "9-scale"
+    ],
+    "objectives": [
+      "Identify the opposite and adjacent legs for a marked acute angle in a right triangle.",
+      "Use tan θ = opposite ÷ adjacent to find a missing side or a missing angle, rounding as asked."
+    ],
+    "summary": "Solve right-triangle problems with the tangent ratio: name the opposite and adjacent sides for a marked angle, then compute an unknown height or a ramp angle, rounding as asked.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Right-triangle trigonometry: tangent in real situations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A ladder leans against a wall, so the wall and level ground meet at a right angle. That makes a right triangle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "line",
+                    "x": 210,
+                    "y": 365,
+                    "x2": 350,
+                    "y2": 365,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "level ground"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "w1",
+                    "type": "line",
+                    "x": 350,
+                    "y": 365,
+                    "x2": 350,
+                    "y2": 65,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "vertical wall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ra",
+                    "type": "polygon",
+                    "x": 334,
+                    "y": 349,
+                    "points": [
+                      [
+                        0,
+                        16
+                      ],
+                      [
+                        16,
+                        16
+                      ],
+                      [
+                        16,
+                        0
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx1",
+                    "type": "text",
+                    "x": 360,
+                    "y": 200,
+                    "text": "wall",
+                    "size": 17,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx2",
+                    "type": "text",
+                    "x": 130,
+                    "y": 358,
+                    "text": "ground",
+                    "size": 17,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The ladder is the sloping side, called the hypotenuse. Its foot sits 1.8 metres from the wall.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lad",
+                    "type": "line",
+                    "x": 210,
+                    "y": 365,
+                    "x2": 350,
+                    "y2": 65,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "a11y": "ladder as hypotenuse"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx3",
+                    "type": "text",
+                    "x": 246,
+                    "y": 225,
+                    "text": "ladder",
+                    "size": 16,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx4",
+                    "type": "text",
+                    "x": 238,
+                    "y": 384,
+                    "text": "1.8 m",
+                    "size": 18,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The ladder makes a 65 degree angle with the ground. We want the height h where the ladder meets the wall.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx5",
+                    "type": "text",
+                    "x": 216,
+                    "y": 342,
+                    "text": "65°",
+                    "size": 18,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx6",
+                    "type": "text",
+                    "x": 296,
+                    "y": 150,
+                    "text": "h = ?",
+                    "size": 20,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tx5",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "For the 65 degree angle, the wall is the opposite side and the ground is the adjacent side. Tangent compares those two legs.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx7",
+                    "type": "text",
+                    "x": 252,
+                    "y": 350,
+                    "text": "adjacent",
+                    "size": 15,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx8",
+                    "type": "text",
+                    "x": 358,
+                    "y": 230,
+                    "text": "opposite",
+                    "size": 15,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "lad",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Tangent of 65 degrees equals opposite over adjacent, so h is 1.8 times tan 65 degrees. That is about 3.9 metres, taller than 1.8 metres, as the sketch shows.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx9",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "tan 65° = h ÷ 1.8",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx10",
+                    "type": "text",
+                    "x": 470,
+                    "y": 200,
+                    "text": "h = 1.8 × tan 65°",
+                    "size": 22,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx11",
+                    "type": "text",
+                    "x": 470,
+                    "y": 250,
+                    "text": "h ≈ 3.9 m",
+                    "size": 24,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tx11",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A different right triangle has a 40 degree angle and a base of 5.0 metres. The unknown height is opposite the 40 degree angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a1",
+                    "type": "line",
+                    "x": 200,
+                    "y": 365,
+                    "x2": 500,
+                    "y2": 365,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "side along the ground"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a2",
+                    "type": "line",
+                    "x": 500,
+                    "y": 365,
+                    "x2": 500,
+                    "y2": 113,
+                    "color": "ink",
+                    "strokeWidth": 6,
+                    "a11y": "vertical side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a3",
+                    "type": "line",
+                    "x": 200,
+                    "y": 365,
+                    "x2": 500,
+                    "y2": 113,
+                    "color": "teal",
+                    "strokeWidth": 6,
+                    "a11y": "sloping side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a4",
+                    "type": "polygon",
+                    "x": 482,
+                    "y": 347,
+                    "points": [
+                      [
+                        0,
+                        18
+                      ],
+                      [
+                        18,
+                        18
+                      ],
+                      [
+                        18,
+                        0
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2,
+                    "a11y": "right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a5",
+                    "type": "text",
+                    "x": 214,
+                    "y": 342,
+                    "text": "40°",
+                    "size": 18,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a6",
+                    "type": "text",
+                    "x": 310,
+                    "y": 384,
+                    "text": "5.0 m",
+                    "size": 18,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a7",
+                    "type": "text",
+                    "x": 476,
+                    "y": 225,
+                    "text": "h",
+                    "size": 20,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the adjacent side and the opposite side for the 40° angle, then type the height h in metres, rounded to the nearest tenth.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "a1",
+                "a2",
+                "a3"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Height h (m)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "a1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "a2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  4.2,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The 5.0 m base touches the 40° angle, so it is adjacent, and the height is opposite. Then tan 40° = h ÷ 5.0, so h = 5.0 × tan 40° ≈ 4.2 m."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Tangent never uses the sloping side. Find the leg that touches the 40° corner and the leg across from it, then multiply the adjacent length by tan 40°.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a small right triangle with a 30° angle, the short leg touching the corner is adjacent. The leg across from it is opposite, and the long sloping side is the hypotenuse.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "line",
+                    "x": 240,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 330,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "line",
+                    "x": 500,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 180,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "line",
+                    "x": 240,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 180,
+                    "color": "teal",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 252,
+                    "y": 310,
+                    "text": "30°",
+                    "size": 16,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 320,
+                    "y": 342,
+                    "text": "adjacent",
+                    "size": 15,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "text",
+                    "x": 508,
+                    "y": 250,
+                    "text": "opposite",
+                    "size": 15,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "text",
+                    "x": 286,
+                    "y": 212,
+                    "text": "hypotenuse",
+                    "size": 15,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Ramp angle",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A ramp rises 0.8 metres over a horizontal run of 4.0 metres. The angle it makes with the ground is theta.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "line",
+                    "x": 200,
+                    "y": 365,
+                    "x2": 500,
+                    "y2": 365,
+                    "color": "ink",
+                    "strokeWidth": 5
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "line",
+                    "x": 500,
+                    "y": 365,
+                    "x2": 500,
+                    "y2": 305,
+                    "color": "orange",
+                    "strokeWidth": 5
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "line",
+                    "x": 200,
+                    "y": 365,
+                    "x2": 500,
+                    "y2": 305,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "polygon",
+                    "x": 482,
+                    "y": 347,
+                    "points": [
+                      [
+                        0,
+                        18
+                      ],
+                      [
+                        18,
+                        18
+                      ],
+                      [
+                        18,
+                        0
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b5",
+                    "type": "text",
+                    "x": 212,
+                    "y": 345,
+                    "text": "θ",
+                    "size": 20,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b6",
+                    "type": "text",
+                    "x": 330,
+                    "y": 384,
+                    "text": "4.0 m",
+                    "size": 18,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b7",
+                    "type": "text",
+                    "x": 510,
+                    "y": 330,
+                    "text": "0.8 m",
+                    "size": 18,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "What is the angle θ in degrees? Round to the nearest degree.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Angle (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              11,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "tan θ = 0.8 ÷ 4.0 = 0.20, so θ = tan⁻¹(0.20) ≈ 11°. The ramp tilts about 11° from the ground."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  79,
+                  1e-05
+                ]
+              },
+              "feedback": "That is tan⁻¹(4.0 ÷ 0.8): rise and run are swapped. Tangent is opposite ÷ adjacent for this angle.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.2,
+                  1e-05
+                ]
+              },
+              "feedback": "0.2 is the tangent ratio, not the angle. Take the inverse tangent of 0.2 to undo it.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write tan θ as rise over run, then use the inverse tangent to get the angle.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a rise of 1.0 m over a run of 3.0 m: tan θ = 1.0 ÷ 3.0 ≈ 0.33, and tan⁻¹(0.33) is about 18°, between 18° and 19°.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "line",
+                    "x": 240,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 330,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "line",
+                    "x": 500,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 243,
+                    "color": "orange",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m3",
+                    "type": "line",
+                    "x": 240,
+                    "y": 330,
+                    "x2": 500,
+                    "y2": 243,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m4",
+                    "type": "text",
+                    "x": 250,
+                    "y": 312,
+                    "text": "θ",
+                    "size": 18,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m5",
+                    "type": "text",
+                    "x": 360,
+                    "y": 342,
+                    "text": "3.0 m",
+                    "size": 17,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m6",
+                    "type": "text",
+                    "x": 508,
+                    "y": 272,
+                    "text": "1.0 m",
+                    "size": 17,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Tree and shadow",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A tree casts a 3.2 metre shadow while sunlight strikes the ground at 50 degrees. Find the height of the tree.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "line",
+                    "x": 200,
+                    "y": 365,
+                    "x2": 424,
+                    "y2": 365,
+                    "color": "ink",
+                    "strokeWidth": 5
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "line",
+                    "x": 424,
+                    "y": 365,
+                    "x2": 424,
+                    "y2": 98,
+                    "color": "orange",
+                    "strokeWidth": 5
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "line",
+                    "x": 200,
+                    "y": 365,
+                    "x2": 424,
+                    "y2": 98,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "polygon",
+                    "x": 406,
+                    "y": 347,
+                    "points": [
+                      [
+                        0,
+                        18
+                      ],
+                      [
+                        18,
+                        18
+                      ],
+                      [
+                        18,
+                        0
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c5",
+                    "type": "text",
+                    "x": 210,
+                    "y": 345,
+                    "text": "50°",
+                    "size": 18,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c6",
+                    "type": "text",
+                    "x": 270,
+                    "y": 384,
+                    "text": "3.2 m",
+                    "size": 18,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c7",
+                    "type": "text",
+                    "x": 432,
+                    "y": 215,
+                    "text": "h = ?",
+                    "size": 20,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "How tall is the tree? Round to the nearest tenth of a metre.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Tree height (m)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              3.8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Right: the tree is opposite the 50° angle and the shadow is adjacent, so h = 3.2 × tan 50° ≈ 3.8 m."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2.7,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.2 ÷ tan 50°. Since tan 50° = height ÷ shadow, multiply the shadow by tan 50° instead.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4.2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 3.2 ÷ sin 50°. The shadow touches the 50° angle, so it is adjacent, not opposite: use tangent.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "The shadow is the adjacent side for the 50° angle, so set tan 50° equal to height over shadow.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a 2.0 m shadow with the sun at 45°: tan 45° = 1, so the height equals the shadow length times tan 45°.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "line",
+                    "x": 240,
+                    "y": 350,
+                    "x2": 440,
+                    "y2": 350,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "line",
+                    "x": 440,
+                    "y": 350,
+                    "x2": 440,
+                    "y2": 150,
+                    "color": "orange",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "line",
+                    "x": 240,
+                    "y": 350,
+                    "x2": 440,
+                    "y2": 150,
+                    "color": "ink",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n4",
+                    "type": "text",
+                    "x": 252,
+                    "y": 332,
+                    "text": "45°",
+                    "size": 17,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n5",
+                    "type": "text",
+                    "x": 300,
+                    "y": 362,
+                    "text": "2.0 m",
+                    "size": 17,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n6",
+                    "type": "text",
+                    "x": 448,
+                    "y": 245,
+                    "text": "h",
+                    "size": 19,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

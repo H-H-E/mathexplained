@@ -1,0 +1,2042 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-g12-isometries",
+  "title": "Isometries: Transformations That Preserve Length",
+  "meta": {
+    "skillId": "g12-isometries",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "7-transform"
+    ],
+    "objectives": [
+      "Classify a transformation as an isometry or not by comparing the side lengths of a figure and its image.",
+      "Compose two reflections in parallel lines and identify the resulting single translation."
+    ],
+    "summary": "Isometries (reflection, rotation, translation) keep every length unchanged; dilations change lengths. Two reflections in parallel lines compose to one translation of twice the gap.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Isometries: Transformations That Preserve Length",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a right triangle with legs 3 and 4 and hypotenuse 5. Each length is written on the side it measures.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -120
+                      ],
+                      [
+                        160,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Original right triangle with legs 3 and 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab3",
+                    "type": "text",
+                    "x": 200,
+                    "y": 358,
+                    "text": "3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Horizontal leg length 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab4",
+                    "type": "text",
+                    "x": 96,
+                    "y": 280,
+                    "text": "4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Vertical leg length 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab5",
+                    "type": "text",
+                    "x": 152,
+                    "y": 218,
+                    "text": "5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Hypotenuse length 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Original: sides 3, 4, 5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Original triangle has sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "A reflection copies the triangle across a mirror line. The copy still has sides 3, 4 and 5, so reflection is an isometry.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mirror",
+                    "type": "line",
+                    "x": 340,
+                    "y": 60,
+                    "x2": 340,
+                    "y2": 380,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical mirror line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triRef",
+                    "type": "polygon",
+                    "x": 560,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -120
+                      ],
+                      [
+                        -160,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Reflected copy of the triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rlab3",
+                    "type": "text",
+                    "x": 480,
+                    "y": 358,
+                    "text": "3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Reflected horizontal leg length 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rlab4",
+                    "type": "text",
+                    "x": 584,
+                    "y": 280,
+                    "text": "4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Reflected vertical leg length 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rlab5",
+                    "type": "text",
+                    "x": 528,
+                    "y": 218,
+                    "text": "5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Reflected hypotenuse length 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Reflection keeps 3, 4, 5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Reflection preserves all three side lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "triRef",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "A rotation about a point keeps every length too. The turned copy again has sides 3, 4 and 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triRot",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        120,
+                        0
+                      ],
+                      [
+                        0,
+                        -160
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Rotated copy of the triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlab3",
+                    "type": "text",
+                    "x": 180,
+                    "y": 358,
+                    "text": "3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Rotated horizontal leg length 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlab4",
+                    "type": "text",
+                    "x": 96,
+                    "y": 260,
+                    "text": "4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Rotated vertical leg length 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlab5",
+                    "type": "text",
+                    "x": 176,
+                    "y": 250,
+                    "text": "5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Rotated hypotenuse length 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Rotation keeps 3, 4, 5",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Rotation preserves all three side lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "triRot",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A dilation with factor 2 doubles every side to 6, 8 and 10. The lengths changed, so a dilation is not an isometry.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "triDil",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 340,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -240
+                      ],
+                      [
+                        320,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Dilated triangle with doubled sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dlab6",
+                    "type": "text",
+                    "x": 280,
+                    "y": 358,
+                    "text": "6",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Dilated horizontal leg length 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dlab8",
+                    "type": "text",
+                    "x": 96,
+                    "y": 220,
+                    "text": "8",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Dilated vertical leg length 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dlab10",
+                    "type": "text",
+                    "x": 250,
+                    "y": 160,
+                    "text": "10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Dilated hypotenuse length 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Dilation: 6, 8, 10",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Dilation changes the side lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "triDil",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Now two parallel mirrors. Reflect the point in the first mirror, then in the second. It slides by twice the gap between the mirrors.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from zero to eight horizontally"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "line",
+                    "x": 190,
+                    "y": 70,
+                    "x2": 190,
+                    "y2": 370,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "First mirror line at x equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "line",
+                    "x": 470,
+                    "y": 70,
+                    "x2": 470,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Second mirror line at x equals five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p0",
+                    "type": "circle",
+                    "x": 330,
+                    "y": 220,
+                    "r": 8,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "Point P at x equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 50,
+                    "y": 220,
+                    "r": 8,
+                    "color": "muted",
+                    "fill": "muted",
+                    "a11y": "First image at x equals negative one, off the grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 610,
+                    "y": 220,
+                    "r": 8,
+                    "color": "red",
+                    "fill": "red",
+                    "a11y": "Second image at x equals seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cap5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Two mirrors, gap 4, slide 8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Two parallel mirrors four units apart give a slide of eight units"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p2",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "One triangle and three images are drawn. Two images are isometries of the original. One is a scaled copy. Tap the two images that keep every side length, then type how many sides the original triangle has.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "orig",
+                    "type": "polygon",
+                    "x": 90,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -90
+                      ],
+                      [
+                        120,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Original triangle with legs 3 and 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "olab",
+                    "type": "text",
+                    "x": 150,
+                    "y": 218,
+                    "text": "3-4-5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Original sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "imgA",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -90
+                      ],
+                      [
+                        -120,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Image A, a reflected copy"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "alab",
+                    "type": "text",
+                    "x": 240,
+                    "y": 218,
+                    "text": "A: 3-4-5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Image A sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "imgB",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 360,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -90
+                      ],
+                      [
+                        120,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Image B, a translated copy"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "blab",
+                    "type": "text",
+                    "x": 360,
+                    "y": 378,
+                    "text": "B: 3-4-5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Image B sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "imgC",
+                    "type": "polygon",
+                    "x": 520,
+                    "y": 200,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -180
+                      ],
+                      [
+                        240,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "a11y": "Image C, a doubled copy"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "clab",
+                    "type": "text",
+                    "x": 640,
+                    "y": 218,
+                    "text": "C: 6-8-10",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Image C sides six, eight, ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap images A and B, the two that keep sides 3, 4, 5. Then enter how many sides the original triangle has.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "imgA",
+                "imgB",
+                "imgC"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Sides of the original",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "imgA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "imgB"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. A and B keep sides 3, 4 and 5, so they are isometries. C has sides 6, 8 and 10, so its lengths changed. The original triangle has 3 sides."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "You counted the sides of the scaled copy C. Count the sides of the original triangle instead.",
+              "goto": "hint0"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "A triangle has one side per vertex. Count the vertices of the original.",
+              "goto": "hint0"
+            }
+          ],
+          "fallback": {
+            "feedback": "Compare each image's three labels with the original's 3, 4 and 5. Keep only the images whose labels match exactly.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An isometry copies a figure without stretching it. Look for the images whose three side labels match the original's labels exactly.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "Same three labels = isometry",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "An isometry keeps the same three side labels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 200,
+                    "width": 160,
+                    "height": 100,
+                    "rx": 8,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Box for the original labels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 280,
+                    "y": 255,
+                    "text": "original labels",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Original labels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 200,
+                    "width": 160,
+                    "height": 100,
+                    "rx": 8,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Box for a candidate image"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "text",
+                    "x": 520,
+                    "y": 255,
+                    "text": "match them",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Match the candidate labels"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Two parallel mirrors",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The grid runs from x equals 0 to x equals 8, with one unit per grid square. The teal mirror is at x equals 1 and the orange mirror is at x equals 5. Point P sits at x equals 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 8,
+                    "yMin": 0,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from zero to eight horizontally"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1b",
+                    "type": "line",
+                    "x": 190,
+                    "y": 70,
+                    "x2": 190,
+                    "y2": 370,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Mirror at x equals one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2b",
+                    "type": "line",
+                    "x": 470,
+                    "y": 70,
+                    "x2": 470,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Mirror at x equals five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pb",
+                    "type": "circle",
+                    "x": 330,
+                    "y": 220,
+                    "r": 8,
+                    "color": "ink",
+                    "fill": "ink",
+                    "a11y": "Point P at x equals three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "plab",
+                    "type": "text",
+                    "x": 330,
+                    "y": 200,
+                    "text": "P",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gap",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "Mirrors at x=1 and x=5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Mirrors at one and five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Reflect P in the mirror at x equals 1, then reflect that image in the mirror at x equals 5. Enter the total horizontal slide of P.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Total slide (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Reflecting x equals 3 in x equals 1 gives x equals negative 1, and reflecting that in x equals 5 gives x equals 7. The slide is 7 minus negative 1, which is 8. That is also twice the mirror gap of 4."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "You found the gap between the two mirrors. Two reflections slide the point by twice that gap.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the two mirror positions. The slide depends on the gap between the mirrors, not on where they sit.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "You measured from P to the nearest mirror. Follow P through both reflections, one at a time.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find P's image after the first mirror, then reflect that image in the second mirror. Compare the start and end positions.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Reflecting a point in a mirror puts its image the same distance on the other side. Do that twice, then compare where the point started and where it finished.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 0,
+                    "max": 8,
+                    "step": 1,
+                    "labelEvery": 1,
+                    "color": "muted",
+                    "a11y": "Number line from zero to eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "Flip, then flip again",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Reflect twice in turn"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Compare start and finish",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Compare the starting and finishing positions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Which are isometries",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Five transformations are listed with the side lengths of the image of a 3-4-5 triangle. Only the isometries keep all three lengths unchanged.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowA",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 90,
+                    "width": 280,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Option A, translation, sides three four five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowAt",
+                    "type": "text",
+                    "x": 260,
+                    "y": 128,
+                    "text": "A translate: 3-4-5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Translation gives sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowB",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 90,
+                    "width": 280,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Option B, rotation, sides three four five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowBt",
+                    "type": "text",
+                    "x": 580,
+                    "y": 128,
+                    "text": "B rotate: 3-4-5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Rotation gives sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowC",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 190,
+                    "width": 280,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fill": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Option C, dilation by three, sides nine twelve fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowCt",
+                    "type": "text",
+                    "x": 260,
+                    "y": 228,
+                    "text": "C dilate x3: 9-12-15",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Dilation by three gives sides nine, twelve, fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowD",
+                    "type": "rect",
+                    "x": 440,
+                    "y": 190,
+                    "width": 280,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Option D, reflection, sides three four five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowDt",
+                    "type": "text",
+                    "x": 580,
+                    "y": 228,
+                    "text": "D reflect: 3-4-5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Reflection gives sides three, four, five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowE",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 290,
+                    "width": 280,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fill": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Option E, stretch, sides three four ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowEt",
+                    "type": "text",
+                    "x": 260,
+                    "y": 328,
+                    "text": "E stretch: 3-4-10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Stretch gives sides three, four, ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the three options whose image keeps all three side lengths. Then enter how many isometries you selected.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "rowA",
+                "rowB",
+                "rowC",
+                "rowD",
+                "rowE"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Number of isometries",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "rowA"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "rowB"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "rowD"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Translation, rotation and reflection all keep 3, 4 and 5, so they are isometries. The dilation by 3 and the stretch each change a length, so they are not."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "You counted every option. Some of them changed a side length, so they are not isometries.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "You missed one option that keeps all three lengths. Check each row against the original's three numbers.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read each row's three numbers and compare them with the original's three numbers. Keep only the rows where all three match.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An isometry never changes a distance. Scan the rows and set aside any row where a number differs from the original's numbers.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "Isometry: lengths unchanged",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "An isometry leaves lengths unchanged"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "line",
+                    "x": 200,
+                    "y": 220,
+                    "x2": 600,
+                    "y2": 220,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "A segment to compare"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "same length after the move",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "The segment keeps the same length after the move"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

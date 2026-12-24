@@ -1,0 +1,1883 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-p12-sequences",
+  "title": "Geometric sequences and series",
+  "meta": {
+    "skillId": "p12-sequences",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "p12-exponential",
+      "fmp10-sequences"
+    ],
+    "objectives": [
+      "Use the common ratio to find a term of a geometric sequence and to sum a convergent infinite geometric series."
+    ],
+    "summary": "Build a geometric sequence from its common ratio, compute the nth term with t_n = a·r^(n-1), and sum an infinite series with |r| < 1 using S = a/(1-r).",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Geometric sequences and series",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A geometric sequence multiplies by the same number each step. Here 3, 6, 12, 24 doubles every time, so the common ratio r is 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "3, 6, 12, 24, ...",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_nl",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 150,
+                    "length": 660,
+                    "min": 0,
+                    "max": 24,
+                    "step": 3,
+                    "labelEvery": 2,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t1",
+                    "type": "counter",
+                    "x": 142,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t2",
+                    "type": "counter",
+                    "x": 225,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t3",
+                    "type": "counter",
+                    "x": 390,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_t4",
+                    "type": "counter",
+                    "x": 720,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "24",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_r",
+                    "type": "text",
+                    "x": 60,
+                    "y": 240,
+                    "text": "r = 6 / 3 = 2",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_t1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d_t2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each term is the first term times a power of r. The eighth term is 3 times 2 to the seventh power, which is 384.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_formula",
+                    "type": "text",
+                    "x": 60,
+                    "y": 300,
+                    "text": "t_n = a * r^(n-1)",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_calc",
+                    "type": "text",
+                    "x": 60,
+                    "y": 350,
+                    "text": "t_8 = 3 * 2^7 = 384",
+                    "size": 28,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_formula",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now shrink the ratio below one. The series 16 plus 8 plus 4 and so on keeps halving, so r is one half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_bar1",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 60,
+                    "width": 640,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_bar2",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 110,
+                    "width": 320,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_bar3",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 160,
+                    "width": 160,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_bar4",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 210,
+                    "width": 80,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lab1",
+                    "type": "text",
+                    "x": 712,
+                    "y": 80,
+                    "text": "16",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lab2",
+                    "type": "text",
+                    "x": 392,
+                    "y": 130,
+                    "text": "8",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lab3",
+                    "type": "text",
+                    "x": 232,
+                    "y": 180,
+                    "text": "4",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lab4",
+                    "type": "text",
+                    "x": 152,
+                    "y": 230,
+                    "text": "2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_bar1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Because the ratio is between negative one and one, the pieces fit inside a finite total. The sum is a divided by one minus r.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sum",
+                    "type": "text",
+                    "x": 60,
+                    "y": 300,
+                    "text": "S = a / (1 - r)",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_sumcalc",
+                    "type": "text",
+                    "x": 60,
+                    "y": 350,
+                    "text": "S = 16 / (1 - 0.5) = 32",
+                    "size": 28,
+                    "color": "teal",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_sum",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This sequence starts at 5 and multiplies by 3 each step. Four of the choices follow that rule. Tap those four, then give the common ratio.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "5, 15, 45, 135, ...",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_nl",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 150,
+                    "length": 660,
+                    "min": 0,
+                    "max": 150,
+                    "step": 15,
+                    "labelEvery": 2,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_a",
+                    "type": "counter",
+                    "x": 82,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_b",
+                    "type": "counter",
+                    "x": 126,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "15",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_c",
+                    "type": "counter",
+                    "x": 258,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "45",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_d",
+                    "type": "counter",
+                    "x": 654,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "135",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_e",
+                    "type": "counter",
+                    "x": 390,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "60",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_f",
+                    "type": "counter",
+                    "x": 522,
+                    "y": 150,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "90",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 250,
+                    "text": "Which terms belong?",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the four terms that belong to the sequence, then enter the common ratio.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_a",
+                "g_b",
+                "g_c",
+                "g_d",
+                "g_e",
+                "g_f"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Common ratio",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_a"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_b"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_c"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_d"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 5, 15, 45 and 135 each come from multiplying by 3, and 15 / 5 = 3, so the common ratio is 3. The values 60 and 90 are not 5 times a power of 3."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check each value by dividing it by the term before it. A geometric sequence needs the same quotient every time.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Start with a simpler sequence",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start at the first term and multiply by the same number repeatedly. If the first two terms are 2 and 6, the multiplier is 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "2, 6, 18, ...",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_nl",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 160,
+                    "length": 660,
+                    "min": 0,
+                    "max": 20,
+                    "step": 2,
+                    "labelEvery": 2,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_a",
+                    "type": "counter",
+                    "x": 126,
+                    "y": 160,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_b",
+                    "type": "counter",
+                    "x": 258,
+                    "y": 160,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_c",
+                    "type": "counter",
+                    "x": 654,
+                    "y": 160,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "18",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 260,
+                    "text": "Divide each term by the one before.",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Sixth term example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A geometric sequence begins with 4 and has common ratio 3. Find its sixth term.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "a = 4, r = 3",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_formula",
+                    "type": "text",
+                    "x": 60,
+                    "y": 140,
+                    "text": "t_n = a * r^(n-1)",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_nl",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 230,
+                    "length": 660,
+                    "min": 0,
+                    "max": 1000,
+                    "step": 100,
+                    "labelEvery": 2,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_t1",
+                    "type": "counter",
+                    "x": 82,
+                    "y": 230,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_t2",
+                    "type": "counter",
+                    "x": 126,
+                    "y": 230,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_t3",
+                    "type": "counter",
+                    "x": 258,
+                    "y": 230,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "36",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 320,
+                    "text": "Sixth term = ?",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the sixth term of the sequence.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Sixth term",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              972,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: t_6 = 4 * 3^5 = 4 * 243 = 972. The exponent is 5 because the first term already uses r^0."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2916,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses 3^6. The first term is 4 * 3^0, so the sixth term uses the exponent 5.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 4 * 6, which adds the ratio instead of multiplying repeatedly. Each step multiplies by 3.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 4 + 3 * 5, an arithmetic sequence. A geometric sequence multiplies by 3 each step.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the first few terms by multiplying by 3, then count to the sixth position.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Check the fourth term",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a sequence starting at 2 with ratio 5, the fourth term is 2 * 5^3. Use the same exponent pattern here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "2, 10, 50, 250, ...",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_formula",
+                    "type": "text",
+                    "x": 60,
+                    "y": 150,
+                    "text": "t_4 = 2 * 5^3",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_nl",
+                    "type": "numberLine",
+                    "x": 60,
+                    "y": 240,
+                    "length": 660,
+                    "min": 0,
+                    "max": 250,
+                    "step": 25,
+                    "labelEvery": 2,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_a",
+                    "type": "counter",
+                    "x": 126,
+                    "y": 240,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_b",
+                    "type": "counter",
+                    "x": 324,
+                    "y": 240,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_c",
+                    "type": "counter",
+                    "x": 720,
+                    "y": 240,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "50",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 330,
+                    "text": "Position 4 uses exponent 3.",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Infinite series example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This infinite series starts at 24 and multiplies by one quarter each time. Slide to choose the number of terms shown, then give the infinite sum.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 70,
+                    "text": "24 + 6 + 1.5 + ...",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_bar1",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 130,
+                    "width": 640,
+                    "height": 34,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_bar2",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 174,
+                    "width": 160,
+                    "height": 34,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_bar3",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 218,
+                    "width": 40,
+                    "height": 34,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_bar4",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 262,
+                    "width": 10,
+                    "height": 34,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_lab1",
+                    "type": "text",
+                    "x": 712,
+                    "y": 147,
+                    "text": "24",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_lab2",
+                    "type": "text",
+                    "x": 232,
+                    "y": 191,
+                    "text": "6",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_lab3",
+                    "type": "text",
+                    "x": 112,
+                    "y": 235,
+                    "text": "1.5",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_marker",
+                    "type": "line",
+                    "x": 60,
+                    "y": 320,
+                    "x2": 220,
+                    "y2": 320,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none",
+                    "bind": {
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          60,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2_markerlab",
+                    "type": "text",
+                    "x": 60,
+                    "y": 340,
+                    "text": "terms shown",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to 4 terms, then enter the infinite sum of the series.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 6,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Number of terms shown"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Infinite sum",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  32,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: r = 6 / 24 = 0.25, so S = 24 / (1 - 0.25) = 24 / 0.75 = 32. The partial sums climb toward 32 without passing it."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  30,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the sum of the first four terms, 24 + 6 + 1.5 + 0.375. The infinite sum includes every later term too.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  96,
+                  1e-05
+                ]
+              },
+              "feedback": "That divides by r instead of by 1 - r. The formula uses 1 - 0.25 = 0.75.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts the second term from the first. The sum adds all terms, so it must be larger than 24.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the ratio by dividing the second term by the first, then apply the infinite sum formula.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "A simpler infinite series",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a series starting at 8 with ratio one half, the sum is 8 divided by one minus one half. Use the same structure with the ratio you find here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_title",
+                    "type": "text",
+                    "x": 60,
+                    "y": 80,
+                    "text": "8 + 4 + 2 + ...",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_formula",
+                    "type": "text",
+                    "x": 60,
+                    "y": 150,
+                    "text": "S = a / (1 - r)",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_bar1",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 210,
+                    "width": 480,
+                    "height": 30,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_bar2",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 250,
+                    "width": 240,
+                    "height": 30,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_bar3",
+                    "type": "rect",
+                    "x": 60,
+                    "y": 290,
+                    "width": 120,
+                    "height": 30,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_note",
+                    "type": "text",
+                    "x": 60,
+                    "y": 350,
+                    "text": "Ratio is one half here.",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

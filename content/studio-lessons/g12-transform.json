@@ -1,0 +1,1962 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-g12-transform",
+  "title": "Transformations of 2D shapes",
+  "meta": {
+    "skillId": "g12-transform",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "7-transform",
+      "9-scale"
+    ],
+    "objectives": [
+      "Compute the image vertices of a triangle under a translation, a quarter turn about the origin, and a reflection in an axis",
+      "Identify a single transformation from its coordinate rule and state which quantities it preserves"
+    ],
+    "summary": "Carry triangle A(1,1), B(4,1), C(1,3) through a translation, a 90 degree rotation and a reflection by computing vertex images. Then read coordinate rules backwards to name the transformation and its invariants.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Transformations of 2D shapes",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Triangle A(1,1), B(4,1), C(1,3) sits on a coordinate grid with its right angle at A. A translation adds the same vector to every vertex, so the image keeps its size, its shape and its orientation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 100,
+                    "y": 60,
+                    "width": 560,
+                    "height": 320,
+                    "xMin": -4,
+                    "xMax": 6,
+                    "yMin": -2,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Coordinate grid from x equals minus four to six and y equals minus two to six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 380,
+                    "y": 260,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        168,
+                        0
+                      ],
+                      [
+                        0,
+                        -80
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "Triangle A B C with A at one one, B at four one, C at one three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lA",
+                    "type": "text",
+                    "x": 366,
+                    "y": 286,
+                    "text": "A(1,1)",
+                    "size": 18,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label A at one one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lB",
+                    "type": "text",
+                    "x": 548,
+                    "y": 286,
+                    "text": "B(4,1)",
+                    "size": 18,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label B at four one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lC",
+                    "type": "text",
+                    "x": 366,
+                    "y": 168,
+                    "text": "C(1,3)",
+                    "size": 18,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label C at one three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "tri",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Translate by the vector minus two, three. Every vertex moves two left and three up. That gives A prime at minus one, four, B prime at two, four and C prime at minus one, six.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "img",
+                    "type": "polygon",
+                    "x": 268,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        168,
+                        0
+                      ],
+                      [
+                        0,
+                        -80
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Image triangle A prime B prime C prime after the translation"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lAp",
+                    "type": "text",
+                    "x": 254,
+                    "y": 166,
+                    "text": "A'(-1,4)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label A prime at minus one four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lBp",
+                    "type": "text",
+                    "x": 436,
+                    "y": 166,
+                    "text": "B'(2,4)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label B prime at two four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lCp",
+                    "type": "text",
+                    "x": 254,
+                    "y": 48,
+                    "text": "C'(-1,6)",
+                    "size": 18,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Label C prime at minus one six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vec",
+                    "type": "line",
+                    "x": 380,
+                    "y": 260,
+                    "x2": 268,
+                    "y2": 140,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Translation vector from A to A prime"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "img",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now apply the rule x comma y goes to minus y comma x. Test each vertex. A(1,1) goes to (-1,1), B(4,1) goes to (-1,4) and C(1,3) goes to (-3,1).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rot",
+                    "type": "polygon",
+                    "x": 268,
+                    "y": 260,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -120
+                      ],
+                      [
+                        -112,
+                        0
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "Image triangle after the rule x y maps to minus y x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lAr",
+                    "type": "text",
+                    "x": 254,
+                    "y": 286,
+                    "text": "A'(-1,1)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label A prime at minus one one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lBr",
+                    "type": "text",
+                    "x": 254,
+                    "y": 120,
+                    "text": "B'(-1,4)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label B prime at minus one four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lCr",
+                    "type": "text",
+                    "x": 156,
+                    "y": 286,
+                    "text": "C'(-3,1)",
+                    "size": 18,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label C prime at minus three one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rot",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "That image is the original turned a quarter turn counter-clockwise about the origin. Swapping the coordinates with one sign change is exactly a ninety degree rotation, not a reflection.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arc",
+                    "type": "sector",
+                    "x": 380,
+                    "y": 260,
+                    "r": 60,
+                    "start": 0,
+                    "end": 90,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "Quarter turn arc centred at the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 620,
+                    "y": 120,
+                    "text": "90 deg CCW",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "a11y": "Ninety degrees counter-clockwise"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "arc",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Compare with the reflection rule x comma y goes to minus x comma y, which flips across the y-axis. A rotation keeps the order of the vertices. A reflection reverses it, so the two maps can never agree.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "refl",
+                    "type": "polygon",
+                    "x": 268,
+                    "y": 260,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -168,
+                        0
+                      ],
+                      [
+                        0,
+                        -80
+                      ]
+                    ],
+                    "color": "red",
+                    "fill": "red",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Reflection of the triangle across the y axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lAr2",
+                    "type": "text",
+                    "x": 254,
+                    "y": 286,
+                    "text": "A'(-1,1)",
+                    "size": 18,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Label A prime at minus one one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lBr2",
+                    "type": "text",
+                    "x": 100,
+                    "y": 286,
+                    "text": "B'(-4,1)",
+                    "size": 18,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Label B prime at minus four one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lCr2",
+                    "type": "text",
+                    "x": 254,
+                    "y": 168,
+                    "text": "C'(-1,3)",
+                    "size": 18,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "Label C prime at minus one three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "refl",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is triangle P(2,1), Q(5,1), R(2,4) with the right angle at P. Three dashed candidates are numbered 1 to 3. Exactly one is the image of PQR under a 90 degree counter-clockwise rotation about the origin. Tap that one, then enter the area of PQR.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 320,
+                    "xMin": -6,
+                    "xMax": 6,
+                    "yMin": -4,
+                    "yMax": 6,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from x equals minus six to six and y equals minus four to six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "orig",
+                    "type": "polygon",
+                    "x": 386.67,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        0,
+                        -96
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "Original triangle P Q R with P at two one, Q at five one, R at two four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tP",
+                    "type": "text",
+                    "x": 372,
+                    "y": 246,
+                    "text": "P(2,1)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label P at two one, the right angle vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tQ",
+                    "type": "text",
+                    "x": 500,
+                    "y": 246,
+                    "text": "Q(5,1)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label Q at five one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tR",
+                    "type": "text",
+                    "x": 372,
+                    "y": 108,
+                    "text": "R(2,4)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label R at two four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "polygon",
+                    "x": 253.33,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -100,
+                        0
+                      ],
+                      [
+                        0,
+                        -96
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Candidate one, triangle with vertices minus two one, minus five one, minus two four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "polygon",
+                    "x": 386.67,
+                    "y": 284,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        0,
+                        -96
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Candidate two, triangle with vertices two minus one, five minus one, two two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "polygon",
+                    "x": 286.67,
+                    "y": 188,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -96
+                      ],
+                      [
+                        -100,
+                        0
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Candidate three, triangle with vertices minus one two, minus one five, minus four two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "text",
+                    "x": 240,
+                    "y": 244,
+                    "text": "1",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "a11y": "Candidate one label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "text",
+                    "x": 500,
+                    "y": 308,
+                    "text": "2",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "a11y": "Candidate two label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "text",
+                    "x": 274,
+                    "y": 212,
+                    "text": "3",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "a11y": "Candidate three label"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the one candidate that is the image of PQR under a 90 degree counter-clockwise rotation about the origin, then enter the area of PQR.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "c1",
+                "c2",
+                "c3"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Area of triangle PQR (square units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  4.5,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The rule (x,y) to (-y,x) sends P(2,1) to (-1,2), Q(5,1) to (-1,5) and R(2,4) to (-4,2), which is candidate 3. Candidate 1 is the reflection across the y-axis and candidate 2 is the translation down two. Both are single transformations, but neither is the quarter turn asked for. The legs PQ and PR are each 3, so the area is 9/2 = 4.5 square units."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Apply the rule (x,y) to (-y,x) to each of P, Q and R yourself. Then look for the candidate whose three vertices match your list in the same order.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case. The triangle with vertices (1,0), (2,0), (1,1), rotated 90 degrees counter-clockwise about the origin, gives (0,1), (0,2), (-1,1). Compare that pattern with each candidate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hax",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 80,
+                    "width": 360,
+                    "height": 280,
+                    "xMin": -2,
+                    "xMax": 3,
+                    "yMin": -1,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Small grid for the hint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htri",
+                    "type": "polygon",
+                    "x": 416,
+                    "y": 290,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        72,
+                        0
+                      ],
+                      [
+                        0,
+                        -70
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "Small triangle with vertices one zero, two zero, one one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hrot",
+                    "type": "polygon",
+                    "x": 344,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        -70
+                      ],
+                      [
+                        -72,
+                        0
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Image of the small triangle after a quarter turn counter-clockwise"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "90 CCW: (x,y) -> (-y,x)",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Rotation rule for ninety degrees counter-clockwise"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Triangle D(0,0), E(4,0), F(0,3) is rotated 180 degrees about the origin. Work out the image vertices, then give the perimeter of the image triangle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 60,
+                    "width": 360,
+                    "height": 320,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -4,
+                    "yMax": 4,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from x equals minus five to five and y equals minus four to four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dtri",
+                    "type": "polygon",
+                    "x": 320,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        144,
+                        0
+                      ],
+                      [
+                        0,
+                        -120
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "Triangle D E F with D at the origin, E at four zero, F at zero three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dD",
+                    "type": "text",
+                    "x": 306,
+                    "y": 246,
+                    "text": "D(0,0)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label D at the origin, the right angle vertex"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dE",
+                    "type": "text",
+                    "x": 464,
+                    "y": 246,
+                    "text": "E(4,0)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label E at four zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dF",
+                    "type": "text",
+                    "x": 306,
+                    "y": 84,
+                    "text": "F(0,3)",
+                    "size": 16,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Label F at zero three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 620,
+                    "y": 120,
+                    "text": "180 deg about O",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "a11y": "Rotation of one hundred eighty degrees about the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the image vertices of DEF under a 180 degree rotation about the origin, then enter the perimeter of the image triangle.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Perimeter of the image triangle (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              12,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "A 180 degree rotation sends (x,y) to (-x,-y), so D' is (0,0), E' is (-4,0) and F' is (0,-3). The sides are 4, 3 and 5, so the perimeter is 12 units. That matches the original, because a rotation is an isometry."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  7,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the sum of the two legs only. The hypotenuse joining the two image vertices is also a side of the triangle.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "That doubles the perimeter. A rotation moves the triangle but changes no side length, so the perimeter equals the original.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the area, one half times base times height. The question asks for a perimeter, so add all three side lengths.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Apply the rule (x,y) to (-x,-y) to each vertex first. Then measure each side of the image with the grid.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case. Rotate the triangle with vertices (0,0), (2,0), (0,1) by 180 degrees about the origin. Its image vertices are (0,0), (-2,0), (0,-1). The side lengths did not change at all.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2ax",
+                    "type": "axes",
+                    "x": 220,
+                    "y": 90,
+                    "width": 320,
+                    "height": 260,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -2,
+                    "yMax": 2,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Small grid for the hint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2tri",
+                    "type": "polygon",
+                    "x": 380,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        106.67,
+                        0
+                      ],
+                      [
+                        0,
+                        -65
+                      ]
+                    ],
+                    "color": "ink",
+                    "fill": "teal",
+                    "fillOpacity": 0.3,
+                    "strokeWidth": 2,
+                    "a11y": "Small triangle with vertices zero zero, two zero, zero one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2img",
+                    "type": "polygon",
+                    "x": 380,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        -106.67,
+                        0
+                      ],
+                      [
+                        0,
+                        65
+                      ]
+                    ],
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Image of the small triangle after a half turn about the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2note",
+                    "type": "text",
+                    "x": 380,
+                    "y": 400,
+                    "text": "180 deg: (x,y) -> (-x,-y)",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Rule for a half turn about the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A single transformation maps x comma y to y comma minus x. Use the slider to move point T along the x-axis, then enter the y-coordinate of its image T prime.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 60,
+                    "width": 360,
+                    "height": 320,
+                    "xMin": -5,
+                    "xMax": 5,
+                    "yMin": -5,
+                    "yMax": 5,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from x equals minus five to five and y equals minus five to five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tpt",
+                    "type": "circle",
+                    "x": 392,
+                    "y": 220,
+                    "r": 7,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          320,
+                          {
+                            "op": "mul",
+                            "args": [
+                              36,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Point T on the x axis, moved by the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tlab",
+                    "type": "text",
+                    "x": 392,
+                    "y": 246,
+                    "text": "T",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          320,
+                          {
+                            "op": "mul",
+                            "args": [
+                              36,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "Label T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule2",
+                    "type": "text",
+                    "x": 620,
+                    "y": 120,
+                    "text": "(x,y) -> (y,-x)",
+                    "size": 22,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "a11y": "Coordinate rule x y maps to y minus x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "text",
+                    "x": 620,
+                    "y": 180,
+                    "text": "Quarter turn clockwise",
+                    "size": 20,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "Note that the rule is a quarter turn clockwise about the origin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider so T sits at x-coordinate 3, then enter the y-coordinate of T' under the rule (x,y) to (y,-x).",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 4,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "x-coordinate of T"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "y-coordinate of T'",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "With T at (3,0), the rule gives T' at (0,-3), so the y-coordinate is -3. The rule (x,y) to (y,-x) is a 90 degree clockwise rotation about the origin, which carries the positive x-axis onto the negative y-axis."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "That keeps the x-coordinate. The rule swaps the coordinates, so the new y-coordinate comes from the old x-coordinate with a sign change.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the x-coordinate of T'. The rule puts the old x-coordinate, negated, into the y slot.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -1,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the order of the swap. The new y-coordinate is the negative of the old x-coordinate, not the negative of the old y-coordinate.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the rule as two separate outputs: new x equals old y, and new y equals negative old x. Substitute the coordinates of T one at a time.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a smaller case. Apply the same rule to the point (2,0). The new x-coordinate is the old y, and the new y-coordinate is the negative of the old x. Compare that with a quarter turn clockwise.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3ax",
+                    "type": "axes",
+                    "x": 220,
+                    "y": 90,
+                    "width": 320,
+                    "height": 260,
+                    "xMin": -3,
+                    "xMax": 3,
+                    "yMin": -3,
+                    "yMax": 3,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Small grid for the hint"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3pt",
+                    "type": "circle",
+                    "x": 486.67,
+                    "y": 220,
+                    "r": 7,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Point at two zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3lab",
+                    "type": "text",
+                    "x": 486.67,
+                    "y": 246,
+                    "text": "(2,0)",
+                    "size": 20,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "Label two zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3img",
+                    "type": "circle",
+                    "x": 380,
+                    "y": 306.67,
+                    "r": 7,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 1,
+                    "strokeWidth": 2,
+                    "a11y": "Image point on the negative y axis"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3note",
+                    "type": "text",
+                    "x": 380,
+                    "y": 400,
+                    "text": "new x = old y, new y = -old x",
+                    "size": 20,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "Rule written as two outputs"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

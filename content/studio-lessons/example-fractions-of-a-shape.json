@@ -1,0 +1,1907 @@
+{
+  "schemaVersion": 1,
+  "id": "fractions-of-a-shape",
+  "title": "Fractions of a shape",
+  "meta": {
+    "skillId": "fractions.part-of-whole.equal-parts",
+    "gradeBand": "Grades 2–3",
+    "prerequisites": [
+      "counting.to-20",
+      "shapes.partition-equal-shares"
+    ],
+    "objectives": [
+      "Explain that halves and fourths are equal parts of one whole.",
+      "Shade a given fraction of a shape.",
+      "Name the fraction of a shape that is shaded by counting the shaded parts and all the equal parts."
+    ],
+    "summary": "Cut a strip into equal halves, shade three fourths, count the slices of a circle, then on your own shade five eighths and name seven tenths.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "cut": 3
+  },
+  "startingScene": "halves",
+  "scenes": [
+    {
+      "id": "halves",
+      "title": "Halves are equal parts",
+      "kind": "main",
+      "next": "fourths",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "strip",
+          "narration": "Here is a strip of paper. It is 8 squares long.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bar",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 230,
+                    "width": 480,
+                    "height": 60,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 1.4
+                }
+              ]
+            },
+            {
+              "atText": "8 squares",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "squares",
+                    "type": "grid",
+                    "x": 160,
+                    "y": 230,
+                    "cols": 8,
+                    "rows": 1,
+                    "cell": 60,
+                    "color": "muted"
+                  },
+                  "animate": "fade",
+                  "duration": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "cut",
+          "narration": "To make halves, we cut the strip into two parts that are exactly the same size.",
+          "cues": [
+            {
+              "atText": "we cut",
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cut",
+                    "type": "line",
+                    "x": 340,
+                    "y": 202,
+                    "x2": 340,
+                    "y2": 318,
+                    "color": "orange",
+                    "strokeWidth": 5,
+                    "a11y": "Cut line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-halves",
+          "prompt": "Drag the orange cut until the two parts are equal halves.",
+          "enter": [
+            {
+              "cmd": "add",
+              "object": {
+                "id": "lblL",
+                "type": "text",
+                "x": 0,
+                "y": 180,
+                "text": "",
+                "size": 26,
+                "color": "teal",
+                "bind": {
+                  "x": {
+                    "op": "add",
+                    "args": [
+                      160,
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "cut"
+                          },
+                          30.0
+                        ]
+                      }
+                    ]
+                  },
+                  "text": {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "op": "format",
+                        "args": [
+                          {
+                            "var": "cut"
+                          }
+                        ]
+                      },
+                      " squares"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "cmd": "add",
+              "object": {
+                "id": "lblR",
+                "type": "text",
+                "x": 0,
+                "y": 180,
+                "text": "",
+                "size": 26,
+                "color": "ink",
+                "bind": {
+                  "x": {
+                    "op": "add",
+                    "args": [
+                      160,
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "cut"
+                          },
+                          60
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              8,
+                              {
+                                "var": "cut"
+                              }
+                            ]
+                          },
+                          30.0
+                        ]
+                      }
+                    ]
+                  },
+                  "text": {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "op": "format",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              8,
+                              {
+                                "var": "cut"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      " squares"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "interactions": [
+            {
+              "type": "drag",
+              "id": "drag-cut",
+              "targets": [
+                "cut"
+              ],
+              "axis": "x",
+              "snap": 60,
+              "bounds": {
+                "minX": 220,
+                "maxX": 580
+              },
+              "sets": {
+                "variable": "cut",
+                "axis": "x",
+                "origin": 160,
+                "unit": 60
+              }
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 440
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "var": "cut"
+              },
+              4
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. 4 squares and 4 squares. Two equal parts, so each part is one half.",
+            "do": [
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "half1",
+                  "type": "fraction",
+                  "x": 280,
+                  "y": 360,
+                  "num": "1",
+                  "den": "2",
+                  "size": 30,
+                  "color": "teal"
+                }
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "half2",
+                  "type": "fraction",
+                  "x": 520,
+                  "y": 360,
+                  "num": "1",
+                  "den": "2",
+                  "size": 30,
+                  "color": "teal"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "unequal",
+              "when": {
+                "op": "neq",
+                "args": [
+                  {
+                    "var": "cut"
+                  },
+                  4
+                ]
+              },
+              "misconception": "Any two parts are halves, even when they are unequal",
+              "feedback": "Those two parts are not the same size yet.",
+              "goto": "hint-equal"
+            }
+          ],
+          "fallback": {
+            "feedback": "Halves must match exactly. Compare the two labels above the strip."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint-equal",
+      "title": "Hint: compare the two parts",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "compare",
+          "narration": "Look at the two parts. One is longer than the other, so they are not halves.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlL",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 230,
+                    "width": 0,
+                    "height": 60,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.35,
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "cut"
+                          },
+                          60
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlR",
+                    "type": "rect",
+                    "x": 0,
+                    "y": 230,
+                    "width": 0,
+                    "height": 60,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.35,
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          160,
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "var": "cut"
+                              },
+                              60
+                            ]
+                          }
+                        ]
+                      },
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "op": "sub",
+                            "args": [
+                              8,
+                              {
+                                "var": "cut"
+                              }
+                            ]
+                          },
+                          60
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "atText": "One is longer",
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "lblL",
+                    "lblR"
+                  ],
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "match",
+          "narration": "Halves match exactly. Slide the cut until both labels show the same number."
+        }
+      ]
+    },
+    {
+      "id": "fourths",
+      "title": "Three fourths",
+      "kind": "main",
+      "next": "circle",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "four-parts",
+          "narration": "Now cut each half in half again. The strip has four equal parts. Each part is one fourth.",
+          "cues": [
+            {
+              "at": 0.1,
+              "do": [
+                {
+                  "cmd": "remove",
+                  "target": [
+                    "lblL",
+                    "lblR",
+                    "half1",
+                    "half2",
+                    "squares",
+                    "cut"
+                  ]
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 230,
+                    "width": 120,
+                    "height": 60,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Part 1 of 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 230,
+                    "width": 120,
+                    "height": 60,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Part 2 of 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 230,
+                    "width": 120,
+                    "height": 60,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Part 3 of 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 230,
+                    "width": 120,
+                    "height": 60,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Part 4 of 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                }
+              ]
+            },
+            {
+              "atText": "one fourth",
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "q1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "oneFourth",
+                    "type": "fraction",
+                    "x": 220,
+                    "y": 360,
+                    "num": "1",
+                    "den": "4",
+                    "size": 30,
+                    "color": "teal"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "meaning",
+          "narration": "Three fourths means three of those four equal parts.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "q1",
+                  "off": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-three-fourths",
+          "prompt": "Tap parts of the strip to shade three fourths of it.",
+          "enter": [
+            {
+              "cmd": "remove",
+              "target": "oneFourth"
+            },
+            {
+              "cmd": "add",
+              "object": {
+                "id": "goal",
+                "type": "fraction",
+                "x": 400,
+                "y": 130,
+                "num": "3",
+                "den": "4",
+                "size": 40,
+                "color": "ink"
+              }
+            }
+          ],
+          "interactions": [
+            {
+              "type": "select",
+              "id": "shade",
+              "variable": "shaded",
+              "targets": [
+                "q1",
+                "q2",
+                "q3",
+                "q4"
+              ]
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 440
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "count",
+                "args": [
+                  {
+                    "var": "shaded"
+                  }
+                ]
+              },
+              3
+            ]
+          },
+          "onPass": {
+            "feedback": "Three of the four equal parts are shaded. That is three fourths."
+          },
+          "wrong": [
+            {
+              "id": "none",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "shaded"
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              "feedback": "Nothing is shaded yet. Tap a part of the strip to shade it."
+            },
+            {
+              "id": "one-part",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "shaded"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              "misconception": "Shades one part whatever the top number says",
+              "feedback": "That is one fourth. Three fourths needs more parts.",
+              "goto": "hint-count"
+            },
+            {
+              "id": "whole",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "shaded"
+                      }
+                    ]
+                  },
+                  4
+                ]
+              },
+              "misconception": "Shades the whole shape",
+              "feedback": "That is four fourths, the whole strip. Tap a part again to clear it."
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the parts you shaded, then look at the top number of the fraction.",
+            "goto": "hint-count"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint-count",
+      "title": "Hint: what the two numbers count",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "bottom",
+          "narration": "The bottom number, 4, counts the equal parts in the whole strip.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4"
+                  ],
+                  "color": "orange"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "noteBottom",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "4 equal parts in the whole",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "start"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "top",
+          "narration": "The top number, 3, counts how many of those parts we shade.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "q1",
+                    "q2",
+                    "q3",
+                    "q4"
+                  ],
+                  "off": true
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "noteTop",
+                    "type": "text",
+                    "x": 470,
+                    "y": 112,
+                    "text": "3 parts shaded",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "start"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "title": "Name the fraction",
+      "kind": "main",
+      "next": "transfer",
+      "enter": {
+        "board": "clear",
+        "transition": "fade"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "slices",
+          "narration": "Here is a circle cut into 6 equal slices.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "sector",
+                    "x": 290,
+                    "y": 290,
+                    "r": 160,
+                    "start": -90,
+                    "end": -30,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "sector",
+                    "x": 290,
+                    "y": 290,
+                    "r": 160,
+                    "start": -30,
+                    "end": 30,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "sector",
+                    "x": 290,
+                    "y": 290,
+                    "r": 160,
+                    "start": 30,
+                    "end": 90,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "sector",
+                    "x": 290,
+                    "y": 290,
+                    "r": 160,
+                    "start": 90,
+                    "end": 150,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s5",
+                    "type": "sector",
+                    "x": 290,
+                    "y": 290,
+                    "r": 160,
+                    "start": 150,
+                    "end": 210,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s6",
+                    "type": "sector",
+                    "x": 290,
+                    "y": 290,
+                    "r": 160,
+                    "start": 210,
+                    "end": 270,
+                    "color": "ink",
+                    "strokeWidth": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.9
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "shade",
+          "narration": "Two of the slices are shaded.",
+          "cues": [
+            {
+              "at": 0.3,
+              "do": [
+                {
+                  "cmd": "style",
+                  "target": [
+                    "s1",
+                    "s2"
+                  ],
+                  "fill": "teal",
+                  "fillOpacity": 0.45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-name",
+          "prompt": "How many slices are shaded? How many slices are there in all? Type the two numbers.",
+          "enter": [
+            {
+              "cmd": "add",
+              "object": {
+                "id": "fracBar",
+                "type": "line",
+                "x": 575,
+                "y": 290,
+                "x2": 685,
+                "y2": 290,
+                "color": "ink",
+                "strokeWidth": 4
+              },
+              "animate": "draw",
+              "duration": 0.4
+            }
+          ],
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "top",
+              "variable": "num",
+              "kind": "number",
+              "x": 630,
+              "y": 200,
+              "label": "Top number: shaded slices"
+            },
+            {
+              "type": "entry",
+              "id": "bottom",
+              "variable": "den",
+              "kind": "number",
+              "x": 630,
+              "y": 372,
+              "label": "Bottom number: slices in the whole"
+            }
+          ],
+          "submit": {
+            "x": 630,
+            "y": 475
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "num"
+                  },
+                  2
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "den"
+                  },
+                  6
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. 2 of the 6 equal slices are shaded: two sixths of the circle.",
+            "do": [
+              {
+                "cmd": "remove",
+                "target": "fracBar"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "named",
+                  "type": "fraction",
+                  "x": 630,
+                  "y": 290,
+                  "num": "2",
+                  "den": "6",
+                  "size": 44,
+                  "color": "teal"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "not-whole",
+              "when": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "neq",
+                    "args": [
+                      {
+                        "var": "num"
+                      },
+                      {
+                        "op": "round",
+                        "args": [
+                          {
+                            "var": "num"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "neq",
+                    "args": [
+                      {
+                        "var": "den"
+                      },
+                      {
+                        "op": "round",
+                        "args": [
+                          {
+                            "var": "den"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Types a part of a number instead of a count",
+              "feedback": "We count slices with whole numbers, like 1, 2, 3. Count again."
+            },
+            {
+              "id": "equivalent",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "var": "num"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "num"
+                          },
+                          6
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "var": "den"
+                          },
+                          2
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Gives an equal fraction instead of the counted slices (not an error of size)",
+              "feedback": "That fraction is the same amount of the circle. Good thinking! But this time we are counting the slices you can see. How many are shaded? How many in all?"
+            },
+            {
+              "id": "part-to-part",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "num"
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "den"
+                      },
+                      4
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Compares shaded parts with unshaded parts",
+              "feedback": "4 is how many slices are not shaded. The bottom number counts every slice in the whole circle.",
+              "goto": "hint-whole"
+            },
+            {
+              "id": "inverted",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "num"
+                      },
+                      6
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "den"
+                      },
+                      2
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Swaps the top and bottom numbers",
+              "feedback": "Those are the right numbers, but they have swapped places.",
+              "goto": "hint-whole"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count the shaded slices for the top number, and every slice for the bottom number.",
+            "goto": "hint-whole"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint-whole",
+      "title": "Hint: count the whole",
+      "kind": "hint",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "count-all",
+          "narration": "For the bottom number, count every slice in the whole circle, shaded or not.",
+          "cues": [
+            {
+              "at": 0.6,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "text",
+                    "x": 340,
+                    "y": 203,
+                    "text": "1",
+                    "size": 30,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "at": 1.05,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "text",
+                    "x": 390,
+                    "y": 290,
+                    "text": "2",
+                    "size": 30,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "at": 1.5,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "text",
+                    "x": 340,
+                    "y": 377,
+                    "text": "3",
+                    "size": 30,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "at": 1.9500000000000002,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n4",
+                    "type": "text",
+                    "x": 240,
+                    "y": 377,
+                    "text": "4",
+                    "size": 30,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "at": 2.4,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n5",
+                    "type": "text",
+                    "x": 190,
+                    "y": 290,
+                    "text": "5",
+                    "size": 30,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            },
+            {
+              "at": 2.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n6",
+                    "type": "text",
+                    "x": 240,
+                    "y": 203,
+                    "text": "6",
+                    "size": 30,
+                    "color": "orange",
+                    "weight": "bold"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "count-shaded",
+          "narration": "For the top number, count only the shaded slices.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": [
+                    "s1",
+                    "s2"
+                  ],
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "On your own: shade it, then name it",
+      "kind": "main",
+      "enter": {
+        "board": "clear",
+        "transition": "fade"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "floor",
+          "narration": "Now two on your own. This floor has 8 equal tiles.",
+          "cues": [
+            {
+              "at": 0.2,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 200,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 1 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 200,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 2 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 200,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 3 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 200,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 4 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 300,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 5 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 300,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 6 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 300,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 7 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 300,
+                    "width": 100,
+                    "height": 100,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 8 of 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-five-eighths",
+          "transfer": true,
+          "prompt": "Shade five eighths of the floor.",
+          "enter": [
+            {
+              "cmd": "add",
+              "object": {
+                "id": "goal8",
+                "type": "fraction",
+                "x": 400,
+                "y": 120,
+                "num": "5",
+                "den": "8",
+                "size": 40,
+                "color": "ink"
+              }
+            }
+          ],
+          "interactions": [
+            {
+              "type": "select",
+              "id": "shade8",
+              "variable": "tilesShaded",
+              "targets": [
+                "t1",
+                "t2",
+                "t3",
+                "t4",
+                "t5",
+                "t6",
+                "t7",
+                "t8"
+              ]
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 470
+          },
+          "pass": {
+            "op": "eq",
+            "args": [
+              {
+                "op": "count",
+                "args": [
+                  {
+                    "var": "tilesShaded"
+                  }
+                ]
+              },
+              5
+            ]
+          },
+          "onPass": {
+            "feedback": "Five of the eight equal tiles are shaded. That is five eighths."
+          },
+          "wrong": [
+            {
+              "id": "none",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "tilesShaded"
+                      }
+                    ]
+                  },
+                  0
+                ]
+              },
+              "feedback": "Nothing is shaded yet. Tap a tile to shade it."
+            },
+            {
+              "id": "complement",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "tilesShaded"
+                      }
+                    ]
+                  },
+                  3
+                ]
+              },
+              "misconception": "Shades the parts left over",
+              "feedback": "You shaded three eighths. Look at the top number of the fraction again."
+            },
+            {
+              "id": "whole",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "tilesShaded"
+                      }
+                    ]
+                  },
+                  8
+                ]
+              },
+              "misconception": "Shades the whole shape",
+              "feedback": "That is the whole floor, eight eighths."
+            }
+          ],
+          "fallback": {
+            "feedback": "Count your shaded tiles and compare with the top number of the fraction."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "mixed",
+          "narration": "Now the other way round. Here is a new floor. Some of its tiles are shaded.",
+          "cues": [
+            {
+              "at": 0.1,
+              "do": [
+                {
+                  "cmd": "clear"
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m1",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 210,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 1 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m2",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 210,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 2 of the new floor, not shaded"
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m3",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 210,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 3 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m4",
+                    "type": "rect",
+                    "x": 350,
+                    "y": 210,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 4 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m5",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 210,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 5 of the new floor, not shaded"
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m6",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 290,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 6 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m7",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 290,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 7 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m8",
+                    "type": "rect",
+                    "x": 270,
+                    "y": 290,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 8 of the new floor, not shaded"
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m9",
+                    "type": "rect",
+                    "x": 350,
+                    "y": 290,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 9 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                },
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m10",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 290,
+                    "width": 80,
+                    "height": 80,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Tile 10 of the new floor, shaded",
+                    "fill": "teal",
+                    "fillOpacity": 0.45
+                  },
+                  "animate": "fade",
+                  "duration": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "cp-name-tiles",
+          "transfer": true,
+          "prompt": "What fraction of this floor is shaded? Type the top number and the bottom number.",
+          "enter": [
+            {
+              "cmd": "add",
+              "object": {
+                "id": "fracBar2",
+                "type": "line",
+                "x": 595,
+                "y": 290,
+                "x2": 705,
+                "y2": 290,
+                "color": "ink",
+                "strokeWidth": 4
+              },
+              "animate": "draw",
+              "duration": 0.4
+            }
+          ],
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "top2",
+              "variable": "num2",
+              "kind": "number",
+              "x": 650,
+              "y": 200,
+              "label": "Top number"
+            },
+            {
+              "type": "entry",
+              "id": "bottom2",
+              "variable": "den2",
+              "kind": "number",
+              "x": 650,
+              "y": 372,
+              "label": "Bottom number"
+            }
+          ],
+          "submit": {
+            "x": 650,
+            "y": 475
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "num2"
+                  },
+                  7
+                ]
+              },
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "den2"
+                  },
+                  10
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Yes. 7 of the 10 equal tiles are shaded. That is seven tenths.",
+            "do": [
+              {
+                "cmd": "remove",
+                "target": "fracBar2"
+              },
+              {
+                "cmd": "add",
+                "object": {
+                  "id": "named2",
+                  "type": "fraction",
+                  "x": 650,
+                  "y": 290,
+                  "num": "7",
+                  "den": "10",
+                  "size": 44,
+                  "color": "teal"
+                }
+              }
+            ]
+          },
+          "wrong": [
+            {
+              "id": "inverted",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "num2"
+                      },
+                      10
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "den2"
+                      },
+                      7
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Swaps the top and bottom numbers",
+              "feedback": "Those are the right numbers, but they have swapped places."
+            },
+            {
+              "id": "complement",
+              "when": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "num2"
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "var": "den2"
+                      },
+                      10
+                    ]
+                  }
+                ]
+              },
+              "misconception": "Counts the unshaded parts for the top number",
+              "feedback": "The bottom number is right. Look again at which tiles the top number counts."
+            },
+            {
+              "id": "part-to-part",
+              "when": {
+                "op": "eq",
+                "args": [
+                  {
+                    "var": "den2"
+                  },
+                  3
+                ]
+              },
+              "misconception": "Compares shaded parts with unshaded parts",
+              "feedback": "The bottom number is not the tiles left over. It counts every tile in the whole floor."
+            }
+          ],
+          "fallback": {
+            "feedback": "Count slowly. Point at each tile once as you count."
+          }
+        },
+        {
+          "type": "beat",
+          "id": "wrap",
+          "narration": "A fraction names equal parts of one whole. The bottom number counts all the parts. The top number counts the parts we choose."
+        }
+      ]
+    }
+  ]
+}

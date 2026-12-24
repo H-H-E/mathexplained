@@ -1,0 +1,1777 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-primes",
+  "title": "Prime numbers: sieving and Euclid's argument",
+  "meta": {
+    "skillId": "h11-primes",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Identify all primes below 20 by sieving, and explain why Euclid's N = p1p2...pn + 1 forces a prime outside any proposed complete list."
+    ],
+    "summary": "Students sieve the numbers 2 to 19 to find the eight primes, then use Euclid's construction to see that no finite list of primes can be complete.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Prime numbers: sieving and Euclid's argument",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A prime has exactly two divisors: 1 and itself. Here are the numbers 2 through 19 in a row.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "counter",
+                    "x": 100,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t6",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t7",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t8",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t9",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t10",
+                    "type": "counter",
+                    "x": 580,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t11",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "11",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t12",
+                    "type": "counter",
+                    "x": 700,
+                    "y": 200,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t13",
+                    "type": "counter",
+                    "x": 100,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "13",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t14",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "14",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t15",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "15",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t16",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "16",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t17",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "17",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t18",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "18",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.53,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t19",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 280,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "19",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.67,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "2 is prime: divisors 1 and 2",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.81,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Cross out every multiple of 2 after 2 itself. Each of those has 2 as a divisor, so each one is composite.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t4",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t6",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t8",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t10",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t12",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t14",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t16",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t18",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Next, cross out multiples of 3 after 3, then multiples of 5 after 5. For 7, nothing new is left to cross out.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t9",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t15",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t5",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "What survives is 2, 3, 5, 7, 11, 13, 17 and 19. That is eight primes below 20.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "surv",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "2, 3, 5, 7, 11, 13, 17, 19",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t3",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t7",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t11",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t13",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t17",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t19",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Euclid asked whether any list of primes can be complete. Multiply a list and add 1. Every prime on the list leaves remainder 1, so N must have a prime factor that is not on the list.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "euclid",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "N = 2·3·5·7 + 1 = 211",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rem",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "211 ÷ 2, 3, 5, 7 all leave remainder 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "concl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "211 is prime, and it is not on the list",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "euclid",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This row shows 2 through 19. Tap every number that survives the sieve, then count your taps.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "counter",
+                    "x": 100,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "4",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g7",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g8",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g9",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g10",
+                    "type": "counter",
+                    "x": 580,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g11",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "11",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g12",
+                    "type": "counter",
+                    "x": 700,
+                    "y": 180,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g13",
+                    "type": "counter",
+                    "x": 100,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "13",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g14",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "14",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g15",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "15",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g16",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "16",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g17",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "17",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g18",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "18",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.53,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g19",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 260,
+                    "size": 34,
+                    "shape": "disc",
+                    "label": "19",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.67,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gprompt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "Tap the primes, then type how many there are",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap every prime number shown, then enter how many primes there are below 20.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "g6",
+                "g7",
+                "g8",
+                "g9",
+                "g10",
+                "g11",
+                "g12",
+                "g13",
+                "g14",
+                "g15",
+                "g16",
+                "g17",
+                "g18",
+                "g19"
+              ],
+              "max": 18
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Primes below 20",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      8
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g5"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g7"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g11"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g13"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g17"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g19"
+                    ]
+                  },
+                  {
+                    "op": "approx",
+                    "args": [
+                      {
+                        "var": "answer0"
+                      },
+                      8,
+                      1e-05
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. 2, 3, 5, 7, 11, 13, 17 and 19 are prime, so there are 8 below 20. None of them has a divisor other than 1 and itself."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Test divisors up to the square root of the number. If you find any divisor other than 1 and the number itself, it is composite.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Run the same test on 8, 9 and 10. 8 = 2·4, 9 = 3·3, 10 = 2·5, so none of them is prime.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h8",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 180,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h9",
+                    "type": "counter",
+                    "x": 320,
+                    "y": 180,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h10",
+                    "type": "counter",
+                    "x": 440,
+                    "y": 180,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "8 = 2·4   9 = 3·3   10 = 2·5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: Euclid's N",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Suppose someone claims 2, 3, 5, 7 is the complete list of primes. Multiply them and add 1 to get N.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2list",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "Proposed list: 2, 3, 5, 7",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2prod",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "N = 2·3·5·7 + 1",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2ask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "What is N?",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Compute N = 2·3·5·7 + 1.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "N",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              211,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "N = 211. Dividing 211 by 2, 3, 5 or 7 always leaves remainder 1, so none of the listed primes divides it. Yet 211 has a prime divisor, and that divisor is not on the list."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  210,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied correctly but stopped before adding 1. N is the product plus one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  31,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 2·3·5 + 1. This list has four primes, so include the factor 7.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply the four primes first. Then add 1 to the product.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With the shorter list 2, 3, 5 the same recipe gives 2·3·5 + 1 = 31, which is not divisible by 2, 3 or 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "2·3·5 = 30",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "30 + 1 = 31",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "31 ÷ 2, 3, 5 all leave remainder 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: remainder check",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Take the list 3, 5, 7 and build N = 3·5·7 + 1. Then divide N by 3 and look at the remainder.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3list",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "Proposed list: 3, 5, 7",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3prod",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "N = 3·5·7 + 1",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3ask",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "N ÷ 3 leaves remainder ?",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Compute N = 3·5·7 + 1, then give the remainder when N is divided by 3.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Remainder",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "N = 106, and 106 = 3·35 + 1, so the remainder is 1. Since 3 divides the product 3·5·7, adding 1 always leaves remainder 1. The same holds for 5 and 7."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "A remainder of 0 would mean 3 divides N. But 3 divides 3·5·7 exactly, so N is one more than a multiple of 3.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  106,
+                  1e-05
+                ]
+              },
+              "feedback": "That is N itself. The question asks for the remainder after dividing N by 3.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find N first. Then subtract the largest multiple of 3 below it.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With the list 5, 7 the recipe gives 5·7 + 1 = 36, and 36 ÷ 5 leaves remainder 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq3a",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "5·7 = 35",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq3b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "35 + 1 = 36",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq3c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "36 = 5·7 + 1, remainder 1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

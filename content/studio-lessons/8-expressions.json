@@ -1,0 +1,1317 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-expressions",
+  "title": "Write and evaluate expressions using substitution",
+  "meta": {
+    "skillId": "8-expressions",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "5-patterns",
+      "7-integers"
+    ],
+    "objectives": [
+      "Write a one-variable expression from a real situation and evaluate it by substituting a given value, including negative integers."
+    ],
+    "summary": "Build an expression from a joining fee plus a per-visit rate, then substitute values (including negatives) to evaluate it. Learners select the parts of an expression that change, then evaluate two new expressions by substitution.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Write and evaluate expressions using substitution",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A club charges a 12 dollar joining fee, then 4 dollars for every visit. The joining fee stays the same, so it is a constant.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "feeBox",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "feeLabel",
+                    "type": "text",
+                    "x": 190,
+                    "y": 120,
+                    "text": "Joining fee",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "feeValue",
+                    "type": "text",
+                    "x": 190,
+                    "y": 152,
+                    "text": "12 dollars",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "visitBox",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 90,
+                    "width": 220,
+                    "height": 90,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "visitLabel",
+                    "type": "text",
+                    "x": 450,
+                    "y": 120,
+                    "text": "Each visit",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "visitValue",
+                    "type": "text",
+                    "x": 450,
+                    "y": 152,
+                    "text": "4 dollars",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "feeBox",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The number of visits can change, so we call it v. Four dollars per visit becomes 4v.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vLabel",
+                    "type": "text",
+                    "x": 450,
+                    "y": 210,
+                    "text": "v = number of visits",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "termText",
+                    "type": "text",
+                    "x": 450,
+                    "y": 250,
+                    "text": "4v",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "visitBox",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Add the two parts. The total cost is 12 plus 4v. That is our expression.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "exprBox",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 290,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 12,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "exprText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 322,
+                    "text": "12 + 4v",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "exprBox",
+                  "color": "ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "To evaluate it, substitute v equals 7. Replace v with 7 in brackets. 4 times 7 is 28.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "subText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "12 + 4(7)",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "exprText",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Then add: 12 plus 28 is 40 dollars for seven visits. Substitution means you replace the variable, then follow the order of operations.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "resultText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 450,
+                    "text": "12 + 28 = 40 dollars",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "subText",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is the expression 3a minus 2b. Only the parts with letters change when we substitute, so tap the two variable terms.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1Box",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 100,
+                    "width": 400,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 250,
+                    "y": 145,
+                    "text": "3a",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 340,
+                    "y": 145,
+                    "text": "-",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 430,
+                    "y": 145,
+                    "text": "2b",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 540,
+                    "y": 145,
+                    "text": "= ?",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "givenText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "a = -4 and b = 5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "noteText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Tap the terms that contain a letter.",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two variable terms, then enter the value of 3a - 2b when a = -4 and b = 5.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "t1",
+                "t2",
+                "t3",
+                "t4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Value of 3a - 2b",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "t3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  -22,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 3a and 2b are the variable terms. Substituting gives 3(-4) - 2(5) = -12 - 10 = -22."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A variable term has a letter multiplied by a number. Look for the letters a and b.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a simpler one: evaluate 2x + 1 when x = 3. Replace x with 3 first, then multiply before you add.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1Box",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 120,
+                    "width": 360,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1Text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 165,
+                    "text": "2x + 1, x = 3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1Step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "Replace x with 3 in brackets",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1Step2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Multiply first, then add",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a new expression: 5n minus 3. Substitute n equals 6 and work out the value.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Box",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 110,
+                    "width": 360,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Expr",
+                    "type": "text",
+                    "x": 400,
+                    "y": 158,
+                    "text": "5n - 3",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Given",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "n = 6",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "Multiply 5 by n first.",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Evaluate 5n - 3 when n = 6.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Value of 5n - 3",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              27,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 5(6) - 3 = 30 - 3 = 27. Multiply before you subtract."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like 5 plus 6 minus 3. The 5 is multiplied by n, not added.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  33,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted in the wrong order. 5(6) is 30, and you take 3 away from 30.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  15,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 5 times 3. Substitute n = 6 into 5n first.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write 6 in brackets in place of n, then multiply before subtracting.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 4m + 2 when m = 5. Put 5 in brackets after the 4, multiply, then add 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Box",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 120,
+                    "width": 360,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 165,
+                    "text": "4m + 2, m = 5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "4(5) means 4 times 5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Step2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Then add the constant",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This time the value is negative. Evaluate 2c plus 9 when c equals negative 5.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Box",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 110,
+                    "width": 360,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "ink",
+                    "fillOpacity": 0.05,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Expr",
+                    "type": "text",
+                    "x": 400,
+                    "y": 158,
+                    "text": "2c + 9",
+                    "size": 32,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Given",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "c = -5",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "red",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "Keep the negative sign with the 5.",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Evaluate 2c + 9 when c = -5.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Value of 2c + 9",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              -1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 2(-5) + 9 = -10 + 9 = -1. A positive times a negative is negative."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  19,
+                  1e-05
+                ]
+              },
+              "feedback": "You used positive 5. The value of c is negative, so 2(-5) is -10.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the sign of the product. 2 times -5 is -10, and -10 plus 9 is negative.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  -19,
+                  1e-05
+                ]
+              },
+              "feedback": "The 9 is added, not subtracted. -10 plus 9 moves up toward zero.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Substitute -5 in brackets: 2(-5) + 9. Multiply first, then add.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 3d + 4 when d = -2. Multiply 3 by -2 first, then add 4 to that result.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Box",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 120,
+                    "width": 360,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 165,
+                    "text": "3d + 4, d = -2",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "3(-2) is a negative product",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Step2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Then add 4 to that product",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

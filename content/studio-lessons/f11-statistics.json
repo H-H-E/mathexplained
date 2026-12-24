@@ -1,0 +1,1660 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f11-statistics",
+  "title": "Applications of statistics: empirical rule and confidence intervals",
+  "meta": {
+    "skillId": "f11-statistics",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "9-statistics",
+      "8-average"
+    ],
+    "objectives": [
+      "Use the empirical rule on a normal curve to estimate the percent of data inside a stated interval",
+      "Build a confidence interval from a sample percent and a margin of error, then judge a claim from it"
+    ],
+    "summary": "Read normal curves with the 68-95-99.7 rule, then turn a poll estimate plus margin of error into a confidence interval and decide whether a majority claim holds.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Applications of statistics: empirical rule and confidence intervals",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Delivery times are roughly normal with mean 30 minutes and standard deviation 4 minutes. The curve is centred on the mean.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 14,
+                    "xMax": 46,
+                    "yMin": 0,
+                    "yMax": 0.12,
+                    "xStep": 4,
+                    "yStep": 0.04,
+                    "xLabel": "minutes",
+                    "yLabel": "density",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        370
+                      ],
+                      [
+                        190,
+                        366
+                      ],
+                      [
+                        260,
+                        340
+                      ],
+                      [
+                        330,
+                        280
+                      ],
+                      [
+                        400,
+                        130
+                      ],
+                      [
+                        470,
+                        280
+                      ],
+                      [
+                        540,
+                        340
+                      ],
+                      [
+                        610,
+                        366
+                      ],
+                      [
+                        680,
+                        370
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "meanline",
+                    "type": "line",
+                    "x": 400,
+                    "y": 370,
+                    "x2": 400,
+                    "y2": 130,
+                    "color": "ink",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "meanlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 112,
+                    "text": "mean 30",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "meanline",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "One standard deviation each way is 26 to 34 minutes, and that band holds about 68 percent of deliveries.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 130,
+                    "width": 140,
+                    "height": 240,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "26 to 34: about 68%",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Two standard deviations each way is 22 to 38 minutes, and that band holds about 95 percent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 130,
+                    "width": 280,
+                    "height": 240,
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 1,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 425,
+                    "text": "22 to 38: about 95%",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now a poll: 58 percent support a recreation centre, with a margin of error of 4 points. Subtract and add the margin.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 44,
+                    "max": 72,
+                    "step": 4,
+                    "labelEvery": 4,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "est",
+                    "type": "counter",
+                    "x": 450,
+                    "y": 200,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "58",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "estlab",
+                    "type": "text",
+                    "x": 450,
+                    "y": 150,
+                    "text": "estimate 58%",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "est",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The interval runs from 54 to 62 percent. Every value in it is above 50, so the poll supports a majority claim, though not a guarantee.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ci",
+                    "type": "line",
+                    "x": 350,
+                    "y": 260,
+                    "x2": 550,
+                    "y2": 260,
+                    "color": "teal",
+                    "strokeWidth": 6
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lo",
+                    "type": "line",
+                    "x": 350,
+                    "y": 240,
+                    "x2": 350,
+                    "y2": 280,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi",
+                    "type": "line",
+                    "x": 550,
+                    "y": 240,
+                    "x2": 550,
+                    "y2": 280,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cilab",
+                    "type": "text",
+                    "x": 450,
+                    "y": 310,
+                    "text": "54% to 62%",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "half",
+                    "type": "line",
+                    "x": 250,
+                    "y": 200,
+                    "x2": 250,
+                    "y2": 320,
+                    "color": "red",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "halflab",
+                    "type": "text",
+                    "x": 250,
+                    "y": 340,
+                    "text": "50%",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ci",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: inside two standard deviations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Exam scores are normal with mean 70 and standard deviation 6. The curve is drawn with the mean marked. Tap the two boundary marks that sit two standard deviations from the mean, then enter the percent of scores between them.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 52,
+                    "xMax": 88,
+                    "yMin": 0,
+                    "yMax": 0.08,
+                    "xStep": 6,
+                    "yStep": 0.02,
+                    "xLabel": "score",
+                    "yLabel": "density",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gcurve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        370
+                      ],
+                      [
+                        190,
+                        366
+                      ],
+                      [
+                        260,
+                        340
+                      ],
+                      [
+                        330,
+                        280
+                      ],
+                      [
+                        400,
+                        130
+                      ],
+                      [
+                        470,
+                        280
+                      ],
+                      [
+                        540,
+                        340
+                      ],
+                      [
+                        610,
+                        366
+                      ],
+                      [
+                        680,
+                        370
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gmean",
+                    "type": "line",
+                    "x": 400,
+                    "y": 370,
+                    "x2": 400,
+                    "y2": 130,
+                    "color": "ink",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gmeanlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 112,
+                    "text": "mean 70",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m58",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 370,
+                    "size": 22,
+                    "shape": "disc",
+                    "label": "58",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m64",
+                    "type": "counter",
+                    "x": 330,
+                    "y": 370,
+                    "size": 22,
+                    "shape": "disc",
+                    "label": "64",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m76",
+                    "type": "counter",
+                    "x": 470,
+                    "y": 370,
+                    "size": 22,
+                    "shape": "disc",
+                    "label": "76",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "m82",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 370,
+                    "size": 22,
+                    "shape": "disc",
+                    "label": "82",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two marks two standard deviations from the mean, then enter the percent of scores between them.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "m58",
+                "m64",
+                "m76",
+                "m82"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Percent of scores (%)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "m58"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "m82"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  95,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "58 and 82 are both 12 points from 70, which is two standard deviations. The empirical rule puts about 95 percent of scores inside that band."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count standard deviations from the mean instead of raw points. Then use the percent that goes with two standard deviations.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With mean 50 and standard deviation 5, one standard deviation each way reaches 45 and 55. Two standard deviations each way reach 40 and 60.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 35,
+                    "max": 65,
+                    "step": 5,
+                    "labelEvery": 5,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmean",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "50",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlo",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "40",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhi",
+                    "type": "counter",
+                    "x": 550,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "60",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "two steps of 5 from 50",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Example: delivery window",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A courier's delivery times are normal with mean 45 minutes and standard deviation 5 minutes. The curve shows the mean and the one-standard-deviation band.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 560,
+                    "height": 300,
+                    "xMin": 25,
+                    "xMax": 65,
+                    "yMin": 0,
+                    "yMax": 0.1,
+                    "xStep": 5,
+                    "yStep": 0.02,
+                    "xLabel": "minutes",
+                    "yLabel": "density",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tcurve",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        370
+                      ],
+                      [
+                        190,
+                        366
+                      ],
+                      [
+                        260,
+                        340
+                      ],
+                      [
+                        330,
+                        280
+                      ],
+                      [
+                        400,
+                        130
+                      ],
+                      [
+                        470,
+                        280
+                      ],
+                      [
+                        540,
+                        340
+                      ],
+                      [
+                        610,
+                        366
+                      ],
+                      [
+                        680,
+                        370
+                      ]
+                    ],
+                    "color": "teal",
+                    "fill": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tband",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 130,
+                    "width": 140,
+                    "height": 240,
+                    "color": "orange",
+                    "fill": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 1
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tmean",
+                    "type": "line",
+                    "x": 400,
+                    "y": 370,
+                    "x2": 400,
+                    "y2": 130,
+                    "color": "ink",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tmeanlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 112,
+                    "text": "mean 45",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tbandlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "40 to 50: about 68%",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Using the empirical rule, what percent of deliveries take between 35 and 55 minutes?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Percent of deliveries (%)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              95,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "35 and 55 are each 10 minutes, or two standard deviations, from 45, so about 95 percent of deliveries fall in that window."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  68,
+                  1e-05
+                ]
+              },
+              "feedback": "68 percent belongs to one standard deviation each way, which is 40 to 50 minutes here, not 35 to 55.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  99.7,
+                  1e-05
+                ]
+              },
+              "feedback": "99.7 percent needs three standard deviations each way, which would reach 30 to 60 minutes.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  34,
+                  1e-05
+                ]
+              },
+              "feedback": "34 percent is only one half of the one-standard-deviation band, so it covers a single side of the mean.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Measure how many standard deviations each endpoint is from the mean, then match that count to the empirical rule.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With mean 20 and standard deviation 3, one standard deviation each way reaches 17 and 23. Three standard deviations each way reach 11 and 29.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnl2",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 8,
+                    "max": 32,
+                    "step": 3,
+                    "labelEvery": 3,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmean2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "20",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlo2",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "17",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhi2",
+                    "type": "counter",
+                    "x": 550,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "23",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "one step of 3 from 20",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Example: confidence interval",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A survey of 400 residents estimates 46 percent favour a bike lane, with a margin of error of 5 percentage points at 95 percent confidence. The number line runs from 36 to 56.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cnl",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 36,
+                    "max": 56,
+                    "step": 2,
+                    "labelEvery": 2,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cest",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 26,
+                    "shape": "disc",
+                    "label": "46",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cestlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "estimate 46%",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cmoelab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "margin of error 5 points",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "The interval goes from 46 minus 5 to 46 plus 5. How many percentage points wide is it?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Width of interval (percentage points)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The interval runs from 41 to 51 percent, and 51 minus 41 is 10 points, which is twice the margin of error."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "5 points is the margin of error on one side only; the interval extends 5 points in both directions.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  46,
+                  1e-05
+                ]
+              },
+              "feedback": "46 is the sample estimate at the centre, not the distance across the whole interval.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  51,
+                  1e-05
+                ]
+              },
+              "feedback": "51 is the upper endpoint; the width is the distance between the two endpoints.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find both endpoints by subtracting and adding the margin, then subtract the lower endpoint from the upper one.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If an estimate is 30 percent with a margin of error of 4 points, the interval runs from 26 to 34 percent. Compare how far apart those two endpoints are.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnl3",
+                    "type": "numberLine",
+                    "x": 100,
+                    "y": 200,
+                    "length": 600,
+                    "min": 20,
+                    "max": 40,
+                    "step": 2,
+                    "labelEvery": 2,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlo3",
+                    "type": "counter",
+                    "x": 280,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "26",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhi3",
+                    "type": "counter",
+                    "x": 520,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "34",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hmid3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 200,
+                    "size": 24,
+                    "shape": "disc",
+                    "label": "30",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hlab3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "endpoints 4 points from centre",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

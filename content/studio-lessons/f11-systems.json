@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f11-systems",
+  "title": "Graph systems of equations",
+  "meta": {
+    "skillId": "f11-systems",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "fmp10-systems",
+      "f11-quadratic"
+    ],
+    "objectives": [
+      "Read the intersection point of two graphed lines as the solution of the system, and decide how many solutions a system has."
+    ],
+    "summary": "Plot two lines on one grid and read the crossing point as the ordered pair that satisfies both equations. Then use tables and algebra to count the solutions of a quadratic system and solve a linear system.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Graph systems of equations",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A system of two equations is solved by the ordered pair that makes both equations true at once. On a graph, that pair is the point where the two lines cross.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from x zero to six and y zero to ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 470,
+                    "y": 90,
+                    "text": "y = 2x + 1",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Equation y equals two x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 140,
+                    "text": "y = -x + 7",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Equation y equals negative x plus seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The first line starts at one on the y-axis and climbs two units for every one unit right. It passes through zero comma one and four comma nine.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 330,
+                    "x2": 320,
+                    "y2": 90,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none",
+                    "a11y": "Orange line y equals two x plus one from zero comma one to four comma nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p1",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 330,
+                    "r": 6,
+                    "fill": "orange",
+                    "a11y": "Point zero comma one on the orange line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 90,
+                    "r": 6,
+                    "fill": "orange",
+                    "a11y": "Point four comma nine on the orange line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "l1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The second line starts at seven and falls one unit for every one unit right. It passes through zero comma seven and six comma one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 150,
+                    "x2": 420,
+                    "y2": 330,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none",
+                    "a11y": "Teal line y equals negative x plus seven from zero comma seven to six comma one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p3",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 150,
+                    "r": 6,
+                    "fill": "teal",
+                    "a11y": "Point zero comma seven on the teal line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p4",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 330,
+                    "r": 6,
+                    "fill": "teal",
+                    "a11y": "Point six comma one on the teal line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "l2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The lines cross at two comma five. Check it: two times two plus one is five, and negative two plus seven is five. Both equations agree, so two comma five solves the system.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cross",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 210,
+                    "r": 9,
+                    "fill": "red",
+                    "a11y": "Red marker at the crossing point two comma five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Crossing: (2, 5)",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label crossing point two comma five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cross",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Two straight lines usually cross once, so the system has one solution. Parallel lines never cross, so there is no solution. If one line sits exactly on top of the other, there are infinitely many.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "Cross once: one solution",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Lines crossing once give one solution"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Parallel: no solution",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Parallel lines give no solution"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Same line: infinite solutions",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "One line on another gives infinitely many solutions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "n1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are the same two lines. Four markers sit on the grid. Only one of them is the solution of the system.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 300,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 6,
+                    "yMin": 0,
+                    "yMax": 10,
+                    "xStep": 1,
+                    "yStep": 1,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Grid from x zero to six and y zero to ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 330,
+                    "x2": 320,
+                    "y2": 90,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "none",
+                    "a11y": "Orange line y equals two x plus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 150,
+                    "x2": 420,
+                    "y2": 330,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "none",
+                    "a11y": "Teal line y equals negative x plus seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ga",
+                    "type": "circle",
+                    "x": 220,
+                    "y": 210,
+                    "r": 10,
+                    "fill": "red",
+                    "a11y": "Marker A at two comma five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 150,
+                    "r": 10,
+                    "fill": "orange",
+                    "a11y": "Marker B at four comma seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 270,
+                    "r": 10,
+                    "fill": "teal",
+                    "a11y": "Marker C at one comma three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gd",
+                    "type": "circle",
+                    "x": 270,
+                    "y": 270,
+                    "r": 10,
+                    "fill": "muted",
+                    "a11y": "Marker D at three comma three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ta",
+                    "type": "text",
+                    "x": 240,
+                    "y": 210,
+                    "text": "A",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "red",
+                    "a11y": "Label A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tb",
+                    "type": "text",
+                    "x": 340,
+                    "y": 150,
+                    "text": "B",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Label B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tc",
+                    "type": "text",
+                    "x": 190,
+                    "y": 270,
+                    "text": "C",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Label C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "td",
+                    "type": "text",
+                    "x": 290,
+                    "y": 270,
+                    "text": "D",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Label D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the marker that lies on both lines.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "ga",
+                "gb",
+                "gc",
+                "gd"
+              ],
+              "max": 4
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "ga"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Marker A sits where the orange and teal lines cross. Two comma five makes both equations true, so it solves the system."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A solution has to lie on both lines at once. Check each marker against the orange line, then against the teal line.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A point on a line makes that equation true. Test a marker in each equation and keep the one that works in both.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "On both lines = solution",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "A solution lies on both lines"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a quadratic system: y equals x squared minus four, and y equals two x minus one. Setting the two expressions equal gives x squared minus two x minus three equals zero.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "y = x^2 - 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Equation y equals x squared minus four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "y = 2x - 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Equation y equals two x minus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "x^2 - 2x - 3 = 0",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation x squared minus two x minus three equals zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "Factor: (x - 3)(x + 1) = 0",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Factored form x minus three times x plus one equals zero"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "Each factor can give a root",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Each factor can give a root"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many solutions does this system have? Enter the count.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Number of solutions",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The factored equation has two distinct roots, so the parabola and the line meet at two points. The system has two solutions."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "One root would need a repeated factor. Here the two factors are different, so each one gives its own intersection point.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0,
+                  1e-05
+                ]
+              },
+              "feedback": "No solutions would mean the equation cannot be solved. This one factors into two real factors, so the graphs do intersect.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "A quadratic equation has at most two roots, so a line and a parabola meet at most twice.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Count how many distinct values of x make the factored equation true. Each one is an intersection point.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Set the two expressions equal, move everything to one side, then factor. The number of distinct factors that can be zero is the number of intersections.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Equal expressions, then factor",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Set expressions equal then factor"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Back to straight lines: y equals three x minus two, and y equals negative x plus six. At the crossing, both expressions give the same y.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 110,
+                    "text": "y = 3x - 2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Equation y equals three x minus two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "y = -x + 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Equation y equals negative x plus six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "3x - 2 = -x + 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation three x minus two equals negative x plus six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "4x - 2 = 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Equation four x minus two equals six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s5",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Solve for x",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Solve for x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the x-value where the two lines cross. Enter the number.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "x-value of the crossing",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Adding x to both sides gives four x minus two equals six, so four x equals eight and x equals two. Substituting back gives y equals four in both equations."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the y-value at the crossing. The question asks for the x-value, so keep solving for x.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "Eight is the value of four x, not of x. Divide both sides by four to isolate x.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "Check by substituting: the two expressions are not equal at that value. Collect the x terms on one side first.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Collect the x terms on one side and the numbers on the other, then divide by the coefficient of x.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Move the x terms to one side and the constants to the other, then divide. Substituting your value into both equations should give the same y.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Same y at the crossing",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Both equations give the same y at the crossing"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1506 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-rules",
+  "title": "Differentiation rules: chain, product and quotient",
+  "meta": {
+    "skillId": "cal12-rules",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-rate",
+      "p12-polynomial"
+    ],
+    "objectives": [
+      "Apply the chain, product and quotient rules to build a derivative expression, and evaluate a derivative at a point."
+    ],
+    "summary": "Build derivatives from the outside in. Chain rule for composites, product rule for products, quotient rule for quotients. Then evaluate a derivative at a point.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Differentiation rules: chain, product and quotient",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start with a composite: y equals (3x squared plus 1) to the fourth. The outer function is a fourth power, so the derivative starts with 4 times the inside cubed.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y = (3x^2 + 1)^4",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals the quantity 3 x squared plus 1, all to the fourth power"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "outer: u^4",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "outer function is u to the fourth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 200,
+                    "text": "inner: u = 3x^2 + 1",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "inner function is 3 x squared plus 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d4",
+                    "type": "line",
+                    "x": 90,
+                    "y": 240,
+                    "x2": 640,
+                    "y2": 240,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "divider line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The chain rule multiplies the outer derivative by the inner derivative. The outer derivative is 4 times the inside cubed. The inner derivative is 6x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d5",
+                    "type": "text",
+                    "x": 90,
+                    "y": 280,
+                    "text": "4(3x^2+1)^3",
+                    "size": 28,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "four times the inside cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d6",
+                    "type": "text",
+                    "x": 90,
+                    "y": 330,
+                    "text": "x  6x",
+                    "size": 28,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "times six x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d7",
+                    "type": "text",
+                    "x": 90,
+                    "y": 380,
+                    "text": "y' = 24x(3x^2+1)^3",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y prime equals 24 x times the inside cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d5",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "d6",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a product: y equals x sine x. The product rule says derivative of the first times the second, plus the first times the derivative of the second.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d8",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y = x sin x",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x times sine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d9",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "f = x,  g = sin x",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "f is x and g is sine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d10",
+                    "type": "text",
+                    "x": 90,
+                    "y": 200,
+                    "text": "f' = 1,  g' = cos x",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "f prime is 1 and g prime is cosine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d11",
+                    "type": "text",
+                    "x": 90,
+                    "y": 260,
+                    "text": "y' = sin x + x cos x",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y prime equals sine x plus x cosine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d11",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A quotient needs the bottom squared. The numerator is low d high minus high d low: (x plus 1) times the derivative of x sine x, minus x sine x times 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d12",
+                    "type": "text",
+                    "x": 90,
+                    "y": 90,
+                    "text": "y = x sin x / (x+1)",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x sine x over x plus 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d13",
+                    "type": "text",
+                    "x": 90,
+                    "y": 150,
+                    "text": "low d high - high d low",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "low times derivative of high minus high times derivative of low"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d14",
+                    "type": "text",
+                    "x": 90,
+                    "y": 210,
+                    "text": "y' = [(sin x + x cos x)(x+1) - x sin x] / (x+1)^2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y prime equals the quantity sine x plus x cosine x times x plus 1, minus x sine x, all over x plus 1 squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d13",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A rule gives you a formula. A point gives you a number. For y equals x cubed, y prime is 3x squared, so at x equals 2 the slope is 12.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d15",
+                    "type": "axes",
+                    "x": 420,
+                    "y": 300,
+                    "width": 300,
+                    "height": 220,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 1,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "axes from 0 to 4 in x and 0 to 40 in y"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d16",
+                    "type": "text",
+                    "x": 90,
+                    "y": 300,
+                    "text": "y = x^3",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d17",
+                    "type": "text",
+                    "x": 90,
+                    "y": 350,
+                    "text": "y' = 3x^2",
+                    "size": 26,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "y prime equals 3 x squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d18",
+                    "type": "text",
+                    "x": 90,
+                    "y": 400,
+                    "text": "at x = 2: y' = 12",
+                    "size": 26,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "at x equals 2, y prime equals 12"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d18",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: chain rule on a composite",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is y equals (2x squared plus 3) to the fifth. Tap the two factors that the chain rule multiplies together, then type the inner derivative.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 80,
+                    "text": "y = (2x^2 + 3)^5",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals the quantity 2 x squared plus 3, all to the fifth power"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 140,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "card A: 5 times the inside to the fourth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "text",
+                    "x": 110,
+                    "y": 175,
+                    "text": "5(2x^2+3)^4",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "card A reads 5 times the inside to the fourth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 140,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "card B: 4x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "text",
+                    "x": 420,
+                    "y": 175,
+                    "text": "4x",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "card B reads 4 x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 240,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "card C: 5 times the inside to the fifth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g7",
+                    "type": "text",
+                    "x": 110,
+                    "y": 275,
+                    "text": "5(2x^2+3)^5",
+                    "size": 24,
+                    "color": "muted",
+                    "anchor": "start",
+                    "a11y": "card C reads 5 times the inside to the fifth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g8",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 240,
+                    "width": 260,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "red",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "card D: 2x squared plus 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g9",
+                    "type": "text",
+                    "x": 420,
+                    "y": 275,
+                    "text": "2x^2 + 3",
+                    "size": 24,
+                    "color": "red",
+                    "anchor": "start",
+                    "a11y": "card D reads 2 x squared plus 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g10",
+                    "type": "text",
+                    "x": 90,
+                    "y": 350,
+                    "text": "inner derivative = ?",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "what is the derivative of the inside"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two cards the chain rule multiplies, then type the coefficient of x in the inner derivative.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g2",
+                "g4",
+                "g6",
+                "g8"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Inner derivative coefficient of x",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  4,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Right. Outer derivative 5(2x^2+3)^4 times inner derivative 4x gives y' = 20x(2x^2+3)^4. The inner derivative of 2x^2+3 is 4x, so the coefficient is 4."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The chain rule is outer derivative times inner derivative. One card is the outer derivative. The other is the derivative of the inside.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try y = (x^2 + 1)^3. The outer derivative is 3(x^2+1)^2. The inside, x^2+1, differentiates to 2x. Which two pieces multiply?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 100,
+                    "text": "y = (x^2 + 1)^3",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals the quantity x squared plus 1, cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 170,
+                    "text": "outer: u^3",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "outer function u cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 220,
+                    "text": "inner: u = x^2 + 1",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "inner function x squared plus 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 90,
+                    "y": 290,
+                    "text": "multiply the two derivatives",
+                    "size": 24,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "multiply the outer derivative by the inner derivative"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer 1: product rule at a point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "New example: y equals x squared times sine x. Build the product rule, then evaluate the derivative at x equals 0.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 80,
+                    "text": "y = x^2 sin x",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x squared times sine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 140,
+                    "text": "f = x^2,  g = sin x",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "f is x squared and g is sine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 190,
+                    "text": "f' = 2x,  g' = cos x",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "f prime is 2 x and g prime is cosine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 90,
+                    "y": 250,
+                    "text": "y' = f g' + f' g",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y prime equals f g prime plus f prime g"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 90,
+                    "y": 320,
+                    "text": "evaluate y' at x = 0",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "evaluate y prime at x equals 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Type the value of y' at x = 0.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "y' at x = 0",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "y' = x^2 cos x + 2x sin x. At x = 0 both terms vanish because each one carries a factor of x, so y'(0) = 0. The tangent at the origin is horizontal."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is cos 0, but cos 0 is multiplied by x^2, which is 0 at x = 0.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the value of f' at 0, but f' is multiplied by sin 0, which is 0. The term disappears.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Substitute x = 0 into each term of the product-rule expression separately, then add the two results.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y = x^3 cos x, the derivative is 3x^2 cos x - x^3 sin x. At x = 0, what happens to each term that still contains a factor of x?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 100,
+                    "text": "y = x^3 cos x",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x cubed times cosine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 170,
+                    "text": "y' = 3x^2 cos x - x^3 sin x",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "y prime equals 3 x squared cosine x minus x cubed sine x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 240,
+                    "text": "each term keeps a factor of x",
+                    "size": 24,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "each term keeps a factor of x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer 2: quotient rule at a point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Last example: y equals x over (x plus 2). Use the quotient rule, then evaluate the derivative at x equals 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 80,
+                    "text": "y = x / (x + 2)",
+                    "size": 30,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x over x plus 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 140,
+                    "text": "high = x,  low = x + 2",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "high is x and low is x plus 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 190,
+                    "text": "d high = 1,  d low = 1",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "derivative of high is 1 and derivative of low is 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q4",
+                    "type": "text",
+                    "x": 90,
+                    "y": 250,
+                    "text": "y' = (low d high - high d low) / low^2",
+                    "size": 22,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y prime equals low times derivative of high minus high times derivative of low, all over low squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q5",
+                    "type": "text",
+                    "x": 90,
+                    "y": 320,
+                    "text": "evaluate y' at x = 2",
+                    "size": 26,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "evaluate y prime at x equals 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Type the value of y' at x = 2 as a decimal.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "y' at x = 2",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              0.125,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "y' = [(x+2)(1) - x(1)]/(x+2)^2 = 2/(x+2)^2. At x = 2 that is 2/16 = 0.125, so the curve is rising slowly there."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 2/(x+2) without squaring the denominator; the quotient rule squares the bottom.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the numerator, 2, before you divide by (x+2)^2 = 16.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 1/(x+2) at x = 2. The numerator here is 2, not 1.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Simplify the numerator first, then substitute x = 2 into the simplified derivative.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For y = x/(x + 3), the numerator simplifies to 3, so y' = 3/(x+3)^2. Simplify the numerator before you substitute.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "text",
+                    "x": 90,
+                    "y": 100,
+                    "text": "y = x / (x + 3)",
+                    "size": 28,
+                    "color": "ink",
+                    "anchor": "start",
+                    "a11y": "y equals x over x plus 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "text",
+                    "x": 90,
+                    "y": 170,
+                    "text": "numerator: (x+3) - x = 3",
+                    "size": 24,
+                    "color": "teal",
+                    "anchor": "start",
+                    "a11y": "the numerator simplifies to 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "text",
+                    "x": 90,
+                    "y": 230,
+                    "text": "y' = 3 / (x+3)^2",
+                    "size": 26,
+                    "color": "orange",
+                    "anchor": "start",
+                    "a11y": "y prime equals 3 over x plus 3 squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1498 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-fibonacci",
+  "title": "The Fibonacci sequence: rule, rabbits and ratios",
+  "meta": {
+    "skillId": "h11-fibonacci",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Generate terms of the Fibonacci sequence from its recursive rule and use it to model a rabbit-pair population and approach the golden ratio."
+    ],
+    "summary": "Students build the Fibonacci sequence from the rule F(n) = F(n-1) + F(n-2), connect it to Fibonacci's rabbit problem in Liber Abaci, and watch consecutive ratios settle toward about 1.618.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 2,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "The Fibonacci sequence: rule, rabbits and ratios",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Fibonacci's 1202 book Liber Abaci posed a rabbit problem. You start with one newborn pair in month one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Liber Abaci, 1202",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 220,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "text",
+                    "x": 200,
+                    "y": 290,
+                    "text": "month 1",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 220,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "text",
+                    "x": 340,
+                    "y": 290,
+                    "text": "month 2",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 220,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l3",
+                    "type": "text",
+                    "x": 480,
+                    "y": 290,
+                    "text": "month 3",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 220,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l4",
+                    "type": "text",
+                    "x": 620,
+                    "y": 290,
+                    "text": "month 4",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each month's total is the sum of the two months before it. One plus one is two. One plus two is three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "F(n) = F(n-1) + F(n-2)",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "c4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Keep going and the sequence grows. Two plus three is five. Three plus five is eight. Five plus eight is thirteen.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c5",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 440,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c6",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 440,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c7",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 440,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "13",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c8",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 440,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "21",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now divide each term by the one before it. Three over two is 1.5. Five over three is about 1.667. Eight over five is 1.6.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 520,
+                    "text": "3/2 = 1.5    5/3 = 1.667    8/5 = 1.6",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The ratios close in on the golden ratio, about 1.618. The sequence carries Fibonacci's name, but Indian mathematicians described it centuries earlier.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "phi",
+                    "type": "text",
+                    "x": 400,
+                    "y": 570,
+                    "text": "ratio → 1.618...",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "phi",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: continue the sequence",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are the first six Fibonacci terms. Tap the two terms whose sum gives the next term, then type that next term.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1a",
+                    "type": "counter",
+                    "x": 120,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1b",
+                    "type": "counter",
+                    "x": 240,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1c",
+                    "type": "counter",
+                    "x": 360,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1d",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1e",
+                    "type": "counter",
+                    "x": 600,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1f",
+                    "type": "counter",
+                    "x": 720,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "next term = ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two terms that add to the next term, then enter that next term.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "q1a",
+                "q1b",
+                "q1c",
+                "q1d",
+                "q1e",
+                "q1f"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Next term",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1e"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "q1f"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  13,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "5 + 8 = 13, so the next term is 13. Each term is the sum of the two before it."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the last two terms on the right. The rule always uses the two most recent terms.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With 2, 3, 5 the next term is 3 + 5 = 8. Do the same with the last two terms shown.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1a",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1b",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1c",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 180,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "3 + 5 = 8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: rabbit pairs in month 7",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Fibonacci's rabbits follow the same rule: the pairs in a month equal the pairs in the two months before it. Months one to five hold 1, 1, 2, 3, 5 pairs.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2a",
+                    "type": "counter",
+                    "x": 120,
+                    "y": 140,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2b",
+                    "type": "counter",
+                    "x": 240,
+                    "y": 140,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "1",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2c",
+                    "type": "counter",
+                    "x": 360,
+                    "y": 140,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2d",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 140,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2e",
+                    "type": "counter",
+                    "x": 600,
+                    "y": 140,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2f",
+                    "type": "counter",
+                    "x": 720,
+                    "y": 140,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "?",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2g",
+                    "type": "counter",
+                    "x": 720,
+                    "y": 250,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "?",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "month 6 and month 7",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many pairs of rabbits are there in month 7?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Pairs in month 7",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              13,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Month 6 is 3 + 5 = 8, and month 7 is 5 + 8 = 13. So 13 pairs."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the month 6 total. Month 7 adds the two months before it, not just the last one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "Adding the last term to itself is not the rule. Add the two most recent terms.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  21,
+                  1e-05
+                ]
+              },
+              "feedback": "That skips a month. Count forward one month at a time from 5.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Fill in month 6 first, then use months 5 and 6 for month 7.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If the months were 2, 3, 5, the next month would be 3 + 5 = 8. Apply that step twice here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2a",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2b",
+                    "type": "counter",
+                    "x": 380,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2c",
+                    "type": "counter",
+                    "x": 500,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2d",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 170,
+                    "size": 40,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "3 + 5 = 8",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: ratio of consecutive terms",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Drag the slider to choose a term number n. The line shows the ratio of term n to term n-1 on a plot from 1.0 to 2.0.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 480,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 1,
+                    "yMax": 2,
+                    "xStep": 2,
+                    "yStep": 0.25,
+                    "xLabel": "n",
+                    "yLabel": "ratio"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 350,
+                    "x2": 600,
+                    "y2": 350,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3dot",
+                    "type": "circle",
+                    "x": 168,
+                    "y": 350,
+                    "r": 8,
+                    "color": "orange",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          120,
+                          {
+                            "op": "mul",
+                            "args": [
+                              48,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          350,
+                          {
+                            "op": "mul",
+                            "args": [
+                              280,
+                              {
+                                "op": "sub",
+                                "args": [
+                                  {
+                                    "op": "div",
+                                    "args": [
+                                      1,
+                                      {
+                                        "var": "pick2"
+                                      }
+                                    ]
+                                  },
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3lab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "dashed line: ratio 1.618",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to n = 10, then enter the ratio F(10) divided by F(9) rounded to one decimal place.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 2,
+              "max": 10,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Term number n"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Ratio F(10)/F(9)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1.6,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "F(10) = 55 and F(9) = 34, and 55/34 is about 1.6, close to the golden ratio 1.618."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1.5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the ratio at n = 4, which is 3/2. Later terms sit closer to 1.618.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  55,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the term itself, not the ratio of two consecutive terms.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1.7,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the division. 55 divided by 34 is closer to 1.6 than to 1.7.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write out the terms up to F(10), then divide the last one by the one before it.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For n = 5 the ratio is 5/3, about 1.667. Do the same division with the terms at n = 10.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "1, 1, 2, 3, 5, 8, 13, 21, 34, 55",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3r",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "n = 5: 5 / 3 ≈ 1.667",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3q",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "n = 10: 55 / 34 ≈ ?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

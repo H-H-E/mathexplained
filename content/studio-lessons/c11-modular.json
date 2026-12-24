@@ -1,0 +1,1665 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c11-modular",
+  "title": "Decompose problems with functions",
+  "meta": {
+    "skillId": "c11-modular",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "c11-program",
+      "c11-scope"
+    ],
+    "objectives": [
+      "Split a program task into named functions with one clear responsibility each",
+      "Choose parameters and a return value for a reusable function instead of printing inside it"
+    ],
+    "summary": "Students decompose a quiz program into three single-purpose functions, then design a reusable rectangle_area function with parameters and a return value, then repair a function that prints instead of returning.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Decompose problems with functions",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "One big program is hard to test. We break it into small functions, each with one job.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxMain",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 90,
+                    "width": 280,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "ink",
+                    "fillOpacity": 0.06,
+                    "strokeWidth": 2,
+                    "a11y": "One large program block labelled quiz program"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tMain",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "quiz program",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label quiz program"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Collecting answers is one responsibility, so it becomes its own function.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 250,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Function block collect answers"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tA",
+                    "type": "text",
+                    "x": 190,
+                    "y": 296,
+                    "text": "collect_answers()",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label collect answers"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrowA",
+                    "type": "line",
+                    "x": 300,
+                    "y": 180,
+                    "x2": 190,
+                    "y2": 250,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow from main program to collect answers"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Comparing answers with the key is a second responsibility, so it gets a second function.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxB",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 250,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Function block calculate score"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tB",
+                    "type": "text",
+                    "x": 400,
+                    "y": 296,
+                    "text": "calculate_score()",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label calculate score"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrowB",
+                    "type": "line",
+                    "x": 400,
+                    "y": 180,
+                    "x2": 400,
+                    "y2": 250,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow from main program to calculate score"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Showing the score is a third responsibility. Three small functions replace one tangled block.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "boxC",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 250,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Function block display score"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tC",
+                    "type": "text",
+                    "x": 610,
+                    "y": 296,
+                    "text": "display_score()",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label display score"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrowC",
+                    "type": "line",
+                    "x": 500,
+                    "y": 180,
+                    "x2": 610,
+                    "y2": 250,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end",
+                    "a11y": "Arrow from main program to display score"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "boxA",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "boxB",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "boxC",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A reusable function returns a value. rectangle_area takes length and width and returns the product, so any caller can use the number.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rectDemo",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 90,
+                    "width": 240,
+                    "height": 120,
+                    "rx": 4,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "Rectangle with length 8 and width 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lenLbl",
+                    "type": "text",
+                    "x": 240,
+                    "y": 232,
+                    "text": "length = 8",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Length is 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "widLbl",
+                    "type": "text",
+                    "x": 96,
+                    "y": 150,
+                    "text": "w = 4",
+                    "size": 18,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "Width is 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sig",
+                    "type": "text",
+                    "x": 430,
+                    "y": 120,
+                    "text": "rectangle_area(length, width)",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Function signature rectangle area of length and width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ret",
+                    "type": "text",
+                    "x": 430,
+                    "y": 170,
+                    "text": "return length * width",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Function returns length times width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "call",
+                    "type": "text",
+                    "x": 430,
+                    "y": 220,
+                    "text": "rectangle_area(8, 4) -> 32",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "Call with 8 and 4 returns 32"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ret",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a program that must read a temperature, convert it, and print it. Tap the two blocks that should become functions, then give the number of functions the program needs.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Block read_temperature"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1t",
+                    "type": "text",
+                    "x": 190,
+                    "y": 136,
+                    "text": "read_temperature()",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label read temperature"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 90,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Block convert_to_celsius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 136,
+                    "text": "convert_to_celsius()",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label convert to celsius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 90,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Block print_temperature"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3t",
+                    "type": "text",
+                    "x": 610,
+                    "y": 136,
+                    "text": "print_temperature()",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label print temperature"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "rect",
+                    "x": 195,
+                    "y": 210,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Block import math library"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4t",
+                    "type": "text",
+                    "x": 295,
+                    "y": 256,
+                    "text": "import math",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Label import math"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b5",
+                    "type": "rect",
+                    "x": 405,
+                    "y": 210,
+                    "width": 200,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2,
+                    "a11y": "Block set font size"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b5t",
+                    "type": "text",
+                    "x": 505,
+                    "y": 256,
+                    "text": "set_font_size(14)",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Label set font size"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three blocks that each do one job of the program, then enter how many functions you chose.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Number of functions",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b3"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  3,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Reading, converting and printing are three separate responsibilities, so each becomes its own function. Importing a library and setting a font size are setup details, not steps of this problem."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for blocks that change or produce the program's data. Setup lines that only prepare the environment are not problem steps.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a program that adds two numbers and shows the sum, the adding step and the showing step are two functions. Which blocks here actually handle the temperature value?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 120,
+                    "width": 220,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Example block add_numbers"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1t",
+                    "type": "text",
+                    "x": 260,
+                    "y": 166,
+                    "text": "add_numbers()",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label add numbers"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 220,
+                    "height": 80,
+                    "rx": 12,
+                    "color": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Example block show_sum"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2t",
+                    "type": "text",
+                    "x": 540,
+                    "y": 166,
+                    "text": "show_sum()",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label show sum"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "two data steps -> two functions",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Two data steps become two functions"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A drawing program needs the area of a rectangle in three different places. Design one reusable function for it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 100,
+                    "width": 300,
+                    "height": 150,
+                    "rx": 4,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "Rectangle with length 6 and width 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1l",
+                    "type": "text",
+                    "x": 270,
+                    "y": 272,
+                    "text": "length = 6",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Length is 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1w",
+                    "type": "text",
+                    "x": 96,
+                    "y": 175,
+                    "text": "width = 3",
+                    "size": 18,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "Width is 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sig2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 130,
+                    "text": "rectangle_area(length, width)",
+                    "size": 17,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "Function signature with length and width parameters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ret2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 180,
+                    "text": "return length * width",
+                    "size": 17,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Function returns length times width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 230,
+                    "text": "no print inside",
+                    "size": 17,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "Note that the function does not print"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Using the function shown, what number does rectangle_area(6, 3) return?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Area returned",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              18,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The function returns length times width, so 6 times 3 gives 18. Returning the value lets all three callers reuse it, and printing inside would make it unusable elsewhere."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "9 is the sum of the sides. Area multiplies length by width; it does not add them.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the length. The function multiplies both parameters together.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  36,
+                  1e-05
+                ]
+              },
+              "feedback": "36 would be 6 times 6. Use the width 3 as the second factor.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Substitute both arguments into the return expression and multiply.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a rectangle with length 5 and width 2, the same function returns 5 times 2. Apply the same multiplication to the numbers here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 110,
+                    "width": 250,
+                    "height": 100,
+                    "rx": 4,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 2,
+                    "a11y": "Rectangle with length 5 and width 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hrl",
+                    "type": "text",
+                    "x": 275,
+                    "y": 232,
+                    "text": "length = 5",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Length is 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hrw",
+                    "type": "text",
+                    "x": 126,
+                    "y": 160,
+                    "text": "width = 2",
+                    "size": 18,
+                    "anchor": "end",
+                    "color": "ink",
+                    "a11y": "Width is 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hrt",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "return length * width",
+                    "size": 18,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "Return length times width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This function is meant to be reused, but it prints instead of returning. Choose the version that can be reused, then give the value it returns for length 7 and width 2.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bad",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 100,
+                    "width": 280,
+                    "height": 110,
+                    "rx": 12,
+                    "color": "red",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "Option A prints the area inside the function"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "badT",
+                    "type": "text",
+                    "x": 230,
+                    "y": 140,
+                    "text": "A: print(length * width)",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Option A prints length times width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "badT2",
+                    "type": "text",
+                    "x": 230,
+                    "y": 178,
+                    "text": "no return value",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Option A has no return value"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "good",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 100,
+                    "width": 280,
+                    "height": 110,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Option B returns the area"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "goodT",
+                    "type": "text",
+                    "x": 570,
+                    "y": 140,
+                    "text": "B: return length * width",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Option B returns length times width"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "goodT2",
+                    "type": "text",
+                    "x": 570,
+                    "y": 178,
+                    "text": "caller decides to print",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Option B lets the caller decide to print"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "callT",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "call: rectangle_area(7, 2)",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Call rectangle area with 7 and 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the reusable version, then enter the value it returns for length 7 and width 2.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "bad",
+                "good"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Returned value",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "good"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  14,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Option B returns the product, so the caller can store it, compare it or print it. With 7 and 2 the returned value is 14, and nothing is printed inside the function."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A reusable function must hand a value back to its caller. Printing only shows text on screen and gives the caller nothing to use.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If a function prints, the caller receives nothing to store. Which option hands the number back? Then multiply the two arguments.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 250,
+                    "height": 100,
+                    "rx": 12,
+                    "color": "red",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 2,
+                    "a11y": "Example option that prints"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbT",
+                    "type": "text",
+                    "x": 245,
+                    "y": 176,
+                    "text": "print(x + y)",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Example option prints the sum"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 120,
+                    "width": 250,
+                    "height": 100,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Example option that returns"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hgT",
+                    "type": "text",
+                    "x": 555,
+                    "y": 176,
+                    "text": "return x + y",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Example option returns the sum"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 280,
+                    "text": "return hands the value back",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Return hands the value back to the caller"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

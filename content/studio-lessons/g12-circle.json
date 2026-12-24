@@ -1,0 +1,2087 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-g12-circle",
+  "title": "Circle geometry: inscribed angles and intersecting chords",
+  "meta": {
+    "skillId": "g12-circle",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "7-circles",
+      "6-angles"
+    ],
+    "objectives": [
+      "Use the inscribed angle theorem to halve a central angle subtending the same arc",
+      "Apply the intersecting chords product relation AP·PB = CP·PD to find a missing chord segment",
+      "Identify which chord segments are paired in the intersecting chords relation"
+    ],
+    "summary": "A circle with centre O. An inscribed angle is half the central angle on the same arc, and two chords crossing inside satisfy AP·PB = CP·PD. Learners read the diagram, pick the paired segments, then compute two missing values.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Circle geometry: inscribed angles and intersecting chords",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a circle with centre O. Points A, B and C sit on the circle. Angle AOB is the central angle standing on arc AB.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 150,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle with centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "o1",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "O",
+                    "a11y": "centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a1",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 220,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A on the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 70,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B on the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1p",
+                    "type": "counter",
+                    "x": 550,
+                    "y": 220,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C on the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "oa",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 250,
+                    "y2": 220,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "radius OA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ob",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 70,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "radius OB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ca",
+                    "type": "line",
+                    "x": 550,
+                    "y": 220,
+                    "x2": 250,
+                    "y2": 220,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cb",
+                    "type": "line",
+                    "x": 550,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "central angle AOB",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "label central angle AOB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "oa",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "ob",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Angle ACB is an inscribed angle on that same arc AB. An inscribed angle is half the central angle, so if AOB is 110 degrees, ACB is 55 degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 365,
+                    "text": "ACB = half of AOB",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "inscribed angle is half the central angle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ca",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "cb",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a second picture. Chords AB and CD cross inside the circle at P, and each chord is cut into two segments.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 150,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "second circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a2",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 220,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "counter",
+                    "x": 550,
+                    "y": 220,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2p",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 70,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 370,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "D",
+                    "a11y": "point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "p2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "P",
+                    "a11y": "intersection P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ab2",
+                    "type": "line",
+                    "x": 250,
+                    "y": 220,
+                    "x2": 550,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "chord AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cd2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 70,
+                    "x2": 400,
+                    "y2": 370,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CD"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p2",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The two segments of one chord multiply to the same product as the two segments of the other chord. So AP times PB equals CP times PD.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 420,
+                    "text": "AP x PB = CP x PD",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "intersecting chords product relation"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "ab2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "cd2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Take AP equal to 4, PB equal to 6 and CP equal to 3. The left product is 24. Divide 24 by 3 and PD is 8.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 460,
+                    "text": "4 x 6 = 3 x PD, so PD = 8",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "worked chord product"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "p2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the inscribed angle",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This circle has centre O, and central angle AOB is 110 degrees. Angle ACB is inscribed on the same arc AB. Tap the two chords that form angle ACB, then type the size of angle ACB.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle with centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "go",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "O",
+                    "a11y": "centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ga",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gb",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 70,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gcp",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "goa",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 260,
+                    "y2": 210,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "radius OA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gob",
+                    "type": "line",
+                    "x": 400,
+                    "y": 210,
+                    "x2": 400,
+                    "y2": 70,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "radius OB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gca",
+                    "type": "line",
+                    "x": 540,
+                    "y": 210,
+                    "x2": 260,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gcb",
+                    "type": "line",
+                    "x": 540,
+                    "y": 210,
+                    "x2": 400,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "AOB = 110 degrees",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "central angle measure"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two chords that form angle ACB, then enter the size of angle ACB in degrees.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gca",
+                "gcb",
+                "goa",
+                "gob"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Angle ACB (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gca"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gcb"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  55,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Angle ACB is inscribed on arc AB, so it is half of central angle AOB. 110 divided by 2 is 55 degrees."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Angle ACB is formed by the two chords that meet at C, not by the radii from O. Once you have those, compare the angle with the central angle on the same arc.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a simpler circle, a central angle of 80 degrees on an arc gives an inscribed angle of 40 degrees on that same arc.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "hint circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ho",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "label": "O",
+                    "a11y": "centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ha",
+                    "type": "counter",
+                    "x": 270,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 80,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hcp",
+                    "type": "counter",
+                    "x": 530,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hca",
+                    "type": "line",
+                    "x": 530,
+                    "y": 210,
+                    "x2": 270,
+                    "y2": 210,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CA"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hcb",
+                    "type": "line",
+                    "x": 530,
+                    "y": 210,
+                    "x2": 400,
+                    "y2": 80,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "central 80, inscribed 40",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint example"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: intersecting chords",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Chords AB and CD cross inside the circle at P. AP is 5, PB is 8 and CP is 4. Work out PD.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle with two chords"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ta",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tb",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tcp",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 70,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "td",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 350,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "D",
+                    "a11y": "point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tp",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "P",
+                    "a11y": "intersection P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tab",
+                    "type": "line",
+                    "x": 260,
+                    "y": 210,
+                    "x2": 540,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "chord AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tcd",
+                    "type": "line",
+                    "x": 400,
+                    "y": 70,
+                    "x2": 400,
+                    "y2": 350,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CD"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "AP=5  PB=8  CP=4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "given segment lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Find the length of PD.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "PD (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              10,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The segments of one chord multiply to the same product as the segments of the other. 5 times 8 is 40, and 40 divided by 4 gives PD equal to 10."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the segments of chord AB. The relation uses a product, not a sum: multiply AP by PB first.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              "feedback": "That pairs AP with CP. Each chord's own two segments multiply together: AP with PB, and CP with PD.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  40,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the product AP times PB. Divide it by CP to isolate PD.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the relation with the four segment names first, then substitute the three known lengths.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a smaller circle, chords cross at P with segments 2 and 9 on one chord and 3 on the other. The first chord gives a product of 18.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc2",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "hint circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ha2",
+                    "type": "counter",
+                    "x": 270,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb2",
+                    "type": "counter",
+                    "x": 530,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 80,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 340,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "D",
+                    "a11y": "point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "P",
+                    "a11y": "intersection P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hab",
+                    "type": "line",
+                    "x": 270,
+                    "y": 210,
+                    "x2": 530,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "chord AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hcd",
+                    "type": "line",
+                    "x": 400,
+                    "y": 80,
+                    "x2": 400,
+                    "y2": 340,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CD"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 390,
+                    "text": "AP=2  PB=9  CP=3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint segment lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: which segments pair up",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Chords AB and CD cross at P inside the circle. AP is 6, PB is 4 and PD is 3. Decide which segment pairs with PD, then find CP.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sc",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "circle with two chords"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sa",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sb",
+                    "type": "counter",
+                    "x": 540,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "scp",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 70,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sd",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 350,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "D",
+                    "a11y": "point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sp",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "P",
+                    "a11y": "intersection P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sab",
+                    "type": "line",
+                    "x": 260,
+                    "y": 210,
+                    "x2": 540,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "chord AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "scd",
+                    "type": "line",
+                    "x": 400,
+                    "y": 70,
+                    "x2": 400,
+                    "y2": 350,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CD"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "st",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "AP=6  PB=4  PD=3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "given segment lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the length of CP.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "CP (units)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              8,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. PD belongs to chord CD, so it pairs with CP. 6 times 4 is 24, and 24 divided by 3 gives CP equal to 8."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "You divided by the wrong segment. PD pairs with CP, so divide the product AP times PB by PD.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the product AP times PB. Divide it by PD to isolate CP.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That pairs PD with PB. Segments pair within the same chord: CP with PD, and AP with PB.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Name the two segments of chord CD, then set their product equal to the product of the two segments of chord AB.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a smaller circle, chords cross at P with segments 3 and 8 on one chord and 4 on the other. The first chord gives a product of 24.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc4",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 210,
+                    "r": 130,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "hint circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ha3",
+                    "type": "counter",
+                    "x": 270,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "A",
+                    "a11y": "point A"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb3",
+                    "type": "counter",
+                    "x": 530,
+                    "y": 210,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "teal",
+                    "label": "B",
+                    "a11y": "point B"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hc5",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 80,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "C",
+                    "a11y": "point C"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hd3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 340,
+                    "size": 12,
+                    "shape": "disc",
+                    "color": "orange",
+                    "label": "D",
+                    "a11y": "point D"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp3",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 210,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "label": "P",
+                    "a11y": "intersection P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hab2",
+                    "type": "line",
+                    "x": 270,
+                    "y": 210,
+                    "x2": 530,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "chord AB"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hcd2",
+                    "type": "line",
+                    "x": 400,
+                    "y": 80,
+                    "x2": 400,
+                    "y2": 340,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "chord CD"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 390,
+                    "text": "AP=3  PB=8  CP=4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "hint segment lengths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

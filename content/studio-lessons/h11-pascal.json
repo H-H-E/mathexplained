@@ -1,0 +1,2170 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-h11-pascal",
+  "title": "Pascal's Triangle: Building Rows and Reading History",
+  "meta": {
+    "skillId": "h11-pascal",
+    "gradeBand": "Grade 11",
+    "prerequisites": [],
+    "objectives": [
+      "Construct the next row of Pascal's triangle using the add-two-above rule",
+      "Explain why naming the array after Pascal is historically misleading"
+    ],
+    "summary": "Students build rows of Pascal's triangle from the addition rule, then use the array to reason about its earlier Chinese and Persian sources.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "pick1": 0,
+    "answer1": "",
+    "pick2": 0
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Pascal's Triangle: Building Rows and Reading History",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Pascal's triangle starts with a single 1 at the top. Every row begins and ends with 1.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t0",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "Row 0",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t0",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Row 1 is two 1s. Each new entry is the sum of the two entries directly above it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1a",
+                    "type": "text",
+                    "x": 360,
+                    "y": 140,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1b",
+                    "type": "text",
+                    "x": 440,
+                    "y": 140,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "Row 1",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t1a",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t1b",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Row 2 is 1, 2, 1. The middle 2 comes from adding the two 1s above it.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2a",
+                    "type": "text",
+                    "x": 320,
+                    "y": 190,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2b",
+                    "type": "text",
+                    "x": 400,
+                    "y": 190,
+                    "text": "2",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2c",
+                    "type": "text",
+                    "x": 480,
+                    "y": 190,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 225,
+                    "text": "Row 2",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t2b",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Row 3 is 1, 3, 3, 1. Check it: 1 plus 2 gives 3, and 2 plus 1 gives 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3a",
+                    "type": "text",
+                    "x": 280,
+                    "y": 240,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3b",
+                    "type": "text",
+                    "x": 360,
+                    "y": 240,
+                    "text": "3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3c",
+                    "type": "text",
+                    "x": 440,
+                    "y": 240,
+                    "text": "3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3d",
+                    "type": "text",
+                    "x": 520,
+                    "y": 240,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 275,
+                    "text": "Row 3",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t3b",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t3c",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Row 4 is 1, 4, 6, 4, 1. The 6 sits under the 3 and 3, and 3 plus 3 is 6. People in China and Persia studied this array long before Pascal.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4a",
+                    "type": "text",
+                    "x": 240,
+                    "y": 290,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4b",
+                    "type": "text",
+                    "x": 320,
+                    "y": 290,
+                    "text": "4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "6",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4d",
+                    "type": "text",
+                    "x": 480,
+                    "y": 290,
+                    "text": "4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4e",
+                    "type": "text",
+                    "x": 560,
+                    "y": 290,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 325,
+                    "text": "Row 4",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "Known in China and Persia before Pascal",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t4c",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: build row 5",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is row 4: 1, 4, 6, 4, 1. Each interior entry of row 5 is the sum of the two entries above it. Tap the four interior slots of row 5, then type their sum.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4a",
+                    "type": "text",
+                    "x": 240,
+                    "y": 120,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4b",
+                    "type": "text",
+                    "x": 320,
+                    "y": 120,
+                    "text": "4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4c",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "6",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4d",
+                    "type": "text",
+                    "x": 480,
+                    "y": 120,
+                    "text": "4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4e",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r4lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Row 4",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot1",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot2",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot3",
+                    "type": "rect",
+                    "x": 410,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "slot4",
+                    "type": "rect",
+                    "x": 490,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r5lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Row 5 interior entries",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the four interior slots of row 5, then enter their sum.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "slot1",
+                "slot2",
+                "slot3",
+                "slot4"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Sum of the four interior entries",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "slot1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "slot2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "slot3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "slot4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  30,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The interior entries are 5, 10, 10 and 5, since 1+4=5, 4+6=10, 6+4=10 and 4+1=5, and 5+10+10+5=30."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check two things: that all four interior slots are selected, and that your sum adds the four interior entries only, leaving out the two end 1s.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In row 3 the interior entries are 3 and 3, made from 1+2 and 2+1. Use the same pairing on row 4.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3a",
+                    "type": "text",
+                    "x": 340,
+                    "y": 140,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3b",
+                    "type": "text",
+                    "x": 420,
+                    "y": 140,
+                    "text": "2",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3c",
+                    "type": "text",
+                    "x": 500,
+                    "y": 140,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4a",
+                    "type": "text",
+                    "x": 340,
+                    "y": 210,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4b",
+                    "type": "text",
+                    "x": 420,
+                    "y": 210,
+                    "text": "3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4c",
+                    "type": "text",
+                    "x": 500,
+                    "y": 210,
+                    "text": "3",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4d",
+                    "type": "text",
+                    "x": 580,
+                    "y": 210,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "harrow",
+                    "type": "line",
+                    "x": 420,
+                    "y": 165,
+                    "x2": 420,
+                    "y2": 195,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 420,
+                    "y": 270,
+                    "text": "1 + 2 = 3",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: build row 6 from row 5",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Row 5 is 1, 5, 10, 10, 5, 1. Apply the same addition rule to fill the interior entries of row 6, then give their sum.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2a",
+                    "type": "text",
+                    "x": 200,
+                    "y": 120,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2b",
+                    "type": "text",
+                    "x": 280,
+                    "y": 120,
+                    "text": "5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2c",
+                    "type": "text",
+                    "x": 360,
+                    "y": 120,
+                    "text": "10",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2d",
+                    "type": "text",
+                    "x": 440,
+                    "y": 120,
+                    "text": "10",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2e",
+                    "type": "text",
+                    "x": 520,
+                    "y": 120,
+                    "text": "5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2f",
+                    "type": "text",
+                    "x": 600,
+                    "y": 120,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Row 5",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2s1",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2s2",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2s3",
+                    "type": "rect",
+                    "x": 410,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2s4",
+                    "type": "rect",
+                    "x": 490,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2s5",
+                    "type": "rect",
+                    "x": 570,
+                    "y": 200,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2lbl2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Row 6 interior entries",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Tap the five interior slots of row 6, then enter their sum.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select1",
+              "variable": "pick1",
+              "targets": [
+                "q2s1",
+                "q2s2",
+                "q2s3",
+                "q2s4",
+                "q2s5"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Sum of row 6 interior entries",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick1"
+                          }
+                        ]
+                      },
+                      5
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "q2s1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "q2s2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "q2s3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "q2s4"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick1"
+                      },
+                      "q2s5"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  62,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The interior entries are 6, 15, 20, 15 and 6, from 1+5, 5+10, 10+10, 10+5 and 5+1, and they add to 62."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count the gaps between neighbouring entries of the row shown. Each gap gives one interior slot in the row below, and each slot takes the two neighbours above it. Then add only those interior entries.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In row 4 the interior entries come from 1+4, 4+6, 6+4 and 4+1. Do the same kind of pairing on the row shown.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2a",
+                    "type": "text",
+                    "x": 260,
+                    "y": 140,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2b",
+                    "type": "text",
+                    "x": 340,
+                    "y": 140,
+                    "text": "4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2c",
+                    "type": "text",
+                    "x": 420,
+                    "y": 140,
+                    "text": "6",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2d",
+                    "type": "text",
+                    "x": 500,
+                    "y": 140,
+                    "text": "4",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2e",
+                    "type": "text",
+                    "x": 580,
+                    "y": 140,
+                    "text": "1",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2f",
+                    "type": "text",
+                    "x": 260,
+                    "y": 220,
+                    "text": "5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2g",
+                    "type": "text",
+                    "x": 340,
+                    "y": 220,
+                    "text": "10",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2h",
+                    "type": "text",
+                    "x": 420,
+                    "y": 220,
+                    "text": "10",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2i",
+                    "type": "text",
+                    "x": 500,
+                    "y": 220,
+                    "text": "5",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hq2note",
+                    "type": "text",
+                    "x": 420,
+                    "y": 290,
+                    "text": "1 + 4 = 5, 4 + 6 = 10, ...",
+                    "size": 18,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: history of the array",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The array is often called Pascal's triangle, but Jia Xian and Omar Khayyam described it centuries earlier. Decide which statements the evidence supports.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card1",
+                    "type": "rect",
+                    "x": 80,
+                    "y": 110,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card1t",
+                    "type": "text",
+                    "x": 180,
+                    "y": 155,
+                    "text": "Pascal invented it",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card2",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 110,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card2t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 155,
+                    "text": "Known in China earlier",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card3",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 110,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card3t",
+                    "type": "text",
+                    "x": 620,
+                    "y": 155,
+                    "text": "Known in Persia earlier",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card4",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 240,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card4t",
+                    "type": "text",
+                    "x": 290,
+                    "y": 285,
+                    "text": "Pascal studied its properties",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card5",
+                    "type": "rect",
+                    "x": 410,
+                    "y": 240,
+                    "width": 200,
+                    "height": 90,
+                    "rx": 12,
+                    "color": "teal",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "card5t",
+                    "type": "text",
+                    "x": 510,
+                    "y": 285,
+                    "text": "Only Europe used it",
+                    "size": 17,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the three statements that the historical record supports.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "card1",
+                "card2",
+                "card3",
+                "card4",
+                "card5"
+              ],
+              "max": 5
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      }
+                    ]
+                  },
+                  3
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "card2"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "card3"
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  "card4"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The array appears in Chinese and Persian work before Pascal. Pascal's contribution was his systematic study of its properties, not its invention."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Ask which statements describe earlier sources, and which describe Pascal's own contribution.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "One card claims a single inventor, and one claims the array stayed in Europe. Check each against what you know about earlier traditions.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "China, 11th century: Jia Xian",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "Persia, 11th century: Omar Khayyam",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "France, 17th century: Blaise Pascal",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hline",
+                    "type": "line",
+                    "x": 120,
+                    "y": 300,
+                    "x2": 680,
+                    "y2": 300,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 335,
+                    "text": "Same array, different centuries",
+                    "size": 16,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1811 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f11-optimize",
+  "title": "Optimization: vertices and maximum area",
+  "meta": {
+    "skillId": "f11-optimize",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "f11-inequalities",
+      "f11-systems"
+    ],
+    "objectives": [
+      "Find the maximum of a linear objective by testing the vertices of a feasible region",
+      "Model a three-sided fenced garden with a quadratic and locate its maximum"
+    ],
+    "summary": "Test vertices of a feasible region to maximize profit, then build a quadratic area model for a garden fenced on three sides and read its maximum from the graph.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 3,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Optimization: vertices and maximum area",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two constraints: x plus y at most 40, and 2x plus y at most 60. Shade the feasible region.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 40,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 10,
+                    "yStep": 10,
+                    "xLabel": "tables x",
+                    "yLabel": "chairs y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "x plus y equals 40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 420,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "2x plus y equals 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "reg",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        370
+                      ],
+                      [
+                        420,
+                        70
+                      ],
+                      [
+                        520,
+                        70
+                      ],
+                      [
+                        120,
+                        70
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 0,
+                    "a11y": "feasible region"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 370,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "vertex 0 comma 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 70,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "vertex 20 comma 20"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 70,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "vertex 30 comma 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v4",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 70,
+                    "r": 6,
+                    "fill": "ink",
+                    "a11y": "vertex 0 comma 40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "P = 50x + 30y",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "l1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "l2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Profit is linear, so its largest value on a polygon happens at a vertex. Check each corner.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 170,
+                    "text": "(0,0): $0",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 210,
+                    "text": "(30,0): $1500",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 560,
+                    "y": 250,
+                    "text": "(20,20): $1600",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 560,
+                    "y": 290,
+                    "text": "(0,40): $1200",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "v2",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "t4",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The best corner is 20 tables and 20 chairs, worth 1600 dollars. Now a garden against a wall.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wall",
+                    "type": "line",
+                    "x": 140,
+                    "y": 120,
+                    "x2": 660,
+                    "y2": 120,
+                    "color": "ink",
+                    "strokeWidth": 5,
+                    "a11y": "wall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 120,
+                    "width": 200,
+                    "height": 120,
+                    "fill": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "color": "teal",
+                    "a11y": "garden 20 by 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tw",
+                    "type": "text",
+                    "x": 400,
+                    "y": 180,
+                    "text": "20 m",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "th",
+                    "type": "text",
+                    "x": 270,
+                    "y": 180,
+                    "text": "10 m",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "fence: 10 + 20 + 10 = 40",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "wall",
+                  "color": "ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "With depth x, the two side fences use 2x, so the front is 40 minus 2x. The area is x times that.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 360,
+                    "text": "A = x(40 - 2x)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "A = -2(x - 10)^2 + 200",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The graph is a downward parabola peaking at x equals 10, where the area is 200 square metres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax2",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 20,
+                    "yMin": 0,
+                    "yMax": 200,
+                    "xStep": 5,
+                    "yStep": 50,
+                    "xLabel": "depth x (m)",
+                    "yLabel": "area A",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "par",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        370
+                      ],
+                      [
+                        160,
+                        250
+                      ],
+                      [
+                        200,
+                        190
+                      ],
+                      [
+                        240,
+                        130
+                      ],
+                      [
+                        280,
+                        100
+                      ],
+                      [
+                        320,
+                        70
+                      ],
+                      [
+                        360,
+                        100
+                      ],
+                      [
+                        400,
+                        130
+                      ],
+                      [
+                        440,
+                        190
+                      ],
+                      [
+                        480,
+                        250
+                      ],
+                      [
+                        520,
+                        370
+                      ]
+                    ],
+                    "fill": "orange",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 3,
+                    "color": "orange",
+                    "a11y": "parabola peaking at 10 comma 200"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pk",
+                    "type": "circle",
+                    "x": 320,
+                    "y": 70,
+                    "r": 7,
+                    "fill": "red",
+                    "a11y": "maximum at 10 comma 200"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tp",
+                    "type": "text",
+                    "x": 340,
+                    "y": 55,
+                    "text": "(10, 200)",
+                    "size": 25,
+                    "color": "red",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "pk",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: best corner",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a feasible region with four corners. Tap the corner that gives the largest profit, then type that profit.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 40,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 10,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l1",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "x plus y equals 40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "l2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 420,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "2x plus y equals 60"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "reg",
+                    "type": "polygon",
+                    "x": 0,
+                    "y": 0,
+                    "points": [
+                      [
+                        120,
+                        370
+                      ],
+                      [
+                        420,
+                        70
+                      ],
+                      [
+                        520,
+                        70
+                      ],
+                      [
+                        120,
+                        70
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 0,
+                    "a11y": "feasible region"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 370,
+                    "r": 12,
+                    "fill": "paper",
+                    "strokeWidth": 3,
+                    "color": "ink",
+                    "a11y": "corner 0 comma 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b",
+                    "type": "circle",
+                    "x": 420,
+                    "y": 70,
+                    "r": 12,
+                    "fill": "paper",
+                    "strokeWidth": 3,
+                    "color": "ink",
+                    "a11y": "corner 20 comma 20"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c",
+                    "type": "circle",
+                    "x": 520,
+                    "y": 70,
+                    "r": 12,
+                    "fill": "paper",
+                    "strokeWidth": 3,
+                    "color": "ink",
+                    "a11y": "corner 30 comma 0"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d",
+                    "type": "circle",
+                    "x": 120,
+                    "y": 70,
+                    "r": 12,
+                    "fill": "paper",
+                    "strokeWidth": 3,
+                    "color": "ink",
+                    "a11y": "corner 0 comma 40"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 120,
+                    "text": "P = 50x + 30y",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 560,
+                    "y": 170,
+                    "text": "a (0,0)",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 210,
+                    "text": "b (20,20)",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 560,
+                    "y": 250,
+                    "text": "c (30,0)",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 560,
+                    "y": 290,
+                    "text": "d (0,40)",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "start"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the corner with the largest profit, then enter that profit in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Maximum profit ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "b"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  1600,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "At (20,20) the profit is 50 times 20 plus 30 times 20, which is 1600 dollars. The other corners give 1500, 1200, and 0."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Evaluate P at every corner before choosing. The largest value is the maximum.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "A smaller profit problem",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a smaller example, use P = 2x + y and compare corners (0,0), (3,0) and (1,2).",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "P = 2x + y",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "(0,0) gives 0",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "(3,0) gives 6",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "(1,2) gives 4",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Garden area",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A garden against a wall uses 40 metres of fence on three sides. Let the depth be x metres.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wall",
+                    "type": "line",
+                    "x": 140,
+                    "y": 110,
+                    "x2": 660,
+                    "y2": 110,
+                    "color": "ink",
+                    "strokeWidth": 5,
+                    "a11y": "wall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 110,
+                    "width": 240,
+                    "height": 120,
+                    "fill": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "color": "teal",
+                    "a11y": "garden with depth x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx",
+                    "type": "text",
+                    "x": 250,
+                    "y": 175,
+                    "text": "x",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "40 - 2x",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "A = x(40 - 2x)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "th",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Find the maximum area.",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the largest possible area of the garden in square metres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Maximum area (m²)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              200,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "A = -2(x - 10)^2 + 200, so the peak is 200 square metres at depth 10 and front 20."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  400,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the area of a square using all 40 metres on four sides; here one side is the wall.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  100,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the depth times depth; the front length is 40 minus twice the depth.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the front length at the best depth, not the area.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the front length in terms of x, multiply by x, then find the vertex of the parabola.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "A shorter fence",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With a shorter fence of 24 metres on three sides, the area is x(24 - 2x). Complete the square on that smaller model.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "A = x(24 - 2x)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "A = -2(x - 6)^2 + 72",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "peak at x = 6",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Slide the depth",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same wall, but now only 36 metres of fence. Slide the depth and watch the area change.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "wall",
+                    "type": "line",
+                    "x": 140,
+                    "y": 110,
+                    "x2": 660,
+                    "y2": 110,
+                    "color": "ink",
+                    "strokeWidth": 5,
+                    "a11y": "wall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 110,
+                    "width": 200,
+                    "height": 60,
+                    "fill": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "color": "teal",
+                    "a11y": "garden whose depth follows the slider",
+                    "bind": {
+                      "height": {
+                        "op": "mul",
+                        "args": [
+                          10,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      "y": {
+                        "op": "sub",
+                        "args": [
+                          170,
+                          {
+                            "op": "mul",
+                            "args": [
+                              10,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tx",
+                    "type": "text",
+                    "x": 270,
+                    "y": 140,
+                    "text": "depth x",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "36 - 2x",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "A = x(36 - 2x)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "th",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Slide to the best depth.",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide the depth to the value that maximizes the area, then enter that maximum area in square metres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 16,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Depth x (m)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Maximum area (m²)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  162,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "A = -2(x - 9)^2 + 162, so depth 9 with front 18 gives the largest area, 162 square metres."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The area is a downward parabola in x; its vertex sits halfway between the two x-intercepts.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Another fence length",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a fence of 20 metres on three sides, A = x(20 - 2x) = -2(x - 5)^2 + 50, so the best depth is half the front length.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "A = x(20 - 2x)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 210,
+                    "text": "A = -2(x - 5)^2 + 50",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "best depth is half the front",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

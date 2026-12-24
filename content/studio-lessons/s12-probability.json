@@ -1,0 +1,1956 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-s12-probability",
+  "title": "Probability models for variation",
+  "meta": {
+    "skillId": "s12-probability",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "8-chance",
+      "s12-summary"
+    ],
+    "objectives": [
+      "Use a binomial model to compute the probability of an exact number of successes",
+      "Use the normal model and the 68-95-99.7 rule to estimate proportions of a distribution",
+      "Choose the correct model parameter (n, p, or sigma) for a described random situation"
+    ],
+    "summary": "Binomial counts and normal curves are two probability models for variation. Match the model to the situation, then compute a probability or a proportion from it.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Probability models for variation",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A fair coin tossed five times is a binomial model: n equals five trials, p equals one half.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Binomial: n = 5, p = 0.5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dAx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 140,
+                    "width": 560,
+                    "height": 240,
+                    "xMin": 0,
+                    "xMax": 5,
+                    "yMin": 0,
+                    "yMax": 0.4,
+                    "xStep": 1,
+                    "yStep": 0.1,
+                    "xLabel": "heads k",
+                    "yLabel": "P(k)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar0",
+                    "type": "rect",
+                    "x": 148,
+                    "y": 356,
+                    "width": 40,
+                    "height": 24,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar1",
+                    "type": "rect",
+                    "x": 260,
+                    "y": 320,
+                    "width": 40,
+                    "height": 60,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar2",
+                    "type": "rect",
+                    "x": 372,
+                    "y": 260,
+                    "width": 40,
+                    "height": 120,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar3",
+                    "type": "rect",
+                    "x": 484,
+                    "y": 260,
+                    "width": 40,
+                    "height": 120,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar4",
+                    "type": "rect",
+                    "x": 596,
+                    "y": 320,
+                    "width": 40,
+                    "height": 60,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBar5",
+                    "type": "rect",
+                    "x": 708,
+                    "y": 356,
+                    "width": 40,
+                    "height": 24,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLbl3",
+                    "type": "text",
+                    "x": 504,
+                    "y": 248,
+                    "text": "0.3125",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dBar3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The bar at three heads is ten over thirty-two, which is zero point three one two five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dFrac",
+                    "type": "fraction",
+                    "x": 400,
+                    "y": 470,
+                    "num": "10",
+                    "den": "32",
+                    "size": 26,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dFrac",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Heights are continuous, so a normal curve is the model: mean one hundred seventy, standard deviation eight.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Normal: mean 170, sd 8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dNAx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 140,
+                    "width": 560,
+                    "height": 240,
+                    "xMin": 146,
+                    "xMax": 194,
+                    "yMin": 0,
+                    "yMax": 0.06,
+                    "xStep": 8,
+                    "yStep": 0.02,
+                    "xLabel": "height cm",
+                    "yLabel": "density"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dCurve",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 140,
+                    "points": [
+                      [
+                        0,
+                        240
+                      ],
+                      [
+                        35,
+                        232
+                      ],
+                      [
+                        70,
+                        200
+                      ],
+                      [
+                        105,
+                        130
+                      ],
+                      [
+                        140,
+                        60
+                      ],
+                      [
+                        175,
+                        20
+                      ],
+                      [
+                        210,
+                        8
+                      ],
+                      [
+                        245,
+                        20
+                      ],
+                      [
+                        280,
+                        60
+                      ],
+                      [
+                        315,
+                        130
+                      ],
+                      [
+                        350,
+                        200
+                      ],
+                      [
+                        385,
+                        232
+                      ],
+                      [
+                        420,
+                        240
+                      ],
+                      [
+                        455,
+                        232
+                      ],
+                      [
+                        490,
+                        200
+                      ],
+                      [
+                        525,
+                        130
+                      ],
+                      [
+                        560,
+                        60
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMean",
+                    "type": "line",
+                    "x": 400,
+                    "y": 150,
+                    "x2": 400,
+                    "y2": 380,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dMeanLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 398,
+                    "text": "170",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "One standard deviation each way covers about sixty-eight percent of the area under the curve.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dBand",
+                    "type": "rect",
+                    "x": 330,
+                    "y": 150,
+                    "width": 140,
+                    "height": 230,
+                    "fill": "orange",
+                    "fillOpacity": 0.25,
+                    "rx": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dLo",
+                    "type": "text",
+                    "x": 330,
+                    "y": 398,
+                    "text": "162",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dHi",
+                    "type": "text",
+                    "x": 470,
+                    "y": 398,
+                    "text": "178",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dPct",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "about 68%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "dPct",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "So the model, not the raw data, answers the question: pick binomial for counts, normal for measurements.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dRule1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 470,
+                    "text": "counts -> binomial",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dRule2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 510,
+                    "text": "measurements -> normal",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This spinner has four equal sectors, so p equals one quarter. Each spin is independent, and we spin it three times.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "3 spins, p = 1/4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSectorA",
+                    "type": "sector",
+                    "x": 250,
+                    "y": 230,
+                    "r": 110,
+                    "start": 0,
+                    "end": 90,
+                    "fill": "orange",
+                    "fillOpacity": 0.8
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSectorB",
+                    "type": "sector",
+                    "x": 250,
+                    "y": 230,
+                    "r": 110,
+                    "start": 90,
+                    "end": 180,
+                    "fill": "teal",
+                    "fillOpacity": 0.35
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSectorC",
+                    "type": "sector",
+                    "x": 250,
+                    "y": 230,
+                    "r": 110,
+                    "start": 180,
+                    "end": 270,
+                    "fill": "teal",
+                    "fillOpacity": 0.35
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gSectorD",
+                    "type": "sector",
+                    "x": 250,
+                    "y": 230,
+                    "r": 110,
+                    "start": 270,
+                    "end": 360,
+                    "fill": "teal",
+                    "fillOpacity": 0.35
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gHit",
+                    "type": "text",
+                    "x": 250,
+                    "y": 230,
+                    "text": "hit",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAx",
+                    "type": "axes",
+                    "x": 430,
+                    "y": 130,
+                    "width": 300,
+                    "height": 200,
+                    "xMin": 0,
+                    "xMax": 3,
+                    "yMin": 0,
+                    "yMax": 0.5,
+                    "xStep": 1,
+                    "yStep": 0.1,
+                    "xLabel": "hits k",
+                    "yLabel": "P(k)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBar0",
+                    "type": "rect",
+                    "x": 448,
+                    "y": 161,
+                    "width": 34,
+                    "height": 169,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBar1",
+                    "type": "rect",
+                    "x": 548,
+                    "y": 161,
+                    "width": 34,
+                    "height": 169,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBar2",
+                    "type": "rect",
+                    "x": 648,
+                    "y": 274,
+                    "width": 34,
+                    "height": 56,
+                    "fill": "orange",
+                    "fillOpacity": 0.85,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gBar3",
+                    "type": "rect",
+                    "x": 698,
+                    "y": 324,
+                    "width": 34,
+                    "height": 6,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap exactly one sector: the one that counts as a hit. Then enter P(exactly 2 hits) as a decimal.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gSectorA",
+                "gSectorB",
+                "gSectorC",
+                "gSectorD"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "P(exactly 2 hits)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gSectorA"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  0.140625,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "One of four sectors is a hit, so p = 1/4. Then C(3,2)(1/4)^2(3/4) = 3 x 1/16 x 3/4 = 9/64 = 0.140625, which is the orange bar at k = 2."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "A hit is the outcome you are counting, so tap only the sector shaded differently. Then use the binomial formula with n = 3 and p = 1/4.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With two spins and p = 1/2, exactly one head has probability 2 x 1/2 x 1/2. Use the same three-factor pattern here.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTitle",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Two spins, p = 1/2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC1",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 220,
+                    "size": 60,
+                    "shape": "disc",
+                    "fill": "orange",
+                    "label": "H"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC2",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 220,
+                    "size": 60,
+                    "shape": "disc",
+                    "fill": "teal",
+                    "label": "T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC3",
+                    "type": "counter",
+                    "x": 550,
+                    "y": 220,
+                    "size": 60,
+                    "shape": "disc",
+                    "fill": "orange",
+                    "label": "H"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "HT and TH both count",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A basketball player makes free throws independently with probability zero point eight. She shoots four of them.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "4 shots, p = 0.8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Ax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 130,
+                    "width": 520,
+                    "height": 220,
+                    "xMin": 0,
+                    "xMax": 4,
+                    "yMin": 0,
+                    "yMax": 0.5,
+                    "xStep": 1,
+                    "yStep": 0.1,
+                    "xLabel": "makes k",
+                    "yLabel": "P(k)"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1B0",
+                    "type": "rect",
+                    "x": 168,
+                    "y": 342,
+                    "width": 40,
+                    "height": 8,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1B1",
+                    "type": "rect",
+                    "x": 298,
+                    "y": 326,
+                    "width": 40,
+                    "height": 24,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1B2",
+                    "type": "rect",
+                    "x": 428,
+                    "y": 282,
+                    "width": 40,
+                    "height": 68,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1B3",
+                    "type": "rect",
+                    "x": 558,
+                    "y": 210,
+                    "width": 40,
+                    "height": 140,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1B4",
+                    "type": "rect",
+                    "x": 688,
+                    "y": 342,
+                    "width": 40,
+                    "height": 8,
+                    "fill": "teal",
+                    "fillOpacity": 0.7,
+                    "rx": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "bars show the model",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Use the binomial model to find P(exactly 3 makes). Enter a decimal.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "P(exactly 3 makes)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0.4096,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "C(4,3)(0.8)^3(0.2) = 4 x 0.512 x 0.2 = 0.4096. The factor 4 counts the four positions of the single miss, 0.512 is three makes, and 0.2 is the miss."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.512,
+                  1e-05
+                ]
+              },
+              "feedback": "That is (0.8)^3 alone, the probability of three makes in three specified shots. You still need the fourth shot to miss and the four ways to place the miss.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.8,
+                  1e-05
+                ]
+              },
+              "feedback": "0.8 is the probability of one make, not of exactly three makes out of four.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.2,
+                  1e-05
+                ]
+              },
+              "feedback": "0.2 is the probability of a single miss. Exactly three makes needs three makes and one miss, plus the count of arrangements.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the three factors: number of arrangements, probability of a make repeated, probability of a miss. Then multiply.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With three shots and p = 0.5, exactly two makes uses C(3,2) times two factors of 0.5 and one factor of 0.5. Count arrangements first.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Three shots, p = 0.5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2A",
+                    "type": "counter",
+                    "x": 220,
+                    "y": 220,
+                    "size": 56,
+                    "shape": "box",
+                    "fill": "orange",
+                    "label": "M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2B",
+                    "type": "counter",
+                    "x": 340,
+                    "y": 220,
+                    "size": 56,
+                    "shape": "box",
+                    "fill": "orange",
+                    "label": "M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2C",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 220,
+                    "size": 56,
+                    "shape": "box",
+                    "fill": "teal",
+                    "label": "X"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2D",
+                    "type": "counter",
+                    "x": 580,
+                    "y": 220,
+                    "size": 56,
+                    "shape": "box",
+                    "fill": "orange",
+                    "label": "M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "MMX, MXM, XMM",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Packages are filled by a machine. Fill weights follow a normal model with mean five hundred grams and standard deviation six grams.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 80,
+                    "text": "Normal: mean 500 g, sd 6 g",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Ax",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 130,
+                    "width": 560,
+                    "height": 220,
+                    "xMin": 482,
+                    "xMax": 518,
+                    "yMin": 0,
+                    "yMax": 0.08,
+                    "xStep": 6,
+                    "yStep": 0.02,
+                    "xLabel": "grams",
+                    "yLabel": "density"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Curve",
+                    "type": "polygon",
+                    "x": 120,
+                    "y": 130,
+                    "points": [
+                      [
+                        0,
+                        220
+                      ],
+                      [
+                        35,
+                        212
+                      ],
+                      [
+                        70,
+                        182
+                      ],
+                      [
+                        105,
+                        118
+                      ],
+                      [
+                        140,
+                        55
+                      ],
+                      [
+                        175,
+                        18
+                      ],
+                      [
+                        210,
+                        8
+                      ],
+                      [
+                        245,
+                        18
+                      ],
+                      [
+                        280,
+                        55
+                      ],
+                      [
+                        315,
+                        118
+                      ],
+                      [
+                        350,
+                        182
+                      ],
+                      [
+                        385,
+                        212
+                      ],
+                      [
+                        420,
+                        220
+                      ],
+                      [
+                        455,
+                        212
+                      ],
+                      [
+                        490,
+                        182
+                      ],
+                      [
+                        525,
+                        118
+                      ],
+                      [
+                        560,
+                        55
+                      ]
+                    ],
+                    "fill": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Band",
+                    "type": "rect",
+                    "x": 190,
+                    "y": 140,
+                    "width": 280,
+                    "height": 210,
+                    "fill": "orange",
+                    "fillOpacity": 0.22,
+                    "rx": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2Mean",
+                    "type": "line",
+                    "x": 330,
+                    "y": 140,
+                    "x2": 330,
+                    "y2": 350,
+                    "color": "muted",
+                    "dash": true,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2M1",
+                    "type": "text",
+                    "x": 330,
+                    "y": 368,
+                    "text": "500",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2M2",
+                    "type": "text",
+                    "x": 190,
+                    "y": 368,
+                    "text": "488",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2M3",
+                    "type": "text",
+                    "x": 470,
+                    "y": 368,
+                    "text": "512",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Estimate the proportion of packages between 488 g and 512 g. Enter a decimal.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Proportion between 488 and 512 g",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              0.95,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "488 and 512 are each two standard deviations from 500. The 68-95-99.7 rule gives about 0.95 of the area between mean minus 2sd and mean plus 2sd."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.68,
+                  1e-05
+                ]
+              },
+              "feedback": "0.68 is the area within one standard deviation, which is 494 to 506. Count how many standard deviations 488 and 512 are from the mean.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.997,
+                  1e-05
+                ]
+              },
+              "feedback": "0.997 is the area within three standard deviations, 482 to 518. Here the bounds are closer to the mean.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.5,
+                  1e-05
+                ]
+              },
+              "feedback": "0.5 would be one side of the mean only. The interval is symmetric about 500, so both tails are included.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the distance from the mean to each bound, divide by the standard deviation, then recall the rule for that many standard deviations.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a normal model with mean 100 and standard deviation 10, the interval from 90 to 110 is one standard deviation each way. Use the rule for one standard deviation.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Mean 100, sd 10",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Ax",
+                    "type": "axes",
+                    "x": 140,
+                    "y": 130,
+                    "width": 520,
+                    "height": 200,
+                    "xMin": 70,
+                    "xMax": 130,
+                    "yMin": 0,
+                    "yMax": 0.05,
+                    "xStep": 10,
+                    "yStep": 0.02,
+                    "xLabel": "value",
+                    "yLabel": "density"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Band",
+                    "type": "rect",
+                    "x": 313,
+                    "y": 140,
+                    "width": 174,
+                    "height": 190,
+                    "fill": "orange",
+                    "fillOpacity": 0.25,
+                    "rx": 4
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Lo",
+                    "type": "text",
+                    "x": 313,
+                    "y": 348,
+                    "text": "90",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Hi",
+                    "type": "text",
+                    "x": 487,
+                    "y": 348,
+                    "text": "110",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

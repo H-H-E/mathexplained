@@ -1,0 +1,2339 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-chance",
+  "title": "Theoretical probability with two independent events",
+  "meta": {
+    "skillId": "8-chance",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "7-chance",
+      "8-fractions"
+    ],
+    "objectives": [
+      "Compute the theoretical probability of two independent events by multiplying their individual probabilities, and identify the outcomes that make up the event."
+    ],
+    "summary": "Build a sample space for a coin and a four-part spinner, multiply single-event probabilities for independent events, and check the product against the listed outcomes.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Theoretical probability with two independent events",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two independent events do not affect each other. Here you flip a fair coin and spin a spinner with four equal parts.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "coin",
+                    "type": "circle",
+                    "x": 170,
+                    "y": 200,
+                    "r": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Fair coin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "coinLabel",
+                    "type": "text",
+                    "x": 170,
+                    "y": 200,
+                    "text": "H / T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Coin shows heads or tails"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spin",
+                    "type": "sector",
+                    "x": 560,
+                    "y": 200,
+                    "r": 80,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner quarter one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spin2",
+                    "type": "sector",
+                    "x": 560,
+                    "y": 200,
+                    "r": 80,
+                    "start": 90,
+                    "end": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner quarter two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spin3",
+                    "type": "sector",
+                    "x": 560,
+                    "y": 200,
+                    "r": 80,
+                    "start": 180,
+                    "end": 270,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner quarter three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spin4",
+                    "type": "sector",
+                    "x": 560,
+                    "y": 200,
+                    "r": 80,
+                    "start": 270,
+                    "end": 360,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner quarter four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinN1",
+                    "type": "text",
+                    "x": 560,
+                    "y": 143,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinN2",
+                    "type": "text",
+                    "x": 617,
+                    "y": 200,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinN3",
+                    "type": "text",
+                    "x": 560,
+                    "y": 257,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinN4",
+                    "type": "text",
+                    "x": 503,
+                    "y": 200,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "coinP",
+                    "type": "fraction",
+                    "x": 170,
+                    "y": 330,
+                    "num": "1",
+                    "den": "2",
+                    "size": 30,
+                    "color": "orange",
+                    "a11y": "Probability of heads is one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinP",
+                    "type": "fraction",
+                    "x": 560,
+                    "y": 330,
+                    "num": "1",
+                    "den": "4",
+                    "size": 30,
+                    "color": "teal",
+                    "a11y": "Probability of any one spinner part is one quarter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "coinP",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "spinP",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The coin and the spinner are independent, so multiply the two probabilities. One half times one quarter is one eighth.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 430,
+                    "text": "1/2 x 1/4 = 1/8",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "One half times one quarter equals one eighth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Check it with the sample space. Two coin results times four spinner results gives eight equally likely outcomes, and only one is heads with a three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "grid",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 90,
+                    "cols": 4,
+                    "rows": 2,
+                    "cell": 70,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "Two by four sample space grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowH",
+                    "type": "text",
+                    "x": 160,
+                    "y": 125,
+                    "text": "H",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "Heads row"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rowT",
+                    "type": "text",
+                    "x": 160,
+                    "y": 195,
+                    "text": "T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "muted",
+                    "a11y": "Tails row"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "col1",
+                    "type": "text",
+                    "x": 235,
+                    "y": 60,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Spinner one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "col2",
+                    "type": "text",
+                    "x": 305,
+                    "y": 60,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Spinner two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "col3",
+                    "type": "text",
+                    "x": 375,
+                    "y": 60,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Spinner three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "col4",
+                    "type": "text",
+                    "x": 445,
+                    "y": 60,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Spinner four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hit",
+                    "type": "rect",
+                    "x": 340,
+                    "y": 90,
+                    "width": 70,
+                    "height": 70,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Heads and three cell"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 600,
+                    "y": 200,
+                    "text": "1 of 8 cells",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "One of eight cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "hit",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A bag holds three red and two blue counters. You draw one, replace it, mix, and draw again. Tap the two draw boxes, then enter the numerator of the probability over 25.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bag",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 260,
+                    "height": 200,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "Bag of counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "R",
+                    "color": "red",
+                    "a11y": "Red counter one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "counter",
+                    "x": 200,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "R",
+                    "color": "red",
+                    "a11y": "Red counter two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3",
+                    "type": "counter",
+                    "x": 260,
+                    "y": 150,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "R",
+                    "color": "red",
+                    "a11y": "Red counter three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 170,
+                    "y": 230,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "B",
+                    "color": "teal",
+                    "a11y": "Blue counter one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "counter",
+                    "x": 230,
+                    "y": 230,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "B",
+                    "color": "teal",
+                    "a11y": "Blue counter two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "draw1",
+                    "type": "rect",
+                    "x": 430,
+                    "y": 110,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "First draw box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "draw1t",
+                    "type": "text",
+                    "x": 490,
+                    "y": 100,
+                    "text": "Draw 1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "First draw"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "draw2",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 110,
+                    "width": 120,
+                    "height": 120,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.1,
+                    "strokeWidth": 3,
+                    "a11y": "Second draw box"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "draw2t",
+                    "type": "text",
+                    "x": 660,
+                    "y": 100,
+                    "text": "Draw 2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Second draw"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow1",
+                    "type": "line",
+                    "x": 360,
+                    "y": 170,
+                    "x2": 420,
+                    "y2": 170,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Arrow to first draw"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "arrow2",
+                    "type": "line",
+                    "x": 560,
+                    "y": 170,
+                    "x2": 590,
+                    "y2": 170,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "arrow": "end",
+                    "a11y": "Arrow to second draw"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bagNote",
+                    "type": "text",
+                    "x": 220,
+                    "y": 330,
+                    "text": "3 red, 2 blue",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Bag holds three red and two blue counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two draw boxes, then enter the numerator of the probability over 25.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "draw1",
+                "draw2",
+                "bag",
+                "r1",
+                "b1"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Numerator over 25",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "draw1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "draw2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  9,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Both draws must be red. Each draw has probability 3/5, and replacing the counter leaves the bag unchanged, so 3/5 x 3/5 = 9/25."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check both parts: the two boxes for the two separate draws, and the numerator of 3/5 x 3/5 written over 25.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same bag: three red and two blue. One draw is red with probability 3/5. For red on both draws, multiply that fraction by itself.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hbag",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 100,
+                    "width": 240,
+                    "height": 180,
+                    "rx": 12,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "Bag with three red and two blue counters"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr1",
+                    "type": "counter",
+                    "x": 180,
+                    "y": 160,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "R",
+                    "color": "red",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr2",
+                    "type": "counter",
+                    "x": 240,
+                    "y": 160,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "R",
+                    "color": "red",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr3",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 160,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "R",
+                    "color": "red",
+                    "a11y": "Red counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb1",
+                    "type": "counter",
+                    "x": 210,
+                    "y": 230,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "B",
+                    "color": "teal",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb2",
+                    "type": "counter",
+                    "x": 270,
+                    "y": 230,
+                    "size": 44,
+                    "shape": "disc",
+                    "label": "B",
+                    "color": "teal",
+                    "a11y": "Blue counter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 540,
+                    "y": 170,
+                    "text": "P(red) = 3/5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Probability of red is three fifths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote2",
+                    "type": "text",
+                    "x": 540,
+                    "y": 230,
+                    "text": "multiply by itself",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Multiply the fraction by itself"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "You flip a fair coin and roll a fair six-sided die. The two events are independent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "coin",
+                    "type": "circle",
+                    "x": 180,
+                    "y": 180,
+                    "r": 70,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Fair coin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "coinT",
+                    "type": "text",
+                    "x": 180,
+                    "y": 180,
+                    "text": "H / T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Heads or tails"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "die",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 110,
+                    "width": 140,
+                    "height": 140,
+                    "rx": 16,
+                    "color": "teal",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Six sided die"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dieT",
+                    "type": "text",
+                    "x": 490,
+                    "y": 180,
+                    "text": "1 to 6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Die numbered one to six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "coinP",
+                    "type": "fraction",
+                    "x": 180,
+                    "y": 300,
+                    "num": "1",
+                    "den": "2",
+                    "size": 30,
+                    "color": "orange",
+                    "a11y": "Heads probability one half"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dieP",
+                    "type": "fraction",
+                    "x": 490,
+                    "y": 300,
+                    "num": "2",
+                    "den": "6",
+                    "size": 30,
+                    "color": "teal",
+                    "a11y": "Probability of a number greater than four is two sixths"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dieLbl",
+                    "type": "text",
+                    "x": 490,
+                    "y": 350,
+                    "text": "greater than 4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Numbers greater than four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the denominator of the probability of heads and a number greater than 4, written in simplest form.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Denominator of the probability",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Heads is 1/2, and a number greater than 4 is 2/6. Multiplying gives 2/12, which simplifies to 1/6, so the denominator is 6."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "Your multiplication is right, but 2/12 still needs simplifying.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "Look at the die again. The faces greater than 4 are 5 and 6, so the die fraction is 2/6, not 4/6.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the numerator of the simplified fraction. The question asks for the denominator.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply the two single-event probabilities, then simplify the fraction.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "With a coin and a four-part spinner, heads and a 3 gives 1/2 x 1/4. Multiply numerators, multiply denominators, then simplify.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hcoin",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 180,
+                    "r": 60,
+                    "color": "orange",
+                    "fillOpacity": 0.15,
+                    "strokeWidth": 3,
+                    "a11y": "Coin"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hcoinT",
+                    "type": "text",
+                    "x": 200,
+                    "y": 180,
+                    "text": "H / T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Heads or tails"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspin",
+                    "type": "sector",
+                    "x": 540,
+                    "y": 180,
+                    "r": 70,
+                    "start": 0,
+                    "end": 90,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspin2",
+                    "type": "sector",
+                    "x": 540,
+                    "y": 180,
+                    "r": 70,
+                    "start": 90,
+                    "end": 180,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspin3",
+                    "type": "sector",
+                    "x": 540,
+                    "y": 180,
+                    "r": 70,
+                    "start": 180,
+                    "end": 270,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspin4",
+                    "type": "sector",
+                    "x": 540,
+                    "y": 180,
+                    "r": 70,
+                    "start": 270,
+                    "end": 360,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspinN1",
+                    "type": "text",
+                    "x": 540,
+                    "y": 130,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspinN2",
+                    "type": "text",
+                    "x": 590,
+                    "y": 180,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspinN3",
+                    "type": "text",
+                    "x": 540,
+                    "y": 230,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hspinN4",
+                    "type": "text",
+                    "x": 490,
+                    "y": 180,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "multiply, then simplify",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Multiply then simplify"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A spinner has five equal parts numbered 1 to 5. You spin it twice, and the spins are independent.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s1",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 200,
+                    "r": 110,
+                    "start": 0,
+                    "end": 72,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s2",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 200,
+                    "r": 110,
+                    "start": 72,
+                    "end": 144,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s3",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 200,
+                    "r": 110,
+                    "start": 144,
+                    "end": 216,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s4",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 200,
+                    "r": 110,
+                    "start": 216,
+                    "end": 288,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s5",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 200,
+                    "r": 110,
+                    "start": 288,
+                    "end": 360,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Spinner part five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sN1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 122,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sN2",
+                    "type": "text",
+                    "x": 478,
+                    "y": 165,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sN3",
+                    "type": "text",
+                    "x": 448,
+                    "y": 258,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sN4",
+                    "type": "text",
+                    "x": 352,
+                    "y": 258,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sN5",
+                    "type": "text",
+                    "x": 322,
+                    "y": 165,
+                    "text": "5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pOne",
+                    "type": "fraction",
+                    "x": 660,
+                    "y": 150,
+                    "num": "1",
+                    "den": "5",
+                    "size": 30,
+                    "color": "teal",
+                    "a11y": "One part is one fifth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pTwo",
+                    "type": "fraction",
+                    "x": 660,
+                    "y": 260,
+                    "num": "1",
+                    "den": "5",
+                    "size": 30,
+                    "color": "teal",
+                    "a11y": "Second spin also one fifth"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "spinLbl",
+                    "type": "text",
+                    "x": 660,
+                    "y": 330,
+                    "text": "spin twice",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Two spins"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the denominator of the probability that both spins land on 4, in simplest form.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Denominator of the probability",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              25,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Each spin lands on 4 with probability 1/5. Independent spins multiply to 1/25, so the denominator is 25."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  10,
+                  1e-05
+                ]
+              },
+              "feedback": "You added the denominators. For independent events, multiply instead.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the probability for one spin only. Both spins have to land on 4.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the numerator of 1/25. The question asks for the denominator.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find the probability of one spin landing on 4, then multiply it by itself.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Same five-part spinner. One part has probability 1/5. Two spins on that same part means multiplying the fraction by itself.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs1",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 190,
+                    "r": 100,
+                    "start": 0,
+                    "end": 72,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Five part spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs2",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 190,
+                    "r": 100,
+                    "start": 72,
+                    "end": 144,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Five part spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs3",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 190,
+                    "r": 100,
+                    "start": 144,
+                    "end": 216,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Five part spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs4",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 190,
+                    "r": 100,
+                    "start": 216,
+                    "end": 288,
+                    "color": "orange",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 3,
+                    "a11y": "Five part spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hs5",
+                    "type": "sector",
+                    "x": 400,
+                    "y": 190,
+                    "r": 100,
+                    "start": 288,
+                    "end": 360,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 3,
+                    "a11y": "Five part spinner part five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsN1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 120,
+                    "text": "1",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsN2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 158,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsN3",
+                    "type": "text",
+                    "x": 444,
+                    "y": 243,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsN4",
+                    "type": "text",
+                    "x": 356,
+                    "y": 243,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsN5",
+                    "type": "text",
+                    "x": 330,
+                    "y": 158,
+                    "text": "5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Spinner part five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "one part, twice",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Same part on both spins"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

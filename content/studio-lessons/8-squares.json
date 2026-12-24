@@ -1,0 +1,1760 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-8-squares",
+  "title": "Perfect squares and cubes",
+  "meta": {
+    "skillId": "8-squares",
+    "gradeBand": "Grade 8",
+    "prerequisites": [
+      "6-factors"
+    ],
+    "objectives": [
+      "Decide whether a whole number is a perfect square or a perfect cube by writing it as n x n or n x n x n, and use a variable side length to build a square of a chosen area."
+    ],
+    "summary": "A perfect square is n x n for a whole number n; a perfect cube is n x n x n. We build squares from unit tiles, read side lengths, and test numbers by factoring into equal groups.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 4,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Perfect squares and cubes",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A perfect square is a number of unit tiles that fills a square with no gaps. This one is 4 tiles by 4 tiles.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 80,
+                    "cols": 4,
+                    "rows": 4,
+                    "cell": 50,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "4 by 4 grid of unit tiles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideTop",
+                    "type": "line",
+                    "x": 120,
+                    "y": 60,
+                    "x2": 320,
+                    "y2": 60,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "top side length 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sideLeft",
+                    "type": "line",
+                    "x": 100,
+                    "y": 80,
+                    "x2": 100,
+                    "y2": 280,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "arrow": "both",
+                    "a11y": "left side length 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblTop",
+                    "type": "text",
+                    "x": 220,
+                    "y": 45,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top side is 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lblLeft",
+                    "type": "text",
+                    "x": 78,
+                    "y": 185,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "left side is 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "4 x 4 = 16 tiles",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "four times four equals sixteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "16 = 4 squared",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "sixteen equals four squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "g1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Count the tiles: sixteen. Sixteen is a perfect square, because a whole number times itself gives sixteen.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "16 is a perfect square",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "sixteen is a perfect square"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now a cube. Stack three equal layers of 3 by 3 tiles and you get a box. Its volume is three times three times three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeFront",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 130,
+                    "width": 150,
+                    "height": 150,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "front face of the cube, 3 by 3 tiles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeTop",
+                    "type": "polygon",
+                    "x": 130,
+                    "y": 130,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        60,
+                        -60
+                      ],
+                      [
+                        210,
+                        -60
+                      ],
+                      [
+                        150,
+                        0
+                      ]
+                    ],
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "top face of the cube, 3 by 3 tiles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeSide",
+                    "type": "polygon",
+                    "x": 280,
+                    "y": 130,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        60,
+                        -60
+                      ],
+                      [
+                        60,
+                        90
+                      ],
+                      [
+                        0,
+                        150
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "right face of the cube, 3 by 3 tiles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cubeLbl",
+                    "type": "text",
+                    "x": 205,
+                    "y": 300,
+                    "text": "3 by 3 by 3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "the cube is three by three by three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq4",
+                    "type": "text",
+                    "x": 420,
+                    "y": 150,
+                    "text": "3 x 3 x 3 = 27",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "ink",
+                    "a11y": "three times three times three equals twenty-seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq5",
+                    "type": "text",
+                    "x": 420,
+                    "y": 200,
+                    "text": "27 = 3 cubed",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "twenty-seven equals three cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "cubeTop",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Twenty-seven is a perfect cube. Three equal factors of three give twenty-seven.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq6",
+                    "type": "text",
+                    "x": 420,
+                    "y": 260,
+                    "text": "27 is a perfect cube",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "twenty-seven is a perfect cube"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq5",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Squares use two equal factors. Cubes use three. Twelve times twelve is one hundred forty-four, and five times five times five is one hundred twenty-five.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq7",
+                    "type": "text",
+                    "x": 120,
+                    "y": 350,
+                    "text": "12 x 12 = 144",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "teal",
+                    "a11y": "twelve times twelve equals one hundred forty-four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq8",
+                    "type": "text",
+                    "x": 420,
+                    "y": 350,
+                    "text": "5 x 5 x 5 = 125",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "orange",
+                    "a11y": "five times five times five equals one hundred twenty-five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq7",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "eq8",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This square is built from unit tiles. Tap the two side lengths that are equal, then type the number of tiles.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qg",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 100,
+                    "cols": 5,
+                    "rows": 5,
+                    "cell": 45,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "5 by 5 grid of unit tiles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sTop",
+                    "type": "line",
+                    "x": 200,
+                    "y": 80,
+                    "x2": 425,
+                    "y2": 80,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "top side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sLeft",
+                    "type": "line",
+                    "x": 180,
+                    "y": 100,
+                    "x2": 180,
+                    "y2": 325,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "left side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tTop",
+                    "type": "text",
+                    "x": 312,
+                    "y": 62,
+                    "text": "5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top side label five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tLeft",
+                    "type": "text",
+                    "x": 158,
+                    "y": 215,
+                    "text": "5",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "left side label five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 500,
+                    "y": 180,
+                    "text": "Tap the two sides",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "tap the two sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two side lengths that are equal, then type the number of tiles in the square.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "sTop",
+                "sLeft"
+              ],
+              "max": 2
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Number of tiles",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sTop"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "sLeft"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  25,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Both sides are 5, so the square holds 5 x 5 = 25 tiles. Twenty-five is a perfect square."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Find the two sides that match, then multiply that length by itself.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Start smaller. A 2 by 2 square has two equal sides of length 2 and holds 2 x 2 tiles.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg",
+                    "type": "grid",
+                    "x": 260,
+                    "y": 120,
+                    "cols": 2,
+                    "rows": 2,
+                    "cell": 60,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "2 by 2 grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsTop",
+                    "type": "line",
+                    "x": 260,
+                    "y": 100,
+                    "x2": 380,
+                    "y2": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "top side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsLeft",
+                    "type": "line",
+                    "x": 240,
+                    "y": 120,
+                    "x2": 240,
+                    "y2": 240,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "left side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htTop",
+                    "type": "text",
+                    "x": 320,
+                    "y": 82,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top side label two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htLeft",
+                    "type": "text",
+                    "x": 218,
+                    "y": 180,
+                    "text": "2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "left side label two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote",
+                    "type": "text",
+                    "x": 420,
+                    "y": 180,
+                    "text": "Equal sides, then multiply",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "equal sides then multiply"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is another square made of unit tiles. Use the side length to find how many tiles it holds.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ng",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 100,
+                    "cols": 7,
+                    "rows": 7,
+                    "cell": 35,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "a11y": "7 by 7 grid of unit tiles"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nsTop",
+                    "type": "line",
+                    "x": 200,
+                    "y": 80,
+                    "x2": 445,
+                    "y2": 80,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "top side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nsLeft",
+                    "type": "line",
+                    "x": 180,
+                    "y": 100,
+                    "x2": 180,
+                    "y2": 345,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "left side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ntTop",
+                    "type": "text",
+                    "x": 322,
+                    "y": 62,
+                    "text": "7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top side label seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ntLeft",
+                    "type": "text",
+                    "x": 158,
+                    "y": 225,
+                    "text": "7",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "left side label seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nnote",
+                    "type": "text",
+                    "x": 500,
+                    "y": 180,
+                    "text": "Side length 7",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "side length seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "The square has side length 7. How many unit tiles does it hold?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Number of tiles",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              49,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "7 x 7 = 49, so the square holds 49 tiles and 49 is a perfect square."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  14,
+                  1e-05
+                ]
+              },
+              "feedback": "Fourteen is 7 + 7, which counts two sides. The tiles fill the whole area, so multiply the side by itself.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  28,
+                  1e-05
+                ]
+              },
+              "feedback": "Twenty-eight is 7 x 4, which counts the four sides once each. The tiles fill the inside, so use 7 x 7.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Multiply the side length by itself, not by two or by four.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a 3 by 3 square: three rows of three tiles give 3 x 3 tiles. Do the same with the side you see.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg2",
+                    "type": "grid",
+                    "x": 260,
+                    "y": 120,
+                    "cols": 3,
+                    "rows": 3,
+                    "cell": 55,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "3 by 3 grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsT2",
+                    "type": "line",
+                    "x": 260,
+                    "y": 100,
+                    "x2": 425,
+                    "y2": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "top side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsL2",
+                    "type": "line",
+                    "x": 240,
+                    "y": 120,
+                    "x2": 240,
+                    "y2": 285,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "left side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htT2",
+                    "type": "text",
+                    "x": 342,
+                    "y": 82,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top side label three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htL2",
+                    "type": "text",
+                    "x": 218,
+                    "y": 202,
+                    "text": "3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "left side label three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote2",
+                    "type": "text",
+                    "x": 460,
+                    "y": 200,
+                    "text": "Rows times columns",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "rows times columns"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This square grows and shrinks with the slider. Set the side length, then work out the tile count yourself.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sg",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 100,
+                    "cols": 4,
+                    "rows": 4,
+                    "cell": 40,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "bind": {
+                      "cols": {
+                        "var": "pick2"
+                      },
+                      "rows": {
+                        "var": "pick2"
+                      }
+                    },
+                    "a11y": "grid whose number of rows and columns follows the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ssTop",
+                    "type": "line",
+                    "x": 200,
+                    "y": 80,
+                    "x2": 360,
+                    "y2": 80,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "bind": {
+                      "x2": {
+                        "op": "add",
+                        "args": [
+                          200,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "top side whose length follows the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ssLeft",
+                    "type": "line",
+                    "x": 180,
+                    "y": 100,
+                    "x2": 180,
+                    "y2": 260,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "bind": {
+                      "y2": {
+                        "op": "add",
+                        "args": [
+                          100,
+                          {
+                            "op": "mul",
+                            "args": [
+                              40,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "a11y": "left side whose length follows the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "stTop",
+                    "type": "text",
+                    "x": 280,
+                    "y": 62,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "bind": {
+                      "x": {
+                        "op": "add",
+                        "args": [
+                          200,
+                          {
+                            "op": "mul",
+                            "args": [
+                              20,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "text": {
+                        "var": "pick2"
+                      }
+                    },
+                    "a11y": "top side label showing the slider value"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "stLeft",
+                    "type": "text",
+                    "x": 158,
+                    "y": 180,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "bind": {
+                      "y": {
+                        "op": "add",
+                        "args": [
+                          100,
+                          {
+                            "op": "mul",
+                            "args": [
+                              20,
+                              {
+                                "var": "pick2"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "text": {
+                        "var": "pick2"
+                      }
+                    },
+                    "a11y": "left side label showing the slider value"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "snote",
+                    "type": "text",
+                    "x": 500,
+                    "y": 180,
+                    "text": "Side follows slider",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "the side length follows the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Move the slider so the square has side length 6, then type how many unit tiles it holds.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 2,
+              "max": 9,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Side length"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Number of tiles",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  6,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  36,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Side 6 gives 6 x 6 = 36 tiles, so 36 is a perfect square."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  12,
+                  1e-05
+                ]
+              },
+              "feedback": "Twelve is 6 + 6, which adds two sides. The tiles fill the area, so multiply 6 by 6.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "Twenty-four is 6 x 4, which counts the four sides once. The inside tiles need 6 x 6.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Check that the slider reads 6, then multiply that side length by itself.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A square with side 4 holds four rows of four tiles. For the side you set, count rows times tiles in each row.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg3",
+                    "type": "grid",
+                    "x": 260,
+                    "y": 120,
+                    "cols": 4,
+                    "rows": 4,
+                    "cell": 50,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2,
+                    "a11y": "4 by 4 grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsT3",
+                    "type": "line",
+                    "x": 260,
+                    "y": 100,
+                    "x2": 460,
+                    "y2": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "top side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hsL3",
+                    "type": "line",
+                    "x": 240,
+                    "y": 120,
+                    "x2": 240,
+                    "y2": 320,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "arrow": "both",
+                    "a11y": "left side"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htT3",
+                    "type": "text",
+                    "x": 360,
+                    "y": 82,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "top side label four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "htL3",
+                    "type": "text",
+                    "x": 218,
+                    "y": 220,
+                    "text": "4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "left side label four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hnote3",
+                    "type": "text",
+                    "x": 490,
+                    "y": 200,
+                    "text": "Rows times columns",
+                    "size": 25,
+                    "anchor": "start",
+                    "color": "muted",
+                    "a11y": "rows times columns"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

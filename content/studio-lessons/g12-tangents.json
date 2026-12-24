@@ -1,0 +1,1927 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-g12-tangents",
+  "title": "Construct tangents from an external point",
+  "meta": {
+    "skillId": "g12-tangents",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "g12-circle",
+      "g12-constructions"
+    ],
+    "objectives": [
+      "Identify the tangent segment from an external point using the right angle at the point of tangency",
+      "Compute a tangent length with the Pythagorean relation PT^2 = OP^2 - r^2",
+      "Recognise that a point on both the original circle and the circle on diameter OP gives a right angle at the tangency point"
+    ],
+    "summary": "Use the circle on diameter OP. It meets the given circle at the tangency point, where the radius and tangent are perpendicular. Then PT^2 = OP^2 - r^2.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Construct tangents from an external point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a circle with centre O and radius 5 cm. The scale is 20 pixels per centimetre.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_O",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 240,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Circle centre O radius 5 centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Odot",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 240,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "Centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Olabel",
+                    "type": "text",
+                    "x": 232,
+                    "y": 258,
+                    "text": "O",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_rlabel",
+                    "type": "text",
+                    "x": 250,
+                    "y": 300,
+                    "text": "r = 5 cm",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Radius five centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The external point P is 13 cm from O, so OP is 260 pixels long.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_OP",
+                    "type": "line",
+                    "x": 250,
+                    "y": 240,
+                    "x2": 490,
+                    "y2": 140,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Segment O to P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Pdot",
+                    "type": "counter",
+                    "x": 490,
+                    "y": 140,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "orange",
+                    "a11y": "External point P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Plabel",
+                    "type": "text",
+                    "x": 512,
+                    "y": 132,
+                    "text": "P",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_OPlabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 168,
+                    "text": "OP = 13 cm",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "OP thirteen centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now draw the circle with diameter OP. Its centre is the midpoint of OP, and its radius is half of OP.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Mdot",
+                    "type": "counter",
+                    "x": 370,
+                    "y": 190,
+                    "size": 8,
+                    "shape": "disc",
+                    "color": "teal",
+                    "a11y": "Midpoint of OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Mlabel",
+                    "type": "text",
+                    "x": 370,
+                    "y": 214,
+                    "text": "M",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_thales",
+                    "type": "circle",
+                    "x": 370,
+                    "y": 190,
+                    "r": 130,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Circle on diameter OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The two circles meet at T. T lies on the circle with diameter OP, so angle OTP is a right angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Tdot",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 140,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "a11y": "Tangency point T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_Tlabel",
+                    "type": "text",
+                    "x": 232,
+                    "y": 132,
+                    "text": "T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_OT",
+                    "type": "line",
+                    "x": 250,
+                    "y": 240,
+                    "x2": 250,
+                    "y2": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Radius OT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_PT",
+                    "type": "line",
+                    "x": 490,
+                    "y": 140,
+                    "x2": 250,
+                    "y2": 140,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Tangent PT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_square",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 140,
+                    "width": 22,
+                    "height": 22,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker at T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_PT",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "That gives PT squared equals OP squared minus the radius squared. 169 minus 25 is 144, so PT is 12 cm.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_PTlabel",
+                    "type": "text",
+                    "x": 370,
+                    "y": 118,
+                    "text": "PT = 12 cm",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "PT twelve centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "PT^2 = OP^2 - r^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "PT squared equals OP squared minus r squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_square",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: which segment is the tangent?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This is the same construction. Three segments are drawn and labelled. Tap the one segment that is tangent to the circle at T.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_circle",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 240,
+                    "r": 100,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Circle centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Odot",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 240,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "Centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Olabel",
+                    "type": "text",
+                    "x": 230,
+                    "y": 262,
+                    "text": "O",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Tdot",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 140,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "a11y": "Point T on the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Tlabel",
+                    "type": "text",
+                    "x": 228,
+                    "y": 132,
+                    "text": "T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Pdot",
+                    "type": "counter",
+                    "x": 490,
+                    "y": 140,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "orange",
+                    "a11y": "External point P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_Plabel",
+                    "type": "text",
+                    "x": 512,
+                    "y": 132,
+                    "text": "P",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_OT",
+                    "type": "line",
+                    "x": 250,
+                    "y": 240,
+                    "x2": 250,
+                    "y2": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment OT, a radius"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_PT",
+                    "type": "line",
+                    "x": 490,
+                    "y": 140,
+                    "x2": 250,
+                    "y2": 140,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Segment PT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_OP",
+                    "type": "line",
+                    "x": 250,
+                    "y": 240,
+                    "x2": 490,
+                    "y2": 140,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Segment OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_square",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 140,
+                    "width": 22,
+                    "height": 22,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker at T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Tap the tangent segment",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Instruction"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the segment that is tangent to the circle at T.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_OT",
+                "g_PT",
+                "g_OP"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "g_PT"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "PT is the tangent. It touches the circle only at T, and the radius OT meets it at the right angle marked there. OT is a radius inside the circle, and OP is a secant through the circle."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look for the segment that starts at the external point and meets the circle at the marked right angle. A radius runs from the centre, and a secant cuts through the circle.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A tangent touches the circle at one point only. Check which drawn segment ends at the marked square corner.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_circle",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 90,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_touch",
+                    "type": "line",
+                    "x": 400,
+                    "y": 130,
+                    "x2": 620,
+                    "y2": 130,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "A line touching the circle at one point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_square",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 130,
+                    "width": 20,
+                    "height": 20,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_radius",
+                    "type": "line",
+                    "x": 400,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 130,
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Radius to the touching point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "One touch point, square corner",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: find the tangent length",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A new circle has radius 8 cm, and the external point P is 17 cm from the centre. The right angle at T is marked. Find the tangent length PT.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_circle",
+                    "type": "circle",
+                    "x": 230,
+                    "y": 260,
+                    "r": 120,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Circle centre O radius eight centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_Odot",
+                    "type": "counter",
+                    "x": 230,
+                    "y": 260,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "Centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_Olabel",
+                    "type": "text",
+                    "x": 210,
+                    "y": 282,
+                    "text": "O",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_Tdot",
+                    "type": "counter",
+                    "x": 230,
+                    "y": 140,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "a11y": "Tangency point T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_Tlabel",
+                    "type": "text",
+                    "x": 208,
+                    "y": 132,
+                    "text": "T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_Pdot",
+                    "type": "counter",
+                    "x": 455,
+                    "y": 140,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "orange",
+                    "a11y": "External point P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_Plabel",
+                    "type": "text",
+                    "x": 477,
+                    "y": 132,
+                    "text": "P",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_OT",
+                    "type": "line",
+                    "x": 230,
+                    "y": 260,
+                    "x2": 230,
+                    "y2": 140,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Radius OT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_PT",
+                    "type": "line",
+                    "x": 455,
+                    "y": 140,
+                    "x2": 230,
+                    "y2": 140,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Tangent PT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_OP",
+                    "type": "line",
+                    "x": 230,
+                    "y": 260,
+                    "x2": 455,
+                    "y2": 140,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Segment OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_square",
+                    "type": "rect",
+                    "x": 230,
+                    "y": 140,
+                    "width": 22,
+                    "height": 22,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker at T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_rlabel",
+                    "type": "text",
+                    "x": 170,
+                    "y": 210,
+                    "text": "r = 8 cm",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Radius eight centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_OPlabel",
+                    "type": "text",
+                    "x": 412,
+                    "y": 205,
+                    "text": "OP = 17 cm",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "OP seventeen centimetres"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Use the right angle at T to calculate the tangent length PT in centimetres.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "PT (cm)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              15,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The right angle at T makes triangle OTP right-angled with hypotenuse OP, so PT^2 = 17^2 - 8^2 = 289 - 64 = 225, and PT = 15 cm."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "You added OP and the radius. The right angle at T makes OP the hypotenuse, so the tangent has to be shorter than OP.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  9,
+                  1e-05
+                ]
+              },
+              "feedback": "You subtracted the radius from OP. Subtracting lengths does not work here. The right angle at T relates the squares of the sides, not the lengths themselves.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  225,
+                  1e-05
+                ]
+              },
+              "feedback": "You have PT squared. Take the square root to get the length.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Triangle OTP has a right angle at T, so OP is the hypotenuse. Write the Pythagorean relation with the radius and OP, then solve for PT.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The right angle sits at the tangency point, so the radius and the tangent are the two legs, and OP is the hypotenuse. Square the two given lengths, subtract, then take the square root.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_tri",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 150,
+                    "points": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        120
+                      ],
+                      [
+                        180,
+                        0
+                      ]
+                    ],
+                    "color": "ink",
+                    "strokeWidth": 2,
+                    "a11y": "Right triangle with legs radius and tangent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_square",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 150,
+                    "width": 20,
+                    "height": 20,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "a11y": "Right angle marker"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Legs: radius and tangent",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: the angle at the tangency point",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here the circle on diameter OP is drawn again, meeting the original circle at T. No angle value is shown. State the size of angle OTP in degrees.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_circle",
+                    "type": "circle",
+                    "x": 250,
+                    "y": 250,
+                    "r": 90,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Original circle centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Odot",
+                    "type": "counter",
+                    "x": 250,
+                    "y": 250,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "ink",
+                    "a11y": "Centre O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Olabel",
+                    "type": "text",
+                    "x": 230,
+                    "y": 272,
+                    "text": "O",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Label O"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Pdot",
+                    "type": "counter",
+                    "x": 490,
+                    "y": 250,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "orange",
+                    "a11y": "External point P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Plabel",
+                    "type": "text",
+                    "x": 512,
+                    "y": 242,
+                    "text": "P",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "a11y": "Label P"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_OP",
+                    "type": "line",
+                    "x": 250,
+                    "y": 250,
+                    "x2": 490,
+                    "y2": 250,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Diameter OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Mdot",
+                    "type": "counter",
+                    "x": 370,
+                    "y": 250,
+                    "size": 8,
+                    "shape": "disc",
+                    "color": "teal",
+                    "a11y": "Midpoint M of OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Mlabel",
+                    "type": "text",
+                    "x": 370,
+                    "y": 274,
+                    "text": "M",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal",
+                    "a11y": "Label M"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_thales",
+                    "type": "circle",
+                    "x": 370,
+                    "y": 250,
+                    "r": 120,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Circle on diameter OP"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Tdot",
+                    "type": "counter",
+                    "x": 283.75,
+                    "y": 166.5677670201738,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "a11y": "Intersection point T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_Tlabel",
+                    "type": "text",
+                    "x": 263.75,
+                    "y": 154.5677670201738,
+                    "text": "T",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "red",
+                    "a11y": "Label T"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_OT",
+                    "type": "line",
+                    "x": 250,
+                    "y": 250,
+                    "x2": 283.75,
+                    "y2": 166.5677670201738,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "Segment OT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_PT",
+                    "type": "line",
+                    "x": 490,
+                    "y": 250,
+                    "x2": 283.75,
+                    "y2": 166.5677670201738,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Segment PT"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "T lies on both circles",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "T lies on both the original circle and the circle with diameter OP. Give the size of angle OTP in degrees.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Angle OTP (degrees)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              90,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. An angle in a semicircle is a right angle. OP is a diameter of the construction circle and T lies on it, so angle OTP is 90 degrees. That is exactly why PT is tangent."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  180,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the angle along the straight diameter OP, not the angle at T. The angle at T is the one standing on the diameter.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  45,
+                  1e-05
+                ]
+              },
+              "feedback": "That would need the two legs to be equal, but OT is a radius while PT is longer. The angle standing on a diameter is fixed.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  60,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the angle of an equilateral triangle. Here the angle at T stands on the diameter OP of the construction circle.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Check which segment is a diameter of the dashed construction circle. The angle at T stands on that diameter, so use the semicircle result.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "When a triangle is inscribed in a circle and one side is a diameter, the angle opposite that diameter is a fixed special angle. Find the diameter first, then name that angle.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_circle",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 220,
+                    "r": 100,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Circle with a diameter drawn"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_diam",
+                    "type": "line",
+                    "x": 300,
+                    "y": 220,
+                    "x2": 500,
+                    "y2": 220,
+                    "color": "ink",
+                    "strokeWidth": 3,
+                    "a11y": "A diameter"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_apex",
+                    "type": "counter",
+                    "x": 400,
+                    "y": 120,
+                    "size": 10,
+                    "shape": "disc",
+                    "color": "red",
+                    "a11y": "Point on the circle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_leg1",
+                    "type": "line",
+                    "x": 300,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 120,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "Leg to the point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_leg2",
+                    "type": "line",
+                    "x": 500,
+                    "y": 220,
+                    "x2": 400,
+                    "y2": 120,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "Other leg to the point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Angle standing on a diameter",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "a11y": "Note"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

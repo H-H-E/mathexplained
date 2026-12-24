@@ -1,0 +1,2185 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-c11-finance",
+  "title": "Computing for financial analysis",
+  "meta": {
+    "skillId": "c11-finance",
+    "gradeBand": "Grade 11",
+    "prerequisites": [
+      "c11-control",
+      "9-money"
+    ],
+    "objectives": [
+      "Model compound interest and budget arithmetic with spreadsheet-style formulas, and read the resulting balance or surplus from a computed cell."
+    ],
+    "summary": "Use computing tools (spreadsheets, small programs) to run financial calculations: compound growth with a repeated multiply, and income-minus-expenses budgeting. Learners read and predict computed outputs.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 100,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Computing for financial analysis",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A spreadsheet is a grid of cells, and each cell can hold a formula instead of a typed number.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "grid",
+                    "x": 90,
+                    "y": 80,
+                    "cols": 4,
+                    "rows": 4,
+                    "cell": 70,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "a11y": "Four by four spreadsheet grid"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hA",
+                    "type": "text",
+                    "x": 125,
+                    "y": 105,
+                    "text": "A",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hB",
+                    "type": "text",
+                    "x": 195,
+                    "y": 105,
+                    "text": "B",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC",
+                    "type": "text",
+                    "x": 265,
+                    "y": 105,
+                    "text": "C",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hD",
+                    "type": "text",
+                    "x": 335,
+                    "y": 105,
+                    "text": "D",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r1",
+                    "type": "text",
+                    "x": 125,
+                    "y": 175,
+                    "text": "1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "text",
+                    "x": 125,
+                    "y": 245,
+                    "text": "2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r3",
+                    "type": "text",
+                    "x": 125,
+                    "y": 315,
+                    "text": "3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "text",
+                    "x": 195,
+                    "y": 175,
+                    "text": "1200",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "text",
+                    "x": 265,
+                    "y": 175,
+                    "text": "0.03",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "text",
+                    "x": 335,
+                    "y": 175,
+                    "text": "2",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab1",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "B1 = start",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 195,
+                    "text": "B2 = rate",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lab3",
+                    "type": "text",
+                    "x": 470,
+                    "y": 240,
+                    "text": "B3 = years",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "b3",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The formula in cell D1 is B1 times one plus B2, all raised to B3. That's the compound interest rule.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 400,
+                    "text": "D1 = B1*(1+B2)^B3",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Put the cell values in and you get 1200 times 1.03 squared, which is about 1273 dollars and 8 cents.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 455,
+                    "text": "= 1200(1.03)^2 = 1273.08",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "f2",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Change one input cell and the whole sheet recalculates. With three years you get 1200 times 1.03 cubed, which is 1311 dollars and 27 cents.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3b",
+                    "type": "text",
+                    "x": 335,
+                    "y": 175,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "f3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 510,
+                    "text": "B3 = 3  ->  1311.27",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "b3b",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "f3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: read the budget cells",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This sheet has monthly income in B1 and three expense cells in B2, B3 and B4. The formula in B5 is B1 minus the sum of B2 to B4. Tap the three cells the formula subtracts, then type the surplus or deficit.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qg1",
+                    "type": "grid",
+                    "x": 120,
+                    "y": 70,
+                    "cols": 3,
+                    "rows": 5,
+                    "cell": 62,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "a11y": "Spreadsheet grid with income and expense cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qhA",
+                    "type": "text",
+                    "x": 151,
+                    "y": 92,
+                    "text": "A",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qhB",
+                    "type": "text",
+                    "x": 213,
+                    "y": 92,
+                    "text": "B",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qhC",
+                    "type": "text",
+                    "x": 275,
+                    "y": 92,
+                    "text": "C",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qr1",
+                    "type": "text",
+                    "x": 151,
+                    "y": 154,
+                    "text": "1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qr2",
+                    "type": "text",
+                    "x": 151,
+                    "y": 216,
+                    "text": "2",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qr3",
+                    "type": "text",
+                    "x": 151,
+                    "y": 278,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qr4",
+                    "type": "text",
+                    "x": 151,
+                    "y": 340,
+                    "text": "4",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "qr5",
+                    "type": "text",
+                    "x": 151,
+                    "y": 402,
+                    "text": "5",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c1",
+                    "type": "rect",
+                    "x": 182,
+                    "y": 123,
+                    "width": 62,
+                    "height": 62,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Cell B1 income 950"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "text",
+                    "x": 213,
+                    "y": 154,
+                    "text": "950",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c2",
+                    "type": "rect",
+                    "x": 182,
+                    "y": 185,
+                    "width": 62,
+                    "height": 62,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Cell B2 expense 320"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 213,
+                    "y": 216,
+                    "text": "320",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c3",
+                    "type": "rect",
+                    "x": 182,
+                    "y": 247,
+                    "width": 62,
+                    "height": 62,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Cell B3 expense 180"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "text",
+                    "x": 213,
+                    "y": 278,
+                    "text": "180",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c4",
+                    "type": "rect",
+                    "x": 182,
+                    "y": 309,
+                    "width": 62,
+                    "height": 62,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.18,
+                    "strokeWidth": 2,
+                    "a11y": "Cell B4 expense 275"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.39,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "text",
+                    "x": 213,
+                    "y": 340,
+                    "text": "275",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.53,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "c5",
+                    "type": "rect",
+                    "x": 182,
+                    "y": 371,
+                    "width": 62,
+                    "height": 62,
+                    "rx": 6,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Cell B5 result formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.67,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t5",
+                    "type": "text",
+                    "x": 213,
+                    "y": 402,
+                    "text": "=B1-SUM(B2:B4)",
+                    "size": 15,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.81,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note",
+                    "type": "text",
+                    "x": 470,
+                    "y": 150,
+                    "text": "Income in B1",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.95,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "note2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 200,
+                    "text": "Expenses in B2:B4",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the three expense cells inside the SUM range, then enter the surplus in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "c2",
+                "c3",
+                "c4",
+                "c1"
+              ],
+              "max": 4
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Surplus ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "c4"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  175,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "The range B2:B4 covers all three expense cells, so the sheet subtracts 320, 180 and 275, which is 775. Income 950 minus 775 leaves a surplus of 175 dollars."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at the range written in B5. Every cell whose row number falls between the two ends of that range gets added before the subtraction.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Suppose a formula said B1 minus SUM(B2:B4), with income 600 and cells 100, 50 and 25 in rows 2, 3 and 4. The sheet adds all three of those cells, then subtracts the total from 600.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg",
+                    "type": "grid",
+                    "x": 200,
+                    "y": 100,
+                    "cols": 2,
+                    "rows": 4,
+                    "cell": 70,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "a11y": "Small grid showing a SUM range of three cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr1",
+                    "type": "text",
+                    "x": 235,
+                    "y": 135,
+                    "text": "600",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr2",
+                    "type": "text",
+                    "x": 235,
+                    "y": 205,
+                    "text": "100",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr3",
+                    "type": "text",
+                    "x": 235,
+                    "y": 275,
+                    "text": "50",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hr4",
+                    "type": "text",
+                    "x": 235,
+                    "y": 345,
+                    "text": "25",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hf",
+                    "type": "text",
+                    "x": 470,
+                    "y": 200,
+                    "text": "=B1-SUM(B2:B4)",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hn",
+                    "type": "text",
+                    "x": 470,
+                    "y": 260,
+                    "text": "Rows 2, 3, 4 all count",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: compound growth in a sheet",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A savings sheet has start balance 2000 in B1, annual rate 0.05 in B2, and years 3 in B3. The formula in D1 is B1*(1+B2)^B3. Work out what D1 shows.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tg",
+                    "type": "grid",
+                    "x": 110,
+                    "y": 80,
+                    "cols": 4,
+                    "rows": 3,
+                    "cell": 72,
+                    "color": "muted",
+                    "fillOpacity": 0.08,
+                    "a11y": "Spreadsheet grid with three input cells"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "thA",
+                    "type": "text",
+                    "x": 146,
+                    "y": 104,
+                    "text": "A",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "thB",
+                    "type": "text",
+                    "x": 218,
+                    "y": 104,
+                    "text": "B",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "thC",
+                    "type": "text",
+                    "x": 290,
+                    "y": 104,
+                    "text": "C",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "thD",
+                    "type": "text",
+                    "x": 362,
+                    "y": 104,
+                    "text": "D",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tr1",
+                    "type": "text",
+                    "x": 146,
+                    "y": 176,
+                    "text": "1",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tr2",
+                    "type": "text",
+                    "x": 146,
+                    "y": 248,
+                    "text": "2",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tr3",
+                    "type": "text",
+                    "x": 146,
+                    "y": 320,
+                    "text": "3",
+                    "size": 20,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v1",
+                    "type": "text",
+                    "x": 218,
+                    "y": 176,
+                    "text": "2000",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v2",
+                    "type": "text",
+                    "x": 218,
+                    "y": 248,
+                    "text": "0.05",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "v3",
+                    "type": "text",
+                    "x": 218,
+                    "y": 320,
+                    "text": "3",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1",
+                    "type": "rect",
+                    "x": 326,
+                    "y": 140,
+                    "width": 72,
+                    "height": 72,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 2,
+                    "a11y": "Cell D1 holds the compound formula"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d1t",
+                    "type": "text",
+                    "x": 362,
+                    "y": 176,
+                    "text": "?",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fl",
+                    "type": "text",
+                    "x": 470,
+                    "y": 200,
+                    "text": "D1 = B1*(1+B2)^B3",
+                    "size": 24,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fl2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 260,
+                    "text": "Growth repeats each year",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the balance D1 displays, to the nearest cent.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Balance in D1 ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              2315.25,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Each year multiplies the balance by 1.05, so three years gives 2000 times 1.05 cubed, which is 2315.25 dollars. The exponent counts compounding periods, not the rate."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2300,
+                  1e-05
+                ]
+              },
+              "feedback": "That's simple interest: 2000 plus three years of 100. Compound growth multiplies the growing balance, so later years earn interest on earlier interest.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2100,
+                  1e-05
+                ]
+              },
+              "feedback": "That applies the rate only once. The exponent B3 says how many times the multiply repeats.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  2205,
+                  1e-05
+                ]
+              },
+              "feedback": "That's only two compounding periods, 2000 times 1.05 squared. Check the value in B3 for the number of years.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the formula with the cell values substituted, then count how many times you multiply by 1.05.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a start of 500 at rate 0.10 over 2 years, the sheet computes 500 times 1.10 times 1.10, so the factor is applied once per year.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "Start 500, rate 0.10",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Year 1: x 1.10",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "Year 2: x 1.10 again",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "Two factors, not one",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: slider budget model",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A budgeting program has fixed income 800 and fixed expenses 450. The slider sets the amount saved each month, and the program reports income minus expenses minus savings. Drag the slider to a monthly saving of 200, then enter the surplus the program reports.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "inc",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 90,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 2,
+                    "a11y": "Income box 800"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "incT",
+                    "type": "text",
+                    "x": 180,
+                    "y": 128,
+                    "text": "Income 800",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "exp",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 90,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 2,
+                    "a11y": "Expenses box 450"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "expT",
+                    "type": "text",
+                    "x": 410,
+                    "y": 128,
+                    "text": "Expenses 450",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sav",
+                    "type": "rect",
+                    "x": 550,
+                    "y": 90,
+                    "width": 180,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.16,
+                    "strokeWidth": 2,
+                    "a11y": "Savings box driven by the slider"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "savT",
+                    "type": "text",
+                    "x": 640,
+                    "y": 128,
+                    "text": "Save: 100",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "bind": {
+                      "text": {
+                        "op": "add",
+                        "args": [
+                          "Save: ",
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bar",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 220,
+                    "width": 200,
+                    "height": 40,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.35,
+                    "strokeWidth": 2,
+                    "a11y": "Bar whose width shows the monthly saving",
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          2,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "barL",
+                    "type": "text",
+                    "x": 90,
+                    "y": 300,
+                    "text": "Saving bar",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "res",
+                    "type": "rect",
+                    "x": 400,
+                    "y": 210,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.12,
+                    "strokeWidth": 2,
+                    "a11y": "Result cell for surplus"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "resT",
+                    "type": "text",
+                    "x": 500,
+                    "y": 248,
+                    "text": "Surplus = ?",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rule",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Surplus = 800 - 450 - saving",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Drag the slider to a monthly saving of 200 dollars, then enter the surplus the program reports.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 0,
+              "max": 400,
+              "step": 25,
+              "x": 400,
+              "y": 435,
+              "label": "Monthly saving ($)"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Surplus ($)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  200,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  150,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "With 200 saved, the program subtracts 450 and 200 from 800, leaving a surplus of 150 dollars. The saving bar doubles in width because the bar scale is two pixels per dollar."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  350,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts only the expenses, 800 minus 450. The program also subtracts the saving amount set by the slider.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  600,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts only the saving, 800 minus 200. The 450 of expenses comes out of income too.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Read the rule under the result cell, then substitute the two fixed amounts and the slider value.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "If income were 600, expenses 300 and the slider set saving to 50, the program would subtract both 300 and 50 from 600.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 140,
+                    "text": "Income 600",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Expenses 300",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "Saving 50",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hi4",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "Subtract both amounts",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

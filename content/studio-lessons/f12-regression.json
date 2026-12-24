@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-f12-regression",
+  "title": "Regression analysis: lines of best fit and choosing a model",
+  "meta": {
+    "skillId": "f12-regression",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "f12-functions",
+      "f11-statistics"
+    ],
+    "objectives": [
+      "Use a regression equation to predict a value and judge the fit from the correlation coefficient",
+      "Choose between a linear and a curved model by reading the shape of a scatterplot"
+    ],
+    "summary": "Read a line of best fit on a scatterplot, use y-hat = 2.4x + 15 to predict, and pick a model from the shape of the data.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Regression analysis: lines of best fit and choosing a model",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are three data points on axes running from zero to ten across and zero to forty up.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 2,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p1",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 247.5,
+                    "r": 6,
+                    "fill": "teal",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p2",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 232.5,
+                    "r": 6,
+                    "fill": "teal",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_p3",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 187.5,
+                    "r": 6,
+                    "fill": "teal",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 395,
+                    "text": "Data points (2,15) (4,17) (6,23)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "A line of best fit runs through the cloud. Its equation is y-hat equals two x plus ten.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_line",
+                    "type": "line",
+                    "x": 120,
+                    "y": 285,
+                    "x2": 520,
+                    "y2": 135,
+                    "color": "orange",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 425,
+                    "text": "y-hat = 2x + 10",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_line",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The line passes near all three points, so it captures the trend.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "Line stays close to every point",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_p2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "To predict, substitute an x value into the equation. At x equals six the model gives twenty-two, close to the observed twenty-three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_pred",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 195,
+                    "r": 9,
+                    "fill": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_predlbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 60,
+                    "text": "x = 6 gives y-hat = 22",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_pred",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: spot the best-fit line",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Two model cards sit beside the scatterplot. Only one describes a line that follows the upward trend of the points.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_axes",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 60,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 2,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_p1",
+                    "type": "circle",
+                    "x": 200,
+                    "y": 247.5,
+                    "r": 6,
+                    "fill": "teal",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_p2",
+                    "type": "circle",
+                    "x": 280,
+                    "y": 232.5,
+                    "r": 6,
+                    "fill": "teal",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_p3",
+                    "type": "circle",
+                    "x": 360,
+                    "y": 187.5,
+                    "r": 6,
+                    "fill": "teal",
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_cardA",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 90,
+                    "width": 170,
+                    "height": 70,
+                    "rx": 10,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_cardA_t",
+                    "type": "text",
+                    "x": 645,
+                    "y": 130,
+                    "text": "y-hat = 2x + 10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_cardB",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 200,
+                    "width": 170,
+                    "height": 70,
+                    "rx": 10,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_cardB_t",
+                    "type": "text",
+                    "x": 645,
+                    "y": 240,
+                    "text": "y-hat = -2x + 10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 395,
+                    "text": "Points rise as x increases",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the model card whose line matches the rising trend of the points.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_cardA",
+                "g_cardB"
+              ],
+              "max": 2
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "g_cardA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The points climb as x grows, so the model needs a positive slope. y-hat = 2x + 10 rises and stays close to all three points."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Compare the direction of each card's slope with the direction the points travel.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A line that falls from left to right cannot follow points that climb from left to right.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_axes",
+                    "type": "axes",
+                    "x": 200,
+                    "y": 80,
+                    "width": 400,
+                    "height": 280,
+                    "xMin": 0,
+                    "xMax": 10,
+                    "yMin": 0,
+                    "yMax": 40,
+                    "xStep": 2,
+                    "yStep": 10,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_up",
+                    "type": "line",
+                    "x": 200,
+                    "y": 330,
+                    "x2": 560,
+                    "y2": 130,
+                    "color": "teal",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_down",
+                    "type": "line",
+                    "x": 200,
+                    "y": 130,
+                    "x2": 560,
+                    "y2": 330,
+                    "color": "red",
+                    "strokeWidth": 3
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 385,
+                    "text": "Which one climbs with the data?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Predict with a regression equation",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A regression on a new data set gives y-hat equals two point four x plus fifteen, with correlation r equals zero point nine three. Use the model to predict y when x equals ten.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_card",
+                    "type": "rect",
+                    "x": 200,
+                    "y": 90,
+                    "width": 400,
+                    "height": 110,
+                    "rx": 12,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "y-hat = 2.4x + 15",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_r",
+                    "type": "text",
+                    "x": 400,
+                    "y": 175,
+                    "text": "r = 0.93",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_in",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 240,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 10,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_in_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 282,
+                    "text": "input x = 10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 312,
+                    "x2": 400,
+                    "y2": 350,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_out",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 350,
+                    "width": 200,
+                    "height": 60,
+                    "rx": 10,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "muted",
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1_out_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 388,
+                    "text": "predicted y = ?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Substitute x = 10 into the regression equation and enter the predicted y.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Predicted y",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              39,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: 2.4 times 10 is 24, and adding 15 gives 39. Since r = 0.93 is close to 1, the strong positive linear association makes this prediction trustworthy."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the slope term alone. You still need to add the intercept.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  24,
+                  1e-05
+                ]
+              },
+              "feedback": "You multiplied correctly but stopped there. The equation also adds the constant term.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  150,
+                  1e-05
+                ]
+              },
+              "feedback": "Multiply the slope by the input first, then add the constant.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the equation, replace x with the input value, then evaluate the arithmetic in order.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a model of the form slope times x plus constant, work out the product first, then add the constant. Try it with a small input such as one to see the pattern.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_card",
+                    "type": "rect",
+                    "x": 220,
+                    "y": 110,
+                    "width": 360,
+                    "height": 90,
+                    "rx": 12,
+                    "fill": "paper",
+                    "strokeWidth": 2,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "y-hat = slope * x + constant",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "Multiply first, then add",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Choose the model from the shape",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This table shows a symmetric pattern: the y values climb to a peak, then fall back to the same height. The proposed model is y equals five minus the square of x minus two.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_tbl",
+                    "type": "grid",
+                    "x": 150,
+                    "y": 90,
+                    "cols": 5,
+                    "rows": 2,
+                    "cell": 70,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_x0",
+                    "type": "text",
+                    "x": 185,
+                    "y": 130,
+                    "text": "0",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_x1",
+                    "type": "text",
+                    "x": 255,
+                    "y": 130,
+                    "text": "1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_x2",
+                    "type": "text",
+                    "x": 325,
+                    "y": 130,
+                    "text": "2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_x3",
+                    "type": "text",
+                    "x": 395,
+                    "y": 130,
+                    "text": "3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_x4",
+                    "type": "text",
+                    "x": 465,
+                    "y": 130,
+                    "text": "4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_y0",
+                    "type": "text",
+                    "x": 185,
+                    "y": 200,
+                    "text": "1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_y1",
+                    "type": "text",
+                    "x": 255,
+                    "y": 200,
+                    "text": "4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_y2",
+                    "type": "text",
+                    "x": 325,
+                    "y": 200,
+                    "text": "5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_y3",
+                    "type": "text",
+                    "x": 395,
+                    "y": 200,
+                    "text": "4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_y4",
+                    "type": "text",
+                    "x": 465,
+                    "y": 200,
+                    "text": "1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_lbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "top row x, bottom row y",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2_eq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 320,
+                    "text": "y = 5 - (x - 2)^2",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange",
+                    "weight": "bold"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "The data rise then fall, so a quadratic model fits. Enter the x value where this model reaches its maximum.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "x at the peak",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct: the model is a downward parabola with vertex at x = 2, and the table's largest y also occurs at x = 2, so the quadratic model matches the shape."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  5,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the peak height, not the x value where the peak occurs.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "That is where the data start climbing, not where the model turns around.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is an endpoint of the table. The turning point sits in the middle of the symmetric pattern.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "A downward parabola reaches its maximum at its vertex. Find the x that makes the squared term zero.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a model written as a constant minus a squared bracket, the largest output happens when the bracket is as small as possible.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_t",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "constant minus (something)^2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_t2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 220,
+                    "text": "largest output when bracket is smallest",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

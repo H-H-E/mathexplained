@@ -1,0 +1,1833 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-fmp10-sequences",
+  "title": "Arithmetic sequences: common difference and the nth term",
+  "meta": {
+    "skillId": "fmp10-sequences",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "6-patterns",
+      "fmp10-linear"
+    ],
+    "objectives": [
+      "Use the common difference to extend an arithmetic sequence and compute any term with a_n = a_1 + (n-1)d, including solving for the term number."
+    ],
+    "summary": "Build arithmetic sequences by repeatedly adding a constant difference, then use a_n = a_1 + (n-1)d to find a far term and to work backwards to a term number.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Arithmetic sequences: common difference and the nth term",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An arithmetic sequence grows by the same jump every time. Here the terms are 7, 11, 15, 19.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "ink",
+                    "a11y": "term one is seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "11",
+                    "color": "ink",
+                    "a11y": "term two is eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t3",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "15",
+                    "color": "ink",
+                    "a11y": "term three is fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 200,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "19",
+                    "color": "ink",
+                    "a11y": "term four is nineteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "j1",
+                    "type": "line",
+                    "x": 190,
+                    "y": 200,
+                    "x2": 250,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "j2",
+                    "type": "line",
+                    "x": 350,
+                    "y": 200,
+                    "x2": 410,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "j3",
+                    "type": "line",
+                    "x": 510,
+                    "y": 200,
+                    "x2": 570,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "dlabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "d = 4",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "common difference is four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "j1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "j2",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "j3",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Each jump adds four, so the difference d is four. The first term a one is seven.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "a1label",
+                    "type": "text",
+                    "x": 140,
+                    "y": 130,
+                    "text": "a1 = 7",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "first term is seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "t1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "To reach term twenty we make nineteen jumps, not twenty. So a twenty is seven plus nineteen times four.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "formula",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "an = a1 + (n-1)d",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "a n equals a one plus n minus one times d"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "jumps",
+                    "type": "text",
+                    "x": 400,
+                    "y": 440,
+                    "text": "n = 20 gives 19 jumps",
+                    "size": 25,
+                    "color": "muted",
+                    "anchor": "middle",
+                    "a11y": "twenty terms means nineteen jumps"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "formula",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Seven plus seventy-six is eighty-three. The twentieth term is eighty-three.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "calc",
+                    "type": "text",
+                    "x": 400,
+                    "y": 500,
+                    "text": "7 + 19(4) = 83",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "seven plus seventy six equals eighty three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "calc",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "We can also run it backwards. If a one is fifty and d is negative three, then eight equals fifty minus three times n minus one, so n is fifteen.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "back",
+                    "type": "text",
+                    "x": 400,
+                    "y": 560,
+                    "text": "8 = 50 - 3(n-1) gives n = 15",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "eight equals fifty minus three times n minus one, so n is fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "back",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: find the difference and the tenth term",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This sequence starts at 5 and jumps by 3 each time. Tap the two jumps that show the common difference, then work out the tenth term.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "5",
+                    "color": "ink",
+                    "a11y": "term one is five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "ink",
+                    "a11y": "term two is eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "11",
+                    "color": "ink",
+                    "a11y": "term three is eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "14",
+                    "color": "ink",
+                    "a11y": "term four is fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gj1",
+                    "type": "line",
+                    "x": 190,
+                    "y": 180,
+                    "x2": 250,
+                    "y2": 180,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump from five to eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gj2",
+                    "type": "line",
+                    "x": 350,
+                    "y": 180,
+                    "x2": 410,
+                    "y2": 180,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump from eight to eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gj3",
+                    "type": "line",
+                    "x": 510,
+                    "y": 180,
+                    "x2": 570,
+                    "y2": 180,
+                    "color": "muted",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump from eleven to fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "a1 = 5, d = ?",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "first term five, difference unknown"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gn",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Find a10",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "find the tenth term"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two jumps that show the common difference, then enter the tenth term.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gj1",
+                "gj2",
+                "gj3",
+                "g1",
+                "g4"
+              ],
+              "max": 5
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Tenth term",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gj1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gj2"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  32,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Each jump is 3, so d = 3. Then a10 = 5 + 9(3) = 32, because reaching term ten takes nine jumps."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at what is added from one term to the next. The arrows show those additions.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "A smaller example",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In 2, 6, 10, 14 the arrows each add 4, so d = 4. Count the jumps needed to reach term ten.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "2",
+                    "color": "ink",
+                    "a11y": "term one is two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "counter",
+                    "x": 320,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "6",
+                    "color": "ink",
+                    "a11y": "term two is six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "10",
+                    "color": "ink",
+                    "a11y": "term three is ten"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "14",
+                    "color": "ink",
+                    "a11y": "term four is fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hj1",
+                    "type": "line",
+                    "x": 210,
+                    "y": 180,
+                    "x2": 270,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hj2",
+                    "type": "line",
+                    "x": 370,
+                    "y": 180,
+                    "x2": 430,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hj3",
+                    "type": "line",
+                    "x": 530,
+                    "y": 180,
+                    "x2": 590,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "d = 4 here",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "difference is four in this example"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "Transfer: the twentieth term",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a new sequence: 9, 14, 19, 24. Use the formula to find the twentieth term.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "9",
+                    "color": "ink",
+                    "a11y": "term one is nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n2",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "14",
+                    "color": "ink",
+                    "a11y": "term two is fourteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n3",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "19",
+                    "color": "ink",
+                    "a11y": "term three is nineteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "24",
+                    "color": "ink",
+                    "a11y": "term four is twenty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nj1",
+                    "type": "line",
+                    "x": 190,
+                    "y": 180,
+                    "x2": 250,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nj2",
+                    "type": "line",
+                    "x": 350,
+                    "y": 180,
+                    "x2": 410,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nj3",
+                    "type": "line",
+                    "x": 510,
+                    "y": 180,
+                    "x2": 570,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "an = a1 + (n-1)d",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "a n equals a one plus n minus one times d"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Find a20",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "find the twentieth term"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the twentieth term of 9, 14, 19, 24, ...",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Twentieth term",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              104,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "d = 5 and a1 = 9, so a20 = 9 + 19(5) = 9 + 95 = 104. Nineteen jumps, not twenty."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  109,
+                  1e-05
+                ]
+              },
+              "feedback": "That uses twenty jumps. From term one to term twenty there are only nineteen jumps.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  100,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the first term: it is 9, not 5, so the starting value must be 9.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  99,
+                  1e-05
+                ]
+              },
+              "feedback": "That looks like 19 times 5 plus 4. Read a1 from the first counter again.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Identify a1 and d from the counters, then substitute n = 20 into the formula.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Step back to an easier case",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 3, 7, 11, 15. Here d = 4 and a1 = 3, so the tenth term is 3 + 9(4). Use the same two steps on your sequence.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "3",
+                    "color": "ink",
+                    "a11y": "term one is three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh2",
+                    "type": "counter",
+                    "x": 320,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "7",
+                    "color": "ink",
+                    "a11y": "term two is seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh3",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "11",
+                    "color": "ink",
+                    "a11y": "term three is eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hh4",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "15",
+                    "color": "ink",
+                    "a11y": "term four is fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhl",
+                    "type": "line",
+                    "x": 210,
+                    "y": 180,
+                    "x2": 270,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "jump of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hht",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "a1 = 3, d = 4",
+                    "size": 25,
+                    "color": "orange",
+                    "anchor": "middle",
+                    "a11y": "first term three, difference four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hhf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "a10 = 3 + 9(4)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "tenth term equals three plus nine times four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Transfer: which term equals 8?",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now work backwards. A sequence has first term 50 and common difference negative 3. Which term number equals 8?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b1",
+                    "type": "counter",
+                    "x": 140,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "50",
+                    "color": "ink",
+                    "a11y": "term one is fifty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b2",
+                    "type": "counter",
+                    "x": 300,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "47",
+                    "color": "ink",
+                    "a11y": "term two is forty seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b3",
+                    "type": "counter",
+                    "x": 460,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "44",
+                    "color": "ink",
+                    "a11y": "term three is forty four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "b4",
+                    "type": "counter",
+                    "x": 620,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "41",
+                    "color": "ink",
+                    "a11y": "term four is forty one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bj1",
+                    "type": "line",
+                    "x": 250,
+                    "y": 180,
+                    "x2": 190,
+                    "y2": 180,
+                    "color": "red",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "drop of three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bj2",
+                    "type": "line",
+                    "x": 410,
+                    "y": 180,
+                    "x2": 350,
+                    "y2": 180,
+                    "color": "red",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "drop of three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bj3",
+                    "type": "line",
+                    "x": 570,
+                    "y": 180,
+                    "x2": 510,
+                    "y2": 180,
+                    "color": "red",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "drop of three"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "8 = 50 - 3(n-1)",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "eight equals fifty minus three times n minus one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "bq",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "Find n",
+                    "size": 25,
+                    "color": "teal",
+                    "anchor": "middle",
+                    "a11y": "find the term number"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the term number n for which the term equals 8.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Term number",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              15,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Subtract: 50 - 8 = 42, and 42 divided by 3 is 14 jumps, so n = 14 + 1 = 15. Check: 50 - 3(14) = 8."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  14,
+                  1e-05
+                ]
+              },
+              "feedback": "Fourteen is the number of jumps. The term number is one more than the jumps.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  42,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the total drop from 50 to 8. Divide it by the size of each drop.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  16,
+                  1e-05
+                ]
+              },
+              "feedback": "Check by substituting: 50 - 3(15) misses the target, so try one fewer jump.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find how far the sequence must fall, then divide by the size of each drop.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a simpler version",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a1 = 20 with d = -4. Which term equals 4? The fall is 16, and each step drops 4, so count the steps, then add one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k1",
+                    "type": "counter",
+                    "x": 160,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "20",
+                    "color": "ink",
+                    "a11y": "term one is twenty"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k2",
+                    "type": "counter",
+                    "x": 320,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "16",
+                    "color": "ink",
+                    "a11y": "term two is sixteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k3",
+                    "type": "counter",
+                    "x": 480,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "12",
+                    "color": "ink",
+                    "a11y": "term three is twelve"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "k4",
+                    "type": "counter",
+                    "x": 640,
+                    "y": 180,
+                    "size": 46,
+                    "shape": "disc",
+                    "label": "8",
+                    "color": "ink",
+                    "a11y": "term four is eight"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kl",
+                    "type": "line",
+                    "x": 270,
+                    "y": 180,
+                    "x2": 210,
+                    "y2": 180,
+                    "color": "red",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "drop of four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kt",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "fall 16, step 4",
+                    "size": 25,
+                    "color": "red",
+                    "anchor": "middle",
+                    "a11y": "total fall sixteen, each step four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "kf",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "steps = 16 / 4",
+                    "size": 25,
+                    "color": "ink",
+                    "anchor": "middle",
+                    "a11y": "steps equals sixteen divided by four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

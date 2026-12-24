@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-cal12-applicationsi",
+  "title": "Applications of Integration: Area Between Curves and Displacement",
+  "meta": {
+    "skillId": "cal12-applicationsi",
+    "gradeBand": "Grade 12",
+    "prerequisites": [
+      "cal12-methods",
+      "cal12-approximation"
+    ],
+    "objectives": [
+      "Compute the area between two curves as the integral of the upper minus the lower function.",
+      "Interpret the definite integral of velocity as displacement over a time interval."
+    ],
+    "summary": "Definite integrals measure accumulated change: integrate upper minus lower for area between curves, and integrate velocity for displacement.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Applications of Integration: Area Between Curves and Displacement",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "The region between y = x and y = x squared from zero to one is a thin sliver. At any x, the height of the sliver is x minus x squared.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "ax1",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 1.2,
+                    "yMin": 0,
+                    "yMax": 1.2,
+                    "xStep": 0.2,
+                    "yStep": 0.2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Axes from zero to one point two on both axes"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lineX",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "a11y": "Line y equals x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "curveX2",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 453,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "a11y": "Curve y equals x squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labX",
+                    "type": "text",
+                    "x": 560,
+                    "y": 90,
+                    "text": "y = x",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labX2",
+                    "type": "text",
+                    "x": 470,
+                    "y": 60,
+                    "text": "y = x squared",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "lineX",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "A vertical strip at x has height x minus x squared and width dx. Adding up all the strips means integrating that height from zero to one.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "strip",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 245,
+                    "width": 12,
+                    "height": 75,
+                    "fill": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 2,
+                    "color": "orange",
+                    "a11y": "Vertical strip between the two curves"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "labStrip",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "height = x - x squared",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "strip",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The antiderivative is x squared over two minus x cubed over three. Evaluate it from zero to one and you get one half minus one third, which is one sixth.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frac1",
+                    "type": "fraction",
+                    "x": 620,
+                    "y": 200,
+                    "num": "1",
+                    "den": "2",
+                    "size": 26,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "minus1",
+                    "type": "text",
+                    "x": 660,
+                    "y": 200,
+                    "text": "-",
+                    "size": 26,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "frac2",
+                    "type": "fraction",
+                    "x": 700,
+                    "y": 200,
+                    "num": "1",
+                    "den": "3",
+                    "size": 26,
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "Area = 1/6",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "The same idea measures motion. If velocity is three t squared metres per second, integrating velocity over time gives displacement.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nl1",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 120,
+                    "length": 560,
+                    "min": 0,
+                    "max": 2,
+                    "step": 0.5,
+                    "labelEvery": 1,
+                    "color": "muted",
+                    "a11y": "Time number line from zero to two seconds"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t0",
+                    "type": "text",
+                    "x": 120,
+                    "y": 90,
+                    "text": "t = 0",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "t2",
+                    "type": "text",
+                    "x": 680,
+                    "y": 90,
+                    "text": "t = 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "vlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "v(t) = 3t squared m/s",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "nl1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The antiderivative of three t squared is t cubed. From zero to two seconds, that is eight metres of displacement.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "eq2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "Displacement = 8 m",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "eq2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here are two curves on the same axes. The upper curve is y = x and the lower curve is y = x squared. Tap the two curves that bound the region, then give the area.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gAx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 1.2,
+                    "yMin": 0,
+                    "yMax": 1.2,
+                    "xStep": 0.2,
+                    "yStep": 0.2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Axes from zero to one point two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gUpper",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Upper straight line y equals x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLower",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 453,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Lower curve y equals x squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gFlat",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 520,
+                    "y2": 370,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Horizontal axis line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLabU",
+                    "type": "text",
+                    "x": 560,
+                    "y": 90,
+                    "text": "y = x",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLabL",
+                    "type": "text",
+                    "x": 470,
+                    "y": 60,
+                    "text": "y = x squared",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the two curves that bound the region, then enter the area from x = 0 to x = 1.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "gUpper",
+                "gLower",
+                "gFlat"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Area (to 2 dp)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      2
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gUpper"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "gLower"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  0.1667,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The region is bounded above by y = x and below by y = x squared, so the area is the integral of x minus x squared. That is one sixth, about 0.17."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The region sits between the straight line and the curve, not on the horizontal axis. Select those two curves and integrate upper minus lower.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Picture a thin vertical strip. Its height is the upper value minus the lower value at that x. The area adds up all those heights.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hAx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 1.2,
+                    "yMin": 0,
+                    "yMax": 1.2,
+                    "xStep": 0.2,
+                    "yStep": 0.2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Axes for a strip sketch"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hStrip",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 245,
+                    "width": 12,
+                    "height": 75,
+                    "fill": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 2,
+                    "color": "orange",
+                    "a11y": "One vertical strip between the curves"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "height = upper - lower",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Now a different pair of curves. The upper curve is y = x squared and the lower curve is y = x cubed, from x = 0 to x = 1. Work out the area between them.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nAx",
+                    "type": "axes",
+                    "x": 120,
+                    "y": 70,
+                    "width": 400,
+                    "height": 300,
+                    "xMin": 0,
+                    "xMax": 1.2,
+                    "yMin": 0,
+                    "yMax": 1.2,
+                    "xStep": 0.2,
+                    "yStep": 0.2,
+                    "xLabel": "x",
+                    "yLabel": "y",
+                    "color": "muted",
+                    "a11y": "Axes from zero to one point two"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nUpper",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 453,
+                    "y2": 70,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "a11y": "Upper curve y equals x squared"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nLower",
+                    "type": "line",
+                    "x": 120,
+                    "y": 370,
+                    "x2": 420,
+                    "y2": 70,
+                    "color": "orange",
+                    "strokeWidth": 4,
+                    "a11y": "Lower curve y equals x cubed"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nLabU",
+                    "type": "text",
+                    "x": 470,
+                    "y": 60,
+                    "text": "y = x squared",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "nLabL",
+                    "type": "text",
+                    "x": 440,
+                    "y": 100,
+                    "text": "y = x cubed",
+                    "size": 22,
+                    "anchor": "start",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Enter the area between y = x squared and y = x cubed from x = 0 to x = 1, rounded to two decimal places.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Area (to 2 dp)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              0.0833,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. Integrating x squared minus x cubed gives one third minus one quarter, which is one twelfth, about 0.08."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.25,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the integral of the lower curve. Subtract it from the upper curve's integral before you evaluate.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.33,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the integral of the upper curve. Subtract the lower curve's integral as well.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  0.17,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the area from the earlier line-and-curve pair. Here both functions are powers, so integrate x squared minus x cubed.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Write the integrand as upper minus lower. Then integrate each power separately and subtract the results.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a power of x, the antiderivative raises the exponent by one and divides by the new exponent. Do that for each curve, then subtract.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Area = integral of (upper - lower)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2Note2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "Integrate each power, then subtract",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Last, motion. A particle has velocity v(t) = 4t cubed metres per second. Find its displacement from t = 0 to t = 1 second.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mNl",
+                    "type": "numberLine",
+                    "x": 120,
+                    "y": 150,
+                    "length": 560,
+                    "min": 0,
+                    "max": 1,
+                    "step": 0.25,
+                    "labelEvery": 1,
+                    "color": "muted",
+                    "a11y": "Time number line from zero to one second"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mT0",
+                    "type": "text",
+                    "x": 120,
+                    "y": 110,
+                    "text": "t = 0",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mT1",
+                    "type": "text",
+                    "x": 680,
+                    "y": 110,
+                    "text": "t = 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mV",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "v(t) = 4t cubed m/s",
+                    "size": 24,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "mNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "Displacement = integral of v dt",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Enter the displacement in metres from t = 0 to t = 1.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Displacement (m)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              1,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Correct. The antiderivative of 4t cubed is t to the fourth. Evaluating from zero to one gives one metre."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the velocity at the end of the interval. Displacement is the integral of velocity, not its final value.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  0.25,
+                  1e-05
+                ]
+              },
+              "feedback": "It looks like you divided by the new exponent only. The antiderivative of 4t cubed is t to the fourth, then evaluate at the endpoints.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  2,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the power rule: raise the exponent by one and divide by the new exponent, keeping the constant factor.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Integrate the velocity function first. Then substitute the two time endpoints and subtract.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Use the power rule on the velocity expression. Then evaluate the antiderivative at the later time and subtract its value at the earlier time.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note",
+                    "type": "text",
+                    "x": 400,
+                    "y": 200,
+                    "text": "Displacement = F(end) - F(start)",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3Note2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "F is an antiderivative of velocity",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1625 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-4-symmetry",
+  "title": "Line symmetry: finding fold lines",
+  "meta": {
+    "skillId": "4-symmetry",
+    "gradeBand": "Grade 4",
+    "prerequisites": [
+      "2-shapes"
+    ],
+    "objectives": [
+      "Identify and count lines of symmetry in polygons and simple shapes by checking that both halves match exactly."
+    ],
+    "summary": "Fold a shape along a line. If the two halves land exactly on each other, that line is a line of symmetry. Squares have 4, rectangles have 2, and some shapes have none.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer1": "",
+    "pick2": 2
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Line symmetry: finding fold lines",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A line of symmetry is a fold line. Fold along it and both halves match exactly.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "heart",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 120,
+                    "points": [
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        160,
+                        60
+                      ],
+                      [
+                        100,
+                        120
+                      ],
+                      [
+                        40,
+                        60
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 3,
+                    "a11y": "A diamond shape standing on the board"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fold1",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 400,
+                    "y2": 270,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "A dashed vertical fold line through the middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "vertical fold",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fold1",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "Fold the left half onto the right half. They land on each other, so this line works.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "leftHalf",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 120,
+                    "points": [
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        100,
+                        120
+                      ],
+                      [
+                        40,
+                        60
+                      ]
+                    ],
+                    "color": "orange",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "Left half of the diamond"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightHalf",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 120,
+                    "points": [
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        160,
+                        60
+                      ],
+                      [
+                        100,
+                        120
+                      ]
+                    ],
+                    "color": "teal",
+                    "fillOpacity": 0.45,
+                    "strokeWidth": 2,
+                    "a11y": "Right half of the diamond"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "leftHalf",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "rightHalf",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Now fold the other way, top onto bottom. Those halves match too, so that is a second line.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fold2",
+                    "type": "line",
+                    "x": 300,
+                    "y": 180,
+                    "x2": 500,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "A dashed horizontal fold line through the middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "lbl2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 330,
+                    "text": "horizontal fold",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "fold2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "A square has four fold lines: one vertical, one horizontal, and two diagonals.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sq",
+                    "type": "rect",
+                    "x": 560,
+                    "y": 130,
+                    "width": 160,
+                    "height": 160,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "A square"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqv",
+                    "type": "line",
+                    "x": 640,
+                    "y": 130,
+                    "x2": 640,
+                    "y2": 290,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqh",
+                    "type": "line",
+                    "x": 560,
+                    "y": 210,
+                    "x2": 720,
+                    "y2": 210,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Horizontal line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqd1",
+                    "type": "line",
+                    "x": 560,
+                    "y": 130,
+                    "x2": 720,
+                    "y2": 290,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Diagonal line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqd2",
+                    "type": "line",
+                    "x": 720,
+                    "y": 130,
+                    "x2": 560,
+                    "y2": 290,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Diagonal line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sqlbl",
+                    "type": "text",
+                    "x": 640,
+                    "y": 330,
+                    "text": "square: 4 lines",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "sqd1",
+                  "color": "orange"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "sqd2",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "A rectangle is not a square. Fold it along a diagonal and the halves do not match, so a rectangle has only two lines of symmetry.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rect",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 150,
+                    "width": 200,
+                    "height": 110,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "A long rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rv",
+                    "type": "line",
+                    "x": 220,
+                    "y": 150,
+                    "x2": 220,
+                    "y2": 260,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Vertical line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rh",
+                    "type": "line",
+                    "x": 120,
+                    "y": 205,
+                    "x2": 320,
+                    "y2": 205,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "Horizontal line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rd",
+                    "type": "line",
+                    "x": 120,
+                    "y": 150,
+                    "x2": 320,
+                    "y2": 260,
+                    "color": "red",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "A diagonal that is not a line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rlbl",
+                    "type": "text",
+                    "x": 220,
+                    "y": 300,
+                    "text": "rectangle: 2 lines",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "rd",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a triangle with three dashed fold lines. Only some of them make both halves match.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tri",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 100,
+                    "points": [
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        200,
+                        200
+                      ],
+                      [
+                        0,
+                        200
+                      ]
+                    ],
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "An isosceles triangle with the point at the top"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fA",
+                    "type": "line",
+                    "x": 400,
+                    "y": 90,
+                    "x2": 400,
+                    "y2": 310,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Fold line A, vertical through the top point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fB",
+                    "type": "line",
+                    "x": 300,
+                    "y": 200,
+                    "x2": 500,
+                    "y2": 200,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Fold line B, horizontal across the middle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "fC",
+                    "type": "line",
+                    "x": 300,
+                    "y": 300,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Fold line C, horizontal near the base"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tA",
+                    "type": "text",
+                    "x": 420,
+                    "y": 95,
+                    "text": "A",
+                    "size": 24,
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tB",
+                    "type": "text",
+                    "x": 512,
+                    "y": 195,
+                    "text": "B",
+                    "size": 24,
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tC",
+                    "type": "text",
+                    "x": 512,
+                    "y": 295,
+                    "text": "C",
+                    "size": 24,
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the fold line that makes both halves match exactly.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "fA",
+                "fB",
+                "fC"
+              ],
+              "max": 3
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "op": "count",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              },
+              {
+                "op": "includes",
+                "args": [
+                  {
+                    "var": "pick0"
+                  },
+                  "fA"
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Line A goes through the top point and splits the triangle into two matching halves. It is the only line of symmetry."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Fold along each dashed line in your mind. Check whether the two halves land exactly on each other.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This triangle has a point at the top. The fold that works has to go straight through that point.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTri",
+                    "type": "polygon",
+                    "x": 300,
+                    "y": 100,
+                    "points": [
+                      [
+                        100,
+                        0
+                      ],
+                      [
+                        200,
+                        200
+                      ],
+                      [
+                        0,
+                        200
+                      ]
+                    ],
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "An isosceles triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hTop",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 100,
+                    "r": 8,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "A dot at the top point"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hBase",
+                    "type": "line",
+                    "x": 300,
+                    "y": 300,
+                    "x2": 500,
+                    "y2": 300,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "a11y": "The base of the triangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "start at the top point",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This rectangle has three dashed fold lines drawn on it. Count how many are true lines of symmetry.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2",
+                    "type": "rect",
+                    "x": 240,
+                    "y": 110,
+                    "width": 240,
+                    "height": 140,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "A rectangle wider than it is tall"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2v",
+                    "type": "line",
+                    "x": 360,
+                    "y": 110,
+                    "x2": 360,
+                    "y2": 250,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Vertical fold line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2h",
+                    "type": "line",
+                    "x": 240,
+                    "y": 180,
+                    "x2": 480,
+                    "y2": 180,
+                    "color": "orange",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Horizontal fold line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2d",
+                    "type": "line",
+                    "x": 240,
+                    "y": 110,
+                    "x2": 480,
+                    "y2": 250,
+                    "color": "muted",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "Diagonal fold line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "r2lbl",
+                    "type": "text",
+                    "x": 360,
+                    "y": 300,
+                    "text": "3 dashed folds",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "How many of the three dashed folds are real lines of symmetry?",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Lines of symmetry",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The vertical and horizontal folds each split the rectangle into matching halves. The diagonal does not, so the count is 2."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  3,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the diagonal. Fold a long rectangle along it and the two parts do not land on each other.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1,
+                  1e-05
+                ]
+              },
+              "feedback": "Both the vertical and the horizontal fold work, so the count is more than one.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  4,
+                  1e-05
+                ]
+              },
+              "feedback": "Only three folds are drawn, and one of them fails, so the count cannot be four.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Test each dashed line one at a time. Keep a tally of the ones that match.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try a small rectangle on paper. Fold it corner to corner, then fold it side to side. Compare which fold lines up.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hRect",
+                    "type": "rect",
+                    "x": 280,
+                    "y": 120,
+                    "width": 160,
+                    "height": 100,
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "A small rectangle"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hDiag",
+                    "type": "line",
+                    "x": 280,
+                    "y": 120,
+                    "x2": 440,
+                    "y2": 220,
+                    "color": "red",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "A diagonal fold line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hSide",
+                    "type": "line",
+                    "x": 360,
+                    "y": 120,
+                    "x2": 360,
+                    "y2": 220,
+                    "color": "teal",
+                    "strokeWidth": 3,
+                    "dash": true,
+                    "a11y": "A side to side fold line"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLbl2",
+                    "type": "text",
+                    "x": 360,
+                    "y": 270,
+                    "text": "compare the two folds",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This shape is a regular hexagon. Use the slider to choose how many lines of symmetry it has.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hex",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 230,
+                    "points": [
+                      [
+                        0,
+                        -110
+                      ],
+                      [
+                        95,
+                        -55
+                      ],
+                      [
+                        95,
+                        55
+                      ],
+                      [
+                        0,
+                        110
+                      ],
+                      [
+                        -95,
+                        55
+                      ],
+                      [
+                        -95,
+                        -55
+                      ]
+                    ],
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "A regular hexagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hexV",
+                    "type": "line",
+                    "x": 400,
+                    "y": 120,
+                    "x2": 400,
+                    "y2": 340,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "One vertical line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hexH",
+                    "type": "line",
+                    "x": 305,
+                    "y": 230,
+                    "x2": 495,
+                    "y2": 230,
+                    "color": "teal",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "One horizontal line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hexD",
+                    "type": "line",
+                    "x": 305,
+                    "y": 175,
+                    "x2": 495,
+                    "y2": 285,
+                    "color": "orange",
+                    "strokeWidth": 2,
+                    "dash": true,
+                    "a11y": "One diagonal line of symmetry"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hexLbl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 375,
+                    "text": "regular hexagon",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Slide to the number of lines of symmetry a regular hexagon has, then submit.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 1,
+              "max": 10,
+              "step": 1,
+              "x": 400,
+              "y": 435,
+              "label": "Lines of symmetry"
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "pick2"
+              },
+              6,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "A regular hexagon has 6 lines of symmetry: 3 through opposite corners and 3 through the middles of opposite sides."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count the corners and the sides. Then think about a fold through each one.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a regular shape, every corner and every side middle can give a fold line. Count the corners of this shape first.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hHex",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 220,
+                    "points": [
+                      [
+                        0,
+                        -100
+                      ],
+                      [
+                        87,
+                        -50
+                      ],
+                      [
+                        87,
+                        50
+                      ],
+                      [
+                        0,
+                        100
+                      ],
+                      [
+                        -87,
+                        50
+                      ],
+                      [
+                        -87,
+                        -50
+                      ]
+                    ],
+                    "color": "ink",
+                    "fillOpacity": 0.08,
+                    "strokeWidth": 3,
+                    "a11y": "A regular hexagon"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC1",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 120,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Top corner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC2",
+                    "type": "circle",
+                    "x": 487,
+                    "y": 170,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Upper right corner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC3",
+                    "type": "circle",
+                    "x": 487,
+                    "y": 270,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Lower right corner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC4",
+                    "type": "circle",
+                    "x": 400,
+                    "y": 320,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Bottom corner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC5",
+                    "type": "circle",
+                    "x": 313,
+                    "y": 270,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Lower left corner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hC6",
+                    "type": "circle",
+                    "x": 313,
+                    "y": 170,
+                    "r": 7,
+                    "color": "orange",
+                    "fillOpacity": 1,
+                    "a11y": "Upper left corner"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLbl3",
+                    "type": "text",
+                    "x": 400,
+                    "y": 370,
+                    "text": "count the corners",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

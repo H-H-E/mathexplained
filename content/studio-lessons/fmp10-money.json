@@ -1,0 +1,2110 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-fmp10-money",
+  "title": "Gross and net pay",
+  "meta": {
+    "skillId": "fmp10-money",
+    "gradeBand": "Grade 10",
+    "prerequisites": [
+      "9-money",
+      "7-money"
+    ],
+    "objectives": [
+      "Compute gross pay from an hourly rate including overtime at 1.5 times the regular rate",
+      "Compute net pay by subtracting itemized deductions from gross pay",
+      "Distinguish gross pay from net pay on a pay statement"
+    ],
+    "summary": "Build gross pay from regular hours plus overtime, then subtract income tax, pension, and EI to reach net pay. Learners select the overtime hours on a pay diagram and compute two new net-pay and gross-pay values.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Gross and net pay",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Gross pay is the money earned before any deductions. This worker earns 20 dollars an hour for the first 40 hours.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "Weekly pay statement",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_regbar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 140,
+                    "width": 400,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_reglab",
+                    "type": "text",
+                    "x": 320,
+                    "y": 178,
+                    "text": "40 h x $20 = $800",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_otbar",
+                    "type": "rect",
+                    "x": 520,
+                    "y": 140,
+                    "width": 120,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.25,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_otlab",
+                    "type": "text",
+                    "x": 580,
+                    "y": 178,
+                    "text": "4 h OT",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_regbar",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The extra 4 hours are overtime, paid at 1.5 times the regular rate. Each overtime hour pays 30 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_otrate",
+                    "type": "text",
+                    "x": 580,
+                    "y": 235,
+                    "text": "1.5 x $20 = $30/h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_otpay",
+                    "type": "text",
+                    "x": 580,
+                    "y": 275,
+                    "text": "4 x $30 = $120",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_otbar",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Add the two parts. 800 plus 120 gives a gross pay of 920 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_gross",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Gross pay = $920",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_gross",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Net pay is what actually lands in the bank. Deductions come off the gross pay: income tax 145, pension 68, and EI 21.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_tax",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 400,
+                    "width": 150,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_taxlab",
+                    "type": "text",
+                    "x": 195,
+                    "y": 432,
+                    "text": "Tax $145",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_pen",
+                    "type": "rect",
+                    "x": 290,
+                    "y": 400,
+                    "width": 150,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_penlab",
+                    "type": "text",
+                    "x": 365,
+                    "y": 432,
+                    "text": "Pension $68",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_ei",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 400,
+                    "width": 150,
+                    "height": 50,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_eilab",
+                    "type": "text",
+                    "x": 535,
+                    "y": 432,
+                    "text": "EI $21",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_tax",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Total deductions are 234 dollars. Take that off 920 and the net pay is 686 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_ded",
+                    "type": "text",
+                    "x": 400,
+                    "y": 500,
+                    "text": "Deductions = $234",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "red"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "d_net",
+                    "type": "text",
+                    "x": 400,
+                    "y": 545,
+                    "text": "Net pay = $686",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "d_net",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This pay statement shows 38 regular hours and 6 overtime hours. Tap the overtime hour blocks, then work out the gross pay.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Pay statement: 44 hours",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_reg",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 130,
+                    "width": 380,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_reglab",
+                    "type": "text",
+                    "x": 290,
+                    "y": 172,
+                    "text": "38 h at $18/h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot1",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 130,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot1lab",
+                    "type": "text",
+                    "x": 545,
+                    "y": 172,
+                    "text": "OT 1",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot2",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 130,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot2lab",
+                    "type": "text",
+                    "x": 645,
+                    "y": 172,
+                    "text": "OT 2",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot3",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 220,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot3lab",
+                    "type": "text",
+                    "x": 545,
+                    "y": 262,
+                    "text": "OT 3",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot4",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 220,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot4lab",
+                    "type": "text",
+                    "x": 645,
+                    "y": 262,
+                    "text": "OT 4",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot5",
+                    "type": "rect",
+                    "x": 500,
+                    "y": 310,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.83,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot5lab",
+                    "type": "text",
+                    "x": 545,
+                    "y": 352,
+                    "text": "OT 5",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.97,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot6",
+                    "type": "rect",
+                    "x": 600,
+                    "y": 310,
+                    "width": 90,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.11,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_ot6lab",
+                    "type": "text",
+                    "x": 645,
+                    "y": 352,
+                    "text": "OT 6",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 2.25,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g_note",
+                    "type": "text",
+                    "x": 290,
+                    "y": 250,
+                    "text": "Overtime rate = 1.5 x $18",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap all six overtime blocks, then enter the gross pay in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g_ot1",
+                "g_ot2",
+                "g_ot3",
+                "g_ot4",
+                "g_ot5",
+                "g_ot6"
+              ],
+              "max": 6
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Gross pay ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      6
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_ot1"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_ot2"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_ot3"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_ot4"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_ot5"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g_ot6"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  972,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "All six overtime blocks are selected. Overtime pays 1.5 x 18 = 27 dollars an hour, so 6 x 27 = 162. Regular pay is 38 x 18 = 684. Gross pay is 684 + 162 = 972 dollars."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Check that every overtime block is selected, and that the overtime rate is 1.5 times the regular rate.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Say someone worked 10 regular hours at 20 dollars and 2 overtime hours at 1.5 times that rate. The overtime part alone is 2 x 30 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Smaller example",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_reg",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 160,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_reglab",
+                    "type": "text",
+                    "x": 270,
+                    "y": 202,
+                    "text": "10 h at $20/h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_ot",
+                    "type": "rect",
+                    "x": 460,
+                    "y": 160,
+                    "width": 160,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_otlab",
+                    "type": "text",
+                    "x": 540,
+                    "y": 202,
+                    "text": "2 h overtime",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_rate",
+                    "type": "text",
+                    "x": 400,
+                    "y": 290,
+                    "text": "Overtime rate = 1.5 x $20",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h_step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Overtime pay = 2 x that rate",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is a different statement. Gross pay is 1,480 dollars, with income tax 210, pension 74, and EI 26. Find the net pay.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Pay statement",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_gross",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 560,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_grosslab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 172,
+                    "text": "Gross pay $1480",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_tax",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 230,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_taxlab",
+                    "type": "text",
+                    "x": 205,
+                    "y": 268,
+                    "text": "Tax $210",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_pen",
+                    "type": "rect",
+                    "x": 315,
+                    "y": 230,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_penlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 268,
+                    "text": "Pension $74",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_ei",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 230,
+                    "width": 170,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_eilab",
+                    "type": "text",
+                    "x": 595,
+                    "y": 268,
+                    "text": "EI $26",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 205,
+                    "x2": 400,
+                    "y2": 228,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_net",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 320,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.69,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "n_netlab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 358,
+                    "text": "Net pay = ?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Subtract all three deductions from the gross pay and enter the net pay.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Net pay ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              1170,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Deductions total 210 + 74 + 26 = 310. Then 1480 - 310 = 1170 dollars net pay."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1270,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts only the tax and the EI. The pension contribution also comes off gross pay.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1790,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds the deductions to gross pay. Deductions are taken away, so net pay is smaller than gross pay.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  1210,
+                  1e-05
+                ]
+              },
+              "feedback": "That subtracts only the tax. Pension and EI are deductions too.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add the three deductions first, then subtract that single total from the gross pay.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "On a smaller statement, gross pay 500 with tax 60 and pension 40 would leave 500 minus the total of those two deductions.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Smaller statement",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_gross",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 150,
+                    "width": 500,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_grosslab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 188,
+                    "text": "Gross pay $500",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_tax",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 240,
+                    "width": 230,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_taxlab",
+                    "type": "text",
+                    "x": 265,
+                    "y": 278,
+                    "text": "Tax $60",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_pen",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 240,
+                    "width": 230,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "red",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_penlab",
+                    "type": "text",
+                    "x": 535,
+                    "y": 278,
+                    "text": "Pension $40",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2_step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "Net = gross - total deductions",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Back to earning. This worker earns 16 dollars an hour for 35 regular hours, plus 5 overtime hours at 1.5 times the regular rate.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 85,
+                    "text": "Hours worked this week",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_reg",
+                    "type": "rect",
+                    "x": 110,
+                    "y": 140,
+                    "width": 380,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_reglab",
+                    "type": "text",
+                    "x": 300,
+                    "y": 188,
+                    "text": "35 h at $16/h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_ot",
+                    "type": "rect",
+                    "x": 510,
+                    "y": 140,
+                    "width": 180,
+                    "height": 80,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_otlab",
+                    "type": "text",
+                    "x": 600,
+                    "y": 188,
+                    "text": "5 h overtime",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_rate",
+                    "type": "text",
+                    "x": 400,
+                    "y": 265,
+                    "text": "Overtime rate = 1.5 x $16",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 300,
+                    "x2": 400,
+                    "y2": 330,
+                    "color": "muted",
+                    "strokeWidth": 2,
+                    "arrow": "end"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_gross",
+                    "type": "rect",
+                    "x": 250,
+                    "y": 335,
+                    "width": 300,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2,
+                    "dash": true
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "s_grosslab",
+                    "type": "text",
+                    "x": 400,
+                    "y": 373,
+                    "text": "Gross pay = ?",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Find the overtime rate, then add regular pay and overtime pay to enter the gross pay.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Gross pay ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer2"
+              },
+              680,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Regular pay is 35 x 16 = 560. Overtime pays 1.5 x 16 = 24 an hour, so 5 x 24 = 120. Gross pay is 560 + 120 = 680 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  640,
+                  1e-05
+                ]
+              },
+              "feedback": "That pays all 40 hours at the regular rate. The 5 overtime hours earn 1.5 times the regular rate.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  800,
+                  1e-05
+                ]
+              },
+              "feedback": "That pays all 40 hours at the overtime rate. Only the 5 extra hours get the higher rate.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  560,
+                  1e-05
+                ]
+              },
+              "feedback": "That is only the regular pay. The 5 overtime hours still need to be added.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Work in two parts: regular hours at the base rate, then overtime hours at 1.5 times the base rate.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a different week, 20 regular hours at 10 dollars plus 4 overtime hours at 1.5 times that rate would need the overtime rate found first.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_title",
+                    "type": "text",
+                    "x": 400,
+                    "y": 100,
+                    "text": "Smaller week",
+                    "size": 25,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_reg",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 150,
+                    "width": 300,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_reglab",
+                    "type": "text",
+                    "x": 280,
+                    "y": 192,
+                    "text": "20 h at $10/h",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_ot",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 150,
+                    "width": 170,
+                    "height": 70,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "strokeWidth": 2
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_otlab",
+                    "type": "text",
+                    "x": 555,
+                    "y": 192,
+                    "text": "4 h overtime",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_rate",
+                    "type": "text",
+                    "x": 400,
+                    "y": 275,
+                    "text": "Overtime rate = 1.5 x $10",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3_step",
+                    "type": "text",
+                    "x": 400,
+                    "y": 325,
+                    "text": "Gross = regular pay + overtime pay",
+                    "size": 22,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1687 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-equations",
+  "title": "Solving two-step equations with whole numbers",
+  "meta": {
+    "skillId": "7-equations",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "6-equations"
+    ],
+    "objectives": [
+      "Solve two-step equations of the form ax + b = c with whole-number coefficients, constants and solutions by undoing the constant first, then dividing by the coefficient."
+    ],
+    "summary": "Students work through a balance model of 3x + 5 = 26: undo the added constant, then divide by the coefficient. Then they do the same two steps on two new equations, one by picking the correct first move and one by entering the solution.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 0,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Solving two-step equations with whole numbers",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "An equation works like a balance. Here 3x + 5 is on the left and 26 is on the right.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "beam",
+                    "type": "line",
+                    "x": 120,
+                    "y": 300,
+                    "x2": 680,
+                    "y2": 300,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Balance beam"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "post",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 300,
+                    "points": [
+                      [
+                        -40,
+                        0
+                      ],
+                      [
+                        40,
+                        0
+                      ],
+                      [
+                        0,
+                        90
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "a11y": "Balance stand"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "leftPan",
+                    "type": "rect",
+                    "x": 150,
+                    "y": 300,
+                    "width": 200,
+                    "height": 14,
+                    "rx": 6,
+                    "color": "teal",
+                    "fillOpacity": 0.3,
+                    "a11y": "Left pan"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightPan",
+                    "type": "rect",
+                    "x": 450,
+                    "y": 300,
+                    "width": 200,
+                    "height": 14,
+                    "rx": 6,
+                    "color": "orange",
+                    "fillOpacity": 0.3,
+                    "a11y": "Right pan"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "leftLabel",
+                    "type": "text",
+                    "x": 250,
+                    "y": 250,
+                    "text": "3x + 5",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Left side three x plus five"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "rightLabel",
+                    "type": "text",
+                    "x": 550,
+                    "y": 250,
+                    "text": "26",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Right side twenty six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "leftLabel",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "The plus five is the last thing done to x, so undo it first. Subtract five from both sides.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "minusFive",
+                    "type": "text",
+                    "x": 250,
+                    "y": 200,
+                    "text": "− 5",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "red",
+                    "a11y": "Minus five on the left"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "minusFiveRight",
+                    "type": "text",
+                    "x": 550,
+                    "y": 200,
+                    "text": "− 5",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "red",
+                    "a11y": "Minus five on the right"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "minusFive",
+                  "color": "red"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "minusFiveRight",
+                  "color": "red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "The left side becomes 3x. The right side becomes 26 minus 5, which is 21.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "step1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 130,
+                    "text": "3x = 21",
+                    "size": 40,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Three x equals twenty one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "step1",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "3x means three equal x's. Split 21 into three equal groups of seven.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "group1",
+                    "type": "rect",
+                    "x": 470,
+                    "y": 330,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "a11y": "First group of seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "group2",
+                    "type": "rect",
+                    "x": 545,
+                    "y": 330,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "a11y": "Second group of seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "group3",
+                    "type": "rect",
+                    "x": 620,
+                    "y": 330,
+                    "width": 60,
+                    "height": 60,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.25,
+                    "a11y": "Third group of seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1text",
+                    "type": "text",
+                    "x": 500,
+                    "y": 368,
+                    "text": "7",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2text",
+                    "type": "text",
+                    "x": 575,
+                    "y": 368,
+                    "text": "7",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3text",
+                    "type": "text",
+                    "x": 650,
+                    "y": 368,
+                    "text": "7",
+                    "size": 28,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "group1",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "group2",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "group3",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "Divide both sides by three. 21 divided by 3 is 7, so x equals 7. Check: 3 times 7 plus 5 is 26.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "answerText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 90,
+                    "text": "x = 7",
+                    "size": 44,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "orange",
+                    "a11y": "x equals seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "checkText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 440,
+                    "text": "3(7) + 5 = 26",
+                    "size": 28,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Check three times seven plus five equals twenty six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "answerText",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided: undo the constant first",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Here is 4x − 7 = 29 on the balance. Three moves are shown below the beam. Tap the move that has to happen first, then type the value of x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1beam",
+                    "type": "line",
+                    "x": 120,
+                    "y": 280,
+                    "x2": 680,
+                    "y2": 280,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Balance beam"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1post",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 280,
+                    "points": [
+                      [
+                        -40,
+                        0
+                      ],
+                      [
+                        40,
+                        0
+                      ],
+                      [
+                        0,
+                        80
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "a11y": "Balance stand"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1left",
+                    "type": "text",
+                    "x": 250,
+                    "y": 230,
+                    "text": "4x − 7",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Left side four x minus seven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q1right",
+                    "type": "text",
+                    "x": 550,
+                    "y": 230,
+                    "text": "29",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Right side twenty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moveA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 330,
+                    "width": 200,
+                    "height": 56,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "a11y": "Option A add seven to both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moveAText",
+                    "type": "text",
+                    "x": 190,
+                    "y": 366,
+                    "text": "Add 7 to both sides",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Add seven to both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moveB",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 330,
+                    "width": 200,
+                    "height": 56,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "a11y": "Option B divide both sides by four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moveBText",
+                    "type": "text",
+                    "x": 420,
+                    "y": 366,
+                    "text": "Divide both sides by 4",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Divide both sides by four"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moveC",
+                    "type": "rect",
+                    "x": 550,
+                    "y": 330,
+                    "width": 200,
+                    "height": 56,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "a11y": "Option C subtract seven from both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "moveCText",
+                    "type": "text",
+                    "x": 650,
+                    "y": 366,
+                    "text": "Subtract 7 from both sides",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Subtract seven from both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the correct first move, then enter the value of x.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "moveA",
+                "moveB",
+                "moveC"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Value of x",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "moveA"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  9,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Adding 7 undoes the −7 and gives 4x = 36. Dividing by 4 then gives x = 9, and 4(9) − 7 = 29 checks out."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Look at what is attached to x. The −7 is added on, so it must be removed before the multiplication by 4 can be undone.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 2x + 3 = 11. What do you remove first, and what is left on the left side?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "2x + 3 = 11",
+                    "size": 40,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Two x plus three equals eleven"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 190,
+                    "x2": 400,
+                    "y2": 250,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "Arrow pointing down"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1text2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "2x = ?",
+                    "size": 36,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Two x equals what"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example: 5x + 6 = 41",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A new balance shows 5x + 6 = 41. Work through both steps and enter the value of x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2beam",
+                    "type": "line",
+                    "x": 120,
+                    "y": 260,
+                    "x2": 680,
+                    "y2": 260,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Balance beam"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2post",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 260,
+                    "points": [
+                      [
+                        -40,
+                        0
+                      ],
+                      [
+                        40,
+                        0
+                      ],
+                      [
+                        0,
+                        80
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "a11y": "Balance stand"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2left",
+                    "type": "text",
+                    "x": 250,
+                    "y": 210,
+                    "text": "5x + 6",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Left side five x plus six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2right",
+                    "type": "text",
+                    "x": 550,
+                    "y": 210,
+                    "text": "41",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Right side forty one"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2step1",
+                    "type": "text",
+                    "x": 400,
+                    "y": 340,
+                    "text": "5x = ?",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "Five x equals what"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q2step2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 380,
+                    "text": "x = ?",
+                    "size": 30,
+                    "anchor": "middle",
+                    "color": "muted",
+                    "a11y": "x equals what"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Solve 5x + 6 = 41 and enter x.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Value of x",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              7,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "Subtracting 6 gives 5x = 35, and dividing by 5 gives x = 7. Check: 5(7) + 6 = 41."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  47,
+                  1e-05
+                ]
+              },
+              "feedback": "That is 41 + 6. The +6 is added to 5x, so subtract it from both sides instead of adding.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  35,
+                  1e-05
+                ]
+              },
+              "feedback": "35 is the value of 5x, not of x. One more step: divide 35 by the coefficient 5.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  8,
+                  1e-05
+                ]
+              },
+              "feedback": "Check by substituting: 5(8) + 6 = 46, not 41. Go back and recheck the subtraction step.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Undo the addition first, then the multiplication. Keep both sides balanced at each step.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 3x + 4 = 19. Subtract 4 from both sides, then divide what is left by 3.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 160,
+                    "text": "3x + 4 = 19",
+                    "size": 40,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Three x plus four equals nineteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2box",
+                    "type": "rect",
+                    "x": 300,
+                    "y": 240,
+                    "width": 200,
+                    "height": 70,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "a11y": "Box for three x"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2boxText",
+                    "type": "text",
+                    "x": 400,
+                    "y": 285,
+                    "text": "3x = ?",
+                    "size": 30,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Three x equals what"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example: 6x − 9 = 39",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "This balance shows 6x − 9 = 39. Choose the correct first move, then enter the value of x.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3beam",
+                    "type": "line",
+                    "x": 120,
+                    "y": 250,
+                    "x2": 680,
+                    "y2": 250,
+                    "color": "ink",
+                    "strokeWidth": 4,
+                    "a11y": "Balance beam"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3post",
+                    "type": "polygon",
+                    "x": 400,
+                    "y": 250,
+                    "points": [
+                      [
+                        -40,
+                        0
+                      ],
+                      [
+                        40,
+                        0
+                      ],
+                      [
+                        0,
+                        80
+                      ]
+                    ],
+                    "color": "muted",
+                    "fillOpacity": 0.25,
+                    "a11y": "Balance stand"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3left",
+                    "type": "text",
+                    "x": 250,
+                    "y": 200,
+                    "text": "6x − 9",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Left side six x minus nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3right",
+                    "type": "text",
+                    "x": 550,
+                    "y": 200,
+                    "text": "39",
+                    "size": 34,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Right side thirty nine"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3optA",
+                    "type": "rect",
+                    "x": 90,
+                    "y": 320,
+                    "width": 200,
+                    "height": 56,
+                    "rx": 10,
+                    "color": "teal",
+                    "fillOpacity": 0.2,
+                    "a11y": "Option A add nine to both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3optAText",
+                    "type": "text",
+                    "x": 190,
+                    "y": 356,
+                    "text": "Add 9 to both sides",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Add nine to both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3optB",
+                    "type": "rect",
+                    "x": 320,
+                    "y": 320,
+                    "width": 200,
+                    "height": 56,
+                    "rx": 10,
+                    "color": "orange",
+                    "fillOpacity": 0.2,
+                    "a11y": "Option B subtract nine from both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3optBText",
+                    "type": "text",
+                    "x": 420,
+                    "y": 356,
+                    "text": "Subtract 9 from both sides",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Subtract nine from both sides"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3optC",
+                    "type": "rect",
+                    "x": 550,
+                    "y": 320,
+                    "width": 200,
+                    "height": 56,
+                    "rx": 10,
+                    "color": "muted",
+                    "fillOpacity": 0.2,
+                    "a11y": "Option C divide both sides by six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "q3optCText",
+                    "type": "text",
+                    "x": 650,
+                    "y": 356,
+                    "text": "Divide both sides by 6",
+                    "size": 20,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Divide both sides by six"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Tap the correct first move, then enter the value of x.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select2",
+              "variable": "pick2",
+              "targets": [
+                "q3optA",
+                "q3optB",
+                "q3optC"
+              ],
+              "max": 3
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Value of x",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick2"
+                      },
+                      "q3optA"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  8,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "Adding 9 undoes the −9 and gives 6x = 48. Dividing by 6 gives x = 8, and 6(8) − 9 = 39 checks out."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "The −9 is subtracted from 6x, so the inverse operation is addition. Do that before dividing by 6.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "Try 4x − 5 = 15. Which single operation removes the −5, and what is left on the left side?",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3text",
+                    "type": "text",
+                    "x": 400,
+                    "y": 150,
+                    "text": "4x − 5 = 15",
+                    "size": 40,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "ink",
+                    "a11y": "Four x minus five equals fifteen"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3arrow",
+                    "type": "line",
+                    "x": 400,
+                    "y": 190,
+                    "x2": 400,
+                    "y2": 250,
+                    "color": "teal",
+                    "strokeWidth": 4,
+                    "arrow": "end",
+                    "a11y": "Arrow pointing down"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3text2",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "4x = ?",
+                    "size": 36,
+                    "anchor": "middle",
+                    "weight": "bold",
+                    "color": "teal",
+                    "a11y": "Four x equals what"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1646 @@
+{
+  "schemaVersion": 1,
+  "id": "bc-7-money",
+  "title": "Financial percentages: discounts and taxes",
+  "meta": {
+    "skillId": "7-money",
+    "gradeBand": "Grade 7",
+    "prerequisites": [
+      "6-percent",
+      "6-money"
+    ],
+    "objectives": [
+      "Compute a sale price after a percent discount and a total cost after percent taxes, using one-step percent multiplication."
+    ],
+    "summary": "Percent means per hundred. A 25% discount takes away 0.25 of the price. Taxes add their percents to 1. You will find sale prices and totals, then pick the right percent model for a new situation.",
+    "language": "en"
+  },
+  "board": {
+    "width": 800,
+    "height": 600
+  },
+  "variables": {
+    "pick0": 0,
+    "answer0": "",
+    "answer1": "",
+    "pick2": 10,
+    "answer2": ""
+  },
+  "startingScene": "demo",
+  "scenes": [
+    {
+      "id": "demo",
+      "title": "Financial percentages: discounts and taxes",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A jacket costs 80 dollars. A 25 percent discount takes away 25 hundredths of the price.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "priceBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 560,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Price bar of 80 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "discBar",
+                    "type": "rect",
+                    "x": 540,
+                    "y": 120,
+                    "width": 140,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 3,
+                    "a11y": "Discount portion, 25 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "priceLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "Price = $80",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "discLabel",
+                    "type": "text",
+                    "x": 610,
+                    "y": 100,
+                    "text": "25% off",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "orange"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "discBar",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat1",
+          "narration": "One quarter of 80 is 20, so you save 20 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "discCalc",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "0.25 x 80 = 20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat2",
+          "narration": "Subtract the discount from the price: 80 minus 20 is 60 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "saleCalc",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "80 - 20 = $60",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "priceBar",
+                  "color": "teal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat3",
+          "narration": "Now taxes. A 50 dollar item has 5 percent GST and 7 percent PST. Each one is charged on the original price.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "taxBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 560,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Base price bar of 50 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gstBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 120,
+                    "width": 28,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3,
+                    "a11y": "GST portion, 5 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "pstBar",
+                    "type": "rect",
+                    "x": 148,
+                    "y": 120,
+                    "width": 39,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3,
+                    "a11y": "PST portion, 7 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "taxLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 240,
+                    "text": "Base = $50",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "highlight",
+                  "target": "gstBar",
+                  "color": "teal"
+                },
+                {
+                  "cmd": "highlight",
+                  "target": "pstBar",
+                  "color": "orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "beat",
+          "id": "beat4",
+          "narration": "The two taxes together are 12 percent, so multiply 50 by 1.12 to get 56 dollars.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "taxCalc",
+                    "type": "text",
+                    "x": 400,
+                    "y": 300,
+                    "text": "50 x 1.12 = $56",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "teal"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "taxNote",
+                    "type": "text",
+                    "x": 400,
+                    "y": 350,
+                    "text": "5% + 7% = 12%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "guided"
+    },
+    {
+      "id": "guided",
+      "title": "Guided",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A 40 dollar backpack is 30 percent off. The bar splits the price into ten equal tenths.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g1",
+                    "type": "rect",
+                    "x": 100,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g2",
+                    "type": "rect",
+                    "x": 164,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g3",
+                    "type": "rect",
+                    "x": 228,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g4",
+                    "type": "rect",
+                    "x": 292,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g5",
+                    "type": "rect",
+                    "x": 356,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g6",
+                    "type": "rect",
+                    "x": 420,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g7",
+                    "type": "rect",
+                    "x": 484,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g8",
+                    "type": "rect",
+                    "x": 548,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g9",
+                    "type": "rect",
+                    "x": 612,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "g10",
+                    "type": "rect",
+                    "x": 676,
+                    "y": 120,
+                    "width": 56,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "gLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 250,
+                    "text": "Each tenth = $4",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check0",
+          "prompt": "Tap the tenths that the 30% discount takes off, then type the sale price in dollars.",
+          "graded": true,
+          "transfer": false,
+          "interactions": [
+            {
+              "type": "select",
+              "id": "select0",
+              "variable": "pick0",
+              "targets": [
+                "g1",
+                "g2",
+                "g3",
+                "g4",
+                "g5",
+                "g6",
+                "g7",
+                "g8",
+                "g9",
+                "g10"
+              ],
+              "max": 10
+            },
+            {
+              "type": "entry",
+              "id": "entry0",
+              "variable": "answer0",
+              "kind": "number",
+              "label": "Sale price ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "count",
+                        "args": [
+                          {
+                            "var": "pick0"
+                          }
+                        ]
+                      },
+                      3
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g8"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g9"
+                    ]
+                  },
+                  {
+                    "op": "includes",
+                    "args": [
+                      {
+                        "var": "pick0"
+                      },
+                      "g10"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer0"
+                  },
+                  28,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "30% is three tenths, so 3 x 4 = 12 dollars off, and 40 - 12 = 28 dollars."
+          },
+          "wrong": [],
+          "fallback": {
+            "feedback": "Count how many tenths make 30 percent, then subtract that amount from 40.",
+            "goto": "hint0"
+          }
+        }
+      ],
+      "next": "transfer1"
+    },
+    {
+      "id": "hint0",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "In a 20 dollar price, each tenth is 2 dollars. A 30 percent discount removes three tenths.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h1",
+                    "type": "rect",
+                    "x": 130,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 1"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h2",
+                    "type": "rect",
+                    "x": 186,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 2"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h3",
+                    "type": "rect",
+                    "x": 242,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 3"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h4",
+                    "type": "rect",
+                    "x": 298,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 4"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h5",
+                    "type": "rect",
+                    "x": 354,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 5"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.85,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h6",
+                    "type": "rect",
+                    "x": 410,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 6"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.99,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h7",
+                    "type": "rect",
+                    "x": 466,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 7"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.13,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h8",
+                    "type": "rect",
+                    "x": 522,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 8"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.27,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h9",
+                    "type": "rect",
+                    "x": 578,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 9"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.41,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "h10",
+                    "type": "rect",
+                    "x": 634,
+                    "y": 140,
+                    "width": 48,
+                    "height": 80,
+                    "rx": 4,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Tenth 10"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 1.55,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "Price = $20",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer1",
+      "title": "New example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A 60 dollar item has 5 percent GST and 7 percent PST. Each one is charged on the original price.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tBase",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 560,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Base price bar of 60 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tGst",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 28,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3,
+                    "a11y": "GST portion, 5 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tPst",
+                    "type": "rect",
+                    "x": 148,
+                    "y": 130,
+                    "width": 39,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3,
+                    "a11y": "PST portion, 7 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tBaseLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "Base = $60",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.71,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "tTaxLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "GST 5% + PST 7%",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check1",
+          "prompt": "Calculate the total cost in dollars, taxes included.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "entry",
+              "id": "entry1",
+              "variable": "answer1",
+              "kind": "number",
+              "label": "Total cost ($)",
+              "x": 400,
+              "y": 450
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "approx",
+            "args": [
+              {
+                "var": "answer1"
+              },
+              67.2,
+              1e-05
+            ]
+          },
+          "onPass": {
+            "feedback": "The taxes total 12%, and 60 x 1.12 = 67.20 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  63,
+                  1e-05
+                ]
+              },
+              "feedback": "That adds only the GST. The PST is charged on the base price too.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  60.72,
+                  1e-05
+                ]
+              },
+              "feedback": "That treats the combined tax rate as a tiny decimal. Add the two tax percents first, then apply that single rate.",
+              "goto": "hint1"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer1"
+                  },
+                  67.5,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the PST amount. Seven percent of the base is not four dollars fifty.",
+              "goto": "hint1"
+            }
+          ],
+          "fallback": {
+            "feedback": "Add the two tax percents first, then apply that single percent to the base price and add it on.",
+            "goto": "hint1"
+          }
+        }
+      ],
+      "next": "transfer2"
+    },
+    {
+      "id": "hint1",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a 100 dollar item with 5% and 7% tax, the taxes are 5 and 7 dollars, so the total is 100 plus 12.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hb",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 140,
+                    "width": 480,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Base price bar of 100 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hg",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 140,
+                    "width": 24,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "teal",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3,
+                    "a11y": "GST portion, 5 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hp",
+                    "type": "rect",
+                    "x": 184,
+                    "y": 140,
+                    "width": 34,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.5,
+                    "strokeWidth": 3,
+                    "a11y": "PST portion, 7 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "hl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "Base = $100",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer2",
+      "title": "Second new example",
+      "kind": "main",
+      "enter": {
+        "board": "clear"
+      },
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "A 90 dollar coat is discounted by 20 percent. Drag the slider to set the discount percent, then find the sale price.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cBar",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 560,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Price bar of 90 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cDisc",
+                    "type": "rect",
+                    "x": 120,
+                    "y": 130,
+                    "width": 56,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 3,
+                    "a11y": "Discount portion set by slider",
+                    "bind": {
+                      "width": {
+                        "op": "mul",
+                        "args": [
+                          5.6,
+                          {
+                            "var": "pick2"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cLabel",
+                    "type": "text",
+                    "x": 400,
+                    "y": 260,
+                    "text": "Price = $90",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "ink"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.57,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "cPct",
+                    "type": "text",
+                    "x": 400,
+                    "y": 310,
+                    "text": "Discount percent",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkpoint",
+          "id": "check2",
+          "prompt": "Set the slider to the 20% discount, then type the sale price in dollars.",
+          "graded": true,
+          "transfer": true,
+          "interactions": [
+            {
+              "type": "slider",
+              "id": "slide2",
+              "variable": "pick2",
+              "min": 5,
+              "max": 50,
+              "step": 5,
+              "x": 400,
+              "y": 435,
+              "label": "Discount percent"
+            },
+            {
+              "type": "entry",
+              "id": "entry2",
+              "variable": "answer2",
+              "kind": "number",
+              "label": "Sale price ($)",
+              "x": 400,
+              "y": 485
+            }
+          ],
+          "submit": {
+            "x": 400,
+            "y": 550,
+            "label": "Check"
+          },
+          "pass": {
+            "op": "and",
+            "args": [
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "pick2"
+                  },
+                  20,
+                  1e-05
+                ]
+              },
+              {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  72,
+                  1e-05
+                ]
+              }
+            ]
+          },
+          "onPass": {
+            "feedback": "20% of 90 is 18, and 90 - 18 = 72 dollars."
+          },
+          "wrong": [
+            {
+              "id": "mistake0",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  18,
+                  1e-05
+                ]
+              },
+              "feedback": "That is the discount amount. The question asks for the price after the discount.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake1",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  70,
+                  1e-05
+                ]
+              },
+              "feedback": "Check the discount. One fifth of the price is not twenty dollars, so subtract the correct discount from the price.",
+              "goto": "hint2"
+            },
+            {
+              "id": "mistake2",
+              "when": {
+                "op": "approx",
+                "args": [
+                  {
+                    "var": "answer2"
+                  },
+                  108,
+                  1e-05
+                ]
+              },
+              "feedback": "A discount lowers the price, so subtract the discount instead of adding it.",
+              "goto": "hint2"
+            }
+          ],
+          "fallback": {
+            "feedback": "Find one tenth of the price first, then use it to build the discount percent.",
+            "goto": "hint2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hint2",
+      "title": "Try a smaller step",
+      "kind": "hint",
+      "enter": {
+        "board": "clear"
+      },
+      "onReturn": "restore",
+      "steps": [
+        {
+          "type": "beat",
+          "id": "beat0",
+          "narration": "For a 50 dollar item, one tenth is 5 dollars. A 20 percent discount removes two tenths.",
+          "cues": [
+            {
+              "at": 0.15,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sb",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 140,
+                    "width": 480,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "paper",
+                    "fillOpacity": 1,
+                    "strokeWidth": 3,
+                    "a11y": "Price bar of 50 dollars"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.29,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sd",
+                    "type": "rect",
+                    "x": 160,
+                    "y": 140,
+                    "width": 96,
+                    "height": 90,
+                    "rx": 8,
+                    "color": "orange",
+                    "fillOpacity": 0.55,
+                    "strokeWidth": 3,
+                    "a11y": "Discount portion, 20 percent"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            },
+            {
+              "at": 0.43,
+              "do": [
+                {
+                  "cmd": "add",
+                  "object": {
+                    "id": "sl",
+                    "type": "text",
+                    "x": 400,
+                    "y": 270,
+                    "text": "Price = $50",
+                    "size": 25,
+                    "anchor": "middle",
+                    "color": "muted"
+                  },
+                  "animate": "draw",
+                  "duration": 0.42
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
